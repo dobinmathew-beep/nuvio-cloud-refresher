@@ -35,19 +35,30 @@ epg=E.Element('tv',{'generator-info-name':'IPTV-org India mapped EPG; audited so
 rows=[]; evidence=[];chosenstats=collections.Counter();programme_source_counts=collections.Counter();dates=[];removed=0
 for entry in a.ENTRIES:
  cid=entry['id']; choices=[];candidate_count=0
+ candidate_evidence=[]
  for source,d in D.items():
   match=d['candidates'].get(cid)
   if not match:continue
   candidate_count+=1;sid,method=match
   ps,overlaps=clean(d['programmes'].get(sid,[]))
-  if not ps:continue
   current=[p.findtext('title','') for st,en,p in ps if st<=NOW<en]
+  candidate_evidence.append({'playlist_id':cid,'source':URLS.get(source,source),'source_id':sid,
+      'method':method,'has_future_schedule':bool(ps),'future_programmes':len(ps),
+      'title_at_check_time':' | '.join(current),
+      'coverage_next24h_minutes':round(coverage(ps)/60,1) if ps else 0,
+      'last_stop':max(en for st,en,p in ps).astimezone(MUSCAT).isoformat() if ps else '',
+      'overlapping_entries_excluded':overlaps,'programme_entries_used':0,
+      'overlapping_entries_not_used':0,'selected_as_primary':False,'used_in_published_schedule':False})
+  if not ps:continue
   # Require useful near-term coverage, favour coverage and horizon over an inflated row count.
   score=(bool(current),coverage(ps),max(en for st,en,p in ps),-overlaps,len(ps))
   choices.append((score,source,sid,method,ps,overlaps))
  row={'playlist_id':cid,'name':entry['canonical'],'feed':entry['feed'],
       'status':'NO_CONFIDENT_IDENTITY_MATCH_IN_CHECKED_SOURCES' if not candidate_count else 'IDENTITY_FOUND_BUT_NO_USABLE_FUTURE_SCHEDULE',
-      'identity_candidate_sources':candidate_count,'sources_with_future_schedules':len(choices),
+      'identity_candidate_sources':candidate_count,'candidate_sources':';'.join(x['source'] for x in candidate_evidence),
+      'candidate_source_ids':';'.join(x['source_id'] for x in candidate_evidence),
+      'candidate_matching_methods':';'.join(x['method'] for x in candidate_evidence),
+      'sources_checked':len(D),'sources_with_future_schedules':len(choices),
       'selected_source':'','source_channel_id':'','matching_method':'','programmes':0,
       'programme_sources_used':'','supplemental_sources':'',
       'current_programme':'','next24h_coverage_minutes':0,'schedule_start_muscat':'','schedule_end_muscat':'',
@@ -73,18 +84,14 @@ for entry in a.ENTRIES:
              schedule_end_muscat=max(en for st,en,p,_,_,_ in merged).astimezone(MUSCAT).isoformat(),
              gaps_over15min=sum((merged[i][0]-merged[i-1][1]).total_seconds()>900 for i in range(1,len(merged))),
              overlaps_excluded=sum(x[5] for x in choices)+sum(skipped_counts.values()))
-  for score2,src,srcid,srcmethod,srcps,src_overlaps in choices:
-   current_src=[p.findtext('title','') for st,en,p in srcps if st<=NOW<en]
-   evidence.append({'playlist_id':cid,'source':URLS.get(src,src),'source_id':srcid,
-                    'method':srcmethod,'future_programmes':len(srcps),
-                    'title_at_check_time':' | '.join(current_src),
-                    'coverage_next24h_minutes':round(coverage(srcps)/60,1),
-                    'last_stop':max(en for st,en,p in srcps).astimezone(MUSCAT).isoformat(),
-                    'overlapping_entries_excluded':src_overlaps,
-                    'programme_entries_used':used_counts.get(src,0),
-                    'overlapping_entries_not_used':skipped_counts.get(src,0),
-                    'selected_as_primary':src==source,'used_in_published_schedule':used_counts.get(src,0)>0})
   chosenstats[source]+=1
+ for item in candidate_evidence:
+  src=next((name for name,url in URLS.items() if url==item['source']),item['source'])
+  item['programme_entries_used']=used_counts.get(src,0) if choices else 0
+  item['overlapping_entries_not_used']=skipped_counts.get(src,0) if choices else 0
+  item['selected_as_primary']=bool(choices and src==source)
+  item['used_in_published_schedule']=item['programme_entries_used']>0
+ evidence.extend(candidate_evidence)
  rows.append(row)
 ids={c.get('id') for c in epg.findall('channel')};expected={e['id'] for e in a.ENTRIES}
 assert len(rows)==len(expected) and len(rows)>0
@@ -109,6 +116,8 @@ summary={'checked_utc':NOW.isoformat(),'playlist_url':'https://iptv-org.github.i
  'programmes':len(epg.findall('programme')),'sources_with_parsed_guides':len(D),
  'selected_source_counts':dict(chosenstats),'programme_source_counts':dict(programme_source_counts),
  'unresolved_reason_counts':dict(collections.Counter(r['status'] for r in rows if not r['programmes'])),
+ 'channels_without_identity_candidates':sum(r['identity_candidate_sources']==0 for r in rows),
+ 'channels_with_identity_but_no_future_schedule':sum(r['identity_candidate_sources']>0 and not r['programmes'] for r in rows),
  'channels_with_current_programme':sum(bool(r['current_programme']) for r in rows),
  'channels_with_full_next24h':sum(r['next24h_coverage_minutes']>=1439 for r in rows),
  'earliest_programme_start':min(st for st,en in dates).isoformat(),'last_programme_stop':max(en for st,en in dates).isoformat(),
