@@ -1,6 +1,6 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-11-29T03:21:08.302761+04:00 (Oman time)
+**Checked:** 2026-11-29T03:24:28.580127+04:00 (Oman time)
 **Overall:** 3/4 outputs passed
 
 | Output | Result |
@@ -16,13 +16,13 @@
 - **PASS** public health endpoint: {"checkout": {"ready": false, "configured": false, "provider": "Bank Muscat", "amountMode": "provider-entered"}}
 
 ## Epg — PASS
-- **PASS** public status and freshness: {"revision": "a687b37c-2b64-4c0a-a998-fa8546c868f2", "checked_utc": "2026-11-28T20:13:55.106752+00:00", "matched_ids": 614, "playlist_channel_ids": 856, "unresolved_ids": 242, "programmes": 65977}
-- **PASS** published XMLTV: {"bytes": 1895777, "channels": 614, "programmes": 65977}
+- **PASS** public status and freshness: {"revision": "fbc95c97-1580-4da1-9e63-89c771dc89ea", "checked_utc": "2026-11-28T23:20:53.064403+00:00", "matched_ids": 617, "playlist_channel_ids": 856, "unresolved_ids": 239, "programmes": 67073}
+- **PASS** published XMLTV: {"bytes": 1883068, "channels": 617, "programmes": 67073}
 - **PASS** Channel_Matching_Report.csv: {"rows": 856}
-- **PASS** Unresolved_Channels.csv: {"rows": 242}
-- **PASS** Source_Crosscheck_Report.csv: {"rows": 2712}
-- **PASS** Validation_Summary.json: {"keys": ["checked_utc", "playlist_url", "playlist_sha256", "playlist_channel_ids", "matched_ids", "unresolved_ids", "programmes", "sources_with_parsed_guides", "selected_source_counts", "unresolved_reason_counts"]}
-- **PASS** Source_Health_Report.json: {"keys": ["airtel.xml", "ca.xml", "dishtv.xml", "free-epg.xml", "guide.xml", "jiotv.xml", "open-india.xml", "pw.xml", "samsung-in.xml", "sundirectgo.xml"]}
+- **PASS** Unresolved_Channels.csv: {"rows": 239}
+- **PASS** Source_Crosscheck_Report.csv: {"rows": 4646}
+- **PASS** Validation_Summary.json: {"keys": ["checked_utc", "playlist_url", "playlist_sha256", "playlist_channel_ids", "matched_ids", "unresolved_ids", "programmes", "sources_with_parsed_guides", "selected_source_counts", "programme_source_counts"]}
+- **PASS** Source_Health_Report.json: {"keys": ["airtel.xml", "ca.xml", "dishtv.xml", "free-epg.xml", "guide.xml", "jiotv.xml", "m3u-dishtv.xml", "open-india.xml", "pw.xml", "samsung-in.xml"]}
 
 ## Backdrops — FAIL
 "[{\"status\": \"tamil/movies/cascade\", \"error\": \"saved featured selection is stale: tt18933846 != current catalog head tmdb:1822586\"}, {\"status\": \"tamil/movies/wall\", \"error\": \"saved featured selection is stale: tt18933846 != current catalog head tmdb:1822586\"}, {\"status\": \"tamil/movies/spotlight\", \"error\": \"saved featured selection is stale: tt18933846 != current catalog head tmdb:1822586\"}, {\"status\": \"tamil/movies/filmstrip\", \"error\": \"saved featured selection is stale: tt18933846 != current catalog head tmdb:1822586\"}, {\"status\": \"tamil/movies/ribbon\", \"error\": \"saved featured selection is stale: tt18933846 != current catalog head tmdb:1822586\"}]"
