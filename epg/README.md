@@ -11,7 +11,10 @@ channel is reconsidered. Only confident identities with usable future programmes
 are included. HD, regional and digital variants stay separate. No invented schedules.
 
 The six published guide/report files are stored atomically on the existing public
-EPG host. `/status.json` identifies the verified GitHub workflow run. Each Actions
+EPG host. The crosscheck report records every confident identity match, including
+channels whose matched provider has no usable future schedule; the matching report
+also records how many guide feeds were checked for each playlist channel. Schedule
+gap filling uses secondary providers only for non-overlapping programme intervals. `/status.json` identifies the verified GitHub workflow run. Each Actions
 run also retains its downloadable guide and audit reports for 14 days. Failed input
 downloads, invalid guides and coverage drops over 20% preserve the last valid feed.
 The workflow retries up to three times and fails visibly if it cannot complete. Off-peak checks and the watchdog catch up an overdue morning or afternoon cycle.
