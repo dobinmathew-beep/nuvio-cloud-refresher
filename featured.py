@@ -23,7 +23,7 @@ def valid_id(value):
 
 
 def valid_center_id(value):
-    """Backdrop and reel centre/opening eligibility is IMDb-only."""
+    """Hero-reel opening eligibility is IMDb-only."""
     return bool(re.fullmatch(r'tt\d+', str(value or '')))
 
 
@@ -63,7 +63,7 @@ def select_featured(state):
         metas = data.get('metas', [])
         chosen = first_valid(metas, lang)
         if not chosen:
-            raise RuntimeError(lang + ': no eligible IMDb-linked catalog head; last-good selection retained')
+            raise RuntimeError(lang + ': no eligible IMDb- or TMDB-linked catalog head; last-good selection retained')
         pages[url] = {'checked_at': now, 'metas': metas}
         languages[lang] = {
             'id': str(chosen['id']).split('||', 1)[0],
