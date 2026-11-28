@@ -46,9 +46,17 @@ def validate(files, playlist_ids):
     assert sum(int(r['programmes']) for r in rows) == len(programmes)
     cross = list(csv.DictReader(io.StringIO(files['Source_Crosscheck_Report.csv'].decode('utf-8-sig'))))
     evidence = {(r['playlist_id'], r['source'], r['source_id']) for r in cross}
+    evidence_counts = {}
+    for item in cross:
+        evidence_counts[item['playlist_id']] = evidence_counts.get(item['playlist_id'], 0) + 1
     for r in rows:
+        assert evidence_counts.get(r['playlist_id'], 0) == int(r['identity_candidate_sources']), 'Crosscheck report omitted an identity candidate'
+        assert int(r['sources_checked']) == summary['sources_with_parsed_guides'], 'Channel was not checked against every parsed guide'
         if int(r['programmes']):
             assert (r['playlist_id'], r['selected_source'], r['source_channel_id']) in evidence
+            used = [x for x in r.get('programme_sources_used', '').split(';') if x]
+            assert r['selected_source'] in used, 'Primary source missing from merged schedule provenance'
+            assert set(x for x in r.get('supplemental_sources', '').split(';') if x) <= set(used), 'Supplemental source not in provenance'
     json.loads(files['Source_Health_Report.json'])
     assert len(current) == summary['channels_with_current_programme']
     return summary

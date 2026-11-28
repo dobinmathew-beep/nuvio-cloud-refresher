@@ -68,6 +68,7 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
               f.write('pending='+('false' if done else 'true')+'\n')
           print('Refresh work is pending.' if not done else 'Current cycle already complete.')
+          PY
       - uses: actions/setup-python@v5
         if: steps.plan.outputs.pending == 'true'
         with:

@@ -11,12 +11,19 @@ SOURCES={
  'free-epg.xml':'https://www.free-epg.de/api/epg/in.xml.gz',
  'open-india.xml':'https://www.open-epg.com/files/india.xml.gz',
  'tvepg-jio.xml':'https://raw.githubusercontent.com/mitthu786/tvepg/main/jiotv/epg.xml.gz',
+ 'tvepg-all.xml':'https://raw.githubusercontent.com/mitthu786/tvepg/main/epg.xml.gz',
+ 'tvepg-tata.xml':'https://raw.githubusercontent.com/mitthu786/tvepg/main/tataplay/epg.xml.gz',
+ 'sunnxt.xml':'https://raw.githubusercontent.com/jasonramg/iptv-epg/main/epg/sunnxt.xml.gz',
+ 'm3u-in1.xml':'https://m3u-edit.com/epg-source.php?file=IN1.xml.gz',
+ 'm3u-in4.xml':'https://m3u-edit.com/epg-source.php?file=IN4.xml.gz',
+ 'm3u-dishtv.xml':'https://m3u-edit.com/epg-source.php?file=india_dishtv.in.xml',
+ 'm3u-tataplay.xml':'https://m3u-edit.com/epg-source.php?file=india_tataplay.xml.gz',
  'samsung-in.xml':'https://i.mjh.nz/SamsungTVPlus/in.xml.gz',
  'ca.xml':'https://iptv-epg.org/files/epg-ca.xml.gz',
 }
 for name in ['airtel','dishtv','jiotv','sundirectgo','yupptv','zee5']:
  SOURCES[name+'.xml']='https://raw.githubusercontent.com/jasonramg/iptv-epg/main/epg/'+name+'.xml.gz'
-for name in ['dishtv.in','tataplay.com','jiotv.com','zee5.com']:
+for name in ['dishtv.in','tataplay.com','tataplay.com_dth','jiotv.com','zee5.com','airtelxstream.in']:
  SOURCES[name+'.channels.xml']='https://raw.githubusercontent.com/iptv-org/epg/master/sites/'+name+'/'+name+'.channels.xml'
 
 def get(item):
@@ -25,7 +32,7 @@ def get(item):
   try:
    req=urllib.request.Request(url,headers={'User-Agent':'IndiaEPGRefresh/1.0'})
    with urllib.request.urlopen(req,timeout=45) as r:data=r.read(100000000)
-   if url.endswith('.gz'):data=gzip.decompress(data)
+   if url.split('?',1)[0].endswith('.gz'):data=gzip.decompress(data)
    if name.endswith('.xml'):
     import xml.etree.ElementTree as E
     E.fromstring(data)
