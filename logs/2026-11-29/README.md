@@ -6,6 +6,7 @@ All times are Asia/Muscat (Oman). Records begin when this dashboard was installe
 
 | Check time | Backdrops + reels | Addon | EPG | Check run |
 |---|---|---|---|---|
+| 29 Nov 2026, 03:30 | ❌ Public verification failed | ✅ Updated | ✅ Updated | [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/46201888665) |
 | 29 Nov 2026, 03:22 | ❌ Public verification failed | 🔄 Retry requested | ✅ Updated | [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/46201250858) |
 | 29 Nov 2026, 01:38 | ❌ Public verification failed | ✅ Updated | ✅ Updated | [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/46192646199) |
 | 29 Nov 2026, 01:38 | ❌ Public verification failed | ✅ Updated | ✅ Updated | [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/46192598357) |
@@ -18,6 +19,24 @@ All times are Asia/Muscat (Oman). Records begin when this dashboard was installe
 
 ## Details for each check
 
+### 29 Nov 2026, 03:30
+
+Trigger: workflow_run. Due cycle: 29 Nov 2026, 02:00.
+
+| Output | Result | Last successful refresh run (Oman) | Last verified cycle / check | Details | Logs |
+|---|---|---|---|---|---|
+| Backdrops | ❌ Public verification failed | 29 Nov 2026, 01:34 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/46191617894) | 29 Nov 2026, 03:21 | ? layouts; ? image checks; \[{"status": "tamil/movies/cascade", "error": "saved featured selection is stale: tt18933846 != current catalog head tmdb:1822586"}, {"status": "tamil/movies/wall", "error": "saved featured selection is stale: tt18933846 != current catalog head tmdb:1822586"}, {"status": "tamil/movies/spotlight", "error": "saved featured selection is stale: tt18933846 != current catalog head tmdb:1822586"}, {"status": "tamil/movies/filmstrip", "error": "saved featured selection is stale: tt18933846 != current catalog head tmdb:1822586"}, {"status": "tamil/movies/ribbon", "error": "saved featured selection is stale: tt18933846 != current catalog head tmdb:1822586"}\] | failure · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/46201131271) |
+| Reels | ✅ Updated | 29 Nov 2026, 01:34 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/46191617894) | 29 Nov 2026, 03:21 | 4 languages; 20 films per reel; this part verified, combined media cycle still pending | failure · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/46201131271) |
+| Addon | ✅ Updated | 29 Nov 2026, 03:28 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/46201266730) | 29 Nov 2026, 02:00 | 1094 catalog entries; 64 pending matches | success · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/46201266730) |
+| EPG | ✅ Updated | 29 Nov 2026, 03:21 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/46201131254) | 29 Nov 2026, 03:20 | 617 / 856 channel IDs with listings; 239 unresolved; 67073 programmes. | success · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/46201131254) |
+
+**Issue:** media: independent public verification failed: backdrops: \[{"status": "tamil/movies/cascade", "error": "saved featured selection is stale: tt18933846 != current catalog head tmdb:1822586"}, {"status": "tamil/movies/wall", "error": "saved featured selection is stale: tt18933846 != current catalog head tmdb:1822586"}, {"status": "tamil/movies/spotlight", "error": "saved featured selection is stale: tt189338
+
+Media attempt: **failure**; started 29 Nov 2026, 03:20. [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/46201131271).
+
+Addon attempt: **success**; started 29 Nov 2026, 03:22. [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/46201266730).
+
+Epg attempt: **success**; started 29 Nov 2026, 03:20. [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/46201131254).
 ### 29 Nov 2026, 03:22
 
 Trigger: workflow_run. Due cycle: 29 Nov 2026, 02:00.
