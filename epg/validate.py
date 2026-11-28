@@ -49,6 +49,9 @@ def validate(files, playlist_ids):
     for r in rows:
         if int(r['programmes']):
             assert (r['playlist_id'], r['selected_source'], r['source_channel_id']) in evidence
+            used = [x for x in r.get('programme_sources_used', '').split(';') if x]
+            assert r['selected_source'] in used, 'Primary source missing from merged schedule provenance'
+            assert set(x for x in r.get('supplemental_sources', '').split(';') if x) <= set(used), 'Supplemental source not in provenance'
     json.loads(files['Source_Health_Report.json'])
     assert len(current) == summary['channels_with_current_programme']
     return summary
