@@ -1,4 +1,4 @@
-"""Select the first real, poster-backed IMDb-linked movie in each IndianRegional catalog order."""
+"""Select catalogue-head centres for backdrops; reels retain their IMDb-only selector."""
 from datetime import datetime, timezone
 from pathlib import Path
 import json, re, subprocess
@@ -28,8 +28,8 @@ def valid_center_id(value):
 
 
 def valid_backdrop_center_id(value):
-    """Keep the historical public backdrop contract: TMDB-only items cannot lead."""
-    return valid_center_id(value)
+    """Backdrop centres accept IMDb or TMDB; reel openings remain IMDb-only."""
+    return valid_id(value)
 
 
 def valid(m, lang=None):
@@ -44,7 +44,7 @@ def valid(m, lang=None):
 
 
 def first_valid(metas, lang=None):
-    """Return the first eligible IMDb-linked movie in source order; never sort by date."""
+    """Return the first eligible IMDb- or TMDB-linked movie in source order; never sort by date."""
     return next((m for m in metas if valid(m, lang)), None)
 
 
@@ -74,7 +74,7 @@ def select_featured(state):
             'catalog_source': url,
             'selection': 'catalog-order',
             'catalogRank': 0,
-            'eligibility': 'IMDb-linked movie',
+            'eligibility': 'IMDb- or TMDB-linked movie',
             'verifiedAt': now,
         }
         print('FEATURED', lang, chosen['name'], 'catalog head', flush=True)
@@ -82,7 +82,7 @@ def select_featured(state):
     result = {
         'version': 3,
         'checkedAt': now,
-        'selection': 'first eligible IMDb-linked movie in matching IndianRegional catalog order; no external release-date filtering',
+        'selection': 'first eligible IMDb- or TMDB-linked movie in matching IndianRegional catalog order; no external release-date filtering',
         'languages': languages,
         'warnings': [],
     }
