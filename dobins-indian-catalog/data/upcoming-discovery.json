@@ -1,20 +1,21 @@
 {
-  "generatedAt": "2026-11-28T18:14:31.477204+04:00",
+  "generatedAt": "2026-11-28T22:09:42.146262+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
-    "total": 19,
+    "total": 20,
     "byLanguage": {
       "hindi": 17,
+      "malayalam": 1,
       "tamil": 1,
       "telugu": 1
     },
     "byType": {
-      "movie": 8,
+      "movie": 9,
       "series": 11
     },
     "byMatchState": {
       "unmatched": 4,
-      "published": 14,
+      "published": 15,
       "metadata_incomplete": 1
     },
     "bySource": {
@@ -24,6 +25,7 @@
       "https://www.themoviedb.org/tv/338656": 1,
       "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json": 2,
       "https://v3-cinemeta.strem.io/": 2,
+      "https://www.myvi.in/blog/malayalam-ott-releases-this-week": 1,
       "https://api.tvmaze.com/schedule/web": 1
     }
   },
@@ -181,6 +183,33 @@
         "releaseInfo": true
       },
       "catalog": "dobins_hi_series"
+    },
+    {
+      "title": "Hanuman Ansh",
+      "language": "malayalam",
+      "type": "movie",
+      "releaseDate": "2026-11-29",
+      "platforms": [
+        "Netflix"
+      ],
+      "sources": [
+        "https://www.myvi.in/blog/malayalam-ott-releases-this-week"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "Vi dated OTT release calendar",
+      "detail": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
+      "matchId": "tt39390582",
+      "matchState": "published",
+      "matchReason": "IMDb-matched metadata",
+      "metadataComplete": true,
+      "metadataSource": "IMDb-matched metadata",
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_ml_movie"
     },
     {
       "title": "The Conjunction",
@@ -535,11 +564,26 @@
     "counts": {
       "total": 11,
       "byType": {
-        "movie": 4,
-        "series": 7
+        "series": 7,
+        "movie": 4
       }
     },
     "items": [
+      {
+        "name": "Sathyameva (Series)",
+        "language": "malayalam",
+        "type": "series",
+        "ottDate": "2026-11-27",
+        "reason": "No unambiguous IMDb, TMDB or TVmaze match",
+        "sources": [
+          "https://cinebuds.com/ott-release-dates/"
+        ],
+        "platforms": [
+          "ZEE5"
+        ],
+        "detail": "https://cinebuds.com/malayalam-movies-ott-release-dates/",
+        "sourceRecord": {}
+      },
       {
         "name": "Sathyameva",
         "language": "malayalam",
@@ -624,21 +668,6 @@
           "tmdbId": 354942,
           "verified": true
         }
-      },
-      {
-        "name": "Sathyameva (Series)",
-        "language": "malayalam",
-        "type": "series",
-        "ottDate": "2026-11-27",
-        "reason": "No unambiguous IMDb, TMDB or TVmaze match",
-        "sources": [
-          "https://cinebuds.com/ott-release-dates/"
-        ],
-        "platforms": [
-          "ZEE5"
-        ],
-        "detail": "https://cinebuds.com/malayalam-movies-ott-release-dates/",
-        "sourceRecord": {}
       },
       {
         "name": "Sathyameva ZEE5 Malayalam Series Cast and Characters –  Rony David Raj Leads as Adv. Rajaram,",
@@ -941,9 +970,8 @@
     {
       "source": "Vi Malayalam weekly OTT calendar",
       "url": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
-      "state": "no_confirmed_upcoming",
-      "records": 0,
-      "note": "Calendar section is present; no eligible future releases for the four tracked languages were found."
+      "state": "live",
+      "records": 1
     },
     {
       "source": "Vi monthly OTT calendar",
@@ -1034,7 +1062,7 @@
       "source": "Per-language source coverage",
       "url": "internal://source-coverage",
       "state": "partial",
-      "records": 100,
+      "records": 101,
       "languageCoverage": {
         "malayalam": {
           "checkedFeeds": 14,
@@ -1055,14 +1083,16 @@
             "simplymollywood.com"
           ],
           "failedSourceDomains": [],
-          "sourcesWithRecords": 2,
+          "sourcesWithRecords": 3,
           "sourceDomainsWithRecords": [
             "keralatv.in",
+            "myvi.in",
             "ottchecker.com"
           ],
-          "sourcesWithMovieRecords": 2,
+          "sourcesWithMovieRecords": 3,
           "sourceDomainsWithMovieRecords": [
             "keralatv.in",
+            "myvi.in",
             "ottchecker.com"
           ],
           "sourcesWithSeriesRecords": 2,
@@ -1070,7 +1100,7 @@
             "keralatv.in",
             "ottchecker.com"
           ],
-          "detectedRecords": 17,
+          "detectedRecords": 18,
           "coverageStatus": "ok",
           "sources": [
             {
@@ -1103,10 +1133,10 @@
             {
               "source": "Vi Malayalam weekly OTT calendar",
               "url": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
-              "state": "no_confirmed_upcoming",
-              "languageState": "checked_no_records",
-              "records": 0,
-              "movieRecords": 0,
+              "state": "live",
+              "languageState": "records_found",
+              "records": 1,
+              "movieRecords": 1,
               "seriesRecords": 0
             },
             {
@@ -1692,7 +1722,7 @@
       "language": "hindi",
       "url": "https://83e20802dcf1-indian-streams.baby-beamup.club",
       "state": "live",
-      "records": 300
+      "records": 299
     },
     {
       "source": "TMDB streaming-series discovery",
@@ -1779,14 +1809,16 @@
         "simplymollywood.com"
       ],
       "failedSourceDomains": [],
-      "sourcesWithRecords": 2,
+      "sourcesWithRecords": 3,
       "sourceDomainsWithRecords": [
         "keralatv.in",
+        "myvi.in",
         "ottchecker.com"
       ],
-      "sourcesWithMovieRecords": 2,
+      "sourcesWithMovieRecords": 3,
       "sourceDomainsWithMovieRecords": [
         "keralatv.in",
+        "myvi.in",
         "ottchecker.com"
       ],
       "sourcesWithSeriesRecords": 2,
@@ -1794,7 +1826,7 @@
         "keralatv.in",
         "ottchecker.com"
       ],
-      "detectedRecords": 17,
+      "detectedRecords": 18,
       "coverageStatus": "ok",
       "sources": [
         {
@@ -1827,10 +1859,10 @@
         {
           "source": "Vi Malayalam weekly OTT calendar",
           "url": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
-          "state": "no_confirmed_upcoming",
-          "languageState": "checked_no_records",
-          "records": 0,
-          "movieRecords": 0,
+          "state": "live",
+          "languageState": "records_found",
+          "records": 1,
+          "movieRecords": 1,
           "seriesRecords": 0
         },
         {
