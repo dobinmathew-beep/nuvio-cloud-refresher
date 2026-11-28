@@ -43,7 +43,7 @@ for entry in a.ENTRIES:
   ps,overlaps=clean(d['programmes'].get(sid,[]))
   current=[p.findtext('title','') for st,en,p in ps if st<=NOW<en]
   candidate_evidence.append({'playlist_id':cid,'source':URLS.get(source,source),'source_id':sid,
-      'method':method,'has_future_schedule':bool(ps),'future_programmes':len(ps),
+      'guide_file':source,'method':method,'has_future_schedule':bool(ps),'future_programmes':len(ps),
       'title_at_check_time':' | '.join(current),
       'coverage_next24h_minutes':round(coverage(ps)/60,1) if ps else 0,
       'last_stop':max(en for st,en,p in ps).astimezone(MUSCAT).isoformat() if ps else '',
@@ -86,7 +86,7 @@ for entry in a.ENTRIES:
              overlaps_excluded=sum(x[5] for x in choices)+sum(skipped_counts.values()))
   chosenstats[source]+=1
  for item in candidate_evidence:
-  src=next((name for name,url in URLS.items() if url==item['source']),item['source'])
+  src=item['guide_file']
   item['programme_entries_used']=used_counts.get(src,0) if choices else 0
   item['overlapping_entries_not_used']=skipped_counts.get(src,0) if choices else 0
   item['selected_as_primary']=bool(choices and src==source)
