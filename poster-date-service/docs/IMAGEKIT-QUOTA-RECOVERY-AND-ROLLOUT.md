@@ -52,17 +52,28 @@ No ImageKit deletion has been executed by this PR. The connected tools available
 
 ## Render quota and December rollout
 
-The last verified Render state was billing suspension of both services in the shared workspace. The poster service is `great-indian-upcoming-posters`; Star Cards is `nuvio-star-cards`. Shared quota suspension does not mean Star Cards code was changed.
+The last verified Render state was billing suspension of both services in the shared workspace. The poster service is `great-indian-upcoming-posters`; Star Cards is `nuvio-star-cards`. The user has explicitly deferred Cloudflare Pages migration. **Do not create a Pages project, change Star Cards URLs, or migrate Star Cards as part of this rollout.** Leave both Star Cards service and repository untouched.
 
-Before any rollout after the monthly quota reset:
-1. Verify Render Billing > Monthly Included Usage has reset and there is usable outbound allowance. Do not assume a precise reset time.
-2. Re-read both Render service states. Proceed only if the poster service is no longer billing-suspended; do not modify Star Cards.
-3. Confirm PR #53's latest head has passing poster-service tests, durable-queue read-only gate, three-manifest read-only scan, and full Just Added audit.
-4. Confirm the audit report is uploaded and inspect any failures/skipped dynamic catalogues.
-5. Confirm ImageKit storage is writable and the quota circuit is not being triggered by test uploads.
-6. Deploy only the poster-service branch after explicit rollout readiness review. Keep the three catalogue URLs unchanged.
-7. Monitor Render outbound bandwidth, memory/OOM events, request status codes, ImageKit upload responses, queue depth, and fallback response headers.
-8. Stop rollout/queue processing if bandwidth spikes, OOMs recur, ImageKit rejects writes, or badge audit reveals regressions.
+The user reports ImageKit Usage Analytics now shows **300.37 MB** of Media Library storage. This is the user's current dashboard observation, not a value independently fetched by this runbook. The November retention cleanup is complete for the approved work; do not keep ImageKit deletion as a precondition for PR #53 rollout and do not run further deletion merely to prepare this deployment. Preserve the current poster and one newest valid historical poster/version policy. Durable queue state remains separately protected.
+
+### Pre-rollout gates — all must pass
+
+1. **User-operated Render availability gate:** the user manually opens the Render dashboard and confirms the poster service is no longer billing-suspended, shows Live/healthy, and has usable monthly outbound bandwidth. Do not merge or deploy until the user explicitly confirms this in the conversation.
+2. Re-read Render service status and billing usage immediately after the user's confirmation. A monthly reset alone is not proof that the service has resumed.
+3. Confirm PR #53 is still open, targets `poster-date-service`, and its latest head has passing poster-service regression tests, the read-only durable-queue gate, the read-only three-manifest scan, and the full read-only Just Added audit. Re-run the checks if the PR head has changed or the prior checks are stale.
+4. Confirm the production durable queue can be read and that ImageKit writes are available before enabling any queue drain or bulk poster processing. The read-only queue gate does not prove write access.
+5. Review the PR diff and confirm the three catalogue Custom URLs, BetterPosters fallback, badge precedence, ImageKit pointer format, and Free-plan configuration remain unchanged.
+6. **Only after explicit user go-ahead**, merge PR #53 into `poster-date-service`. The Render service auto-deploys from that branch, so merging is the production deployment trigger.
+7. Wait for the Render deploy to finish. Verify service health and perform a small controlled smoke test before allowing normal traffic/processing.
+8. Check representative existing ImageKit hit and BetterPosters fallback responses, HEAD/probe behaviour, status codes, response headers, queue depth, and ImageKit upload results.
+9. Monitor outbound bandwidth and memory/OOM events over the following hours and days. Compare service-level bandwidth against the pre-deployment baseline. Stop new bulk processing if bandwidth spikes, OOMs recur, ImageKit rejects writes, or badge/manifest validation regresses.
+
+### Explicit non-actions
+
+- Do not merge PR #53 automatically when Render becomes Live. The user's manual confirmation and explicit rollout go-ahead are required.
+- Do not change Render plan, environment variables, service settings, public Custom URLs, Star Cards, backdrop/reel hosting, or manifest configuration as part of this PR.
+- Do not trigger a full poster refresh or queue drain as part of deployment smoke testing.
+- Do not perform Cloudflare migration now. Reconsider it only if Render bandwidth becomes a problem again and the user asks to revisit it.
 
 ## Validation boundaries
 
