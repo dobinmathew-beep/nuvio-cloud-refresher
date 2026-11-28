@@ -176,6 +176,10 @@ const report = {
 
 const outputPath = resolve(process.env.IMAGEKIT_CLEANUP_REPORT_PATH || '../reports/imagekit-retention-cleanup-report.json');
 await mkdir(dirname(outputPath), { recursive: true });
+async function persistReportCheckpoint() {
+  report.checkpointedAt = new Date().toISOString();
+  await writeFile(outputPath, JSON.stringify(report, null, 2) + '\n', 'utf8');
+}
 
 try {
   report.accountUsageBeforeBytes = await readUsage().catch(() => null);
@@ -238,6 +242,11 @@ try {
     skippedGroups: report.skipped.length
   }));
 
+  // Persist the full fresh plan before the first destructive request. If
+  // GitHub's six-hour job limit interrupts the run, the report artifact still
+  // records the plan and the latest completed batch.
+  await persistReportCheckpoint();
+
   // Stop-on-first-error, low write rate. Every target was derived from this
   // run's fresh inventory and verified keep-set; no old artifact IDs are used.
   for (let i = 0; i < deletes.length; i++) {
@@ -251,6 +260,7 @@ try {
       else if (item.path.startsWith('/poster-versions/')) report.immutablePosterFilesDeleted.push(item);
       else report.posterFilesDeleted.push(item);
       if ((i + 1) % 25 === 0 || i === deletes.length - 1) {
+        await persistReportCheckpoint();
         console.log('[imagekit-cleanup-progress]', JSON.stringify({ deleted: i + 1, total: deletes.length, estimatedBytes: report.deletedBytesEstimate }));
       }
       await pause(250);
