@@ -1,0 +1,31 @@
+name: India EPG expanded-source audit (read-only)
+on:
+  push:
+    branches: [fix-backdrop-centre-and-epg-coverage-2026-11-29]
+    paths: ['epg/**', '.github/workflows/epg-coverage-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: epg-expanded-source-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch all approved source feeds and build an unpublished coverage audit
+        run: |
+          python -u epg/refresh.py
+          python epg/validate.py
+      - name: Upload full per-channel and per-source evidence (no publishing)
+        uses: actions/upload-artifact@v4
+        with:
+          name: epg-expanded-source-audit-${{ github.run_id }}
+          path: epg/output/
+          if-no-files-found: error
+          retention-days: 14
