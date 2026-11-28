@@ -6,7 +6,7 @@ Use **Actions → India EPG daily refresh → Run workflow** for an extra manual
 Permanent player URL: https://da.gd/mr8mVT
 
 The workflow fetches the latest IPTV-org India playlist, canonical channel database,
-six provider mapping registries and additional independently maintained guide feeds, including IPTV-org, provider-specific Airtel/Dish/Jio/SunDirect/YuppTV/ZEE5 feeds, and the mitthu786 combined/JioTV/Tata Play and Sun NXT guides. Every current
+six provider mapping registries and additional independently maintained guide feeds, including IPTV-org, provider-specific Airtel/Dish/Jio/SunDirect/YuppTV/ZEE5 feeds, mitthu786 combined/JioTV/Tata Play/Sun NXT guides, and M3U Edit's IN1, IN4, Dish TV and Tata Play guides. Every current
 channel is reconsidered. Only confident identities with usable future programmes
 are included. HD, regional and digital variants stay separate. No invented schedules.
 
