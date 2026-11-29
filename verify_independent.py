@@ -151,7 +151,8 @@ def reels():
   try:
    # Re-read the raw catalogue independently of the reel producer and compare
    # its first eligible movie with the public daily metadata for this reel.
-   expected=first_catalog_movie(js(f"{S}/catalog/movie/{cat}.json"))
+   catalog=js(f"{S}/catalog/movie/{cat}.json")
+   expected=first_catalog_movie(catalog.get("metas",[]))
    metadata=js(H+"/hero/"+lang+"-daily.json")
    opening=validate_reel_metadata(metadata,expected)
    item=m[key];data=get(H+key,240)[2];digest=hashlib.sha256(data).hexdigest()
