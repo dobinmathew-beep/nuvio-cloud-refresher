@@ -87,13 +87,14 @@ def backdrops():
  try:
   p=subprocess.run([sys.executable,str(R/"verify_backdrops.py")],cwd=R,capture_output=True,text=True,timeout=1200)
   z=[x[8:] for x in p.stdout.splitlines() if x.startswith("SUMMARY ")]
-  assert p.returncode==0 and z,(p.stderr or p.stdout)[-1200:]
-  s=json.loads(z[-1]);assert s.get("statuses")==160 and s.get("images")==16 and not s.get("errors"),json.dumps(s.get("errors",[])[:5])
+  assert z,(p.stderr or p.stdout)[-1200:]
+  s=json.loads(z[-1])
+  base_errors=s.get("errors",[])
+  base_ok=(p.returncode==0 and s.get("statuses")==160 and s.get("images")==16 and not base_errors)
 
-  # Independently compare public centre panels with the first real poster-backed
-  # movie in the raw source order. This accepts both IMDb and TMDB IDs and skips
-  # only promotional/non-movie/unusable entries. The legacy verifier above uses
-  # featured.py; this second pass prevents a shared selector from certifying itself.
+  # Always perform this second pass, even when verify_backdrops.py reports a
+  # mismatch. Otherwise a failed legacy check would short-circuit the genuinely
+  # independent raw-catalog comparison below.
   heads={}
   for lang,cat in CATALOGS.items():
    catalog=js(f"{S}/catalog/movie/{cat}.json")
@@ -104,21 +105,30 @@ def backdrops():
     for style in styles:tasks.append((lang,kind,style,head))
   def check_centre(task):
    lang,kind,style,head=task
-   d=js(f"{B}/status/{lang}/{kind}/{style}.json?check=1")
-   centre=d.get("centerMovie",{})
-   actual=str(centre.get("id","")).split("||",1)[0]
-   assert (actual==head["id"] and centre.get("selection")=="catalog-order"
-           and centre.get("catalogRank")==0 and d.get("renderVersion")=="catalog-head-v2"), json.dumps({
-            "layout":f"{lang}/{kind}/{style}","expected":head,"actual":actual,
-            "selection":centre.get("selection"),"catalogRank":centre.get("catalogRank"),
-            "renderVersion":d.get("renderVersion")},ensure_ascii=False)
-   return f"{lang}/{kind}/{style}"
+   try:
+    d=js(f"{B}/status/{lang}/{kind}/{style}.json?check=1")
+    centre=d.get("centerMovie",{})
+    actual=str(centre.get("id","")).split("||",1)[0]
+    assert (actual==head["id"] and centre.get("selection")=="catalog-order"
+            and centre.get("catalogRank")==0 and d.get("renderVersion")=="catalog-head-v2"), json.dumps({
+             "layout":f"{lang}/{kind}/{style}","expected":head,"actual":actual,
+             "selection":centre.get("selection"),"catalogRank":centre.get("catalogRank"),
+             "renderVersion":d.get("renderVersion")},ensure_ascii=False)
+    return {"layout":f"{lang}/{kind}/{style}","status":"pass"}
+   except Exception as e:
+    return {"layout":f"{lang}/{kind}/{style}","status":"fail","error":str(e)[:900]}
   with __import__("concurrent.futures").futures.ThreadPoolExecutor(max_workers=4) as pool:
-   checked=list(pool.map(check_centre,tasks))
-  return {"status":"pass","checked_at":T,"public_url":B,"details":s,
-          "raw_catalog_heads":heads,"centre_layouts_checked":len(checked),
-          "method":"160 public layout/status checks, 16 JPEG checks, plus independent raw-catalog first-movie comparison across all movie and combined centre layouts"}
+   centre_results=list(pool.map(check_centre,tasks))
+  centre_failures=[x for x in centre_results if x["status"]!="pass"]
+  ok=base_ok and not centre_failures and len(centre_results)==120
+  return {"status":"pass" if ok else "fail","checked_at":T,"public_url":B,
+          "details":s,"base_verification_returncode":p.returncode,
+          "base_errors":base_errors,"raw_catalog_heads":heads,
+          "centre_layouts_checked":len(centre_results),
+          "centre_failures":centre_failures,
+          "method":"160 public layout/status checks, 16 JPEG checks, plus an unconditional independent raw-catalog first-movie comparison across all 120 movie and combined centre layouts"}
  except Exception as e:return {"status":"fail","checked_at":T,"public_url":B,"error":str(e)[:2200]}
+
 def reels():
  m=json.loads((R/"state/media.json").read_text());out=[]
  for lang in ("hindi","tamil","malayalam","telugu"):
