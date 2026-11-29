@@ -5,11 +5,8 @@ on:
     branches:
       - 'rebuild/live-backdrops-preview-20261129'
     paths:
-      - 'live-backdrops/scripts/audit_preview.py'
+      - 'live-backdrops/**'
       - '.github/workflows/live-backdrops-independent-audit.yml'
-      - 'live-backdrops/lib/**'
-      - 'live-backdrops/api/**'
-      - 'live-backdrops/public/catalog-cache.json'
   workflow_dispatch:
 
 permissions:
