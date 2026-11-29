@@ -1,14 +1,14 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-11-30T01:58:55.582374+04:00 (Oman time)
-**Overall:** 3/4 outputs passed
+**Checked:** 2026-11-30T02:05:17.041151+04:00 (Oman time)
+**Overall:** 2/4 outputs passed
 
 | Output | Result |
 |---|---|
 | Addon | PASS |
 | Epg | PASS |
 | Backdrops | FAIL |
-| Reels | PASS |
+| Reels | FAIL |
 
 ## Addon — PASS
 - **PASS** public manifest: {"name": "The Great Indian Addon", "catalogs": 8}
@@ -16,8 +16,8 @@
 - **PASS** public health endpoint: {"checkout": {"ready": false, "configured": false, "provider": "Bank Muscat", "amountMode": "provider-entered"}}
 
 ## Epg — PASS
-- **PASS** public status and freshness: {"revision": "8418da9f-169e-4e12-9fa5-7e3082fffcfa", "checked_utc": "2026-11-29T20:42:24.095605+00:00", "matched_ids": 619, "playlist_channel_ids": 858, "unresolved_ids": 239, "programmes": 69831}
-- **PASS** published XMLTV: {"bytes": 2113697, "channels": 619, "programmes": 69831}
+- **PASS** public status and freshness: {"revision": "e8be0a85-7287-49fd-8a05-ae7ec1f73bf2", "checked_utc": "2026-11-29T22:04:04.309714+00:00", "matched_ids": 619, "playlist_channel_ids": 858, "unresolved_ids": 239, "programmes": 69985}
+- **PASS** published XMLTV: {"bytes": 2104111, "channels": 619, "programmes": 69985}
 - **PASS** Channel_Matching_Report.csv: {"rows": 858}
 - **PASS** Unresolved_Channels.csv: {"rows": 239}
 - **PASS** Source_Crosscheck_Report.csv: {"rows": 4646}
@@ -35,19 +35,19 @@
   },
   "errors": [
     {
-      "status": "tamil/movies/wall",
-      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt18933846\", \"name\": \"Nooru Kodi Vaanavil\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-    },
-    {
       "status": "tamil/movies/cascade",
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt18933846\", \"name\": \"Nooru Kodi Vaanavil\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
-      "status": "tamil/movies/filmstrip",
+      "status": "tamil/movies/wall",
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt18933846\", \"name\": \"Nooru Kodi Vaanavil\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
       "status": "tamil/movies/spotlight",
+      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt18933846\", \"name\": \"Nooru Kodi Vaanavil\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+    },
+    {
+      "status": "tamil/movies/filmstrip",
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt18933846\", \"name\": \"Nooru Kodi Vaanavil\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
@@ -64,8 +64,8 @@
     },
    
 
-## Reels — PASS
-- **PASS** hindi: 50.0
-- **PASS** tamil: 50.0
+## Reels — FAIL
+- **FAIL** hindi: "public bytes/hash differ from media manifest"
+- **FAIL** tamil: "public bytes/hash differ from media manifest"
 - **PASS** malayalam: 50.0
-- **PASS** telugu: 50.0
+- **FAIL** telugu: "public bytes/hash differ from media manifest"
