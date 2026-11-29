@@ -1,6 +1,10 @@
 name: Refresh watchdog
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/refresh-watchdog.yml
   schedule:
     - cron: '3,33 * * * *'
   workflow_run:
@@ -8,6 +12,7 @@ on:
       - Nuvio cloud refresh
       - Dobins Indian Catalog
       - India EPG daily refresh
+      - Nuvio independent output verification
     types: [completed]
     branches: [main, dobins-catalog]
 permissions:
