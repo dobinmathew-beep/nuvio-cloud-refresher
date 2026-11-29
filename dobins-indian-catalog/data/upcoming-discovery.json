@@ -1,31 +1,84 @@
 {
-  "generatedAt": "2026-11-29T03:22:27.113805+04:00",
+  "generatedAt": "2026-11-29T05:11:59.814152+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
-    "total": 14,
+    "total": 16,
     "byLanguage": {
-      "hindi": 12,
+      "hindi": 14,
       "tamil": 1,
       "telugu": 1
     },
     "byType": {
-      "movie": 7,
-      "series": 7
+      "series": 9,
+      "movie": 7
     },
     "byMatchState": {
+      "published": 11,
       "unmatched": 4,
-      "published": 9,
       "metadata_incomplete": 1
     },
     "bySource": {
+      "https://www.themoviedb.org/tv/338390": 1,
+      "https://www.dailyott.in/": 2,
       "https://ottasia.com/ott-releases-this-week?country=IN": 13,
       "https://api.tvmaze.com/schedule/web": 1,
-      "https://www.dailyott.in/": 1,
       "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json": 1,
       "https://v3-cinemeta.strem.io/": 1
     }
   },
   "items": [
+    {
+      "title": "Apsara",
+      "language": "hindi",
+      "type": "series",
+      "releaseDate": "2026-11-29",
+      "platforms": [],
+      "sources": [
+        "https://www.themoviedb.org/tv/338390"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "premiere",
+      "detail": null,
+      "matchId": "tt50063835",
+      "matchState": "published",
+      "matchReason": "https://www.themoviedb.org/tv/338390",
+      "metadataComplete": true,
+      "metadataSource": "https://www.themoviedb.org/tv/338390",
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_hi_series"
+    },
+    {
+      "title": "Bigg Boss Season 20",
+      "language": "hindi",
+      "type": "series",
+      "releaseDate": "2026-11-29",
+      "platforms": [
+        "JioHotStar"
+      ],
+      "sources": [
+        "https://www.dailyott.in/"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": null,
+      "detail": null,
+      "matchId": "tt1281973",
+      "matchState": "published",
+      "matchReason": "IMDb-matched metadata",
+      "metadataComplete": true,
+      "metadataSource": "IMDb-matched metadata",
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_hi_series"
+    },
     {
       "title": "The Conjunction",
       "language": "hindi",
@@ -99,7 +152,7 @@
         "poster": true,
         "description": true,
         "genres": true,
-        "releaseInfo": true
+        "releaseInfo": false
       },
       "catalog": "dobins_hi_movie"
     },
@@ -183,7 +236,7 @@
         "poster": true,
         "description": true,
         "genres": true,
-        "releaseInfo": true
+        "releaseInfo": false
       },
       "catalog": "dobins_hi_series"
     },
@@ -277,8 +330,8 @@
         "Netflix"
       ],
       "sources": [
-        "https://api.tvmaze.com/schedule/web",
         "https://www.dailyott.in/",
+        "https://api.tvmaze.com/schedule/web",
         "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json",
         "https://v3-cinemeta.strem.io/"
       ],
@@ -862,13 +915,13 @@
       "source": "OTTChecker Tamil recent releases",
       "url": "https://www.ottchecker.com/ott-releases/tamil",
       "state": "live",
-      "records": 20
+      "records": 16
     },
     {
       "source": "OTTChecker Telugu recent releases",
       "url": "https://www.ottchecker.com/ott-releases/telugu",
       "state": "live",
-      "records": 18
+      "records": 17
     },
     {
       "source": "OTTChecker Hindi recent releases",
@@ -906,7 +959,7 @@
       "source": "Per-language source coverage",
       "url": "internal://source-coverage",
       "state": "partial",
-      "records": 98,
+      "records": 93,
       "languageCoverage": {
         "malayalam": {
           "checkedFeeds": 14,
@@ -1107,7 +1160,7 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 24,
+          "detectedRecords": 20,
           "coverageStatus": "ok",
           "sources": [
             {
@@ -1178,9 +1231,9 @@
               "url": "https://www.ottchecker.com/ott-releases/tamil",
               "state": "live",
               "languageState": "records_found",
-              "records": 20,
-              "movieRecords": 16,
-              "seriesRecords": 4
+              "records": 16,
+              "movieRecords": 13,
+              "seriesRecords": 3
             },
             {
               "source": "Kerala TV multi-language OTT releases",
@@ -1254,7 +1307,7 @@
           "sourceDomainsWithSeriesRecords": [
             "ottchecker.com"
           ],
-          "detectedRecords": 22,
+          "detectedRecords": 21,
           "coverageStatus": "partial",
           "sources": [
             {
@@ -1325,8 +1378,8 @@
               "url": "https://www.ottchecker.com/ott-releases/telugu",
               "state": "live",
               "languageState": "records_found",
-              "records": 18,
-              "movieRecords": 16,
+              "records": 17,
+              "movieRecords": 15,
               "seriesRecords": 2
             },
             {
@@ -1564,7 +1617,7 @@
       "language": "hindi",
       "url": "https://83e20802dcf1-indian-streams.baby-beamup.club",
       "state": "live",
-      "records": 299
+      "records": 300
     },
     {
       "source": "TMDB streaming-series discovery",
@@ -1831,7 +1884,7 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 24,
+      "detectedRecords": 20,
       "coverageStatus": "ok",
       "sources": [
         {
@@ -1902,9 +1955,9 @@
           "url": "https://www.ottchecker.com/ott-releases/tamil",
           "state": "live",
           "languageState": "records_found",
-          "records": 20,
-          "movieRecords": 16,
-          "seriesRecords": 4
+          "records": 16,
+          "movieRecords": 13,
+          "seriesRecords": 3
         },
         {
           "source": "Kerala TV multi-language OTT releases",
@@ -1978,7 +2031,7 @@
       "sourceDomainsWithSeriesRecords": [
         "ottchecker.com"
       ],
-      "detectedRecords": 22,
+      "detectedRecords": 21,
       "coverageStatus": "partial",
       "sources": [
         {
@@ -2049,8 +2102,8 @@
           "url": "https://www.ottchecker.com/ott-releases/telugu",
           "state": "live",
           "languageState": "records_found",
-          "records": 18,
-          "movieRecords": 16,
+          "records": 17,
+          "movieRecords": 15,
           "seriesRecords": 2
         },
         {
