@@ -30,6 +30,8 @@ jobs:
           node-version: '22'
       - name: Install pinned renderer dependency
         run: npm install --ignore-scripts=false
+      - name: Dependency security audit
+        run: npm audit --audit-level=high
       - name: Syntax checks
         run: npm run check
       - name: Renderer regression tests
