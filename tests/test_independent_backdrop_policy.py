@@ -90,9 +90,10 @@ class IndependentBackdropPolicyTests(unittest.TestCase):
                 route = url.split("/status/", 1)[1].split("?", 1)[0].split("/")
                 lang = route[0]
                 head = first_catalog_movie([heads[{"hindi": "hi", "tamil": "ta", "malayalam": "ml", "telugu": "te"}[lang]]])
+                actual_id = "tt18933846" if lang == "tamil" else head["id"]
                 return {
                     "centerMovie": {
-                        "id": head["id"],
+                        "id": actual_id,
                         "selection": "catalog-order",
                         "catalogRank": 0,
                     },
@@ -108,7 +109,8 @@ class IndependentBackdropPolicyTests(unittest.TestCase):
         self.assertEqual(result["status"], "fail")
         self.assertEqual(result["raw_catalog_heads"]["tamil"]["id"], "tmdb:1822586")
         self.assertEqual(result["centre_layouts_checked"], 120)
-        self.assertEqual(result["centre_failures"], [])
+        self.assertEqual(len(result["centre_failures"]), 30)
+        self.assertIn("expected_id", result["centre_failures"][0]["error"])
         self.assertEqual(result["base_errors"], summary["errors"])
 
 if __name__ == "__main__":
