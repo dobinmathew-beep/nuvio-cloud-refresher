@@ -26,10 +26,10 @@ def fetch(url, timeout=40):
     last = None
     for attempt in range(3):
         try:
-            req = Request(url, headers={
-                "User-Agent": "Nuvio-Live-Backdrops-Independent-Audit/1.0",
-                "Cache-Control": "no-cache"
-            })
+            headers = {"User-Agent": "Nuvio-Live-Backdrops-Independent-Audit/1.0"}
+            if url.startswith(BASE):
+                headers["Cache-Control"] = "no-cache"
+            req = Request(url, headers=headers)
             with urlopen(req, timeout=timeout) as response:
                 return response.status, response.headers, response.read()
         except Exception as exc:
