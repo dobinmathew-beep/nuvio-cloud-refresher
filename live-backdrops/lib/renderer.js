@@ -219,6 +219,7 @@ async function getBackdrop(lang, kind, style) {
       hash: digest,
       bytes: image.length,
       renderVersion: "catalog-head-v2",
+      deploymentSha: process.env.VERCEL_GIT_COMMIT_SHA || null,
       centerMovie: selection.centre ? {
         id: selection.centre.id, name: selection.centre.name,
         selection: "catalog-order", catalogRank: 0
