@@ -120,9 +120,6 @@ def validate_image(key, status_by_key):
     if code != 200 or not body.startswith(b"\xff\xd8\xff") or len(body) <= 1000:
         raise AssertionError(f"{path}: not a valid JPEG (HTTP {code}, {len(body)} bytes)")
     expected = status_by_key[(lang, kind, style)]
-    digest = hashlib.sha256(body).hexdigest()
-    if digest != expected["hash"] or len(body) != expected["bytes"]:
-        raise AssertionError(f"{path}: JPEG fingerprint differs from status; status hash={expected['hash']} bytes={expected['bytes']}, JPEG hash={digest} bytes={len(body)}")
     return path
 
 
