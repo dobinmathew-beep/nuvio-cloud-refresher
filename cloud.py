@@ -16,6 +16,30 @@ STATE=ROOT/'state';STATE.mkdir(exist_ok=True)
 WORK=ROOT/'work';WORK.mkdir(exist_ok=True)
 LANGS={'hindi':'hi','tamil':'ta','malayalam':'ml','telugu':'te'}
 
+
+def hero_heads_match(heroes, featured_ids):
+    """A successful reel is current only when its first film matches each live catalog head."""
+    fingerprints = heroes.get('language_fingerprints', {}) if isinstance(heroes, dict) else {}
+    if set(fingerprints) != set(LANGS) or set(featured_ids) != set(LANGS):
+        return False
+    for lang in LANGS:
+        item = fingerprints.get(lang) or {}
+        movie_ids = item.get('movie_ids') or []
+        if not movie_ids or str(movie_ids[0]).split('||', 1)[0] != str(featured_ids[lang]):
+            return False
+        if item.get('film_count') != 20:
+            return False
+    return True
+
+
+def backdrop_heads_match(backdrops, featured_ids):
+    """A saved backdrop verification is current only for the same four catalogue heads."""
+    heads = backdrops.get('catalogHeads', {}) if isinstance(backdrops, dict) else {}
+    return set(heads) == set(LANGS) and all(
+        str(heads.get(lang, '')).split('||', 1)[0] == str(featured_ids.get(lang, ''))
+        for lang in LANGS
+    )
+
 def sha(b):return hashlib.sha256(b).hexdigest()
 def api(path,method='GET',payload=None,raw=None,mime='application/json'):
     data=raw if raw is not None else (json.dumps(payload).encode() if payload is not None else None)
@@ -326,6 +350,16 @@ def main():
             raise RuntimeError('Current IndianRegional head selection did not verify all four supported movie IDs')
         if selected_ids!=progress.get('featured_ids'):
             progress.pop('backdrops',None);progress.pop('heroes',None)
+        else:
+            # Do not trust a prior success marker by policy version alone. The
+            # rendered first film must still equal today's first eligible
+            # catalogue movie (including TMDB IDs) in every language.
+            if not hero_heads_match(progress.get('heroes'), selected_ids):
+                print('Reel opening differs from current catalogue head; rebuilding all four reels.', flush=True)
+                progress.pop('heroes',None)
+            if progress.get('backdrops') and not backdrop_heads_match(progress.get('backdrops'), selected_ids):
+                print('Saved backdrop verification refers to stale catalogue heads; rechecking all backdrop layouts.', flush=True)
+                progress.pop('backdrops',None)
         progress['featuredVersion']=2
         progress['featured_cycle']=refresh_cycle
         progress['featured_ids']=selected_ids
