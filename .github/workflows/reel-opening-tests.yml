@@ -1,0 +1,29 @@
+name: Reel opening verification tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - verify_independent.py
+      - tests/test_verify_independent.py
+      - .github/workflows/reel-opening-tests.yml
+  pull_request:
+    paths:
+      - verify_independent.py
+      - tests/test_verify_independent.py
+      - .github/workflows/reel-opening-tests.yml
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run reel opening regression tests
+        run: python -m unittest discover -s tests -p 'test_verify_independent.py' -v

@@ -83,6 +83,21 @@ def first_catalog_movie(metas):
    return {"id":mid,"name":name}
  raise AssertionError("No poster-backed IMDb- or TMDB-linked movie in the current catalog")
 
+def validate_reel_metadata(metadata, expected):
+ # Public MP4 integrity alone is not enough: the published reel must open
+ # with the first eligible movie in the current raw IndianRegional catalog.
+ movies=metadata.get("movies",[]) if isinstance(metadata,dict) else []
+ ids=[str(x.get("id","")).split("||",1)[0] for x in movies if isinstance(x,dict)]
+ first=ids[0] if ids else ""
+ expected_id=str(expected.get("id","")).split("||",1)[0]
+ assert len(ids)==20,f"expected 20 reel movies, found {len(ids)}"
+ assert first==expected_id,f"stale reel opening: expected {expected_id} ({expected.get('name')}), got {first}"
+ assert str(metadata.get("opening_movie_id","")).split("||",1)[0]==first,"opening_movie_id does not match the first rendered movie"
+ assert metadata.get("opening_selection")=="catalog-order","reel opening is not marked as catalog-order"
+ assert metadata.get("selection_policy")=="catalog-order-v3","unexpected reel selection policy"
+ assert metadata.get("opening_version")==1,"unexpected reel opening version"
+ return {"opening_movie_id":first,"opening_movie_name":movies[0].get("name"),"expected_catalog_head_id":expected_id,"expected_catalog_head_name":expected.get("name"),"film_count":len(ids)}
+
 def backdrops():
  try:
   p=subprocess.run([sys.executable,str(R/"verify_backdrops.py")],cwd=R,capture_output=True,text=True,timeout=1200)
@@ -131,9 +146,15 @@ def backdrops():
 
 def reels():
  m=json.loads((R/"state/media.json").read_text());out=[]
- for lang in ("hindi","tamil","malayalam","telugu"):
+ for lang,cat in CATALOGS.items():
   key="/hero/"+lang+".mp4"
   try:
+   # Re-read the raw catalogue independently of the reel producer and compare
+   # its first eligible movie with the public daily metadata for this reel.
+   catalog=js(f"{S}/catalog/movie/{cat}.json")
+   expected=first_catalog_movie(catalog.get("metas",[]))
+   metadata=js(H+"/hero/"+lang+"-daily.json")
+   opening=validate_reel_metadata(metadata,expected)
    item=m[key];data=get(H+key,240)[2];digest=hashlib.sha256(data).hexdigest()
    assert b"ftyp" in data[:32] and len(data)>100000,"not a valid MP4 payload"
    assert digest==item["sha256"] and len(data)==int(item["bytes"]),"public bytes/hash differ from media manifest"
@@ -145,9 +166,9 @@ def reels():
     duration=float(v["format"]["duration"]);assert 45<=duration<=55,"duration "+str(duration)
     p=subprocess.run(["ffmpeg","-v","error","-i",f.name,"-f","null","-"],capture_output=True,text=True,timeout=240)
     assert p.returncode==0,p.stderr[-700:]
-   out.append({"language":lang,"status":"pass","bytes":len(data),"sha256":digest,"duration_seconds":round(duration,3),"streams":ss})
+   out.append({"language":lang,"status":"pass","bytes":len(data),"sha256":digest,"duration_seconds":round(duration,3),"streams":ss,**opening})
   except Exception as e:out.append({"language":lang,"status":"fail","error":str(e)[:900]})
- return {"status":"pass" if all(x["status"]=="pass" for x in out) else "fail","checked_at":T,"public_url":H,"reels":out,"method":"public MP4 download, manifest hash/size, ffprobe and full ffmpeg decode"}
+ return {"status":"pass" if all(x["status"]=="pass" for x in out) else "fail","checked_at":T,"public_url":H,"reels":out,"method":"raw-catalog first-title comparison, public daily metadata, MP4 hash/size, ffprobe and full ffmpeg decode"}
 def main():
  prior={}
  try:prior=json.loads((O/"latest.json").read_text())
