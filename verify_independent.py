@@ -72,8 +72,8 @@ COMBINED_CENTRE_STYLES=MOVIE_CENTRE_STYLES+"mosaic fan orbit triptych cinema ste
 
 def first_catalog_movie(metas):
  # Deliberately independent from featured.py: use the first real, poster-backed
- # IMDb- or TMDB-linked movie in the raw source order. The hero-reel opening
- # policy is separate and remains IMDb-only.
+ # IMDb- or TMDB-linked movie in raw source order. Reels and backdrops share
+ # this same ID eligibility and first-title ordering policy.
  for movie in metas:
   mid=str(movie.get("id","")).split("||",1)[0]
   name=str(movie.get("name",""))
