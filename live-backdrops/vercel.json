@@ -1,22 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
+  "buildCommand": "npm run build",
   "outputDirectory": "public",
-  "functions": {
-    "api/*.js": {
-      "maxDuration": 30
-    }
-  },
-  "rewrites": [
-    {
-      "source": "/status/:lang/:kind/:style.json",
-      "destination": "/api/status?lang=:lang&kind=:kind&style=:style"
-    },
-    {
-      "source": "/backdrops/:lang/:kind/:style.jpg",
-      "destination": "/api/backdrop?lang=:lang&kind=:kind&style=:style"
-    }
-  ],
   "headers": [
     {
       "source": "/backdrops/(.*)",

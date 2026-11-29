@@ -119,6 +119,9 @@ def validate_image(key, status_by_key):
     if code != 200 or not body.startswith(b"\xff\xd8\xff") or len(body) <= 1000:
         raise AssertionError(f"{path}: not a valid JPEG (HTTP {code}, {len(body)} bytes)")
     expected = status_by_key[(lang, kind, style)]
+    digest = hashlib.sha256(body).hexdigest()
+    if digest != expected["hash"] or len(body) != expected["bytes"]:
+        raise AssertionError(path + ": JPEG fingerprint mismatch: expected " + expected["hash"] + "/" + str(expected["bytes"]) + ", got " + digest + "/" + str(len(body)))
     return path
 
 
@@ -142,9 +145,7 @@ def main():
     with ThreadPoolExecutor(max_workers=4) as pool:
         statuses = list(pool.map(lambda key: validate_status(key, feeds, today, expected_sha), keys))
     status_by_key = {tuple(item["key"].split("/")): item for item in statuses}
-    image_keys = []
-    for lang in LANGS:
-        image_keys.extend([(lang, "movies", "polaroid"), (lang, "series", "polaroid"), (lang, "combined", "polaroid"), (lang, "combined", "orbit")])
+    image_keys = list(keys)
     with ThreadPoolExecutor(max_workers=4) as pool:
         images = list(pool.map(lambda key: validate_image(key, status_by_key), image_keys))
     print(json.dumps({
@@ -152,7 +153,7 @@ def main():
         "deployment_sha": expected_sha,
         "day_oman": today,
         "status_routes_verified": len(statuses),
-        "representative_jpegs_verified": len(images),
+        "jpeg_routes_verified": len(images),
         "centre_titles": {lang: feeds[(lang, "movie")]["head"] for lang in LANGS},
         "states": {state: sum(1 for row in statuses if row["state"] == state) for state in ("live", "cached")},
         "errors": []

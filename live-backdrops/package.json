@@ -3,10 +3,13 @@
   "private": true,
   "version": "1.0.0",
   "description": "Independent, catalogue-driven Nuvio Live Backdrops renderer",
-  "engines": { "node": "22.x" },
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
+    "build": "node scripts/build-static.js",
     "test": "node --test",
-    "check": "node --check lib/renderer.js && node --check api/status.js && node --check api/backdrop.js && node --check public/app.js"
+    "check": "node --check lib/renderer.js && node --check scripts/build-static.js && node --check public/app.js"
   },
   "dependencies": {
     "sharp": "0.34.5"

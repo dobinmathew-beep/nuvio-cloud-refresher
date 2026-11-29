@@ -1,5 +1,7 @@
 const sharp = require("sharp");
 const crypto = require("node:crypto");
+const fs = require("node:fs");
+const path = require("node:path");
 
 const SOURCE = "https://83e20802dcf1-indian-streams.baby-beamup.club";
 const LANGUAGES = { hindi: "hi", tamil: "ta", malayalam: "ml", telugu: "te" };
@@ -46,6 +48,12 @@ function deploymentBase() {
   return process.env.LOCAL_BASE_URL || "http://localhost:3000";
 }
 async function fallbackMetas(url) {
+  try {
+    const localPath = path.join(__dirname, "../public/catalog-cache.json");
+    const localState = JSON.parse(fs.readFileSync(localPath, "utf8"));
+    const localEntry = localState.catalogs && localState.catalogs[url];
+    if (localEntry && Array.isArray(localEntry.metas) && localEntry.metas.length) return localEntry.metas;
+  } catch (_) {}
   const cacheUrl = deploymentBase() + "/catalog-cache.json";
   try {
     const old = cache.get(cacheUrl);

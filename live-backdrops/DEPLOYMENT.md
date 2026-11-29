@@ -1,11 +1,10 @@
 # Preview deployment and cutover controls
 
-1. Create a separate Vercel Hobby project linked to this repository with root directory `live-backdrops`.
-2. Keep the project's production domain unassigned during preview testing. Do not connect the original ChatGPT-hosted domain.
-3. Deploy the `rebuild/live-backdrops-preview-20261129` branch as a preview.
-4. Run the existing 160-route verifier against the preview URL, adjusting only the base URL and expected `renderVersion` if the preview intentionally reports its own version.
-5. Confirm all 160 status routes, all 160 JPEG routes, all 16 representative JPEG checks, the current Oman date, catalogue membership, series-only separation, combined interleaving and the Tamil centre selection.
-6. Verify image bytes and SHA-256 from each preview JPEG against the corresponding status response.
-7. Do not merge this project into the production branch or change any existing Nuvio URLs until all checks pass and a separate cutover plan has been approved.
+1. The separate Vercel Hobby project is linked to this repository with root directory `live-backdrops`.
+2. Vercel runs `npm run build` and publishes the static `public/` directory.
+3. The build generates all 160 JPEG files and all 160 matching JSON status files from the same image buffers.
+4. The daily 05:00 Asia/Muscat catalogue-cache workflow refreshes all eight catalogue snapshots. Its commit triggers a new Vercel build.
+5. The independent audit checks all 160 status routes, all 160 JPEG routes, current Oman date, catalogue membership, series-only separation, combined interleaving, the current movie centre and exact image SHA-256/byte counts.
+6. Do not merge this project into the production branch or change any existing Nuvio URLs until all checks pass and a separate cutover has been approved.
 
-The old `dobin-nuvio-live-backdrops.quickfield138.chatgpt.site` host remains untouched. The new service can preserve the route paths, but it cannot preserve that hostname without access to the original hosting platform's domain controls.
+The old `dobin-nuvio-live-backdrops.quickfield138.chatgpt.site` host remains untouched. Route paths can be preserved, but the old hostname cannot be retained without access to the original hosting platform's domain controls.
