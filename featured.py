@@ -1,4 +1,4 @@
-"""Select catalogue-head centres for backdrops; reels retain their IMDb-only selector."""
+"""Select the same first eligible catalogue movie for backdrops and reel openings."""
 from datetime import datetime, timezone
 from pathlib import Path
 import json, re, subprocess
@@ -23,12 +23,12 @@ def valid_id(value):
 
 
 def valid_center_id(value):
-    """Hero-reel opening eligibility is IMDb-only."""
-    return bool(re.fullmatch(r'tt\d+', str(value or '')))
+    """Hero-reel opening eligibility matches backdrop centres: IMDb or TMDB."""
+    return valid_id(str(value or "").split("||", 1)[0])
 
 
 def valid_backdrop_center_id(value):
-    """Backdrop centres accept IMDb or TMDB; reel openings remain IMDb-only."""
+    """Backdrop centres and reel openings share IMDb-or-TMDB eligibility."""
     return valid_id(value)
 
 

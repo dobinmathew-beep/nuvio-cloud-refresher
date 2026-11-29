@@ -5,10 +5,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from featured import first_valid, valid, valid_id, valid_center_id, valid_backdrop_center_id
 
 class FeaturedSelectionTests(unittest.TestCase):
-    def test_backdrop_accepts_tmdb_but_reel_opening_remains_imdb_only(self):
+    def test_backdrop_and_reel_opening_share_tmdb_eligibility(self):
         self.assertTrue(valid_id('tt1234567')); self.assertTrue(valid_id('tmdb:1822586'))
-        self.assertTrue(valid_center_id('tt18933846')); self.assertFalse(valid_center_id('tmdb:1822586'))
+        self.assertTrue(valid_center_id('tt18933846')); self.assertTrue(valid_center_id('tmdb:1822586'))
         self.assertTrue(valid_backdrop_center_id('tmdb:1822586'))
+        self.assertTrue(valid_center_id('tmdb:1822586||Mazhalai||2026||movie'))
+        self.assertFalse(valid_center_id('ir:promo-unlock'))
         self.assertFalse(valid_backdrop_center_id('ir:promo-unlock'))
     def test_first_eligible_catalogue_movie_preserves_source_order(self):
         metas=[
