@@ -110,7 +110,8 @@ class IndependentBackdropPolicyTests(unittest.TestCase):
         self.assertEqual(result["raw_catalog_heads"]["tamil"]["id"], "tmdb:1822586")
         self.assertEqual(result["centre_layouts_checked"], 120)
         self.assertEqual(len(result["centre_failures"]), 30)
-        self.assertIn("expected_id", result["centre_failures"][0]["error"])
+        self.assertIn("tmdb:1822586", result["centre_failures"][0]["error"])
+        self.assertIn("tt18933846", result["centre_failures"][0]["error"])
         self.assertEqual(result["base_errors"], summary["errors"])
 
 if __name__ == "__main__":
