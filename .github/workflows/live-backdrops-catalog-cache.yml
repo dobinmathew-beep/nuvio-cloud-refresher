@@ -2,6 +2,13 @@ name: Live Backdrops catalogue cache
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - 'rebuild/live-backdrops-preview-20261129'
+    paths:
+      - 'live-backdrops/scripts/refresh_catalog_cache.py'
+      - 'live-backdrops/public/catalog-cache.json'
+      - '.github/workflows/live-backdrops-catalog-cache.yml'
   schedule:
     - cron: '0 1 * * *' # 05:00 Asia/Muscat
 
