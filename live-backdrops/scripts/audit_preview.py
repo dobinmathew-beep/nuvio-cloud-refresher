@@ -58,7 +58,7 @@ def get_feed(lang, kind):
     return {"url": url, "ids": {str(x.get("id", "")).split("||", 1)[0] for x in valid}, "head": str(valid[0].get("id", "")).split("||", 1)[0]}
 
 
-def validate_status(key, feeds, today):
+def validate_status(key, feeds, today, expected_sha):
     lang, kind, style = key
     url = f"{BASE}/status/{lang}/{kind}/{style}.json"
     code, headers, body = fetch(url, timeout=45)
@@ -78,6 +78,8 @@ def validate_status(key, feeds, today):
         raise AssertionError(f"{url}: wrong catalogue {data.get('catalog')!r}")
     if data.get("renderVersion") != "catalog-head-v2":
         raise AssertionError(f"{url}: wrong render version {data.get('renderVersion')!r}")
+    if expected_sha and data.get("deploymentSha") != expected_sha:
+        raise AssertionError(f"{url}: served from deployment {data.get('deploymentSha')!r}, expected commit {expected_sha}")
     if not re.fullmatch(r"[0-9a-f]{64}", str(data.get("hash", ""))) or not isinstance(data.get("bytes"), int) or data["bytes"] <= 1000:
         raise AssertionError(f"{url}: missing image fingerprint")
     titles = data.get("movies", [])
@@ -120,7 +122,7 @@ def validate_image(key, status_by_key):
     expected = status_by_key[(lang, kind, style)]
     digest = hashlib.sha256(body).hexdigest()
     if digest != expected["hash"] or len(body) != expected["bytes"]:
-        raise AssertionError(f"{path}: JPEG fingerprint differs from its status endpoint")
+        raise AssertionError(f"{path}: JPEG fingerprint differs from status; status hash={expected['hash']} bytes={expected['bytes']}, JPEG hash={digest} bytes={len(body)}")
     return path
 
 
@@ -136,8 +138,9 @@ def main():
         for kind in ("movies", "series", "combined"):
             styles = BASE_STYLES + (EXTRA if kind == "combined" else [])
             keys.extend((lang, kind, style) for style in styles)
+    expected_sha = os.environ.get("GITHUB_SHA")
     with ThreadPoolExecutor(max_workers=4) as pool:
-        statuses = list(pool.map(lambda key: validate_status(key, feeds, today), keys))
+        statuses = list(pool.map(lambda key: validate_status(key, feeds, today, expected_sha), keys))
     status_by_key = {tuple(item["key"].split("/")): item for item in statuses}
     image_keys = []
     for lang in LANGS:
@@ -146,6 +149,7 @@ def main():
         images = list(pool.map(lambda key: validate_image(key, status_by_key), image_keys))
     print(json.dumps({
         "preview": BASE,
+        "deployment_sha": expected_sha,
         "day_oman": today,
         "status_routes_verified": len(statuses),
         "representative_jpegs_verified": len(images),
