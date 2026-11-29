@@ -1,6 +1,9 @@
+import json
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
 
-from verify_independent import first_catalog_movie
+from verify_independent import backdrops, first_catalog_movie
 
 
 class IndependentBackdropPolicyTests(unittest.TestCase):
@@ -60,6 +63,53 @@ class IndependentBackdropPolicyTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             first_catalog_movie(metas)
 
+
+    def test_raw_catalog_comparison_runs_even_when_legacy_backdrop_check_fails(self):
+        summary = {
+            "statuses": 160,
+            "images": 16,
+            "errors": [{"status": "tamil/movies/wall", "error": "stale centre"}],
+        }
+        completed = SimpleNamespace(
+            returncode=1,
+            stdout="SUMMARY " + json.dumps(summary) + "\n",
+            stderr="legacy backdrop check failed",
+        )
+        heads = {
+            "hi": {"id": "tt37200939", "name": "Parivarik ManuRanjan", "type": "movie", "poster": "hi.jpg"},
+            "ta": {"id": "tmdb:1822586||Mazhalai||2026||movie", "name": "Mazhalai", "type": "movie", "poster": "ta.jpg"},
+            "ml": {"id": "tt41944351", "name": "Madhurame Jeevitham", "type": "movie", "poster": "ml.jpg"},
+            "te": {"id": "tt33044571", "name": "Aakasamlo Oka Tara", "type": "movie", "poster": "te.jpg"},
+        }
+
+        def fake_json(url):
+            if "/catalog/movie/" in url:
+                code = url.rsplit("/", 1)[1].split(".", 1)[0]
+                return {"metas": [heads[code]]}
+            if "/status/" in url:
+                route = url.split("/status/", 1)[1].split("?", 1)[0].split("/")
+                lang = route[0]
+                head = first_catalog_movie([heads[{"hindi": "hi", "tamil": "ta", "malayalam": "ml", "telugu": "te"}[lang]]])
+                return {
+                    "centerMovie": {
+                        "id": head["id"],
+                        "selection": "catalog-order",
+                        "catalogRank": 0,
+                    },
+                    "renderVersion": "catalog-head-v2",
+                }
+            raise AssertionError("Unexpected URL: " + url)
+
+        with patch("verify_independent.subprocess.run", return_value=completed), patch(
+            "verify_independent.js", side_effect=fake_json
+        ):
+            result = backdrops()
+
+        self.assertEqual(result["status"], "fail")
+        self.assertEqual(result["raw_catalog_heads"]["tamil"]["id"], "tmdb:1822586")
+        self.assertEqual(result["centre_layouts_checked"], 120)
+        self.assertEqual(result["centre_failures"], [])
+        self.assertEqual(result["base_errors"], summary["errors"])
 
 if __name__ == "__main__":
     unittest.main()
