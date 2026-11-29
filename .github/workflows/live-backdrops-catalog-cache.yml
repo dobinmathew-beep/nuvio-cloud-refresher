@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: live-backdrops-catalog-cache-\${{ github.ref }}
+  group: live-backdrops-catalog-cache-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: \${{ github.ref_name }}
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -44,4 +44,4 @@ jobs:
             exit 0
           fi
           git commit -m 'Refresh Live Backdrops last-good catalogue cache'
-          git push origin "HEAD:\${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
