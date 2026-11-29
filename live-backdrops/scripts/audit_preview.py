@@ -39,22 +39,21 @@ def fetch(url, timeout=40):
     raise RuntimeError(f"{url}: {last}")
 
 
-def get_feed(lang, kind):
+def get_feed(lang, kind, snapshot):
     code = LANGS[lang]
     slug = code if kind == "movie" else code + "_series"
     url = f"{SOURCE}/catalog/{kind}/{slug}.json"
-    _, _, body = fetch(url, timeout=30)
-    data = json.loads(body)
-    metas = data.get("metas", [])
-    if not metas:
-        raise AssertionError(f"Empty source catalogue: {url}")
+    entry = snapshot.get(url)
+    if not entry or not isinstance(entry.get("metas"), list):
+        raise AssertionError(f"Missing last-good snapshot for {url}")
+    metas = entry["metas"]
     valid = []
     for item in metas:
         mid = str(item.get("id", "")).split("||", 1)[0]
         if ID.fullmatch(mid) and item.get("poster") and item.get("type", kind) == kind and not PROMO.search(str(item.get("name", ""))):
             valid.append(item)
     if not valid:
-        raise AssertionError(f"No eligible titles in {url}")
+        raise AssertionError(f"No eligible titles in saved catalogue snapshot {url}")
     return {"url": url, "ids": {str(x.get("id", "")).split("||", 1)[0] for x in valid}, "head": str(valid[0].get("id", "")).split("||", 1)[0]}
 
 
@@ -125,11 +124,15 @@ def validate_image(key, status_by_key):
 
 def main():
     today = datetime.now(ZoneInfo("Asia/Muscat")).date().isoformat()
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        feeds = {(lang, kind): result for (lang, kind), result in zip(
-            [(lang, kind) for lang in LANGS for kind in ("movie", "series")],
-            pool.map(lambda pair: get_feed(*pair), [(lang, kind) for lang in LANGS for kind in ("movie", "series")])
-        )}
+    _, _, snapshot_body = fetch(BASE + "/catalog-cache.json", timeout=20)
+    snapshot_doc = json.loads(snapshot_body)
+    snapshot = snapshot_doc.get("catalogs", {})
+    if len(snapshot) != 8:
+        raise AssertionError(f"Expected eight last-good catalogue snapshots, found {len(snapshot)}")
+    feeds = {
+        (lang, kind): get_feed(lang, kind, snapshot)
+        for lang in LANGS for kind in ("movie", "series")
+    }
     keys = []
     for lang in LANGS:
         for kind in ("movies", "series", "combined"):
