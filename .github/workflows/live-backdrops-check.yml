@@ -1,0 +1,38 @@
+name: Live Backdrops preview checks
+
+on:
+  pull_request:
+    paths:
+      - 'live-backdrops/**'
+      - '.github/workflows/live-backdrops-check.yml'
+  push:
+    branches:
+      - 'rebuild/live-backdrops-preview-20261129'
+    paths:
+      - 'live-backdrops/**'
+      - '.github/workflows/live-backdrops-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: live-backdrops
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: live-backdrops/package-lock.json
+      - name: Install pinned renderer dependency
+        run: npm install --ignore-scripts=false
+      - name: Syntax checks
+        run: npm run check
+      - name: Renderer regression tests
+        run: npm test
