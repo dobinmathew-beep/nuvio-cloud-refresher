@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-11-30T12:36:12.519443+04:00",
+  "generatedAt": "2026-11-30T14:57:19.394549+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
-    "total": 25,
+    "total": 26,
     "byLanguage": {
       "hindi": 19,
-      "telugu": 3,
+      "telugu": 4,
       "tamil": 2,
       "malayalam": 1
     },
     "byType": {
       "series": 13,
-      "movie": 12
+      "movie": 13
     },
     "byMatchState": {
       "published": 18,
-      "unmatched": 6,
+      "unmatched": 7,
       "metadata_incomplete": 1
     },
     "bySource": {
@@ -23,11 +23,11 @@
       "https://www.themoviedb.org/tv/338656": 1,
       "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json": 2,
       "https://v3-cinemeta.strem.io/": 2,
-      "https://www.keralatv.in/channel/ott/": 2,
+      "https://ottasia.com/ott-releases-this-week?country=IN": 17,
       "https://www.myvi.in/blog/ott-releases-this-week": 3,
-      "https://ottasia.com/ott-releases-this-week?country=IN": 15,
       "https://www.themoviedb.org/tv/303410": 1,
       "https://cinebuds.com/ott-releases-this-week/": 1,
+      "https://www.keralatv.in/channel/ott/": 1,
       "https://api.tvmaze.com/schedule/web": 1
     }
   },
@@ -114,6 +114,31 @@
       "catalog": "dobins_hi_series"
     },
     {
+      "title": "CANDEUR",
+      "language": "telugu",
+      "type": "movie",
+      "releaseDate": "2026-11-30",
+      "platforms": [],
+      "sources": [
+        "https://ottasia.com/ott-releases-this-week?country=IN"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
+      "detail": "https://ottasia.com/title/movie/1819250/candeur?country=IN",
+      "matchId": null,
+      "matchState": "unmatched",
+      "matchReason": "No unambiguous IMDb, TMDB or TVmaze match",
+      "metadataComplete": false,
+      "metadataSource": null,
+      "metadataFields": {
+        "poster": false,
+        "description": false,
+        "genres": false,
+        "releaseInfo": false
+      },
+      "catalog": null
+    },
+    {
       "title": "Melbourne Mates",
       "language": "telugu",
       "type": "series",
@@ -123,11 +148,11 @@
         "ETV Win"
       ],
       "sources": [
-        "https://www.keralatv.in/channel/ott/"
+        "https://ottasia.com/ott-releases-this-week?country=IN"
       ],
       "confirmed": true,
-      "releaseDateBasis": "Kerala TV dated OTT announcement",
-      "detail": "https://www.keralatv.in/melbourne-mates-ott-release-netflix-etv-win/",
+      "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
+      "detail": "https://ottasia.com/title/tv/344186/melbourne-mates?country=IN",
       "matchId": "tmdb:344186",
       "matchState": "published",
       "matchReason": "TMDB exact-title search + verified detail page",
@@ -1094,7 +1119,7 @@
       "source": "OTTASIA confirmed calendar",
       "url": "https://ottasia.com/ott-releases-this-week?country=IN",
       "state": "live",
-      "records": 16
+      "records": 18
     },
     {
       "source": "Vi weekly OTT calendar",
@@ -1198,7 +1223,7 @@
       "source": "Per-language source coverage",
       "url": "internal://source-coverage",
       "state": "live",
-      "records": 97,
+      "records": 100,
       "languageCoverage": {
         "malayalam": {
           "checkedFeeds": 14,
@@ -1547,12 +1572,13 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "sourcesWithSeriesRecords": 2,
+          "sourcesWithSeriesRecords": 3,
           "sourceDomainsWithSeriesRecords": [
             "keralatv.in",
+            "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 20,
+          "detectedRecords": 23,
           "coverageStatus": "ok",
           "sources": [
             {
@@ -1569,9 +1595,9 @@
               "url": "https://ottasia.com/ott-releases-this-week?country=IN",
               "state": "live",
               "languageState": "records_found",
-              "records": 1,
-              "movieRecords": 1,
-              "seriesRecords": 0
+              "records": 3,
+              "movieRecords": 2,
+              "seriesRecords": 1
             },
             {
               "source": "Vi weekly OTT calendar",
@@ -1632,9 +1658,9 @@
               "url": "https://www.keralatv.in/channel/ott/",
               "state": "live",
               "languageState": "records_found",
-              "records": 4,
+              "records": 5,
               "movieRecords": 3,
-              "seriesRecords": 1
+              "seriesRecords": 2
             },
             {
               "source": "DailyOTT upcoming dates",
@@ -2273,12 +2299,13 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "sourcesWithSeriesRecords": 2,
+      "sourcesWithSeriesRecords": 3,
       "sourceDomainsWithSeriesRecords": [
         "keralatv.in",
+        "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 20,
+      "detectedRecords": 23,
       "coverageStatus": "ok",
       "sources": [
         {
@@ -2295,9 +2322,9 @@
           "url": "https://ottasia.com/ott-releases-this-week?country=IN",
           "state": "live",
           "languageState": "records_found",
-          "records": 1,
-          "movieRecords": 1,
-          "seriesRecords": 0
+          "records": 3,
+          "movieRecords": 2,
+          "seriesRecords": 1
         },
         {
           "source": "Vi weekly OTT calendar",
@@ -2358,9 +2385,9 @@
           "url": "https://www.keralatv.in/channel/ott/",
           "state": "live",
           "languageState": "records_found",
-          "records": 4,
+          "records": 5,
           "movieRecords": 3,
-          "seriesRecords": 1
+          "seriesRecords": 2
         },
         {
           "source": "DailyOTT upcoming dates",
