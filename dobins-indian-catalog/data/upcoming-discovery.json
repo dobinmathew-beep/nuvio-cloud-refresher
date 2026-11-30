@@ -1,31 +1,34 @@
 {
-  "generatedAt": "2026-11-30T07:04:17.508627+04:00",
+  "generatedAt": "2026-11-30T12:36:12.519443+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
-    "total": 20,
+    "total": 25,
     "byLanguage": {
-      "hindi": 15,
+      "hindi": 19,
+      "telugu": 3,
       "tamil": 2,
-      "telugu": 2,
       "malayalam": 1
     },
     "byType": {
-      "series": 10,
-      "movie": 10
+      "series": 13,
+      "movie": 12
     },
     "byMatchState": {
-      "published": 15,
-      "unmatched": 4,
+      "published": 18,
+      "unmatched": 6,
       "metadata_incomplete": 1
     },
     "bySource": {
       "https://www.dailyott.in/": 3,
+      "https://www.themoviedb.org/tv/338656": 1,
+      "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json": 2,
+      "https://v3-cinemeta.strem.io/": 2,
+      "https://www.keralatv.in/channel/ott/": 2,
+      "https://www.myvi.in/blog/ott-releases-this-week": 3,
       "https://ottasia.com/ott-releases-this-week?country=IN": 15,
+      "https://www.themoviedb.org/tv/303410": 1,
       "https://cinebuds.com/ott-releases-this-week/": 1,
-      "https://www.keralatv.in/channel/ott/": 1,
-      "https://api.tvmaze.com/schedule/web": 1,
-      "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json": 1,
-      "https://v3-cinemeta.strem.io/": 1
+      "https://api.tvmaze.com/schedule/web": 1
     }
   },
   "items": [
@@ -48,6 +51,33 @@
       "matchReason": "IMDb-matched metadata",
       "metadataComplete": true,
       "metadataSource": "IMDb-matched metadata",
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_hi_series"
+    },
+    {
+      "title": "Lo Chudail Chali Sasural",
+      "language": "hindi",
+      "type": "series",
+      "releaseDate": "2026-11-30",
+      "platforms": [],
+      "sources": [
+        "https://www.themoviedb.org/tv/338656",
+        "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json",
+        "https://v3-cinemeta.strem.io/"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "episode",
+      "detail": null,
+      "matchId": "tt43636966",
+      "matchState": "published",
+      "matchReason": "https://v3-cinemeta.strem.io/",
+      "metadataComplete": true,
+      "metadataSource": "https://v3-cinemeta.strem.io/",
       "metadataFields": {
         "poster": true,
         "description": true,
@@ -82,6 +112,62 @@
         "releaseInfo": true
       },
       "catalog": "dobins_hi_series"
+    },
+    {
+      "title": "Melbourne Mates",
+      "language": "telugu",
+      "type": "series",
+      "releaseDate": "2026-11-30",
+      "platforms": [
+        "Netflix",
+        "ETV Win"
+      ],
+      "sources": [
+        "https://www.keralatv.in/channel/ott/"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "Kerala TV dated OTT announcement",
+      "detail": "https://www.keralatv.in/melbourne-mates-ott-release-netflix-etv-win/",
+      "matchId": "tmdb:344186",
+      "matchState": "published",
+      "matchReason": "TMDB exact-title search + verified detail page",
+      "metadataComplete": true,
+      "metadataSource": "TMDB exact-title search + verified detail page",
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_te_series"
+    },
+    {
+      "title": "Panchayat S5",
+      "language": "hindi",
+      "type": "movie",
+      "releaseDate": "2026-12-03",
+      "platforms": [
+        "Prime Video",
+        "Amazon Prime Video"
+      ],
+      "sources": [
+        "https://www.myvi.in/blog/ott-releases-this-week"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "Vi dated OTT release calendar",
+      "detail": "https://www.myvi.in/blog/ott-releases-this-week",
+      "matchId": null,
+      "matchState": "unmatched",
+      "matchReason": "No unambiguous IMDb, TMDB or TVmaze match",
+      "metadataComplete": false,
+      "metadataSource": null,
+      "metadataFields": {
+        "poster": false,
+        "description": false,
+        "genres": false,
+        "releaseInfo": false
+      },
+      "catalog": null
     },
     {
       "title": "The Conjunction",
@@ -140,7 +226,9 @@
       "language": "hindi",
       "type": "movie",
       "releaseDate": "2026-12-04",
-      "platforms": [],
+      "platforms": [
+        "ZEE5"
+      ],
       "sources": [
         "https://ottasia.com/ott-releases-this-week?country=IN"
       ],
@@ -156,7 +244,7 @@
         "poster": true,
         "description": true,
         "genres": true,
-        "releaseInfo": false
+        "releaseInfo": true
       },
       "catalog": "dobins_hi_movie"
     },
@@ -187,6 +275,33 @@
         "releaseInfo": true
       },
       "catalog": "dobins_hi_movie"
+    },
+    {
+      "title": "O Saathi Re",
+      "language": "hindi",
+      "type": "movie",
+      "releaseDate": "2026-12-04",
+      "platforms": [
+        "Netflix"
+      ],
+      "sources": [
+        "https://www.myvi.in/blog/ott-releases-this-week"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "Vi dated OTT release calendar",
+      "detail": "https://www.myvi.in/blog/ott-releases-this-week",
+      "matchId": null,
+      "matchState": "unmatched",
+      "matchReason": "No unambiguous IMDb, TMDB or TVmaze match",
+      "metadataComplete": false,
+      "metadataSource": null,
+      "metadataFields": {
+        "poster": false,
+        "description": false,
+        "genres": false,
+        "releaseInfo": false
+      },
+      "catalog": null
     },
     {
       "title": "Sarvagunn Sampann",
@@ -265,7 +380,7 @@
         "poster": true,
         "description": true,
         "genres": true,
-        "releaseInfo": false
+        "releaseInfo": true
       },
       "catalog": "dobins_hi_series"
     },
@@ -319,6 +434,35 @@
         "poster": true,
         "description": true,
         "genres": true,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_hi_series"
+    },
+    {
+      "title": "Pitch To Get Rich S2",
+      "language": "hindi",
+      "type": "series",
+      "releaseDate": "2026-12-04",
+      "platforms": [
+        "JioHotstar",
+        "Hotstar"
+      ],
+      "sources": [
+        "https://www.myvi.in/blog/ott-releases-this-week",
+        "https://www.themoviedb.org/tv/303410"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "Vi dated OTT release calendar",
+      "detail": "https://www.myvi.in/blog/ott-releases-this-week",
+      "matchId": "tt39390529",
+      "matchState": "published",
+      "matchReason": "IMDb-matched metadata",
+      "metadataComplete": false,
+      "metadataSource": "IMDb-matched metadata",
+      "metadataFields": {
+        "poster": true,
+        "description": false,
+        "genres": false,
         "releaseInfo": true
       },
       "catalog": "dobins_hi_series"
@@ -413,8 +557,8 @@
         "Netflix"
       ],
       "sources": [
-        "https://www.dailyott.in/",
         "https://api.tvmaze.com/schedule/web",
+        "https://www.dailyott.in/",
         "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json",
         "https://v3-cinemeta.strem.io/"
       ],
@@ -569,10 +713,10 @@
   "malayalamReview": {
     "policy": "Unmatched Malayalam source detections are held out until an unambiguous IMDb or TMDB identity and complete metadata are verified.",
     "counts": {
-      "total": 11,
+      "total": 10,
       "byType": {
         "movie": 4,
-        "series": 7
+        "series": 6
       }
     },
     "items": [
@@ -661,21 +805,6 @@
           "votes": 1,
           "verified": true
         }
-      },
-      {
-        "name": "Sathyameva (Series)",
-        "language": "malayalam",
-        "type": "series",
-        "ottDate": "2026-11-27",
-        "reason": "No unambiguous IMDb, TMDB or TVmaze match",
-        "sources": [
-          "https://cinebuds.com/ott-release-dates/"
-        ],
-        "platforms": [
-          "ZEE5"
-        ],
-        "detail": "https://cinebuds.com/malayalam-movies-ott-release-dates/",
-        "sourceRecord": {}
       },
       {
         "name": "Hail Mary",
@@ -953,7 +1082,7 @@
       "source": "Cinebuds",
       "url": "https://cinebuds.com/ott-release-dates/",
       "state": "live",
-      "records": 39
+      "records": 28
     },
     {
       "source": "Cinebuds upcoming calendar",
@@ -970,9 +1099,8 @@
     {
       "source": "Vi weekly OTT calendar",
       "url": "https://www.myvi.in/blog/ott-releases-this-week",
-      "state": "no_confirmed_upcoming",
-      "records": 0,
-      "note": "Calendar section is present; no eligible future releases for the four tracked languages were found."
+      "state": "live",
+      "records": 4
     },
     {
       "source": "Vi Malayalam weekly OTT calendar",
@@ -1026,7 +1154,7 @@
       "source": "OTTChecker Tamil recent releases",
       "url": "https://www.ottchecker.com/ott-releases/tamil",
       "state": "live",
-      "records": 14
+      "records": 13
     },
     {
       "source": "OTTChecker Telugu recent releases",
@@ -1044,7 +1172,7 @@
       "source": "Kerala TV multi-language OTT releases",
       "url": "https://www.keralatv.in/channel/ott/",
       "state": "live",
-      "records": 6
+      "records": 7
     },
     {
       "source": "DailyOTT upcoming dates",
@@ -1069,8 +1197,8 @@
     {
       "source": "Per-language source coverage",
       "url": "internal://source-coverage",
-      "state": "partial",
-      "records": 92,
+      "state": "live",
+      "records": 97,
       "languageCoverage": {
         "malayalam": {
           "checkedFeeds": 14,
@@ -1132,7 +1260,7 @@
             {
               "source": "Vi weekly OTT calendar",
               "url": "https://www.myvi.in/blog/ott-releases-this-week",
-              "state": "no_confirmed_upcoming",
+              "state": "live",
               "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
@@ -1276,7 +1404,7 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 21,
+          "detectedRecords": 20,
           "coverageStatus": "ok",
           "sources": [
             {
@@ -1300,7 +1428,7 @@
             {
               "source": "Vi weekly OTT calendar",
               "url": "https://www.myvi.in/blog/ott-releases-this-week",
-              "state": "no_confirmed_upcoming",
+              "state": "live",
               "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
@@ -1347,8 +1475,8 @@
               "url": "https://www.ottchecker.com/ott-releases/tamil",
               "state": "live",
               "languageState": "records_found",
-              "records": 14,
-              "movieRecords": 11,
+              "records": 13,
+              "movieRecords": 10,
               "seriesRecords": 3
             },
             {
@@ -1419,12 +1547,13 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "sourcesWithSeriesRecords": 1,
+          "sourcesWithSeriesRecords": 2,
           "sourceDomainsWithSeriesRecords": [
+            "keralatv.in",
             "ottchecker.com"
           ],
-          "detectedRecords": 19,
-          "coverageStatus": "partial",
+          "detectedRecords": 20,
+          "coverageStatus": "ok",
           "sources": [
             {
               "source": "Cinebuds upcoming calendar",
@@ -1447,7 +1576,7 @@
             {
               "source": "Vi weekly OTT calendar",
               "url": "https://www.myvi.in/blog/ott-releases-this-week",
-              "state": "no_confirmed_upcoming",
+              "state": "live",
               "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
@@ -1503,9 +1632,9 @@
               "url": "https://www.keralatv.in/channel/ott/",
               "state": "live",
               "languageState": "records_found",
-              "records": 3,
+              "records": 4,
               "movieRecords": 3,
-              "seriesRecords": 0
+              "seriesRecords": 1
             },
             {
               "source": "DailyOTT upcoming dates",
@@ -1554,24 +1683,27 @@
             "ottclock.com"
           ],
           "failedSourceDomains": [],
-          "sourcesWithRecords": 3,
+          "sourcesWithRecords": 4,
           "sourceDomainsWithRecords": [
             "api.tvmaze.com",
+            "myvi.in",
             "ottasia.com",
             "ottchecker.com"
           ],
-          "sourcesWithMovieRecords": 2,
+          "sourcesWithMovieRecords": 3,
           "sourceDomainsWithMovieRecords": [
+            "myvi.in",
             "ottasia.com",
             "ottchecker.com"
           ],
-          "sourcesWithSeriesRecords": 3,
+          "sourcesWithSeriesRecords": 4,
           "sourceDomainsWithSeriesRecords": [
             "api.tvmaze.com",
+            "myvi.in",
             "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 34,
+          "detectedRecords": 39,
           "coverageStatus": "ok",
           "sources": [
             {
@@ -1595,11 +1727,11 @@
             {
               "source": "Vi weekly OTT calendar",
               "url": "https://www.myvi.in/blog/ott-releases-this-week",
-              "state": "no_confirmed_upcoming",
-              "languageState": "checked_no_records",
-              "records": 0,
-              "movieRecords": 0,
-              "seriesRecords": 0
+              "state": "live",
+              "languageState": "records_found",
+              "records": 5,
+              "movieRecords": 4,
+              "seriesRecords": 1
             },
             {
               "source": "Vi monthly OTT calendar",
@@ -1791,13 +1923,6 @@
       "records": 211,
       "theatricalCandidates": 195,
       "physicalCandidates": 17
-    },
-    {
-      "source": "Minimum independent source coverage",
-      "url": "internal://source-coverage-gate",
-      "state": "partial",
-      "records": 0,
-      "error": "Fewer than two healthy independent publisher domains with actual title detections for: telugu"
     }
   ],
   "sourceCoverage": {
@@ -1861,7 +1986,7 @@
         {
           "source": "Vi weekly OTT calendar",
           "url": "https://www.myvi.in/blog/ott-releases-this-week",
-          "state": "no_confirmed_upcoming",
+          "state": "live",
           "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
@@ -2005,7 +2130,7 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 21,
+      "detectedRecords": 20,
       "coverageStatus": "ok",
       "sources": [
         {
@@ -2029,7 +2154,7 @@
         {
           "source": "Vi weekly OTT calendar",
           "url": "https://www.myvi.in/blog/ott-releases-this-week",
-          "state": "no_confirmed_upcoming",
+          "state": "live",
           "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
@@ -2076,8 +2201,8 @@
           "url": "https://www.ottchecker.com/ott-releases/tamil",
           "state": "live",
           "languageState": "records_found",
-          "records": 14,
-          "movieRecords": 11,
+          "records": 13,
+          "movieRecords": 10,
           "seriesRecords": 3
         },
         {
@@ -2148,12 +2273,13 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "sourcesWithSeriesRecords": 1,
+      "sourcesWithSeriesRecords": 2,
       "sourceDomainsWithSeriesRecords": [
+        "keralatv.in",
         "ottchecker.com"
       ],
-      "detectedRecords": 19,
-      "coverageStatus": "partial",
+      "detectedRecords": 20,
+      "coverageStatus": "ok",
       "sources": [
         {
           "source": "Cinebuds upcoming calendar",
@@ -2176,7 +2302,7 @@
         {
           "source": "Vi weekly OTT calendar",
           "url": "https://www.myvi.in/blog/ott-releases-this-week",
-          "state": "no_confirmed_upcoming",
+          "state": "live",
           "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
@@ -2232,9 +2358,9 @@
           "url": "https://www.keralatv.in/channel/ott/",
           "state": "live",
           "languageState": "records_found",
-          "records": 3,
+          "records": 4,
           "movieRecords": 3,
-          "seriesRecords": 0
+          "seriesRecords": 1
         },
         {
           "source": "DailyOTT upcoming dates",
@@ -2283,24 +2409,27 @@
         "ottclock.com"
       ],
       "failedSourceDomains": [],
-      "sourcesWithRecords": 3,
+      "sourcesWithRecords": 4,
       "sourceDomainsWithRecords": [
         "api.tvmaze.com",
+        "myvi.in",
         "ottasia.com",
         "ottchecker.com"
       ],
-      "sourcesWithMovieRecords": 2,
+      "sourcesWithMovieRecords": 3,
       "sourceDomainsWithMovieRecords": [
+        "myvi.in",
         "ottasia.com",
         "ottchecker.com"
       ],
-      "sourcesWithSeriesRecords": 3,
+      "sourcesWithSeriesRecords": 4,
       "sourceDomainsWithSeriesRecords": [
         "api.tvmaze.com",
+        "myvi.in",
         "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 34,
+      "detectedRecords": 39,
       "coverageStatus": "ok",
       "sources": [
         {
@@ -2324,11 +2453,11 @@
         {
           "source": "Vi weekly OTT calendar",
           "url": "https://www.myvi.in/blog/ott-releases-this-week",
-          "state": "no_confirmed_upcoming",
-          "languageState": "checked_no_records",
-          "records": 0,
-          "movieRecords": 0,
-          "seriesRecords": 0
+          "state": "live",
+          "languageState": "records_found",
+          "records": 5,
+          "movieRecords": 4,
+          "seriesRecords": 1
         },
         {
           "source": "Vi monthly OTT calendar",
