@@ -1,33 +1,88 @@
 {
-  "generatedAt": "2026-11-30T02:03:48.739890+04:00",
+  "generatedAt": "2026-11-30T04:42:38.175288+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
-    "total": 16,
+    "total": 20,
     "byLanguage": {
-      "hindi": 12,
+      "hindi": 15,
       "tamil": 2,
-      "telugu": 2
+      "telugu": 2,
+      "malayalam": 1
     },
     "byType": {
-      "movie": 9,
-      "series": 7
+      "series": 10,
+      "movie": 10
     },
     "byMatchState": {
+      "published": 15,
       "unmatched": 4,
-      "published": 11,
       "metadata_incomplete": 1
     },
     "bySource": {
-      "https://ottasia.com/ott-releases-this-week?country=IN": 13,
+      "https://www.dailyott.in/": 3,
+      "https://ottasia.com/ott-releases-this-week?country=IN": 15,
       "https://cinebuds.com/ott-releases-this-week/": 1,
       "https://www.keralatv.in/channel/ott/": 1,
       "https://api.tvmaze.com/schedule/web": 1,
-      "https://www.dailyott.in/": 1,
       "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json": 1,
       "https://v3-cinemeta.strem.io/": 1
     }
   },
   "items": [
+    {
+      "title": "Bigg Boss Season 20",
+      "language": "hindi",
+      "type": "series",
+      "releaseDate": "2026-11-30",
+      "platforms": [
+        "JioHotStar"
+      ],
+      "sources": [
+        "https://www.dailyott.in/"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": null,
+      "detail": null,
+      "matchId": "tt1281973",
+      "matchState": "published",
+      "matchReason": "IMDb-matched metadata",
+      "metadataComplete": true,
+      "metadataSource": "IMDb-matched metadata",
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_hi_series"
+    },
+    {
+      "title": "Tumm Se Tumm Tak",
+      "language": "hindi",
+      "type": "series",
+      "releaseDate": "2026-11-30",
+      "platforms": [
+        "ZEE5"
+      ],
+      "sources": [
+        "https://www.dailyott.in/"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": null,
+      "detail": null,
+      "matchId": "tt38195069",
+      "matchState": "published",
+      "matchReason": "IMDb-matched metadata",
+      "metadataComplete": true,
+      "metadataSource": "IMDb-matched metadata",
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_hi_series"
+    },
     {
       "title": "The Conjunction",
       "language": "hindi",
@@ -125,6 +180,31 @@
       "matchReason": "IMDb-matched metadata",
       "metadataComplete": true,
       "metadataSource": "IMDb-matched metadata",
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_hi_movie"
+    },
+    {
+      "title": "Sarvagunn Sampann",
+      "language": "hindi",
+      "type": "movie",
+      "releaseDate": "2026-12-04",
+      "platforms": [],
+      "sources": [
+        "https://ottasia.com/ott-releases-this-week?country=IN"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
+      "detail": "https://ottasia.com/title/movie/1436192/sarvagunn-sampann?country=IN",
+      "matchId": "tmdb:1436192",
+      "matchState": "published",
+      "matchReason": "TMDB exact-title search + verified detail page",
+      "metadataComplete": true,
+      "metadataSource": "TMDB exact-title search + verified detail page",
       "metadataFields": {
         "poster": true,
         "description": true,
@@ -456,6 +536,34 @@
         "releaseInfo": false
       },
       "catalog": null
+    },
+    {
+      "title": "Kireedam: Vilkkappetta Swapnangal",
+      "language": "malayalam",
+      "type": "series",
+      "releaseDate": "2026-12-14",
+      "platforms": [
+        "JioHotstar",
+        "Hotstar"
+      ],
+      "sources": [
+        "https://ottasia.com/ott-releases-this-week?country=IN"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
+      "detail": "https://ottasia.com/title/tv/341964/kireedam-vilkkappetta-swapnangal?country=IN",
+      "matchId": "tmdb:341964",
+      "matchState": "published",
+      "matchReason": "TMDB exact-title search + verified detail page",
+      "metadataComplete": false,
+      "metadataSource": "TMDB exact-title search + verified detail page",
+      "metadataFields": {
+        "poster": true,
+        "description": false,
+        "genres": false,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_ml_series"
     }
   ],
   "malayalamReview": {
@@ -570,26 +678,6 @@
         "sourceRecord": {}
       },
       {
-        "name": "Sathyameva ZEE5 Malayalam Series Cast and Characters –  Rony David Raj Leads as Adv. Rajaram,",
-        "language": "malayalam",
-        "type": "series",
-        "ottDate": "2026-11-27",
-        "reason": "No unambiguous IMDb, TMDB or TVmaze match",
-        "sources": [
-          "https://www.keralatv.in/channel/ott/"
-        ],
-        "platforms": [
-          "ZEE5"
-        ],
-        "detail": "https://www.keralatv.in/sathyameva-zee5-malayalam-series-cast-characters/",
-        "sourceRecord": {
-          "title": "Sathyameva ZEE5 Malayalam Series Cast and Characters –  Rony David Raj Leads as Adv. Rajaram,",
-          "releaseDate": "2026-11-27",
-          "source": "https://www.keralatv.in/channel/ott/",
-          "headline": "Sathyameva ZEE5 Malayalam Series Cast and Characters –  Rony David Raj Leads as Adv. Rajaram, Streaming from 27 November"
-        }
-      },
-      {
         "name": "Hail Mary",
         "language": "malayalam",
         "type": "movie",
@@ -607,6 +695,26 @@
           "releaseDate": "2026-11-27",
           "source": "https://www.keralatv.in/channel/ott/",
           "headline": "Hail Mary Malayalam Movie OTT Rights Secured by Netflix, The film Now Running in cinemas with Excellent Review all Over"
+        }
+      },
+      {
+        "name": "Sathyameva ZEE5 Malayalam Series Cast and Characters –  Rony David Raj Leads as Adv. Rajaram,",
+        "language": "malayalam",
+        "type": "series",
+        "ottDate": "2026-11-27",
+        "reason": "No unambiguous IMDb, TMDB or TVmaze match",
+        "sources": [
+          "https://www.keralatv.in/channel/ott/"
+        ],
+        "platforms": [
+          "ZEE5"
+        ],
+        "detail": "https://www.keralatv.in/sathyameva-zee5-malayalam-series-cast-characters/",
+        "sourceRecord": {
+          "title": "Sathyameva ZEE5 Malayalam Series Cast and Characters –  Rony David Raj Leads as Adv. Rajaram,",
+          "releaseDate": "2026-11-27",
+          "source": "https://www.keralatv.in/channel/ott/",
+          "headline": "Sathyameva ZEE5 Malayalam Series Cast and Characters –  Rony David Raj Leads as Adv. Rajaram, Streaming from 27 November"
         }
       },
       {
@@ -857,7 +965,7 @@
       "source": "OTTASIA confirmed calendar",
       "url": "https://ottasia.com/ott-releases-this-week?country=IN",
       "state": "live",
-      "records": 13
+      "records": 16
     },
     {
       "source": "Vi weekly OTT calendar",
@@ -918,19 +1026,19 @@
       "source": "OTTChecker Tamil recent releases",
       "url": "https://www.ottchecker.com/ott-releases/tamil",
       "state": "live",
-      "records": 15
+      "records": 14
     },
     {
       "source": "OTTChecker Telugu recent releases",
       "url": "https://www.ottchecker.com/ott-releases/telugu",
       "state": "live",
-      "records": 17
+      "records": 15
     },
     {
       "source": "OTTChecker Hindi recent releases",
       "url": "https://www.ottchecker.com/ott-releases/hindi",
       "state": "live",
-      "records": 22
+      "records": 20
     },
     {
       "source": "Kerala TV multi-language OTT releases",
@@ -962,7 +1070,7 @@
       "source": "Per-language source coverage",
       "url": "internal://source-coverage",
       "state": "partial",
-      "records": 93,
+      "records": 92,
       "languageCoverage": {
         "malayalam": {
           "checkedFeeds": 14,
@@ -983,9 +1091,10 @@
             "simplymollywood.com"
           ],
           "failedSourceDomains": [],
-          "sourcesWithRecords": 2,
+          "sourcesWithRecords": 3,
           "sourceDomainsWithRecords": [
             "keralatv.in",
+            "ottasia.com",
             "ottchecker.com"
           ],
           "sourcesWithMovieRecords": 2,
@@ -993,12 +1102,13 @@
             "keralatv.in",
             "ottchecker.com"
           ],
-          "sourcesWithSeriesRecords": 2,
+          "sourcesWithSeriesRecords": 3,
           "sourceDomainsWithSeriesRecords": [
             "keralatv.in",
+            "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 17,
+          "detectedRecords": 18,
           "coverageStatus": "ok",
           "sources": [
             {
@@ -1014,10 +1124,10 @@
               "source": "OTTASIA confirmed calendar",
               "url": "https://ottasia.com/ott-releases-this-week?country=IN",
               "state": "live",
-              "languageState": "checked_no_records",
-              "records": 0,
+              "languageState": "records_found",
+              "records": 1,
               "movieRecords": 0,
-              "seriesRecords": 0
+              "seriesRecords": 1
             },
             {
               "source": "Vi weekly OTT calendar",
@@ -1154,10 +1264,11 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "sourcesWithMovieRecords": 3,
+          "sourcesWithMovieRecords": 4,
           "sourceDomainsWithMovieRecords": [
             "cinebuds.com",
             "keralatv.in",
+            "ottasia.com",
             "ottchecker.com"
           ],
           "sourcesWithSeriesRecords": 2,
@@ -1165,7 +1276,7 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 20,
+          "detectedRecords": 21,
           "coverageStatus": "ok",
           "sources": [
             {
@@ -1182,8 +1293,8 @@
               "url": "https://ottasia.com/ott-releases-this-week?country=IN",
               "state": "live",
               "languageState": "records_found",
-              "records": 1,
-              "movieRecords": 0,
+              "records": 3,
+              "movieRecords": 2,
               "seriesRecords": 1
             },
             {
@@ -1236,8 +1347,8 @@
               "url": "https://www.ottchecker.com/ott-releases/tamil",
               "state": "live",
               "languageState": "records_found",
-              "records": 15,
-              "movieRecords": 12,
+              "records": 14,
+              "movieRecords": 11,
               "seriesRecords": 3
             },
             {
@@ -1312,7 +1423,7 @@
           "sourceDomainsWithSeriesRecords": [
             "ottchecker.com"
           ],
-          "detectedRecords": 21,
+          "detectedRecords": 19,
           "coverageStatus": "partial",
           "sources": [
             {
@@ -1383,8 +1494,8 @@
               "url": "https://www.ottchecker.com/ott-releases/telugu",
               "state": "live",
               "languageState": "records_found",
-              "records": 17,
-              "movieRecords": 15,
+              "records": 15,
+              "movieRecords": 13,
               "seriesRecords": 2
             },
             {
@@ -1460,7 +1571,7 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 35,
+          "detectedRecords": 34,
           "coverageStatus": "ok",
           "sources": [
             {
@@ -1477,8 +1588,8 @@
               "url": "https://ottasia.com/ott-releases-this-week?country=IN",
               "state": "live",
               "languageState": "records_found",
-              "records": 11,
-              "movieRecords": 6,
+              "records": 12,
+              "movieRecords": 7,
               "seriesRecords": 5
             },
             {
@@ -1531,9 +1642,9 @@
               "url": "https://www.ottchecker.com/ott-releases/hindi",
               "state": "live",
               "languageState": "records_found",
-              "records": 22,
-              "movieRecords": 18,
-              "seriesRecords": 4
+              "records": 20,
+              "movieRecords": 17,
+              "seriesRecords": 3
             },
             {
               "source": "Kerala TV multi-language OTT releases",
@@ -1709,9 +1820,10 @@
         "simplymollywood.com"
       ],
       "failedSourceDomains": [],
-      "sourcesWithRecords": 2,
+      "sourcesWithRecords": 3,
       "sourceDomainsWithRecords": [
         "keralatv.in",
+        "ottasia.com",
         "ottchecker.com"
       ],
       "sourcesWithMovieRecords": 2,
@@ -1719,12 +1831,13 @@
         "keralatv.in",
         "ottchecker.com"
       ],
-      "sourcesWithSeriesRecords": 2,
+      "sourcesWithSeriesRecords": 3,
       "sourceDomainsWithSeriesRecords": [
         "keralatv.in",
+        "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 17,
+      "detectedRecords": 18,
       "coverageStatus": "ok",
       "sources": [
         {
@@ -1740,10 +1853,10 @@
           "source": "OTTASIA confirmed calendar",
           "url": "https://ottasia.com/ott-releases-this-week?country=IN",
           "state": "live",
-          "languageState": "checked_no_records",
-          "records": 0,
+          "languageState": "records_found",
+          "records": 1,
           "movieRecords": 0,
-          "seriesRecords": 0
+          "seriesRecords": 1
         },
         {
           "source": "Vi weekly OTT calendar",
@@ -1880,10 +1993,11 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "sourcesWithMovieRecords": 3,
+      "sourcesWithMovieRecords": 4,
       "sourceDomainsWithMovieRecords": [
         "cinebuds.com",
         "keralatv.in",
+        "ottasia.com",
         "ottchecker.com"
       ],
       "sourcesWithSeriesRecords": 2,
@@ -1891,7 +2005,7 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 20,
+      "detectedRecords": 21,
       "coverageStatus": "ok",
       "sources": [
         {
@@ -1908,8 +2022,8 @@
           "url": "https://ottasia.com/ott-releases-this-week?country=IN",
           "state": "live",
           "languageState": "records_found",
-          "records": 1,
-          "movieRecords": 0,
+          "records": 3,
+          "movieRecords": 2,
           "seriesRecords": 1
         },
         {
@@ -1962,8 +2076,8 @@
           "url": "https://www.ottchecker.com/ott-releases/tamil",
           "state": "live",
           "languageState": "records_found",
-          "records": 15,
-          "movieRecords": 12,
+          "records": 14,
+          "movieRecords": 11,
           "seriesRecords": 3
         },
         {
@@ -2038,7 +2152,7 @@
       "sourceDomainsWithSeriesRecords": [
         "ottchecker.com"
       ],
-      "detectedRecords": 21,
+      "detectedRecords": 19,
       "coverageStatus": "partial",
       "sources": [
         {
@@ -2109,8 +2223,8 @@
           "url": "https://www.ottchecker.com/ott-releases/telugu",
           "state": "live",
           "languageState": "records_found",
-          "records": 17,
-          "movieRecords": 15,
+          "records": 15,
+          "movieRecords": 13,
           "seriesRecords": 2
         },
         {
@@ -2186,7 +2300,7 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 35,
+      "detectedRecords": 34,
       "coverageStatus": "ok",
       "sources": [
         {
@@ -2203,8 +2317,8 @@
           "url": "https://ottasia.com/ott-releases-this-week?country=IN",
           "state": "live",
           "languageState": "records_found",
-          "records": 11,
-          "movieRecords": 6,
+          "records": 12,
+          "movieRecords": 7,
           "seriesRecords": 5
         },
         {
@@ -2257,9 +2371,9 @@
           "url": "https://www.ottchecker.com/ott-releases/hindi",
           "state": "live",
           "languageState": "records_found",
-          "records": 22,
-          "movieRecords": 18,
-          "seriesRecords": 4
+          "records": 20,
+          "movieRecords": 17,
+          "seriesRecords": 3
         },
         {
           "source": "Kerala TV multi-language OTT releases",
