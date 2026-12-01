@@ -136,6 +136,21 @@ class CatalogTests(unittest.TestCase):
   result=update.append_legacy_series(current,old,'2026-11-10')
   self.assertEqual([x['name'] for x in result],['Kaakee Circus','Older Series'])
   self.assertEqual(result[0]['id'],'tt41100531')
+ def test_source_history_marks_changed_dates_and_removed_titles(self):
+  previous=[
+   {'title':'Aaram','language':'malayalam','type':'movie','releaseDate':'2026-12-11','matchState':'unmatched'},
+   {'title':'Scene','language':'tamil','type':'movie','releaseDate':'2026-12-04','matchState':'unmatched'}
+  ]
+  current=[
+   {'title':'Aaram','language':'malayalam','type':'movie','releaseDate':'2026-12-12'}
+  ]
+  history=update.source_history(previous,current)
+  by_title={row['title']:row for row in history}
+  self.assertEqual(by_title['Aaram']['matchState'],'source_date_changed')
+  self.assertEqual(by_title['Aaram']['replacementReleaseDate'],'2026-12-12')
+  self.assertEqual(by_title['Scene']['matchState'],'source_no_longer_listed')
+  self.assertEqual(by_title['Scene']['resolverDiagnostics']['stage'],'source_no_longer_listed')
+
  def test_catalog_integrity_audit_requires_verified_id_and_complete_metadata(self):
   catalogs={
    'dobins_ml_movie':[{'id':'tt1234567','type':'movie','name':'Sample Movie'},
