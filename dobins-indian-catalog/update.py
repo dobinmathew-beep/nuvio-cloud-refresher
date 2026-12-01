@@ -77,11 +77,20 @@ def enrich_original_language(event, meta):
  if verified.get('wikidata_id'):result['wikidata_id']=verified['wikidata_id']
  return result
 
-TYPE_OVERRIDES={'balbarbarik':'series','princeofmollywood':'series'}
+TYPE_OVERRIDES={
+ 'balbarbarik':'series','princeofmollywood':'series',
+ 'malayalam|sathyameva':'series','hindi|drhassan':'series',
+ 'malayalam|kireedam':'series','hindi|callmebaes2':'series',
+ 'hindi|panchayats5':'series'
+}
+TITLE_OVERRIDES={'malayalam|kireedam':'Kireedam: Vilkappetta Swapnangal'}
 LANGUAGE_OVERRIDES={}  # Regional source labels are authoritative; no title-level language exclusions.
 VERIFIED_TMDB_OVERRIDES={
  'malayalam|series|patriotlegendshangout':{'id':320606,'name':'Patriot Legends Hangout'},
- 'malayalam|movie|jennifer':{'id':1813865,'name':'Jennifer'}
+ 'malayalam|movie|jennifer':{'id':1813865,'name':'Jennifer'},
+ 'malayalam|series|kireedamvilkappettaswapnangal':{'id':341964,'name':'Kireedam: Vilkappetta Swapnangal','source':'TMDB'},
+ 'malayalam|movie|tonyxavier':{'id':1819380,'name':'Tony Xavier','source':'TMDB'},
+ 'hindi|series|callmebaes2':{'id':238108,'name':'Call Me Bae','source':'TMDB'}
 }
 VERIFIED_IMDB_OVERRIDES={
  'malayalam|series|princeofmollywood':{'id':'tt44686897','name':'Prince of Mollywood'},
@@ -93,18 +102,34 @@ VERIFIED_IMDB_OVERRIDES={
  'telugu|movie|vidrohi':{'id':'tt37937823','name':'Vidhrohi'},
  'hindi|movie|mirzapur':{'id':'tt34339725','name':'Mirzapur: The Movie'},
  'hindi|movie|vvaan':{'id':'tt34498564','name':'The Vvaan: Force of the Forrest'},
- 'hindi|series|koffeewithkaran9':{'id':'tt0445883','name':'Koffee with Karan'}
+ 'hindi|series|koffeewithkaran9':{'id':'tt0445883','name':'Koffee with Karan'},
+ 'malayalam|series|sathyameva':{'id':'tt50508547','name':'Sathyameva','source':'IMDb'},
+ 'hindi|series|drhassan':{'id':'tt51408055','name':'Dr. Hassan','source':'IMDb'},
+ 'tamil|series|octopusseries':{'id':'tt50986623','name':'Octopus','source':'IMDb'},
+ 'tamil|movie|drones':{'id':'tt43723233','name':'Drones','source':'IMDb'},
+ 'malayalam|movie|hailmary':{'id':'tt44090225','name':'Hail Mary','source':'IMDb'},
+ 'hindi|series|panchayats5':{'id':'tt12004706','name':'Panchayat','source':'IMDb'}
 }
 def apply_verified_overrides(events):
  for event in events:
-  event_name=norm(event['name'])
-  if event_name in TYPE_OVERRIDES:event['type']=TYPE_OVERRIDES[event_name]
+  source_name=str(event.get('name') or '')
+  source_key=norm(source_name)
+  type_override=TYPE_OVERRIDES.get(event.get('language','')+'|'+source_key) or TYPE_OVERRIDES.get(source_key)
+  if type_override:event['type']=type_override
+  title_override=TITLE_OVERRIDES.get(event.get('language','')+'|'+source_key)
+  if title_override:
+   event.setdefault('sourceRecord',{})['sourceTitle']=source_name
+   event['name']=title_override
+  event_name=norm(event.get('name') or '')
   verified=VERIFIED_IMDB_OVERRIDES.get(event['language']+'|'+event['type']+'|'+event_name)
   if verified:
    event['_verifiedImdbId']=verified['id'];event['_verifiedImdbName']=verified['name']
+   event.setdefault('sourceRecord',{})['imdbId']=verified['id']
+   event['sourceRecord']['idVerificationSource']=verified.get('source','verified IMDb title record')
   tmdb=VERIFIED_TMDB_OVERRIDES.get(event['language']+'|'+event['type']+'|'+event_name)
   if tmdb:
    event.setdefault('sourceRecord',{})['tmdbId']=tmdb['id']
+   event['sourceRecord']['idVerificationSource']=tmdb.get('source','verified TMDB title record')
    try:verified_meta=alternate.tmdb(event,get,norm)
    except Exception as exc:
     print('VERIFIED TMDB LOOKUP ERROR',event.get('name'),type(exc).__name__,str(exc)[:160],flush=True);verified_meta=None
