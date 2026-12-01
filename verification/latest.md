@@ -1,8 +1,8 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-01T19:24:14.576057+04:00 (Oman time)
+**Checked:** 2026-12-01T19:41:51.715096+04:00 (Oman time)
 **Overall stored outputs:** 3/4 passed
-**This run's scope:** addon, epg, backdrops, reels — 3/4 passed
+**This run's scope:** addon — 1/1 passed
 
 | Output | Result |
 |---|---|
