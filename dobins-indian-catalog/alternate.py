@@ -93,7 +93,7 @@ def tmdb_find_imdb(e, get, norm):
  ids=set()
  for anchor in soup.select('a[href]'):
   path=urlparse(str(anchor.get('href') or '')).path
-  match=re.fullmatch(r'/(movie|tv)/(\\d+)(?:-[^/]*)?/?',path)
+  match=re.fullmatch(r'/(movie|tv)/(\d+)(?:-[^/]*)?/?',path)
   if match and match.group(1)==expected:ids.add(match.group(2))
  if len(ids)!=1:return None
  event=dict(e)
