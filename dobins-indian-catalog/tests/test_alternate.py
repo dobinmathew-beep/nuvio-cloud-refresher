@@ -94,4 +94,15 @@ class AlternateTests(unittest.TestCase):
   self.assertEqual(found['id'],'tvmaze:12')
   self.assertEqual(found['type'],'series')
 
+ def test_source_ids_read_external_id_alias_shapes(self):
+  e={'name':'Example','language':'hindi','type':'movie','ottDate':'2026-12-03',
+     '_verifiedImdbId':'tt12345678',
+     'sourceRecord':{'externalIds':{'tmdb_id':'12345','tvmaze_id':'987'}}}
+  self.assertEqual(alternate.source_ids(e),{'tmdb':12345,'imdb':'tt12345678','tvmaze':987})
+
+ def test_plain_strips_season_and_content_type_suffixes(self):
+  self.assertEqual(alternate.plain('Panchayat S5'),'Panchayat')
+  self.assertEqual(alternate.plain('Call Me Bae S2'),'Call Me Bae')
+  self.assertEqual(alternate.plain('Octopus (Series)'),'Octopus')
+
 if __name__=='__main__':unittest.main()

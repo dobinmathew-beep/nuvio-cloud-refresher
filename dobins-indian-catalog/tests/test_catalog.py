@@ -157,6 +157,8 @@ class CatalogTests(unittest.TestCase):
   self.assertEqual(update.resolver_diagnostics(event,{'id':'tmdb:12'},meta)['stage'],'metadata_complete')
   self.assertEqual(update.resolver_diagnostics(event,{'id':'tmdb:12'},{'id':'tmdb:12','_partial':True})['stage'],'metadata_incomplete')
   self.assertEqual(update.resolver_diagnostics(event,{'id':'tmdb:12'},meta,published=True)['stage'],'published')
+  event['_resolverAttempts']=[{'provider':'TMDB direct source ID','status':'matched_missing_poster'}]
+  self.assertEqual(update.resolver_diagnostics(event,{'id':'tmdb:12'},meta)['providerAttempts'][0]['status'],'matched_missing_poster')
   self.assertEqual(update.resolver_diagnostics({'name':'Example','language':'tamil','type':'movie'},{},None)['stage'],'date_missing')
 
  def test_catalog_integrity_audit_requires_verified_id_and_complete_metadata(self):
@@ -299,5 +301,36 @@ class CatalogTests(unittest.TestCase):
   rows=update.upcoming_sources._record(BeautifulSoup(html,'html.parser').select_one('tr'),
       'test','https://example.test','2026-12-01',update.LANGS,update.norm)
   self.assertEqual({x['language'] for x in rows},{'malayalam','tamil'})
+
+ def test_verified_title_overrides_assign_provider_ids_and_correct_types(self):
+  events=[
+   {'name':'Sathyameva','language':'malayalam','type':'movie','sourceRecord':{}},
+   {'name':'Dr. Hassan','language':'hindi','type':'movie','sourceRecord':{}},
+   {'name':'Kireedam','language':'malayalam','type':'movie','sourceRecord':{}},
+   {'name':'Call Me Bae S2','language':'hindi','type':'movie','sourceRecord':{}},
+   {'name':'Panchayat S5','language':'hindi','type':'movie','sourceRecord':{}},
+   {'name':'Octopus (Series)','language':'tamil','type':'series','sourceRecord':{}},
+   {'name':'Drones','language':'tamil','type':'movie','sourceRecord':{}},
+   {'name':'Hail Mary','language':'malayalam','type':'movie','sourceRecord':{}},
+   {'name':'Tony Xavier','language':'malayalam','type':'movie','sourceRecord':{}}
+  ]
+  with patch.object(update.alternate,'tmdb',return_value=None):
+   out=update.apply_verified_overrides(events)
+  by_source={x['sourceRecord'].get('sourceTitle',x['name']):x for x in out}
+  self.assertEqual(by_source['Sathyameva']['type'],'series')
+  self.assertEqual(by_source['Sathyameva']['_verifiedImdbId'],'tt50508547')
+  self.assertEqual(by_source['Dr. Hassan']['type'],'series')
+  self.assertEqual(by_source['Dr. Hassan']['_verifiedImdbId'],'tt51408055')
+  self.assertEqual(by_source['Kireedam']['type'],'series')
+  self.assertEqual(by_source['Kireedam']['name'],'Kireedam: Vilkappetta Swapnangal')
+  self.assertEqual(by_source['Kireedam']['sourceRecord']['tmdbId'],341964)
+  self.assertEqual(by_source['Call Me Bae S2']['type'],'series')
+  self.assertEqual(by_source['Call Me Bae S2']['sourceRecord']['tmdbId'],238108)
+  self.assertEqual(by_source['Panchayat S5']['type'],'series')
+  self.assertEqual(by_source['Panchayat S5']['_verifiedImdbId'],'tt12004706')
+  self.assertEqual(by_source['Octopus (Series)']['_verifiedImdbId'],'tt50986623')
+  self.assertEqual(by_source['Drones']['_verifiedImdbId'],'tt43723233')
+  self.assertEqual(by_source['Hail Mary']['_verifiedImdbId'],'tt44090225')
+  self.assertEqual(by_source['Tony Xavier']['sourceRecord']['tmdbId'],1819380)
 
 if __name__=='__main__':unittest.main()

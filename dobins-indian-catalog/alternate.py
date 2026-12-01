@@ -11,7 +11,7 @@ RESOLVER_POLICY='tmdb-tvmaze-wikidata-v5-source-id-first'
 def key(typ,mid):return mid if mid.startswith('tt') else typ+'|'+mid
 def artid(typ,mid):return mid if mid.startswith('tt') else typ+'~'+mid
 def plain(name):
- name=re.sub(r'\s*\((?:series|web series|season\s*\d+)\)|\bseason\s*\d+','',name,flags=re.I).strip()
+ name=re.sub(r'\s*\((?:series|web series|season\s*\d+)\)|\bseason\s*\d+|\s+s\s*\d+$','',name,flags=re.I).strip()
  if name.lower().startswith(('bigg boss','koffee with karan')):name=re.sub(r'\s+\d+(?::.*)?$','',name)
  return name
 def source_ids(e):
@@ -20,7 +20,7 @@ def source_ids(e):
  ids={'tmdb':None,'imdb':None,'tvmaze':None}
  for value in (row.get('tmdbId'),(row.get('tmdbDetails') or {}).get('tmdbId'),row.get('tmdb_id'),external.get('tmdbId'),external.get('tmdb_id'),external.get('tmdb')):
   if str(value or '').isdigit() and int(value)>0:ids['tmdb']=int(value);break
- for value in (row.get('imdbId'),row.get('imdb_id'),row.get('imdb'),external.get('imdb'),external.get('imdbId'),external.get('imdb_id')):
+ for value in (e.get('_verifiedImdbId'),row.get('imdbId'),row.get('imdb_id'),row.get('imdb'),external.get('imdb'),external.get('imdbId'),external.get('imdb_id')):
   if re.fullmatch(r'tt\d{7,}',str(value or '')):ids['imdb']=str(value);break
  match=re.search(r'themoviedb\.org/(?:movie|tv)/(\d+)',detail,re.I) or re.search(r'/title/(?:movie|tv)/(\d+)',detail,re.I)
  if match and not ids['tmdb']:ids['tmdb']=int(match.group(1))
@@ -28,7 +28,8 @@ def source_ids(e):
  if match and not ids['imdb']:ids['imdb']=match.group(1)
  match=re.search(r'tvmaze\.com/shows/(\d+)',detail,re.I)
  if match:ids['tvmaze']=int(match.group(1))
- if not ids['tvmaze'] and str(row.get('tvmazeId') or external.get('tvmazeId') or external.get('tvmaze_id') or external.get('tvmaze') or '').isdigit():ids['tvmaze']=int(row.get('tvmazeId') or external.get('tvmazeId') or external.get('tvmaze'))
+ tvmaze_value=row.get('tvmazeId') or external.get('tvmazeId') or external.get('tvmaze_id') or external.get('tvmaze')
+ if not ids['tvmaze'] and str(tvmaze_value or '').isdigit():ids['tvmaze']=int(tvmaze_value)
  return ids
 
 def tvmaze(e,get,norm):
@@ -96,7 +97,9 @@ def tmdb_find_imdb(e, get, norm):
   path=urlparse(str(anchor.get('href') or '')).path
   match=re.fullmatch(r'/(movie|tv)/(\d+)(?:-[^/]*)?/?',path)
   if match and match.group(1)==expected:ids.add(match.group(2))
- if len(ids)!=1:return None
+ if len(ids)!=1:
+  if len(ids)>1:e['_resolverAmbiguous']={'provider':'TMDB IMDb external-ID lookup','candidateIds':sorted(ids)}
+  return None
  event=dict(e)
  event['sourceRecord']={**(e.get('sourceRecord') or {}),'tmdbId':int(next(iter(ids)))}
  result=tmdb(event,get,norm)
@@ -127,7 +130,9 @@ def tmdb_search(e,get,norm):
    candidates[tid]=max(score,candidates.get(tid,0))
  if not candidates:return None
  ranked=sorted(candidates.items(),key=lambda x:x[1],reverse=True)
- if len(ranked)>1 and ranked[0][1]-ranked[1][1]<6:return None
+ if len(ranked)>1 and ranked[0][1]-ranked[1][1]<6:
+  e['_resolverAmbiguous']={'provider':'TMDB title search','candidates':[{'id':x[0],'score':x[1]} for x in ranked[:5]]}
+  return None
  tid=ranked[0][0]
  event=dict(e)
  event['sourceRecord']={**(e.get('sourceRecord') or {}),'tmdbId':int(tid)}
@@ -238,20 +243,33 @@ def language_evidence(e, meta, get, norm):
 def resolve(e,get,norm):
  """Resolve source IDs first, then search IMDb/TMDB/TVmaze with verification."""
  candidates=[]
+ attempts=[]
  ids=source_ids(e)
+ def attempt(label,fn,event=e):
+  try:
+   found=fn(event,get,norm)
+   attempts.append({'provider':label,'status':'matched' if found and found.get('poster') else 'matched_missing_poster' if found else 'no_verified_candidate',
+                    **({'id':found.get('id')} if found else {})})
+   return found
+  except Exception as exc:
+   attempts.append({'provider':label,'status':'provider_error','error':type(exc).__name__})
+   return None
  if ids.get('tmdb'):
-  try:
-   event=dict(e);event['sourceRecord']={**(e.get('sourceRecord') or {}),'tmdbId':ids['tmdb']}
-   found=tmdb(event,get,norm)
-   if found and found.get('poster'):candidates.append(found)
-  except Exception:pass
+  event=dict(e);event['sourceRecord']={**(e.get('sourceRecord') or {}),'tmdbId':ids['tmdb']}
+  found=attempt('TMDB direct source ID',tmdb,event)
+  if found and found.get('poster'):candidates.append(found)
  # A supplied IMDb ID is mapped through TMDB before fuzzy title search.
- functions=(tmdb_find_imdb,tmdb_search,tvmaze) if ids.get('tmdb') else (tmdb,tmdb_find_imdb,tmdb_search,tvmaze)
- for fn in functions:
-  try:
-   found=fn(e,get,norm)
-   if found and found.get('poster'):candidates.append(found)
-  except Exception:continue
+ functions=(('TMDB IMDb external-ID lookup',tmdb_find_imdb),
+            ('TMDB title variants',tmdb_search),
+            ('TVmaze direct ID / IMDb lookup',tvmaze)) if ids.get('tmdb') else (
+            ('TMDB title search',tmdb),
+            ('TMDB IMDb external-ID lookup',tmdb_find_imdb),
+            ('TMDB title variants',tmdb_search),
+            ('TVmaze direct ID / IMDb lookup',tvmaze))
+ for label,fn in functions:
+  found=attempt(label,fn)
+  if found and found.get('poster'):candidates.append(found)
+ e['_resolverAttempts']=attempts
  allowed=[m for m in candidates if re.fullmatch(r'tt\d{7,}',str(m.get('id') or '')) or
           re.fullmatch(r'tmdb:\d+',str(m.get('id') or '')) or
           re.fullmatch(r'tvmaze:\d+',str(m.get('id') or ''))]

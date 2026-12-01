@@ -77,11 +77,20 @@ def enrich_original_language(event, meta):
  if verified.get('wikidata_id'):result['wikidata_id']=verified['wikidata_id']
  return result
 
-TYPE_OVERRIDES={'balbarbarik':'series','princeofmollywood':'series'}
+TYPE_OVERRIDES={
+ 'balbarbarik':'series','princeofmollywood':'series',
+ 'malayalam|sathyameva':'series','hindi|drhassan':'series',
+ 'malayalam|kireedam':'series','hindi|callmebae':'series',
+ 'hindi|panchayat':'series','tamil|octopus':'series'
+}
+TITLE_OVERRIDES={'malayalam|kireedam':'Kireedam: Vilkappetta Swapnangal'}
 LANGUAGE_OVERRIDES={}  # Regional source labels are authoritative; no title-level language exclusions.
 VERIFIED_TMDB_OVERRIDES={
  'malayalam|series|patriotlegendshangout':{'id':320606,'name':'Patriot Legends Hangout'},
- 'malayalam|movie|jennifer':{'id':1813865,'name':'Jennifer'}
+ 'malayalam|movie|jennifer':{'id':1813865,'name':'Jennifer'},
+ 'malayalam|series|kireedamvilkappettaswapnangal':{'id':341964,'name':'Kireedam: Vilkappetta Swapnangal','source':'TMDB'},
+ 'malayalam|movie|tonyxavier':{'id':1819380,'name':'Tony Xavier','source':'TMDB'},
+ 'hindi|series|callmebae':{'id':238108,'name':'Call Me Bae','source':'TMDB'}
 }
 VERIFIED_IMDB_OVERRIDES={
  'malayalam|series|princeofmollywood':{'id':'tt44686897','name':'Prince of Mollywood'},
@@ -93,18 +102,34 @@ VERIFIED_IMDB_OVERRIDES={
  'telugu|movie|vidrohi':{'id':'tt37937823','name':'Vidhrohi'},
  'hindi|movie|mirzapur':{'id':'tt34339725','name':'Mirzapur: The Movie'},
  'hindi|movie|vvaan':{'id':'tt34498564','name':'The Vvaan: Force of the Forrest'},
- 'hindi|series|koffeewithkaran9':{'id':'tt0445883','name':'Koffee with Karan'}
+ 'hindi|series|koffeewithkaran9':{'id':'tt0445883','name':'Koffee with Karan'},
+ 'malayalam|series|sathyameva':{'id':'tt50508547','name':'Sathyameva','source':'IMDb'},
+ 'hindi|series|drhassan':{'id':'tt51408055','name':'Dr. Hassan','source':'IMDb'},
+ 'tamil|series|octopus':{'id':'tt50986623','name':'Octopus','source':'IMDb'},
+ 'tamil|movie|drones':{'id':'tt43723233','name':'Drones','source':'IMDb'},
+ 'malayalam|movie|hailmary':{'id':'tt44090225','name':'Hail Mary','source':'IMDb'},
+ 'hindi|series|panchayat':{'id':'tt12004706','name':'Panchayat','source':'IMDb'}
 }
 def apply_verified_overrides(events):
  for event in events:
-  event_name=norm(event['name'])
-  if event_name in TYPE_OVERRIDES:event['type']=TYPE_OVERRIDES[event_name]
+  source_name=str(event.get('name') or '')
+  source_key=norm(source_name)
+  type_override=TYPE_OVERRIDES.get(event.get('language','')+'|'+source_key) or TYPE_OVERRIDES.get(source_key)
+  if type_override:event['type']=type_override
+  title_override=TITLE_OVERRIDES.get(event.get('language','')+'|'+source_key)
+  if title_override:
+   event.setdefault('sourceRecord',{})['sourceTitle']=source_name
+   event['name']=title_override
+  event_name=norm(event.get('name') or '')
   verified=VERIFIED_IMDB_OVERRIDES.get(event['language']+'|'+event['type']+'|'+event_name)
   if verified:
    event['_verifiedImdbId']=verified['id'];event['_verifiedImdbName']=verified['name']
+   event.setdefault('sourceRecord',{})['imdbId']=verified['id']
+   event['sourceRecord']['idVerificationSource']=verified.get('source','verified IMDb title record')
   tmdb=VERIFIED_TMDB_OVERRIDES.get(event['language']+'|'+event['type']+'|'+event_name)
   if tmdb:
    event.setdefault('sourceRecord',{})['tmdbId']=tmdb['id']
+   event['sourceRecord']['idVerificationSource']=tmdb.get('source','verified TMDB title record')
    try:verified_meta=alternate.tmdb(event,get,norm)
    except Exception as exc:
     print('VERIFIED TMDB LOOKUP ERROR',event.get('name'),type(exc).__name__,str(exc)[:160],flush=True);verified_meta=None
@@ -361,14 +386,20 @@ def suggestion(e):
    prior=options.get(mid)
    candidate={'id':mid,'name':title,'type':typ,'releaseInfo':str(year or ''),'poster':(x.get('i') or {}).get('imageUrl'),'_matchScore':score,'_query':query}
    if not prior or score>prior['_matchScore']:options[mid]=candidate
- if not options:return None
+ if not options:
+  e.setdefault('_resolverAttempts',[]).append({'provider':'IMDb suggestion index','status':'no_verified_candidate','queries':variants[:5]})
+  return None
  ranked=sorted(options.values(),key=lambda x:(x['_matchScore'],bool(x.get('releaseInfo'))),reverse=True)
  if len(ranked)>1:
   gap=ranked[0]['_matchScore']-ranked[1]['_matchScore']
-  if gap<5:return None
+  if gap<5:
+   e['_resolverAmbiguous']={'provider':'IMDb suggestion index','candidateIds':[x['id'] for x in ranked[:5]],'scores':[x['_matchScore'] for x in ranked[:5]]}
+   e.setdefault('_resolverAttempts',[]).append({'provider':'IMDb suggestion index','status':'ambiguous','candidateIds':[x['id'] for x in ranked[:5]]})
+   return None
  best=ranked[0]
  if best['_matchScore']<92 and not _year_int(e.get('year')):return None
  best.pop('_matchScore',None);best.pop('_query',None)
+ e.setdefault('_resolverAttempts',[]).append({'provider':'IMDb suggestion index','status':'matched','id':best['id']})
  return best
 
 def source_history(previous_items, current_items):
@@ -409,7 +440,7 @@ def resolver_diagnostics(event, match=None, meta=None, candidate_pool=None, publ
   score=ratio(norm(event.get('name','')),norm(candidate.get('name','')))
   if score>=85:near.append((score,candidate.get('id')))
  near.sort(reverse=True)
- ambiguous=bool(len(near)>1 and near[0][1]!=near[1][1] and near[0][0]-near[1][0]<6)
+ ambiguous=bool(event.get('_resolverAmbiguous') or (len(near)>1 and near[0][1]!=near[1][1] and near[0][0]-near[1][0]<6))
  day=str(event.get('ottDate') or '')[:10]
  date_state='confirmed_date' if re.fullmatch(r'\d{4}-\d{2}-\d{2}',day) and event.get('confirmed',True) else 'date_missing_or_unconfirmed'
  meta_complete=bool(meta and not meta.get('_partial') and (meta.get('poster') or (meta.get('artwork') or {}).get('posters')) and any(meta.get(k) for k in ('description','releaseInfo','genres','videos','seasons','cast','director')))
@@ -421,10 +452,12 @@ def resolver_diagnostics(event, match=None, meta=None, candidate_pool=None, publ
  else:stage='no_source_id_title_search_unresolved'
  return {'stage':stage,'sourceDetection':'detected','dateState':date_state,
          'sourceIds':ids,'candidateMatchesAtOrAbove85':len(near),
+         'providerAttempts':event.get('_resolverAttempts',[]),
+         'ambiguousProviderCandidates':event.get('_resolverAmbiguous'),
          'ambiguousCandidateMatch':ambiguous,
          'providersAttempted':['IMDb suggestion index','TMDB source ID/detail lookup','TMDB IMDb external-ID lookup','TMDB multi-query title search','TVmaze direct IMDb/TVmaze-ID lookup','TVmaze series title search'],
          'sourceDetail':event.get('detail'),
-         'nextAction':'retry_with_source_refresh' if not matched_id else 'complete_metadata_backfill'}
+         'nextAction':('confirm_release_date' if stage=='date_missing' else 'retry_provider_metadata' if stage in ('source_id_found_provider_verification_failed','no_source_id_title_search_unresolved','ambiguous_candidate_match') else 'complete_metadata_backfill' if stage=='metadata_incomplete' else 'none')}
 
 
 def metadata(mid,typ,fallback):

@@ -255,7 +255,7 @@ def _ottasia(soup, source_name, source_url, today, langs, norm):
                 "confirmed": True,
                 "releaseKind": "digital",
                 "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
-                "sourceRecord": {"title": title, "releaseDate": day, "source": source_url, **({"tmdbId": _tmdb_id_from_url(detail)} if _tmdb_id_from_url(detail) else {})},
+                "sourceRecord": {"title": title, "releaseDate": day, "source": source_url, **({"tmdbId": _tmdb_id_from_url(detail)} if _tmdb_id_from_url(detail) else {}), **({"posterUrl": image.get("src")} if image and image.get("src") else {})},
             })
             break
 
@@ -299,6 +299,8 @@ def _ottasia(soup, source_name, source_url, today, langs, norm):
                 )
                 platforms = [p for p in PLATFORMS if re.search(re.escape(p), lines[index + 1], re.I)]
                 detail = urljoin(source_url, anchor.get("href")) if anchor and anchor.get("href") else None
+                image = anchor.select_one("img[alt][src]") if anchor else None
+                poster_url = image.get("src") if image else None
                 detail_path = urlsplit(detail).path.lower() if detail else ""
                 if "/title/movie/" in detail_path:
                     title_type = "movie"
@@ -312,7 +314,7 @@ def _ottasia(soup, source_name, source_url, today, langs, norm):
                     "type": title_type,
                     "ottDate": day,
                     "platforms": list(dict.fromkeys(platforms)),
-                    "poster": None,
+                    "poster": poster_url,
                     "year": None,
                     "source": source_url,
                     "sources": [source_url],
@@ -320,7 +322,7 @@ def _ottasia(soup, source_name, source_url, today, langs, norm):
                     "confirmed": True,
                     "releaseKind": "digital",
                     "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
-                    "sourceRecord": {"title": title, "releaseDate": day, "source": source_url, **({"tmdbId": _tmdb_id_from_url(detail)} if _tmdb_id_from_url(detail) else {})},
+                    "sourceRecord": {"title": title, "releaseDate": day, "source": source_url, **({"tmdbId": _tmdb_id_from_url(detail)} if _tmdb_id_from_url(detail) else {}), **({"posterUrl": poster_url} if poster_url else {})},
                 })
     return out
 
