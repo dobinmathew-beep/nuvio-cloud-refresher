@@ -555,7 +555,7 @@ def build():
   if cached and alternate.key(e['type'],cached.get('id','')) in metas:
    checked=metas[alternate.key(e['type'],cached['id'])].get('_metadataCheckedAt')
    force_ml=e['language']=='malayalam' and os.environ.get('FORCE_MALAYALAM_REVALIDATION')=='true'
-   if checked and (NOW-datetime.fromisoformat(checked)).total_seconds()<10800 and str(cached.get('id','')).startswith('tt') and not force_ml:continue
+   if checked and cached.get('alternatePolicy')==alternate.RESOLVER_POLICY and (NOW-datetime.fromisoformat(checked)).total_seconds()<10800 and str(cached.get('id','')).startswith('tt') and not force_ml:continue
   # Revisit unmatched titles after a half-hour discovery retry; a later source page may now contain their IMDb identity.
   force_ml=e['language']=='malayalam' and os.environ.get('FORCE_MALAYALAM_REVALIDATION')=='true'
   if not force_ml and os.environ.get('FORCE_MATCH_RETRY') != 'true' and cached and cached.get('alternatePolicy')==alternate.RESOLVER_POLICY and not cached.get('id') and not e.get('_verifiedMetadata') and not e.get('_verifiedImdbId') and (NOW-datetime.fromisoformat(cached['checkedAt'])).total_seconds()<1800:continue
