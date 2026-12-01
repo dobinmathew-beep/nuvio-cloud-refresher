@@ -369,7 +369,7 @@ def suggestion(e):
  best.pop('_matchScore',None);best.pop('_query',None)
  return best
 
-def resolver_diagnostics(event, match=None, meta=None, candidate_pool=None):
+def resolver_diagnostics(event, match=None, meta=None, candidate_pool=None, published=False):
  ids=alternate.source_ids(event)
  matched_id=(match or {}).get('id') or (meta or {}).get('id')
  near=[]
@@ -381,15 +381,17 @@ def resolver_diagnostics(event, match=None, meta=None, candidate_pool=None):
  ambiguous=bool(len(near)>1 and near[0][1]!=near[1][1] and near[0][0]-near[1][0]<6)
  day=str(event.get('ottDate') or '')[:10]
  date_state='confirmed_date' if re.fullmatch(r'\d{4}-\d{2}-\d{2}',day) and event.get('confirmed',True) else 'date_missing_or_unconfirmed'
+ meta_complete=bool(meta and not meta.get('_partial') and (meta.get('poster') or (meta.get('artwork') or {}).get('posters')) and any(meta.get(k) for k in ('description','releaseInfo','genres','videos','seasons','cast','director')))
  if not day:stage='date_missing'
- elif matched_id:stage='metadata_complete' if meta and not meta.get('_partial') else 'identity_matched_metadata_pending'
+ elif published:stage='published'
+ elif matched_id:stage='metadata_complete' if meta_complete else 'metadata_incomplete'
  elif ambiguous:stage='ambiguous_candidate_match'
  elif any(ids.values()):stage='source_id_found_provider_verification_failed'
  else:stage='no_source_id_title_search_unresolved'
  return {'stage':stage,'sourceDetection':'detected','dateState':date_state,
          'sourceIds':ids,'candidateMatchesAtOrAbove85':len(near),
          'ambiguousCandidateMatch':ambiguous,
-         'providersAttempted':['IMDb suggestion index','TMDB source ID/detail lookup','TMDB title search','TVmaze series lookup'],
+         'providersAttempted':['IMDb suggestion index','TMDB source ID/detail lookup','TMDB IMDb external-ID lookup','TMDB multi-query title search','TVmaze direct IMDb/TVmaze-ID lookup','TVmaze series title search'],
          'sourceDetail':event.get('detail'),
          'nextAction':'retry_with_source_refresh' if not matched_id else 'complete_metadata_backfill'}
 
@@ -697,7 +699,7 @@ def build():
  if malayalam_errors:
   save('metadata.json',metas);save('unmatched.json',unmatched)
   print('MALAYALAM METADATA AUDIT FAILED',json.dumps(malayalam_errors[:20]),flush=True)
-  raise RuntimeError('Regional original-language metadata audit failed: %s of %s catalog entries failed; last-good catalogs retained' % (len(malayalam_errors),malayalam_audit['checked']))
+  raise RuntimeError('Catalog metadata integrity audit failed: %s of %s catalog entries failed; last-good catalogs retained' % (len(malayalam_errors),malayalam_audit['checked']))
  if any(not catalogs[c] for c in catalogs):
   save('metadata.json',metas);save('unmatched.json',unmatched);raise RuntimeError('An empty catalog would be published; retaining last-good catalogs while metadata backfills')
  # Audit recent releases from every active discovery source, not only OTTChecker.
@@ -720,7 +722,7 @@ def build():
   published=bool(mid and mid in catalog_ids.get(f"dobins_{expected}_{e['type']}",set()))
   state='published' if published else 'matched_not_published' if complete else 'metadata_incomplete' if mid else 'unmatched'
   reason=match.get('reason') or match.get('method') or ('Title identity is not yet resolved' if not mid else 'Matched identity is not yet metadata-complete' if not complete else 'Matched metadata is not yet present in the target catalog')
-  recent_release_items.append({'title':e['name'],'language':e['language'],'type':e['type'],'releaseDate':day,'releaseDateBasis':'first-verified-digital-arrival' if e.get('type')=='movie' else 'series-release-event','id':mid or None,'matchState':state,'matchReason':reason,'platforms':e.get('platforms') or [],'sources':list(dict.fromkeys(sources)),'detail':e.get('detail'),'resolverDiagnostics':resolver_diagnostics(e,match,meta,pool)})
+  recent_release_items.append({'title':e['name'],'language':e['language'],'type':e['type'],'releaseDate':day,'releaseDateBasis':'first-verified-digital-arrival' if e.get('type')=='movie' else 'series-release-event','id':mid or None,'matchState':state,'matchReason':reason,'platforms':e.get('platforms') or [],'sources':list(dict.fromkeys(sources)),'detail':e.get('detail'),'resolverDiagnostics':resolver_diagnostics(e,match,meta,pool,published=published)})
  recent_counts={}
  for row in recent_release_items:recent_counts[row['matchState']]=recent_counts.get(row['matchState'],0)+1
  recent_release_audit={'generatedAt':NOW.isoformat(),'badgePolicy':'first-verified-digital-arrival-v1','windowDays':35,'source':'all active discovery sources (rolling 35-day window)','detected':len(recent_release_items),'byMatchState':recent_counts,'items':recent_release_items}
@@ -761,7 +763,7 @@ def build():
     'confirmed':bool(e.get('confirmed')),'releaseDateBasis':e.get('releaseDateBasis'),
     'detail':e.get('detail'),'matchId':mid or None,'matchState':state,
     'matchReason':match.get('reason') or match.get('method') or ('Title identity is not yet resolved' if not mid else 'Matched identity is not yet metadata-complete' if not complete else 'Matched metadata is not yet present in the target catalog'),
-    'metadataComplete':complete,'metadataSource':meta.get('metadataSource') or match.get('method'),'resolverDiagnostics':resolver_diagnostics(e,match,meta,pool),
+    'metadataComplete':complete,'metadataSource':meta.get('metadataSource') or match.get('method'),'resolverDiagnostics':resolver_diagnostics(e,match,meta,pool,published=published),
     'metadataFields':{'poster':bool(meta.get('poster')),'description':bool(meta.get('description')),
      'genres':bool(meta.get('genres')),'releaseInfo':bool(meta.get('releaseInfo'))},
     'catalog':cid if published else None}
