@@ -167,7 +167,7 @@ if os.environ.get('REGIONAL_METADATA_AUDIT') == 'true' or os.environ.get('MALAYA
     def inspect_regional(pair):
         lang, typ, item = pair
         mid = str(item.get('id') or '')
-        if not (re.fullmatch(r'tt\\d+', mid) or re.fullmatch(r'tmdb:\\d+', mid)):
+        if not (re.fullmatch(r'tt\d+', mid) or re.fullmatch(r'tmdb:\d+', mid)):
             return {'language': lang, 'type': typ, 'id': mid, 'name': item.get('name'),
                     'error': 'ID must be a verified IMDb tt-ID or TMDB ID'}
         try:
