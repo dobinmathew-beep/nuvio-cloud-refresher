@@ -145,22 +145,37 @@ def append_legacy_series(current,legacy,today,metadata_cache=None,require_metada
   if name:known_names.add(name)
  return current
 def validate_malayalam_catalogs(catalogs,metadata):
- # Original-language metadata is diagnostic only, not a publishing gate.
- checked=0;missing_language=0;conflicts=[]
+ # Preserve identity and metadata integrity checks; original language is diagnostic only.
+ checked=0;errors=[];missing_language=0;conflicts=[]
  reverse={code:language for language,code in LANGS.items()}
  for cid,items in catalogs.items():
   match=re.fullmatch(r'dobins_(ml|ta|te|hi)_(movie|series)',cid)
   if not match:continue
   expected_language=reverse[match.group(1)];typ=match.group(2)
   for item in items:
-   checked+=1;mid=str(item.get('id',''));meta=metadata.get(alternate.key(typ,mid),{})
+   checked+=1;mid=str(item.get('id',''));name=str(item.get('name',''))
+   meta=metadata.get(alternate.key(typ,mid))
    original=str(meta.get('original_language') or meta.get('originalLanguage') or '').strip().lower() if isinstance(meta,dict) else ''
    if not original:missing_language+=1
    elif not original_language_matches({'language':expected_language},meta):
-    conflicts.append({'catalog':cid,'name':item.get('name'),'id':mid,'originalLanguage':original})
- return {'checked':checked,'passed':checked,'failed':0,'missingOriginalLanguageField':missing_language,
-         'languageConflicts':len(conflicts),'languageConflictsSample':conflicts[:60],
-         'policy':'source-assigned regional catalog; original-language metadata is diagnostic only'},[]
+    conflicts.append({'catalog':cid,'name':name,'id':mid,'originalLanguage':original})
+   if not (is_imdb_id(mid) or re.fullmatch(r'tmdb:\\d+',mid)):
+    errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Regional catalog entries require an IMDb or TMDB ID'});continue
+   if not isinstance(meta,dict) or meta.get('_partial'):
+    errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Complete metadata record is missing or partial'});continue
+   if meta.get('id')!=mid or meta.get('type')!=typ:
+    errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Metadata ID/type mismatch'});continue
+   if not meta.get('name') or ratio(norm(name),norm(meta.get('name','')))<80:
+    errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Metadata title does not match catalog title'});continue
+   artwork=meta.get('artwork') or {}
+   if not (meta.get('poster') or artwork.get('posters')):
+    errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Metadata poster is missing'});continue
+   if not any(meta.get(k) for k in ('description','releaseInfo','genres','videos','seasons','cast','director')):
+    errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Metadata details are empty'});continue
+ return {'checked':checked,'passed':checked-len(errors),'failed':len(errors),
+         'missingOriginalLanguageField':missing_language,'languageConflicts':len(conflicts),
+         'languageConflictsSample':conflicts[:60],
+         'policy':'source-assigned regional catalog; original-language metadata is diagnostic only'},errors
 
 def cycle(now=NOW):
  # Use the same two-hour cycle as the lightweight schedule gate.
