@@ -49,24 +49,32 @@ def original_language_matches(event,meta):
  return bool(original) and original==LANGS[event['language']]
 
 def enrich_original_language(event, meta):
- # Cinemeta's public metadata commonly omits original_language. Before rejecting
- # an otherwise complete title, independently verify its language on the exact
- # TMDB/TVmaze record. Never copy language from the discovery feed or infer it
- # from dubbing/availability.
+ # A missing Cinemeta field is enriched from independent original-language
+ # registries. Accept only a verified matching identity, not a loose title hit.
  if not isinstance(meta, dict) or original_language_matches(event, meta):
   return meta
+ # An explicit conflicting original-language value is a source disagreement,
+ # not a missing field; never overwrite it with a weaker fallback source.
+ if str(meta.get('original_language') or meta.get('originalLanguage') or '').strip():
+  return meta
  try:
-  verified=alternate.resolve(event, get, norm)
+  verified=alternate.language_evidence(event, meta, get, norm)
  except Exception:
-  return meta
- if not isinstance(verified, dict) or verified.get('id') != meta.get('id'):
-  return meta
- if not original_language_matches(event, verified):
-  return meta
+  verified=None
+ if not isinstance(verified, dict):return meta
+ same_identity=(verified.get('id')==meta.get('id') or
+                (is_imdb_id(meta.get('id')) and verified.get('imdb_id')==meta.get('id')) or
+                (str(meta.get('id','')).startswith('tmdb:') and
+                 str(meta.get('id')).split(':',1)[1]==str(verified.get('tmdb_id') or '')) or
+                (meta.get('tmdb_id') and str(meta.get('tmdb_id'))==str(verified.get('tmdb_id') or '')) or
+                (event.get('sourceRecord',{}).get('tmdbId') and
+                 str(event['sourceRecord']['tmdbId'])==str(verified.get('tmdb_id') or '')))
+ if not same_identity:return meta
  result=dict(meta)
  result['original_language']=verified.get('original_language') or verified.get('originalLanguage')
- result['languageVerificationSource']=verified.get('metadataSource','verified alternate metadata')
+ result['languageVerificationSource']=verified.get('languageEvidenceSource') or verified.get('metadataSource','verified alternate metadata')
  if verified.get('tmdb_id'):result['tmdb_id']=verified['tmdb_id']
+ if verified.get('wikidata_id'):result['wikidata_id']=verified['wikidata_id']
  return result
 
 TYPE_OVERRIDES={'balbarbarik':'series','princeofmollywood':'series'}
@@ -511,7 +519,7 @@ def build():
   if e['language']=='malayalam' and not (is_imdb_id(verified['id']) or re.fullmatch(r'tmdb:\d+',str(verified['id']))):continue
   key=e['language']+'|series|'+norm(e['name']);mid=verified['id'];mk=alternate.key('series',mid)
   metas[mk]={**metas.get(mk,{}),**{k:v for k,v in verified.items() if v is not None},'_metadataCheckedAt':NOW.isoformat(),'_partial':False}
-  matches[key]={'id':mid,'checkedAt':NOW.isoformat(),'alternatePolicy':alternate.POLICY,'method':verified.get('metadataSource','Verified series source')}
+  matches[key]={'id':mid,'checkedAt':NOW.isoformat(),'alternatePolicy':alternate.RESOLVER_POLICY,'method':verified.get('metadataSource','Verified series source')}
  budget=int(os.environ.get('MAX_NEW_MATCHES','600'));attempts=0;work=[]
  for e in ordered:
   if e.get('_languageMismatch'):continue
@@ -519,10 +527,10 @@ def build():
   if cached and alternate.key(e['type'],cached.get('id','')) in metas:
    checked=metas[alternate.key(e['type'],cached['id'])].get('_metadataCheckedAt')
    force_ml=e['language']=='malayalam' and os.environ.get('FORCE_MALAYALAM_REVALIDATION')=='true'
-   if checked and (NOW-datetime.fromisoformat(checked)).total_seconds()<10800 and str(cached.get('id','')).startswith('tt') and not force_ml:continue
+   if checked and (NOW-datetime.fromisoformat(checked)).total_seconds()<10800 and str(cached.get('id','')).startswith('tt') and not force_ml and original_language_matches(e,metas.get(alternate.key(e['type'],cached['id']),{})):continue
   # Revisit unmatched titles after a half-hour discovery retry; a later source page may now contain their IMDb identity.
   force_ml=e['language']=='malayalam' and os.environ.get('FORCE_MALAYALAM_REVALIDATION')=='true'
-  if not force_ml and os.environ.get('FORCE_MATCH_RETRY') != 'true' and cached and cached.get('alternatePolicy')==alternate.POLICY and not cached.get('id') and not e.get('_verifiedMetadata') and not e.get('_verifiedImdbId') and (NOW-datetime.fromisoformat(cached['checkedAt'])).total_seconds()<1800:continue
+  if not force_ml and os.environ.get('FORCE_MATCH_RETRY') != 'true' and cached and cached.get('alternatePolicy')==alternate.RESOLVER_POLICY and not cached.get('id') and not e.get('_verifiedMetadata') and not e.get('_verifiedImdbId') and (NOW-datetime.fromisoformat(cached['checkedAt'])).total_seconds()<1800:continue
   if attempts>=budget:continue
   work.append((key,e));attempts+=1
  resolve_errors=[]
@@ -571,9 +579,9 @@ def build():
   if m and not original_language_matches(e,m):m=None
   if m and m.get('id') in DISPLAY_NAME_OVERRIDES:m['name']=DISPLAY_NAME_OVERRIDES[m['id']]
   if m and m.get('id') in IMDB_RATING_OVERRIDES:m['imdbRating']=IMDB_RATING_OVERRIDES[m['id']]
-  if not m:return key,{'checkedAt':NOW.isoformat(),'alternatePolicy':alternate.POLICY,'reason':'No unambiguous IMDb, TMDB or TVmaze match'},None
+  if not m:return key,{'checkedAt':NOW.isoformat(),'alternatePolicy':alternate.RESOLVER_POLICY,'reason':'No unambiguous IMDb, TMDB or TVmaze match'},None
   m['_metadataCheckedAt']=NOW.isoformat();m['_alternatePolicy']=alternate.POLICY
-  return key,{'id':m['id'],'checkedAt':NOW.isoformat(),'alternatePolicy':alternate.POLICY,'method':m.get('metadataSource','IMDb-matched metadata')},m
+  return key,{'id':m['id'],'checkedAt':NOW.isoformat(),'alternatePolicy':alternate.RESOLVER_POLICY,'method':m.get('metadataSource','IMDb-matched metadata')},m
  def safe_resolve(pair):
   try:return resolve(pair)
   except Exception as exc:
@@ -581,7 +589,7 @@ def build():
    message=f"{e.get('name','Unknown title')}: {type(exc).__name__}: {exc}"
    resolve_errors.append(message)
    print('RESOLVE ERROR',message,flush=True)
-   return key,{'checkedAt':NOW.isoformat(),'alternatePolicy':alternate.POLICY,'reason':'Temporary resolver error; queued for retry'},None
+   return key,{'checkedAt':NOW.isoformat(),'alternatePolicy':alternate.RESOLVER_POLICY,'reason':'Temporary resolver error; queued for retry'},None
  with ThreadPoolExecutor(max_workers=4) as ex:
   for n,(key,match,m) in enumerate(ex.map(safe_resolve,work),1):
    matches[key]=match
