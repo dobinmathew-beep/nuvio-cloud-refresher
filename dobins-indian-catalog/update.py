@@ -49,24 +49,28 @@ def original_language_matches(event,meta):
  return bool(original) and original==LANGS[event['language']]
 
 def enrich_original_language(event, meta):
- # Cinemeta's public metadata commonly omits original_language. Before rejecting
- # an otherwise complete title, independently verify its language on the exact
- # TMDB/TVmaze record. Never copy language from the discovery feed or infer it
- # from dubbing/availability.
+ # A missing Cinemeta field is enriched from independent original-language
+ # registries. Accept only a verified matching identity, not a loose title hit.
  if not isinstance(meta, dict) or original_language_matches(event, meta):
   return meta
  try:
-  verified=alternate.resolve(event, get, norm)
+  verified=alternate.language_evidence(event, meta, get, norm)
  except Exception:
-  return meta
- if not isinstance(verified, dict) or verified.get('id') != meta.get('id'):
-  return meta
- if not original_language_matches(event, verified):
-  return meta
+  verified=None
+ if not isinstance(verified, dict):return meta
+ same_identity=(verified.get('id')==meta.get('id') or
+                (is_imdb_id(meta.get('id')) and verified.get('imdb_id')==meta.get('id')) or
+                (str(meta.get('id','')).startswith('tmdb:') and
+                 str(meta.get('id')).split(':',1)[1]==str(verified.get('tmdb_id') or '')) or
+                (meta.get('tmdb_id') and str(meta.get('tmdb_id'))==str(verified.get('tmdb_id') or '')) or
+                (event.get('sourceRecord',{}).get('tmdbId') and
+                 str(event['sourceRecord']['tmdbId'])==str(verified.get('tmdb_id') or '')))
+ if not same_identity:return meta
  result=dict(meta)
  result['original_language']=verified.get('original_language') or verified.get('originalLanguage')
- result['languageVerificationSource']=verified.get('metadataSource','verified alternate metadata')
+ result['languageVerificationSource']=verified.get('languageEvidenceSource') or verified.get('metadataSource','verified alternate metadata')
  if verified.get('tmdb_id'):result['tmdb_id']=verified['tmdb_id']
+ if verified.get('wikidata_id'):result['wikidata_id']=verified['wikidata_id']
  return result
 
 TYPE_OVERRIDES={'balbarbarik':'series','princeofmollywood':'series'}
