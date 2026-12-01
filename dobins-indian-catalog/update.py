@@ -159,7 +159,7 @@ def validate_malayalam_catalogs(catalogs,metadata):
    if not original:missing_language+=1
    elif not original_language_matches({'language':expected_language},meta):
     conflicts.append({'catalog':cid,'name':name,'id':mid,'originalLanguage':original})
-   if not (is_imdb_id(mid) or re.fullmatch(r'tmdb:\\d+',mid)):
+   if not (is_imdb_id(mid) or re.fullmatch(r'tmdb:\d+',mid)):
     errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Regional catalog entries require an IMDb or TMDB ID'});continue
    if not isinstance(meta,dict) or meta.get('_partial'):
     errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Complete metadata record is missing or partial'});continue
