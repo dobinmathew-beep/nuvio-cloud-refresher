@@ -240,6 +240,14 @@ def collect():
   if key not in merged:merged[key]={**e,'sources':[e['source']]}
   else:
    m=merged[key];m['sources']=list(set(m['sources']+[e['source']]));m['platforms']=list(set(m['platforms']+e['platforms']))
+   # Merge identifiers from every corroborating publisher; never lose a provider ID
+   # merely because another source's row was encountered first.
+   m.setdefault('sourceRecord',{})
+   m['sourceRecord'].update({k:v for k,v in (e.get('sourceRecord') or {}).items() if v not in (None,'')})
+   provider_ids=alternate.source_ids(e)
+   for field,provider in [('tmdbId','tmdb'),('imdbId','imdb'),('tvmazeId','tvmaze')]:
+    if provider_ids.get(provider):m['sourceRecord'][field]=provider_ids[provider]
+   if e.get('detail') and (not m.get('detail') or any(provider_ids.values())):m['detail']=e['detail']
    # First digital premiere wins across sources; a later new-platform date must not reset it.
    old_day=str(m.get('ottDate') or '');new_day=str(e.get('ottDate') or '')
    if e['type']=='movie':
