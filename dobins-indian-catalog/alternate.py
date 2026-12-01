@@ -23,7 +23,7 @@ def tvmaze(e,get,norm):
  s=valid[0];imdb=s.get('externals',{}).get('imdb');mid=imdb if re.fullmatch(r'tt\d+',str(imdb)) else 'tvmaze:'+str(s['id'])
  episodes=get('https://api.tvmaze.com/shows/'+str(s['id'])+'/episodes')
  videos=[{'id':mid+':'+str(x['season'])+':'+str(x['number']),'title':x['name'],'season':x['season'],'episode':x['number'],**({'released':x['airdate']+'T00:00:00.000Z'} if x.get('airdate') else {}),**({'thumbnail':x['image']['original']} if x.get('image') else {})} for x in episodes if isinstance(x.get('season'),int) and isinstance(x.get('number'),int)]
- return {'id':mid,'type':'series','name':s['name'],'poster':(s.get('image') or {}).get('original'),'description':BeautifulSoup(s.get('summary') or '', 'html.parser').get_text(' ',strip=True),'genres':s.get('genres',[]),'releaseInfo':str(s.get('premiered') or '')[:4],'videos':videos,'tvmaze_id':s['id'],'imdb_id':imdb,'metadataSource':s['url']}
+ return {'id':mid,'type':'series','name':s['name'],'poster':(s.get('image') or {}).get('original'),'description':BeautifulSoup(s.get('summary') or '', 'html.parser').get_text(' ',strip=True),'genres':s.get('genres',[]),'releaseInfo':str(s.get('premiered') or '')[:4],'videos':videos,'tvmaze_id':s['id'],'imdb_id':imdb,'original_language':str(s.get('language') or '').strip().lower(),'languageEvidenceSource':'TVmaze show language (exact title/type/year match)','metadataSource':s['url']}
 def tmdb(e,get,norm):
  row=e.get('sourceRecord') or {};details=row.get('tmdbDetails') or {};tid=row.get('tmdbId') or details.get('tmdbId')
  if not str(tid).isdigit() or int(tid)<=0:return None
@@ -94,10 +94,94 @@ def tmdb_search(e,get,norm):
  result['metadataSource']='TMDB exact-title search + verified detail page'
  return result
 
+def _claim_values(entity, property_id):
+ claims=(entity.get('claims') or {}).get(property_id) or []
+ values=[]
+ for claim in claims:
+  value=((claim.get('mainsnak') or {}).get('datavalue') or {}).get('value')
+  if isinstance(value,dict) and value.get('id'):values.append(str(value['id']))
+  elif value is not None:values.append(str(value))
+ return values
+
+def wikidata_language(e, meta, get, norm):
+ """Use Wikidata's explicit original-language property only with a matching
+ IMDb/TMDB external identifier, exact title, media type and compatible year."""
+ language_ids={'Q36236':'ml','Q5885':'ta','Q8097':'te','Q1568':'hi'}
+ expected_type='movie' if e.get('type')=='movie' else 'series'
+ name=str(e.get('name') or '').strip()
+ if not name:return None
+ identity=set()
+ for value in (meta.get('id'),meta.get('imdb_id'),e.get('sourceRecord',{}).get('tmdbId'),
+               (e.get('sourceRecord',{}).get('tmdbDetails') or {}).get('tmdbId'),
+               meta.get('tmdb_id')):
+  if value is None:continue
+  value=str(value)
+  if value.startswith('tmdb:'):value=value.split(':',1)[1]
+  identity.add(value)
+ if not identity:return None
+ try:
+  search=get('https://www.wikidata.org/w/api.php?action=wbsearchentities&search='+quote(name,safe='')+'&language=en&format=json&limit=10')
+  rows=search.get('search',[])
+ except Exception:return None
+ matches=[]
+ for row in rows:
+  qid=str(row.get('id') or '')
+  if not re.fullmatch(r'Q\\d+',qid) or norm(row.get('label',''))!=norm(name):continue
+  try:
+   data=get('https://www.wikidata.org/wiki/Special:EntityData/'+qid+'.json').get('entities',{}).get(qid,{})
+  except Exception:continue
+  claims=data.get('claims') or {}
+  imdb_ids=set(_claim_values(data,'P345'))
+  tmdb_prop='P4947' if expected_type=='movie' else 'P4983'
+  tmdb_ids=set(_claim_values(data,tmdb_prop))
+  if not ((identity & imdb_ids) or (identity & tmdb_ids)):continue
+  types=set(_claim_values(data,'P31'))
+  valid_types={'movie':{'Q11424'},'series':{'Q5398426','Q1259759'}}[expected_type]
+  if not (types & valid_types):continue
+  dates=_claim_values(data,'P577') or _claim_values(data,'P571')
+  year=next((str(x)[:4] for x in dates if re.match(r'^(?:19|20)\\d{2}',str(x))), '')
+  expected_year=str(e.get('year') or '')[:4]
+  if expected_year and year and year!=expected_year:continue
+  language=next(iter(_claim_values(data,'P364')),None)
+  if not language:continue
+  matches.append({'id':meta.get('id'),'type':expected_type,'name':row.get('label') or name,
+                  'original_language':language_ids.get(language,language),
+                  'imdb_id':next(iter(imdb_ids),None),'tmdb_id':next(iter(tmdb_ids),None),
+                  'wikidata_id':qid,'metadataSource':'Wikidata P364 original language + matched external ID',
+                  'languageEvidenceSource':'Wikidata P364'})
+ if len(matches)!=1:return None
+ return matches[0]
+
+def language_evidence(e, meta, get, norm):
+ """Collect independent original-language evidence from TMDB, TVmaze and Wikidata.
+ Prefer evidence-bearing records; never use dubbing or availability as language."""
+ candidates=[]
+ for fn in (tvmaze, tmdb, tmdb_search):
+  try:
+   value=fn(e,get,norm)
+   if value and value.get('original_language'):candidates.append(value)
+  except Exception:continue
+ try:
+  value=wikidata_language(e,meta,get,norm)
+  if value and value.get('original_language'):candidates.append(value)
+ except Exception:pass
+ for value in candidates:
+  ids={str(x) for x in (value.get('id'),value.get('imdb_id'),meta.get('id'),meta.get('imdb_id')) if x}
+  tmdb_ids={str(x).removeprefix('tmdb:') for x in (value.get('tmdb_id'),meta.get('tmdb_id'),e.get('sourceRecord',{}).get('tmdbId'),
+       (e.get('sourceRecord',{}).get('tmdbDetails') or {}).get('tmdbId'),meta.get('id')) if x}
+  if value.get('id')==meta.get('id') or (meta.get('id') in ids and value.get('imdb_id')==meta.get('id')) or (tmdb_ids & {str(value.get('tmdb_id') or '').removeprefix('tmdb:')}):
+   return value
+ return None
+
 def resolve(e,get,norm):
+ # Do not stop at the first poster-bearing provider: TVmaze can supply artwork
+ # while TMDB/Wikidata has the stronger explicit original-language evidence.
+ candidates=[]
  for fn in [tvmaze,tmdb,tmdb_search]:
   try:
    m=fn(e,get,norm)
-   if m and m.get('poster'):return m
+   if m and m.get('poster'):candidates.append(m)
   except Exception:continue
- return None
+ if not candidates:return None
+ candidates.sort(key=lambda m:(bool(m.get('original_language')),bool(m.get('poster'))),reverse=True)
+ return candidates[0]
