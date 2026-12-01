@@ -81,7 +81,7 @@ def tmdb(e,get,norm):
   try:details=get('https://www.dailyott.in/api/movies/'+row['_id']+'/details').get('details') or {}
   except Exception:details={}
  images=[a.get('content','').replace('media.themoviedb.org','image.tmdb.org') for a in soup.select('meta[property="og:image"]')]
- poster=(obj.get('image') or row.get('posterUrl') or '').replace('/w500/','/w780/')
+ poster=(obj.get('image') or row.get('posterUrl') or (images[0] if images else '')).replace('/w500/','/w780/')
  return {'id':mid,'type':typ,'name':obj['name'],'poster':poster,'background':images[1] if len(images)>1 else None,'description':obj.get('description') or details.get('overview',''),'genres':obj.get('genre',details.get('genres',[])),'releaseInfo':date[:4] or str(details.get('releaseDate') or '')[:4],'cast':[x['name'] for x in details.get('cast',[]) if x.get('name')],'director':[details['director']] if details.get('director') else [],'runtime':str(details.get('runtime',''))+' min' if details.get('runtime') else None,'tmdb_id':int(tid),'imdb_id':imdb,'original_language':original_language,'metadataSource':url}
 def tmdb_search(e,get,norm):
  """Discover an unlinked TMDB ID by exact title/type, then verify its detail page.
