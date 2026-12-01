@@ -51,7 +51,7 @@ def tvmaze(e,get,norm):
  s=valid[0];imdb=s.get('externals',{}).get('imdb');mid=imdb if re.fullmatch(r'tt\d+',str(imdb)) else 'tvmaze:'+str(s['id'])
  episodes=get('https://api.tvmaze.com/shows/'+str(s['id'])+'/episodes')
  videos=[{'id':mid+':'+str(x['season'])+':'+str(x['number']),'title':x['name'],'season':x['season'],'episode':x['number'],**({'released':x['airdate']+'T00:00:00.000Z'} if x.get('airdate') else {}),**({'thumbnail':x['image']['original']} if x.get('image') else {})} for x in episodes if isinstance(x.get('season'),int) and isinstance(x.get('number'),int)]
- return {'id':mid,'type':'series','name':s['name'],'poster':(s.get('image') or {}).get('original'),'description':BeautifulSoup(s.get('summary') or '', 'html.parser').get_text(' ',strip=True),'genres':s.get('genres',[]),'releaseInfo':str(s.get('premiered') or '')[:4],'videos':videos,'tvmaze_id':s['id'],'imdb_id':imdb,'original_language':str(s.get('language') or '').strip().lower(),'languageEvidenceSource':'TVmaze show language (exact title/type/year match)','metadataSource':s['url']}
+ return {'id':mid,'type':'series','name':s['name'],'poster':(s.get('image') or {}).get('original') or e.get('poster') or (e.get('sourceRecord') or {}).get('posterUrl'),'description':BeautifulSoup(s.get('summary') or '', 'html.parser').get_text(' ',strip=True),'genres':s.get('genres',[]),'releaseInfo':str(s.get('premiered') or '')[:4],'videos':videos,'tvmaze_id':s['id'],'imdb_id':imdb,'original_language':str(s.get('language') or '').strip().lower(),'languageEvidenceSource':'TVmaze show language (exact title/type/year match)','metadataSource':s['url']}
 def tmdb(e,get,norm):
  row=e.get('sourceRecord') or {};details=row.get('tmdbDetails') or {};tid=row.get('tmdbId') or details.get('tmdbId') or source_ids(e).get('tmdb')
  if not str(tid).isdigit() or int(tid)<=0:return None
@@ -81,7 +81,7 @@ def tmdb(e,get,norm):
   try:details=get('https://www.dailyott.in/api/movies/'+row['_id']+'/details').get('details') or {}
   except Exception:details={}
  images=[a.get('content','').replace('media.themoviedb.org','image.tmdb.org') for a in soup.select('meta[property="og:image"]')]
- poster=(obj.get('image') or row.get('posterUrl') or (images[0] if images else '')).replace('/w500/','/w780/')
+ poster=(obj.get('image') or row.get('posterUrl') or e.get('poster') or (images[0] if images else '')).replace('/w500/','/w780/')
  return {'id':mid,'type':typ,'name':obj['name'],'poster':poster,'background':images[1] if len(images)>1 else None,'description':obj.get('description') or details.get('overview',''),'genres':obj.get('genre',details.get('genres',[])),'releaseInfo':date[:4] or str(details.get('releaseDate') or '')[:4],'cast':[x['name'] for x in details.get('cast',[]) if x.get('name')],'director':[details['director']] if details.get('director') else [],'runtime':str(details.get('runtime',''))+' min' if details.get('runtime') else None,'tmdb_id':int(tid),'imdb_id':imdb,'original_language':original_language,'metadataSource':url}
 def tmdb_find_imdb(e, get, norm):
  """Resolve a source-supplied IMDb ID to a verified TMDB movie/TV record."""
