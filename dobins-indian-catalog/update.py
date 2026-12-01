@@ -159,8 +159,8 @@ def validate_malayalam_catalogs(catalogs,metadata):
    if not original:missing_language+=1
    elif not original_language_matches({'language':expected_language},meta):
     conflicts.append({'catalog':cid,'name':name,'id':mid,'originalLanguage':original})
-   if not (is_imdb_id(mid) or re.fullmatch(r'tmdb:\d+',mid)):
-    errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Regional catalog entries require an IMDb or TMDB ID'});continue
+   if not (is_imdb_id(mid) or re.fullmatch(r'tmdb:\d+',mid) or re.fullmatch(r'tvmaze:\d+',mid)):
+    errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Regional catalog entries require an IMDb, TMDB or TVmaze ID'});continue
    if not isinstance(meta,dict) or meta.get('_partial'):
     errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Complete metadata record is missing or partial'});continue
    if meta.get('id')!=mid or meta.get('type')!=typ:
@@ -524,7 +524,7 @@ def build():
  for e in ordered:
   verified=e.get('_verifiedMetadata')
   if not verified or verified.get('type')!='series' or not verified.get('id'):continue
-  if not (is_imdb_id(verified['id']) or re.fullmatch(r'tmdb:\d+',str(verified['id']))):continue
+  if not (is_imdb_id(verified['id']) or re.fullmatch(r'tmdb:\d+',str(verified['id'])) or re.fullmatch(r'tvmaze:\d+',str(verified['id']))):continue
   key=e['language']+'|series|'+norm(e['name']);mid=verified['id'];mk=alternate.key('series',mid)
   metas[mk]={**metas.get(mk,{}),**{k:v for k,v in verified.items() if v is not None},'_metadataCheckedAt':NOW.isoformat(),'_partial':False}
   matches[key]={'id':mid,'checkedAt':NOW.isoformat(),'alternatePolicy':alternate.RESOLVER_POLICY,'method':verified.get('metadataSource','Verified series source')}
