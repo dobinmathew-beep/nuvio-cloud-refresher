@@ -55,8 +55,8 @@ class AlternateTests(unittest.TestCase):
         'externals':{},'image':{'original':'https://static.tvmaze.com/a.jpg'},
         'summary':'A sample series.','genres':['Drama'],'url':'https://www.tvmaze.com/shows/12/sample-series'}
   def get(url,*args):
-   if '/shows/12' in url:return show
    if '/episodes' in url:return []
+   if '/shows/12' in url:return show
    if '/search?' in url:return '<html></html>'
    return []
   found=alternate.resolve(e,get,update.norm)
