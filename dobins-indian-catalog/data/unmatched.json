@@ -573,8 +573,7 @@
         },
         {
           "provider": "TMDB title variants",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze direct ID / IMDb lookup",
@@ -654,7 +653,8 @@
         },
         {
           "provider": "TMDB title variants",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze direct ID / IMDb lookup",
@@ -919,7 +919,8 @@
         },
         {
           "provider": "TMDB title variants",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze direct ID / IMDb lookup",
@@ -1489,6 +1490,86 @@
     }
   },
   {
+    "name": "Shadow Play",
+    "language": "malayalam",
+    "type": "series",
+    "ottDate": "2026-04-05",
+    "reason": "Provider resolution exhausted: source-linked TMDB ID, TMDB title search, TVmaze series search and IMDb title suggestions produced no unique verified identity. Retained in unresolved queue for retry.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "ManoramaMAX"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "69d1d9b7274f38a6ea4c4c03",
+      "platform": "ManoramaMAX",
+      "title": "Shadow Play",
+      "createdAt": "2026-04-05T03:40:39.055Z",
+      "genre": "Mystery, Thriller, Investigative",
+      "imdbRating": null,
+      "languages": [
+        "Malayalam"
+      ],
+      "releaseDate": "2026-04-05",
+      "source_verified": true,
+      "type": "Series",
+      "updatedAt": "2026-04-05T03:40:53.735Z",
+      "posterUrl": "https://image.tmdb.org/t/p/w300/Aj8xNoAiDC2It0UVQFuv1ABhhgq.jpg",
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TMDB IMDb external-ID lookup",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TMDB title variants",
+          "status": "provider_error",
+          "error": "RuntimeError"
+        },
+        {
+          "provider": "TVmaze direct ID / IMDb lookup",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Shadow Play"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
     "name": "The Eternal Love - Prologue",
     "language": "telugu",
     "type": "series",
@@ -1628,7 +1709,8 @@
         },
         {
           "provider": "TMDB title variants",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze direct ID / IMDb lookup",
@@ -1959,8 +2041,7 @@
         },
         {
           "provider": "TMDB title variants",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze direct ID / IMDb lookup",
@@ -2039,7 +2120,8 @@
         },
         {
           "provider": "TMDB title variants",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze direct ID / IMDb lookup",
@@ -2211,7 +2293,8 @@
         },
         {
           "provider": "TMDB title variants",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze direct ID / IMDb lookup",
@@ -2741,8 +2824,7 @@
         },
         {
           "provider": "TMDB title variants",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze direct ID / IMDb lookup",
@@ -3069,7 +3151,8 @@
         },
         {
           "provider": "TMDB title variants",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze direct ID / IMDb lookup",
@@ -3202,8 +3285,7 @@
         },
         {
           "provider": "TMDB title variants",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze direct ID / IMDb lookup",
@@ -3539,8 +3621,7 @@
         },
         {
           "provider": "TMDB title variants",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze direct ID / IMDb lookup",
@@ -3621,8 +3702,7 @@
         },
         {
           "provider": "TMDB title variants",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze direct ID / IMDb lookup",
@@ -3743,7 +3823,8 @@
         },
         {
           "provider": "TMDB title variants",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze direct ID / IMDb lookup",
@@ -4070,8 +4151,7 @@
         },
         {
           "provider": "TMDB title variants",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze direct ID / IMDb lookup",
@@ -5216,8 +5296,7 @@
         },
         {
           "provider": "TMDB title variants",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze direct ID / IMDb lookup",
@@ -5374,8 +5453,7 @@
         },
         {
           "provider": "TMDB title variants",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze direct ID / IMDb lookup",
@@ -5452,7 +5530,8 @@
         },
         {
           "provider": "TMDB title variants",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze direct ID / IMDb lookup",
@@ -5511,7 +5590,8 @@
         },
         {
           "provider": "TMDB title variants",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze direct ID / IMDb lookup",
@@ -5723,7 +5803,7 @@
     "language": "hindi",
     "type": "series",
     "ottDate": "2026-03-29",
-    "reason": "No unambiguous IMDb, TMDB or TVmaze match",
+    "reason": "Provider resolution exhausted: source-linked TMDB ID, TMDB title search, TVmaze series search and IMDb title suggestions produced no unique verified identity. Retained in unresolved queue for retry.",
     "sources": [
       "https://www.dailyott.in/"
     ],
@@ -5757,62 +5837,31 @@
         "tvmaze": null
       },
       "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TMDB IMDb external-ID lookup",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TMDB title variants",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze direct ID / IMDb lookup",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "World On My Plate With Shipra Khanna"
+          ]
+        }
       ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
-    "name": "Andha Pyaar 2.0",
-    "language": "hindi",
-    "type": "series",
-    "ottDate": "2026-03-14",
-    "reason": "No unambiguous IMDb, TMDB or TVmaze match",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "ZEE5"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "69b4d38024b45e3c3873f373",
-      "platform": "ZEE5",
-      "releaseDate": "2026-03-14",
-      "title": "Andha Pyaar 2.0",
-      "createdAt": "2026-03-14T03:18:24.294Z",
-      "genre": "Reality, Comedy, Romance",
-      "imdbRating": null,
-      "languages": [
-        "Hindi"
-      ],
-      "source_verified": true,
-      "type": "Series",
-      "updatedAt": "2026-03-19T03:58:44.557Z",
-      "posterUrl": "https://image.tmdb.org/t/p/w300/uPXUye85JCYW00eX1PynwOJ6Y8R.jpg",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [],
       "ambiguousProviderCandidates": null,
       "ambiguousCandidateMatch": false,
       "providersAttempted": [
