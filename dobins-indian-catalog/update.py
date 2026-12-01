@@ -561,11 +561,19 @@ def build():
   work.append((key,e));attempts+=1
  resolve_errors=[]
  def resolve(pair):
-  key,e=pair;source_ids=alternate.source_ids(e);existing=matches.get(key,{}).get('id') or e.get('_verifiedImdbId') or source_ids.get('imdb');mk=alternate.key(e['type'],existing or '')
-  c=metas.get(mk) or ({'id':existing,'name':e.get('_verifiedImdbName',e['name']),'type':e['type']} if is_imdb_id(existing) else None) or select_candidate(e,pool) or e.get('_verifiedMetadata')
+  key,e=pair;source_ids=alternate.source_ids(e)
+  # A provider ID embedded in the source record/detail URL outranks every
+  # title-only candidate. Verify it directly before consulting fuzzy indexes.
+  direct_source_match=None
+  if source_ids.get('tmdb') or source_ids.get('tvmaze'):
+   try:direct_source_match=alternate.resolve(e,get,norm)
+   except Exception:direct_source_match=None
+  existing=matches.get(key,{}).get('id') or e.get('_verifiedImdbId') or source_ids.get('imdb');mk=alternate.key(e['type'],existing or '')
+  c=direct_source_match or metas.get(mk) or ({'id':existing,'name':e.get('_verifiedImdbName',e['name']),'type':e['type']} if is_imdb_id(existing) else None) or select_candidate(e,pool) or e.get('_verifiedMetadata')
   suggested_candidate=None
   if not c:suggested_candidate=suggestion(e);c=suggested_candidate
-  m=e.get('_verifiedMetadata') if c and e.get('_verifiedMetadata',{}).get('id')==c['id'] else None
+  m=(e.get('_verifiedMetadata') if c and e.get('_verifiedMetadata',{}).get('id')==c['id'] else
+     (direct_source_match if direct_source_match else None))
   if c:
    mid=c['id'];previous=metas.get(alternate.key(e['type'],mid));checked=previous.get('_metadataCheckedAt') if previous else None
    force_ml=e['language']=='malayalam' and os.environ.get('FORCE_MALAYALAM_REVALIDATION')=='true'
@@ -573,7 +581,7 @@ def build():
    elif not m and mid.startswith('tt'):m=metadata(mid,e['type'],c)
    if m and m.get('_partial') and previous and not previous.get('_partial'):m=previous
    if m and (m.get('type')!=e['type'] or (not (e.get('_verifiedMetadata') or e.get('_verifiedImdbId')) and ratio(norm(alternate.plain(e['name'])),norm(m.get('name','')))<85)):m=None
-  if not m or m.get('_partial') or not str(m.get('id','')).startswith('tt'):
+  if not m or m.get('_partial'):
    alt=alternate.resolve(e,get,norm)
    alt_id=str((alt or {}).get('id',''))
    alt_is_allowed=is_imdb_id(alt_id) or bool(re.fullmatch(r'tmdb:\d+',alt_id)) or bool(re.fullmatch(r'tvmaze:\d+',alt_id))
@@ -632,7 +640,13 @@ def build():
    unmatched.append({'name':e['name'],'language':e['language'],'type':e['type'],'ottDate':e['ottDate'],'reason':match.get('reason','Awaiting metadata backfill'),'sources':list(dict.fromkeys(e.get('sources') or ([e.get('source')] if e.get('source') else []))),'platforms':e.get('platforms') or [],'detail':e.get('detail'),'sourceRecord':e.get('sourceRecord') or {},'resolverDiagnostics':resolver_diagnostics(e,match,candidate_pool=pool)});continue
   if mid in seen[cid]:continue
   seen[cid].add(mid);m=metas[alternate.key(e['type'],mid)];aid=alternate.artid(e['type'],mid);poster=e.get('poster') or m.get('poster');poster=re.sub(r'/w\d+/','/w780/',poster) if poster and 'image.tmdb.org' in poster else poster
-  if not poster:continue
+  if not poster:
+   unmatched.append({'name':e['name'],'language':e['language'],'type':e['type'],'ottDate':e['ottDate'],
+    'reason':'Identity matched, but no verified poster was available; retained for metadata backfill.',
+    'sources':list(dict.fromkeys(e.get('sources') or ([e.get('source')] if e.get('source') else []))),
+    'platforms':e.get('platforms') or [],'detail':e.get('detail'),'sourceRecord':e.get('sourceRecord') or {},
+    'resolverDiagnostics':{**resolver_diagnostics(e,match,m,pool),'stage':'metadata_incomplete_missing_poster'}})
+   continue
   previous=m.get('artwork',{});m['artwork']={'posters':list(dict.fromkeys(x for x in ([f'https://api.ratingposterdb.com/t0-free-rpdb/imdb/poster-default/{mid}.jpg'] if mid.startswith('tt') else [])+[poster,m.get('poster')]+([f'https://images.metahub.space/poster/medium/{mid}/img'] if mid.startswith('tt') else []) if x)),'backgrounds':list(dict.fromkeys(x for x in [m.get('background')]+([f'https://images.metahub.space/background/medium/{mid}/img'] if mid.startswith('tt') else []) if x))}
   m['artwork']['logos']=list(dict.fromkeys(x for x in [m.get('logo')]+([f'https://images.metahub.space/logo/medium/{mid}/img'] if mid.startswith('tt') else []) if x and not x.startswith(BASE)))
   if not m.get('name'):m['name']=e.get('name') or str(mid)
