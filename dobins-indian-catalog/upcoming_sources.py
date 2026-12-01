@@ -49,9 +49,9 @@ DATE_PATTERNS = (
 def _tmdb_id_from_url(url):
     """Extract numeric TMDB IDs embedded in OTTASIA or TMDB detail URLs."""
     path = urlsplit(str(url or "")).path
-    match = re.search(r"/title/(?:movie|tv)/(\\d+)(?:/|$)", path, re.I)
+    match = re.search(r"/title/(?:movie|tv)/(\d+)(?:/|$)", path, re.I)
     if not match:
-        match = re.search(r"/(?:movie|tv)/(\\d+)(?:-[^/]*)?/?$", path, re.I)
+        match = re.search(r"/(?:movie|tv)/(\d+)(?:-[^/]*)?/?$", path, re.I)
     return int(match.group(1)) if match else None
 
 def _date(text):
