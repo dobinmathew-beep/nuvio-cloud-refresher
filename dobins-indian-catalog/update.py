@@ -128,7 +128,7 @@ def validate_malayalam_catalogs(catalogs,metadata):
   expected_language=reverse[match.group(1)];typ=match.group(2)
   for item in items:
    checked+=1;mid=str(item.get('id',''));name=str(item.get('name',''))
-   if not (is_imdb_id(mid) or re.fullmatch(r'tmdb:\\d+',mid)):
+   if not (is_imdb_id(mid) or re.fullmatch(r'tmdb:\d+',mid)):
     errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Regional catalog entries require an IMDb or TMDB ID'});continue
    meta=metadata.get(alternate.key(typ,mid))
    if not isinstance(meta,dict) or meta.get('_partial'):
