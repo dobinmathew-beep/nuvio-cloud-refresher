@@ -156,16 +156,20 @@ for lang in ('ml', 'ta', 'te', 'hi'):
             result.update(state='failed', check='failed', error=str(error)[:240])
         catalogs.append(result)
 
-malayalam_audit = {'state': 'skipped', 'checked': 0, 'passed': 0, 'failed': 0,
-                   'missingOriginalLanguageField': 0, 'failures': []}
-if os.environ.get('MALAYALAM_METADATA_AUDIT') == 'true':
-    rows = [(typ, item) for typ in ('movie', 'series')
-            for item in (local.get('dobins_ml_' + typ, []) or [])]
-    def inspect_malayalam(pair):
-        typ, item = pair
+regional_audit = {'state': 'skipped', 'checked': 0, 'passed': 0, 'failed': 0,
+                  'missingOriginalLanguageField': 0, 'failures': []}
+if os.environ.get('REGIONAL_METADATA_AUDIT') == 'true' or os.environ.get('MALAYALAM_METADATA_AUDIT') == 'true':
+    language_names = {'ml': 'ml', 'ta': 'ta', 'te': 'te', 'hi': 'hi',
+                      'malayalam': 'ml', 'tamil': 'ta', 'telugu': 'te', 'hindi': 'hi'}
+    rows = [(lang, typ, item) for lang in ('ml', 'ta', 'te', 'hi')
+            for typ in ('movie', 'series')
+            for item in (local.get('dobins_' + lang + '_' + typ, []) or [])]
+    def inspect_regional(pair):
+        lang, typ, item = pair
         mid = str(item.get('id') or '')
-        if not (re.fullmatch(r'tt\d+', mid) or re.fullmatch(r'tmdb:\d+', mid)):
-            return {'id': mid, 'name': item.get('name'), 'error': 'ID must be a verified IMDb tt-ID or TMDB ID'}
+        if not (re.fullmatch(r'tt\\d+', mid) or re.fullmatch(r'tmdb:\\d+', mid)):
+            return {'language': lang, 'type': typ, 'id': mid, 'name': item.get('name'),
+                    'error': 'ID must be a verified IMDb tt-ID or TMDB ID'}
         try:
             payload = fetch_json(base + f'/meta/{typ}/{mid}.json?health_check={int(datetime.now(timezone.utc).timestamp())}')
             meta = payload.get('meta') if isinstance(payload, dict) else None
@@ -180,25 +184,30 @@ if os.environ.get('MALAYALAM_METADATA_AUDIT') == 'true':
                 raise ValueError('Metadata poster is missing')
             if not any(meta.get(key) for key in ('description', 'releaseInfo', 'genres', 'videos', 'seasons')):
                 raise ValueError('Metadata details are missing')
-            original = str(meta.get('original_language') or meta.get('originalLanguage') or '').lower()
-            if original and original not in ('ml', 'malayalam'):
-                raise ValueError(f'Original language mismatch: {original}')
-            return {'id': mid, 'name': item.get('name'), 'ok': True,
-                    'originalLanguage': original or None}
+            raw_original = str(meta.get('original_language') or meta.get('originalLanguage') or '').strip().lower()
+            original = language_names.get(raw_original, raw_original)
+            if not original:
+                raise ValueError('Original-language metadata is missing; dubbed-language membership is not accepted')
+            if original != lang:
+                raise ValueError(f'Original language mismatch: {original}; expected {lang}')
+            return {'language': lang, 'type': typ, 'id': mid, 'name': item.get('name'),
+                    'ok': True, 'originalLanguage': original}
         except Exception as error:
-            return {'id': mid, 'name': item.get('name'), 'error': str(error)[:180]}
+            return {'language': lang, 'type': typ, 'id': mid, 'name': item.get('name'),
+                    'error': str(error)[:180]}
     with ThreadPoolExecutor(max_workers=8) as pool:
-        inspected = list(pool.map(inspect_malayalam, rows))
+        inspected = list(pool.map(inspect_regional, rows))
     failures = [x for x in inspected if not x.get('ok')]
-    missing_language = sum(1 for x in inspected if x.get('ok') and not x.get('originalLanguage'))
-    malayalam_audit = {
+    missing_language = sum(1 for x in failures if 'Original-language metadata is missing' in x.get('error', ''))
+    regional_audit = {
         'state': 'ok' if not failures else 'failed', 'checked': len(inspected),
         'passed': len(inspected) - len(failures), 'failed': len(failures),
-        'missingOriginalLanguageField': missing_language, 'failures': failures[:30]
+        'missingOriginalLanguageField': missing_language, 'failures': failures[:60],
+        'languagesChecked': ['ml', 'ta', 'te', 'hi'], 'typesChecked': ['movie', 'series']
     }
-    checks.append({'path': '/meta/* (Malayalam catalog audit)', 'state': malayalam_audit['state'],
-                   'checked': malayalam_audit['checked'], 'passed': malayalam_audit['passed'],
-                   'failed': malayalam_audit['failed'],
+    checks.append({'path': '/meta/* (all regional catalog audits)', 'state': regional_audit['state'],
+                   'checked': regional_audit['checked'], 'passed': regional_audit['passed'],
+                   'failed': regional_audit['failed'],
                    'missingOriginalLanguageField': missing_language})
 
 for route in ['/manifest.json', '/support', '/health.json']:
@@ -228,14 +237,14 @@ count_mismatches = sum(1 for x in catalogs if x.get('state') != 'ok')
 result = {
     'checkedAt': datetime.now(timezone.utc).isoformat(), 'url': base,
     'state': 'ok' if all(x['state'] == 'ok' for x in checks) and catalog_failures == 0 and count_mismatches == 0 else 'degraded',
-    'checks': checks, 'catalogs': catalogs, 'malayalamMetadataAudit': malayalam_audit,
+    'checks': checks, 'catalogs': catalogs, 'regionalMetadataAudit': regional_audit, 'malayalamMetadataAudit': regional_audit,
     'catalogSummary': {
         'checked': len(catalogs), 'failed': catalog_failures,
         'possibleTruncationOrLag': sum(1 for x in catalogs if x.get('state') == 'public_snapshot_count_mismatch'),
         'countMismatches': count_mismatches,
         'firstPageSize50': [x['catalogId'] for x in catalogs if x.get('endpointPageCounts', [None])[0] == 50]
     },
-    'method': 'read-only; compares raw and unique IDs and verifies Malayalam metadata without charging payments'
+    'method': 'read-only; compares public snapshots and verifies explicit original-language metadata for all four regional catalogs without charging payments'
 }
 p = D / 'catalog-health.json'
 t = p.with_suffix('.tmp')
