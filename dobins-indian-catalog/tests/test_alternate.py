@@ -48,4 +48,18 @@ class AlternateTests(unittest.TestCase):
   self.assertEqual(alternate.source_ids(e)['imdb'],'tt39460608')
   e['detail']='https://www.tvmaze.com/shows/4567/example'
   self.assertEqual(alternate.source_ids(e)['tvmaze'],4567)
+ def test_tvmaze_only_identity_is_accepted_when_no_imdb_id_exists(self):
+  e={'name':'Sample Series','language':'tamil','type':'series','ottDate':'2026-12-11',
+     'detail':'https://www.tvmaze.com/shows/12/sample-series'}
+  show={'id':12,'name':'Sample Series','language':'English','premiered':'2025-01-01',
+        'externals':{},'image':{'original':'https://static.tvmaze.com/a.jpg'},
+        'summary':'A sample series.','genres':['Drama'],'url':'https://www.tvmaze.com/shows/12/sample-series'}
+  def get(url,*args):
+   if '/shows/12' in url:return show
+   if '/episodes' in url:return []
+   if '/search?' in url:return '<html></html>'
+   return []
+  found=alternate.resolve(e,get,update.norm)
+  self.assertEqual(found['id'],'tvmaze:12')
+  self.assertEqual(found['type'],'series')
 if __name__=='__main__':unittest.main()
