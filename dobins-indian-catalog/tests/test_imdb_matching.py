@@ -124,5 +124,21 @@ class ImdbMatchingTests(unittest.TestCase):
         self.assertFalse(update.original_language_matches(event, {"original_language": "en"}))
         self.assertFalse(update.original_language_matches(event, {}))
 
+    def test_missing_original_language_is_diagnostic_not_catalog_rejection(self):
+        catalogs = {"dobins_ml_movie": [{"id": "tt1234567", "name": "Example"}]}
+        summary, errors = update.validate_malayalam_catalogs(catalogs, {})
+        self.assertEqual(errors, [])
+        self.assertEqual(summary["failed"], 0)
+        self.assertEqual(summary["missingOriginalLanguageField"], 1)
+
+    def test_conflicting_original_language_is_diagnostic_not_catalog_rejection(self):
+        key = update.alternate.key("movie", "tt1234567")
+        catalogs = {"dobins_ml_movie": [{"id": "tt1234567", "name": "Example"}]}
+        metadata = {key: {"id": "tt1234567", "type": "movie", "original_language": "hi"}}
+        summary, errors = update.validate_malayalam_catalogs(catalogs, metadata)
+        self.assertEqual(errors, [])
+        self.assertEqual(summary["failed"], 0)
+        self.assertEqual(summary["languageConflicts"], 1)
+
 if __name__ == "__main__":
     unittest.main()
