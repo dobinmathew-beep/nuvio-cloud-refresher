@@ -306,10 +306,10 @@ def select_candidate(e,pool):
   score=ratio(norm(e['name']),norm(m.get('name','')))
   year=int(str(m.get('releaseInfo','0'))[:4]) if str(m.get('releaseInfo','0'))[:4].isdigit() else 0
   if year>int(e['ottDate'][:4]) or (e.get('year') and year and str(year)!=str(e['year'])):continue
-  if score>=97:matches.append((score,year,m))
+  if score>=92:matches.append((score,year,m))
  if not matches:return None
  matches.sort(key=lambda x:(x[0],x[1]),reverse=True)
- if len(matches)>1 and matches[0][:2]==matches[1][:2] and matches[0][2]['id']!=matches[1][2]['id']:return None
+ if len(matches)>1 and matches[0][2]['id']!=matches[1][2]['id'] and matches[0][0]-matches[1][0]<6:return None
  return matches[0][2]
 
 def suggestion(e):
@@ -346,7 +346,7 @@ def suggestion(e):
    if expected_year and year and abs(year-expected_year)>1:continue
    # A title-only OTT date is not the original production year. Do not reject
    # an older series merely because a new season has a recent streaming date.
-   threshold=94 if expected_year and year else 97
+   threshold=90 if expected_year and year else 92
    if score<threshold:continue
    prior=options.get(mid)
    candidate={'id':mid,'name':title,'type':typ,'releaseInfo':str(year or ''),'poster':(x.get('i') or {}).get('imageUrl'),'_matchScore':score,'_query':query}
@@ -357,7 +357,7 @@ def suggestion(e):
   gap=ranked[0]['_matchScore']-ranked[1]['_matchScore']
   if gap<5:return None
  best=ranked[0]
- if best['_matchScore']<97 and not _year_int(e.get('year')):return None
+ if best['_matchScore']<92 and not _year_int(e.get('year')):return None
  best.pop('_matchScore',None);best.pop('_query',None)
  return best
 
@@ -571,7 +571,7 @@ def build():
   if m and not (is_imdb_id(m.get('id')) or re.fullmatch(r'tmdb:\d+',str(m.get('id','')))):m=None
   if m and m.get('id') in DISPLAY_NAME_OVERRIDES:m['name']=DISPLAY_NAME_OVERRIDES[m['id']]
   if m and m.get('id') in IMDB_RATING_OVERRIDES:m['imdbRating']=IMDB_RATING_OVERRIDES[m['id']]
-  if not m:return key,{'checkedAt':NOW.isoformat(),'alternatePolicy':alternate.RESOLVER_POLICY,'reason':'No unambiguous IMDb, TMDB or TVmaze match'},None
+  if not m:return key,{'checkedAt':NOW.isoformat(),'alternatePolicy':alternate.RESOLVER_POLICY,'reason':'Provider resolution exhausted: source-linked TMDB ID, TMDB title search, TVmaze series search and IMDb title suggestions produced no unique verified identity. Retained in unresolved queue for retry.'},None
   m['_metadataCheckedAt']=NOW.isoformat();m['_alternatePolicy']=alternate.POLICY
   return key,{'id':m['id'],'checkedAt':NOW.isoformat(),'alternatePolicy':alternate.RESOLVER_POLICY,'method':m.get('metadataSource','IMDb-matched metadata')},m
  def safe_resolve(pair):
@@ -594,7 +594,7 @@ def build():
  for e in ordered:
   key=e['language']+'|'+e['type']+'|'+norm(e['name']);match=matches.get(key,{});mid=match.get('id');cid=f'dobins_{LANGS[e["language"]]}_{e["type"]}'
   if mid and not (is_imdb_id(mid) or re.fullmatch(r'tmdb:\d+',str(mid))):
-   unmatched.append({'name':e['name'],'language':e['language'],'type':e['type'],'ottDate':e['ottDate'],'reason':'Malayalam catalog requires a verified IMDb or TMDB ID','sources':list(dict.fromkeys(e.get('sources') or ([e.get('source')] if e.get('source') else []))),'platforms':e.get('platforms') or [],'detail':e.get('detail'),'sourceRecord':e.get('sourceRecord') or {}});continue
+   unmatched.append({'name':e['name'],'language':e['language'],'type':e['type'],'ottDate':e['ottDate'],'reason':'Regional catalog requires a verified IMDb or TMDB ID','sources':list(dict.fromkeys(e.get('sources') or ([e.get('source')] if e.get('source') else []))),'platforms':e.get('platforms') or [],'detail':e.get('detail'),'sourceRecord':e.get('sourceRecord') or {}});continue
   if not mid or alternate.key(e['type'],mid) not in metas:
    unmatched.append({'name':e['name'],'language':e['language'],'type':e['type'],'ottDate':e['ottDate'],'reason':match.get('reason','Awaiting metadata backfill'),'sources':list(dict.fromkeys(e.get('sources') or ([e.get('source')] if e.get('source') else []))),'platforms':e.get('platforms') or [],'detail':e.get('detail'),'sourceRecord':e.get('sourceRecord') or {}});continue
   if mid in seen[cid]:continue
