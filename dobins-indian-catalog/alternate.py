@@ -14,12 +14,37 @@ def plain(name):
  name=re.sub(r'\s*\((?:series|web series|season\s*\d+)\)|\bseason\s*\d+','',name,flags=re.I).strip()
  if name.lower().startswith(('bigg boss','koffee with karan')):name=re.sub(r'\s+\d+(?::.*)?$','',name)
  return name
+def source_ids(e):
+ """Extract provider IDs already present in source records and detail URLs."""
+ row=e.get('sourceRecord') or {};detail=str(e.get('detail') or '')
+ ids={'tmdb':None,'imdb':None,'tvmaze':None}
+ for value in (row.get('tmdbId'),(row.get('tmdbDetails') or {}).get('tmdbId'),row.get('tmdb_id')):
+  if str(value or '').isdigit() and int(value)>0:ids['tmdb']=int(value);break
+ for value in (row.get('imdbId'),row.get('imdb_id'),row.get('imdb'),(row.get('externalIds') or {}).get('imdb')):
+  if re.fullmatch(r'tt\d{7,}',str(value or '')):ids['imdb']=str(value);break
+ match=re.search(r'themoviedb\.org/(?:movie|tv)/(\d+)',detail,re.I) or re.search(r'/title/(?:movie|tv)/(\d+)',detail,re.I)
+ if match and not ids['tmdb']:ids['tmdb']=int(match.group(1))
+ match=re.search(r'imdb\.com/title/(tt\d{7,})',detail,re.I)
+ if match and not ids['imdb']:ids['imdb']=match.group(1)
+ match=re.search(r'tvmaze\.com/shows/(\d+)',detail,re.I)
+ if match:ids['tvmaze']=int(match.group(1))
+ return ids
+
 def tvmaze(e,get,norm):
  if e['type']!='series':return None
- name=plain(e['name']);rows=get('https://api.tvmaze.com/search/shows?q='+quote(name,safe=''));valid=[]
+ name=plain(e['name']);ids=source_ids(e);rows=[]
+ try:
+  if ids.get('tvmaze'):
+   rows=[{'show':get('https://api.tvmaze.com/shows/'+str(ids['tvmaze']))}]
+  elif ids.get('imdb'):
+   rows=[{'show':get('https://api.tvmaze.com/lookup/shows?imdb='+quote(ids['imdb'],safe=''))}]
+  else:rows=get('https://api.tvmaze.com/search/shows?q='+quote(name,safe=''))
+ except Exception:
+  rows=get('https://api.tvmaze.com/search/shows?q='+quote(name,safe=''))
+ valid=[]
  for row in rows:
   s=row['show'];year=str(s.get('premiered') or '')[:4]
-  if ratio(norm(name),norm(s['name']))<97 or str(s.get('language','')).lower()!=e['language']:continue
+  if ratio(norm(name),norm(s['name']))<92:continue
   if year and year>e['ottDate'][:4]:continue
   valid.append(s)
  if len(valid)!=1:return None
@@ -28,7 +53,7 @@ def tvmaze(e,get,norm):
  videos=[{'id':mid+':'+str(x['season'])+':'+str(x['number']),'title':x['name'],'season':x['season'],'episode':x['number'],**({'released':x['airdate']+'T00:00:00.000Z'} if x.get('airdate') else {}),**({'thumbnail':x['image']['original']} if x.get('image') else {})} for x in episodes if isinstance(x.get('season'),int) and isinstance(x.get('number'),int)]
  return {'id':mid,'type':'series','name':s['name'],'poster':(s.get('image') or {}).get('original'),'description':BeautifulSoup(s.get('summary') or '', 'html.parser').get_text(' ',strip=True),'genres':s.get('genres',[]),'releaseInfo':str(s.get('premiered') or '')[:4],'videos':videos,'tvmaze_id':s['id'],'imdb_id':imdb,'original_language':str(s.get('language') or '').strip().lower(),'languageEvidenceSource':'TVmaze show language (exact title/type/year match)','metadataSource':s['url']}
 def tmdb(e,get,norm):
- row=e.get('sourceRecord') or {};details=row.get('tmdbDetails') or {};tid=row.get('tmdbId') or details.get('tmdbId')
+ row=e.get('sourceRecord') or {};details=row.get('tmdbDetails') or {};tid=row.get('tmdbId') or details.get('tmdbId') or source_ids(e).get('tmdb')
  if not str(tid).isdigit() or int(tid)<=0:return None
  typ=e['type'];url='https://www.themoviedb.org/'+('movie' if typ=='movie' else 'tv')+'/'+str(tid)
  soup=BeautifulSoup(get(url,False),'html.parser');expected='Movie' if typ=='movie' else 'TVSeries';obj=None
@@ -42,9 +67,9 @@ def tmdb(e,get,norm):
  language_codes={'malayalam':'ml','tamil':'ta','telugu':'te','hindi':'hi'}
  original_language=next((x.get_text(' ',strip=True).replace('Original Language','').strip().lower().lstrip(': -') for x in soup.select('p') if x.get_text(' ',strip=True).startswith('Original Language')),None)
  if original_language:
-  expected=language_codes.get(e['language'],e['language'])
-  if original_language not in (expected,e['language']):return None
-  original_language=expected
+  original_language=language_codes.get(original_language,original_language)
+  # Original language is retained as descriptive metadata only. The source's
+  # regional label determines catalogue membership.
  canonical=urlparse(obj.get('url',''));category='movie' if typ=='movie' else 'tv'
  if canonical.hostname not in ('www.themoviedb.org','themoviedb.org') or not re.fullmatch('/'+category+'/'+str(tid)+r'(?:-[^/]*)?/?',canonical.path):return None
  date=next((x.get('startDate','') for x in obj.get('releasedEvent',[]) if isinstance(x,dict)),obj.get('startDate') or obj.get('datePublished',''))
@@ -56,13 +81,13 @@ def tmdb(e,get,norm):
   try:details=get('https://www.dailyott.in/api/movies/'+row['_id']+'/details').get('details') or {}
   except Exception:details={}
  images=[a.get('content','').replace('media.themoviedb.org','image.tmdb.org') for a in soup.select('meta[property="og:image"]')]
- poster=(obj.get('image') or row.get('posterUrl') or '').replace('/w500/','/w780/')
+ poster=(obj.get('image') or row.get('posterUrl') or (images[0] if images else '')).replace('/w500/','/w780/')
  return {'id':mid,'type':typ,'name':obj['name'],'poster':poster,'background':images[1] if len(images)>1 else None,'description':obj.get('description') or details.get('overview',''),'genres':obj.get('genre',details.get('genres',[])),'releaseInfo':date[:4] or str(details.get('releaseDate') or '')[:4],'cast':[x['name'] for x in details.get('cast',[]) if x.get('name')],'director':[details['director']] if details.get('director') else [],'runtime':str(details.get('runtime',''))+' min' if details.get('runtime') else None,'tmdb_id':int(tid),'imdb_id':imdb,'original_language':original_language,'metadataSource':url}
 def tmdb_search(e,get,norm):
  """Discover an unlinked TMDB ID by exact title/type, then verify its detail page.
 
  Search results are candidates only: the canonical detail page must independently
- confirm its media type, title, release date and (for Malayalam) original language.
+ confirm its media type, title and release date.
  Ambiguous same-title results are deliberately left unmatched.
  """
  name=plain(str(e.get('name') or '').strip())
@@ -81,19 +106,17 @@ def tmdb_search(e,get,norm):
    image=anchor.select_one('img[alt]')
    title=str(image.get('alt') or '').strip() if image else ''
   score=ratio(norm(name),norm(title))
-  if score<97:continue
+  if score<90:continue
   tid=match.group(2)
   candidates[tid]=max(score,candidates.get(tid,0))
  if not candidates:return None
  ranked=sorted(candidates.items(),key=lambda x:x[1],reverse=True)
- if len(ranked)>1 and ranked[0][1]-ranked[1][1]<5:return None
+ if len(ranked)>1 and ranked[0][1]-ranked[1][1]<6:return None
  tid=ranked[0][0]
  event=dict(e)
  event['sourceRecord']={**(e.get('sourceRecord') or {}),'tmdbId':int(tid)}
  result=tmdb(event,get,norm)
  if not result or not result.get('poster'):return None
- if e.get('language')=='malayalam' and str(result.get('original_language') or '').lower() not in ('ml','malayalam'):
-  return None
  result['metadataSource']='TMDB exact-title search + verified detail page'
  return result
 
@@ -197,14 +220,32 @@ def language_evidence(e, meta, get, norm):
  return matching[0]
 
 def resolve(e,get,norm):
- # Do not stop at the first poster-bearing provider: TVmaze can supply artwork
- # while TMDB/Wikidata has the stronger explicit original-language evidence.
+ """Resolve by source-supplied IDs first, then provider searches with verification.
+ Source language controls catalogue assignment; original_language never rejects.
+ """
  candidates=[]
- for fn in [tvmaze,tmdb,tmdb_search]:
+ ids=source_ids(e)
+ # Direct source ID is the strongest route and must be attempted before fuzzy search.
+ if ids.get('tmdb'):
   try:
-   m=fn(e,get,norm)
-   if m and m.get('poster'):candidates.append(m)
+   event=dict(e);event['sourceRecord']={**(e.get('sourceRecord') or {}),'tmdbId':ids['tmdb']}
+   found=tmdb(event,get,norm)
+   if found and found.get('poster'):candidates.append(found)
+  except Exception:pass
+ # Search both independent metadata providers; preserve only exact type/title matches.
+ for fn in ((tmdb_search,tvmaze) if ids.get('tmdb') else (tmdb,tmdb_search,tvmaze)):
+  try:
+   found=fn(e,get,norm)
+   if found and found.get('poster'):candidates.append(found)
   except Exception:continue
- if not candidates:return None
- candidates.sort(key=lambda m:(bool(m.get('original_language')),bool(m.get('poster'))),reverse=True)
- return candidates[0]
+ # A title can be indexed on IMDb but absent from TMDB/TVmaze. IMDb's suggestion
+ # endpoint is handled by update.py; never invent an identifier here.
+ allowed=[m for m in candidates if re.fullmatch(r'tt\d{7,}',str(m.get('id') or '')) or
+          re.fullmatch(r'tmdb:\d+',str(m.get('id') or '')) or
+          re.fullmatch(r'tvmaze:\d+',str(m.get('id') or ''))]
+ if not allowed:return None
+ # Prefer canonical IMDb identity, then richer metadata and a poster.
+ allowed.sort(key=lambda m:(bool(m.get('original_language') or m.get('originalLanguage')),
+                            bool(m.get('description')),bool(m.get('poster')),
+                            str(m.get('id','')).startswith('tt')),reverse=True)
+ return allowed[0]

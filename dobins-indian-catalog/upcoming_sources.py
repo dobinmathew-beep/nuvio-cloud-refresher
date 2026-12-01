@@ -46,6 +46,14 @@ DATE_PATTERNS = (
     "%d %b %Y", "%d/%m/%Y",
 )
 
+def _tmdb_id_from_url(url):
+    """Extract numeric TMDB IDs embedded in OTTASIA or TMDB detail URLs."""
+    path = urlsplit(str(url or "")).path
+    match = re.search(r"/title/(?:movie|tv)/(\d+)(?:/|$)", path, re.I)
+    if not match:
+        match = re.search(r"/(?:movie|tv)/(\d+)(?:-[^/]*)?/?$", path, re.I)
+    return int(match.group(1)) if match else None
+
 def _date(text):
     value = str(text or "").strip()[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", str(text or "")) else str(text or "").strip()
     for fmt in DATE_PATTERNS:
@@ -147,7 +155,7 @@ def _record(node, source_name, source_url, today, langs, norm, trusted_context=F
         "source": source_url, "sources": [source_url],
         "detail": detail, "confirmed": True, "releaseKind": "digital",
         "releaseDateBasis": "confirmed announcement",
-        "sourceRecord": {"title": name, "releaseDate": day, "source": source_url},
+        "sourceRecord": {"title": name, "releaseDate": day, "source": source_url, **({"tmdbId": _tmdb_id_from_url(detail)} if _tmdb_id_from_url(detail) else {})},
     } for language in languages]
 
 def _cinebuds(soup, source_name, source_url, today, langs, norm):
@@ -247,7 +255,7 @@ def _ottasia(soup, source_name, source_url, today, langs, norm):
                 "confirmed": True,
                 "releaseKind": "digital",
                 "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
-                "sourceRecord": {"title": title, "releaseDate": day, "source": source_url},
+                "sourceRecord": {"title": title, "releaseDate": day, "source": source_url, **({"tmdbId": _tmdb_id_from_url(detail)} if _tmdb_id_from_url(detail) else {})},
             })
             break
 
@@ -364,7 +372,7 @@ def _new_indian_movies(soup, source_name, source_url, today, langs, norm):
                 'source': source_url, 'sources': [source_url], 'detail': detail,
                 'confirmed': True, 'releaseKind': 'digital',
                 'releaseDateBasis': 'confirmed or reported OTT calendar date',
-                'sourceRecord': {'title': name, 'releaseDate': day, 'source': source_url}
+                'sourceRecord': {'title': name, 'releaseDate': day, 'source': source_url, **({'tmdbId': _tmdb_id_from_url(detail)} if _tmdb_id_from_url(detail) else {})}
             })
     return out
 
@@ -1010,6 +1018,14 @@ def collect(get, today, langs, norm):
             old = merged[key]
             old["sources"] = list(dict.fromkeys(old.get("sources", []) + event.get("sources", [])))
             old["platforms"] = list(dict.fromkeys(old.get("platforms", []) + event.get("platforms", [])))
+            old.setdefault("sourceRecord", {})
+            old["sourceRecord"].update({k: v for k, v in (event.get("sourceRecord") or {}).items() if v not in (None, "")})
+            tmdb_id = _tmdb_id_from_url(event.get("detail"))
+            if tmdb_id:
+                old["sourceRecord"]["tmdbId"] = tmdb_id
+                old["detail"] = event.get("detail")
+            elif event.get("detail") and not old.get("detail"):
+                old["detail"] = event.get("detail")
             old_day = str(old.get('ottDate') or '')
             new_day = str(event.get('ottDate') or '')
             old_rank = (0, old_day) if old_day > today else (1, old_day)

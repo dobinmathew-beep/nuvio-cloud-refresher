@@ -133,6 +133,8 @@ class UpcomingSourceTests(unittest.TestCase):
         )
         self.assertEqual({row["name"]: row["type"] for row in rows},
                          {"Jindey": "movie", "Hatela Gang": "movie"})
+        self.assertEqual({row["name"]: row["sourceRecord"].get("tmdbId") for row in rows},
+                         {"Jindey": 1765369, "Hatela Gang": 1787832})
 
     def test_new_indian_movies_weekly_ott_rail_is_parsed(self):
         html = """<h2>New on OTT this week</h2>
