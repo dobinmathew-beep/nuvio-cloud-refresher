@@ -81,7 +81,7 @@ TYPE_OVERRIDES={
  'balbarbarik':'series','princeofmollywood':'series',
  'malayalam|sathyameva':'series','hindi|drhassan':'series',
  'malayalam|kireedam':'series','hindi|callmebaes2':'series',
- 'hindi|panchayats5':'series'
+ 'hindi|panchayat':'series'
 }
 TITLE_OVERRIDES={'malayalam|kireedam':'Kireedam: Vilkappetta Swapnangal'}
 LANGUAGE_OVERRIDES={}  # Regional source labels are authoritative; no title-level language exclusions.
@@ -90,7 +90,7 @@ VERIFIED_TMDB_OVERRIDES={
  'malayalam|movie|jennifer':{'id':1813865,'name':'Jennifer'},
  'malayalam|series|kireedamvilkappettaswapnangal':{'id':341964,'name':'Kireedam: Vilkappetta Swapnangal','source':'TMDB'},
  'malayalam|movie|tonyxavier':{'id':1819380,'name':'Tony Xavier','source':'TMDB'},
- 'hindi|series|callmebaes2':{'id':238108,'name':'Call Me Bae','source':'TMDB'}
+ 'hindi|series|callmebae':{'id':238108,'name':'Call Me Bae','source':'TMDB'}
 }
 VERIFIED_IMDB_OVERRIDES={
  'malayalam|series|princeofmollywood':{'id':'tt44686897','name':'Prince of Mollywood'},
@@ -105,10 +105,10 @@ VERIFIED_IMDB_OVERRIDES={
  'hindi|series|koffeewithkaran9':{'id':'tt0445883','name':'Koffee with Karan'},
  'malayalam|series|sathyameva':{'id':'tt50508547','name':'Sathyameva','source':'IMDb'},
  'hindi|series|drhassan':{'id':'tt51408055','name':'Dr. Hassan','source':'IMDb'},
- 'tamil|series|octopusseries':{'id':'tt50986623','name':'Octopus','source':'IMDb'},
+ 'tamil|series|octopus':{'id':'tt50986623','name':'Octopus','source':'IMDb'},
  'tamil|movie|drones':{'id':'tt43723233','name':'Drones','source':'IMDb'},
  'malayalam|movie|hailmary':{'id':'tt44090225','name':'Hail Mary','source':'IMDb'},
- 'hindi|series|panchayats5':{'id':'tt12004706','name':'Panchayat','source':'IMDb'}
+ 'hindi|series|panchayat':{'id':'tt12004706','name':'Panchayat','source':'IMDb'}
 }
 def apply_verified_overrides(events):
  for event in events:
