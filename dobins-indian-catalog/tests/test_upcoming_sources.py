@@ -138,7 +138,7 @@ class UpcomingSourceTests(unittest.TestCase):
 
     def test_ottasia_sibling_layout_preserves_tmdb_id_from_detail_url(self):
         html = """<h2>Upcoming OTT releases in India: confirmed dates</h2>
-        <div><a href="/title/movie/1624274/aaram">Aaram</a></div>
+        <div><a href="/title/movie/1624274/aaram"><img alt="Aaram" src="https://images.example/aaram.jpg"/>Aaram</a></div>
         <p>Film · Malayalam</p><p>Streaming on SonyLIV from December 11, 2026</p>
         <h2>Predicted next on OTT</h2>"""
         rows = upcoming_sources._ottasia(
@@ -150,6 +150,7 @@ class UpcomingSourceTests(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["name"], "Aaram")
         self.assertEqual(rows[0]["sourceRecord"]["tmdbId"], 1624274)
+        self.assertEqual(rows[0]["sourceRecord"]["posterUrl"], "https://images.example/aaram.jpg")
 
     def test_myvi_s_numbered_title_is_classified_as_series(self):
         html = """<table>
