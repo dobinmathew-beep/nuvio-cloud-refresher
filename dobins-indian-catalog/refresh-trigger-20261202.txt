@@ -1,0 +1,3 @@
+One-off operational trigger for the Dobins Indian Catalog workflow after the multi-provider ID-resolution fix was merged into dobins-catalog on 2026-12-02.
+
+The workflow checks out dobins-catalog, runs the full regression suite, refreshes source detections and metadata matches, then persists the verified catalog snapshot.
