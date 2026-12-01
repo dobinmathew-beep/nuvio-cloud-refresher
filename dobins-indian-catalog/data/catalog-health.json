@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-01T09:24:50.557348+00:00",
+  "checkedAt": "2026-12-01T09:44:25.065191+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
-  "state": "ok",
+  "state": "degraded",
   "checks": [
     {
       "path": "/data-health.json",
@@ -19,12 +19,12 @@
       "error": null
     },
     {
-      "path": "/meta/* (Malayalam catalog audit)",
-      "state": "ok",
-      "checked": 168,
-      "passed": 168,
-      "failed": 0,
-      "missingOriginalLanguageField": 121
+      "path": "/meta/* (all regional catalog audits)",
+      "state": "failed",
+      "checked": 1103,
+      "passed": 178,
+      "failed": 925,
+      "missingOriginalLanguageField": 924
     },
     {
       "path": "/manifest.json",
@@ -331,13 +331,883 @@
       "check": "ok"
     }
   ],
+  "regionalMetadataAudit": {
+    "state": "failed",
+    "checked": 1103,
+    "passed": 178,
+    "failed": 925,
+    "missingOriginalLanguageField": 924,
+    "failures": [
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt39390582",
+        "name": "Hanuman Ansh",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt32729408",
+        "name": "Pantham",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt44878818",
+        "name": "Bouma",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt11541498",
+        "name": "Sameer",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt43082675",
+        "name": "Oru Vadakkan Velicham - A Northern Light",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt37547793",
+        "name": "Titans",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt39239818",
+        "name": "Haiku",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt45692999",
+        "name": "Chiram",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt38984184",
+        "name": "418",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt41944351",
+        "name": "Madhurame Jeevitham",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt27470699",
+        "name": "DNA",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt21990434",
+        "name": "Bandra",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt27512908",
+        "name": "The Third Murder",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt38265603",
+        "name": "Pradhama Drishtiya Kuttakkar",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt37894980",
+        "name": "Aasha",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt40868717",
+        "name": "The I.C.U",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt36821438",
+        "name": "Ottam Thullal",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt34284946",
+        "name": "I'm Game",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt34792531",
+        "name": "Avaraachan & Sons",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt38990864",
+        "name": "Dhoomakethu",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt41935268",
+        "name": "Aaru Aanugal",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt33509307",
+        "name": "Oru Anweshanathinte Thudakkam",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt39014003",
+        "name": "Adinaasam Vellapokkam",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt35963439",
+        "name": "It's a Medical Miracle",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt37535100",
+        "name": "Bethlehem Kudumba Unit",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt37510017",
+        "name": "Thudakkam",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt37963237",
+        "name": "Varavu",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt26445387",
+        "name": "i, Nobody",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt38286171",
+        "name": "Unmadham",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt33083436",
+        "name": "Ananthan Kaadu",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt36580813",
+        "name": "Pluto",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt35668756",
+        "name": "Kattalan",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt37079110",
+        "name": "Uyir",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt35254624",
+        "name": "Balan: The Boy",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt35076988",
+        "name": "Chinna Chinna Aasai",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt10515398",
+        "name": "Pallichattambi",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt30835984",
+        "name": "Chithini",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt34942608",
+        "name": "Balti",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt29959401",
+        "name": "Mollywood Times",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt37561290",
+        "name": "Karakkam",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt38721131",
+        "name": "Athiradi",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt38772234",
+        "name": "Aashaan",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt14113634",
+        "name": "Drishyam 3",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt35518410",
+        "name": "Dridam",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt33412884",
+        "name": "Patriot",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt36187149",
+        "name": "Masthishka Maranam",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt37368207",
+        "name": "Aaahladam",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt34210614",
+        "name": "Sukhamano Sukhamann",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt34172063",
+        "name": "Faces",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt30521753",
+        "name": "Shesha 2016",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt38781091",
+        "name": "Madhuvidhu",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt37970069",
+        "name": "Bhishmar",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt40430802",
+        "name": "Derby",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt34442799",
+        "name": "Oru Durooha Saahacharyathil",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt33245761",
+        "name": "Vaazha II: Biopic of a Billion Bros",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt37049996",
+        "name": "Valathu Vashathe Kallan",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt26757150",
+        "name": "Laika",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt8142672",
+        "name": "Aadu 3",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt44631165",
+        "name": "Kidilam Paru",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt14289230",
+        "name": "Ambalamukkile Visheshangal",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      }
+    ],
+    "languagesChecked": [
+      "ml",
+      "ta",
+      "te",
+      "hi"
+    ],
+    "typesChecked": [
+      "movie",
+      "series"
+    ]
+  },
   "malayalamMetadataAudit": {
-    "state": "ok",
-    "checked": 168,
-    "passed": 168,
-    "failed": 0,
-    "missingOriginalLanguageField": 121,
-    "failures": []
+    "state": "failed",
+    "checked": 1103,
+    "passed": 178,
+    "failed": 925,
+    "missingOriginalLanguageField": 924,
+    "failures": [
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt39390582",
+        "name": "Hanuman Ansh",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt32729408",
+        "name": "Pantham",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt44878818",
+        "name": "Bouma",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt11541498",
+        "name": "Sameer",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt43082675",
+        "name": "Oru Vadakkan Velicham - A Northern Light",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt37547793",
+        "name": "Titans",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt39239818",
+        "name": "Haiku",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt45692999",
+        "name": "Chiram",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt38984184",
+        "name": "418",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt41944351",
+        "name": "Madhurame Jeevitham",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt27470699",
+        "name": "DNA",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt21990434",
+        "name": "Bandra",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt27512908",
+        "name": "The Third Murder",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt38265603",
+        "name": "Pradhama Drishtiya Kuttakkar",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt37894980",
+        "name": "Aasha",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt40868717",
+        "name": "The I.C.U",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt36821438",
+        "name": "Ottam Thullal",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt34284946",
+        "name": "I'm Game",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt34792531",
+        "name": "Avaraachan & Sons",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt38990864",
+        "name": "Dhoomakethu",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt41935268",
+        "name": "Aaru Aanugal",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt33509307",
+        "name": "Oru Anweshanathinte Thudakkam",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt39014003",
+        "name": "Adinaasam Vellapokkam",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt35963439",
+        "name": "It's a Medical Miracle",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt37535100",
+        "name": "Bethlehem Kudumba Unit",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt37510017",
+        "name": "Thudakkam",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt37963237",
+        "name": "Varavu",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt26445387",
+        "name": "i, Nobody",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt38286171",
+        "name": "Unmadham",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt33083436",
+        "name": "Ananthan Kaadu",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt36580813",
+        "name": "Pluto",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt35668756",
+        "name": "Kattalan",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt37079110",
+        "name": "Uyir",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt35254624",
+        "name": "Balan: The Boy",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt35076988",
+        "name": "Chinna Chinna Aasai",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt10515398",
+        "name": "Pallichattambi",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt30835984",
+        "name": "Chithini",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt34942608",
+        "name": "Balti",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt29959401",
+        "name": "Mollywood Times",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt37561290",
+        "name": "Karakkam",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt38721131",
+        "name": "Athiradi",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt38772234",
+        "name": "Aashaan",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt14113634",
+        "name": "Drishyam 3",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt35518410",
+        "name": "Dridam",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt33412884",
+        "name": "Patriot",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt36187149",
+        "name": "Masthishka Maranam",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt37368207",
+        "name": "Aaahladam",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt34210614",
+        "name": "Sukhamano Sukhamann",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt34172063",
+        "name": "Faces",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt30521753",
+        "name": "Shesha 2016",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt38781091",
+        "name": "Madhuvidhu",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt37970069",
+        "name": "Bhishmar",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt40430802",
+        "name": "Derby",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt34442799",
+        "name": "Oru Durooha Saahacharyathil",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt33245761",
+        "name": "Vaazha II: Biopic of a Billion Bros",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt37049996",
+        "name": "Valathu Vashathe Kallan",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt26757150",
+        "name": "Laika",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt8142672",
+        "name": "Aadu 3",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt44631165",
+        "name": "Kidilam Paru",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      },
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt14289230",
+        "name": "Ambalamukkile Visheshangal",
+        "error": "Original-language metadata is missing; dubbed-language membership is not accepted"
+      }
+    ],
+    "languagesChecked": [
+      "ml",
+      "ta",
+      "te",
+      "hi"
+    ],
+    "typesChecked": [
+      "movie",
+      "series"
+    ]
   },
   "catalogSummary": {
     "checked": 8,
@@ -355,5 +1225,5 @@
       "dobins_hi_series"
     ]
   },
-  "method": "read-only; compares raw and unique IDs and verifies Malayalam metadata without charging payments"
+  "method": "read-only; compares public snapshots and verifies explicit original-language metadata for all four regional catalogs without charging payments"
 }
