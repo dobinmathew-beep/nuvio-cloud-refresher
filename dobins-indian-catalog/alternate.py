@@ -269,33 +269,6 @@ def resolve(e,get,norm):
                             bool(m.get('description')),bool(m.get('poster')),
                             str(m.get('id','')).startswith('tt')),reverse=True)
  return allowed[0]
-,'',name).strip()]
- for query in dict.fromkeys(x.strip() for x in queries if x and x.strip()):
-  url='https://www.themoviedb.org/search?query='+quote(query,safe='')
-  soup=BeautifulSoup(get(url,False),'html.parser')
-  for anchor in soup.select('a[href]'):
-   href=str(anchor.get('href') or '')
-   path=urlparse(href).path
-   match=re.fullmatch(r'/(movie|tv)/(\d+)(?:-[^/]*)?/?',path)
-   if not match or match.group(1)!=expected_path:continue
-   title=anchor.get_text(' ',strip=True)
-   if not title:
-    image=anchor.select_one('img[alt]')
-    title=str(image.get('alt') or '').strip() if image else ''
-   score=ratio(norm(name),norm(title))
-   if score<90:continue
-   tid=match.group(2)
-   candidates[tid]=max(score,candidates.get(tid,0))
- if not candidates:return None
- ranked=sorted(candidates.items(),key=lambda x:x[1],reverse=True)
- if len(ranked)>1 and ranked[0][1]-ranked[1][1]<6:return None
- tid=ranked[0][0]
- event=dict(e)
- event['sourceRecord']={**(e.get('sourceRecord') or {}),'tmdbId':int(tid)}
- result=tmdb(event,get,norm)
- if not result or not result.get('poster'):return None
- result['metadataSource']='TMDB exact-title search + verified detail page'
- return result
 
 def _claim_values(entity, property_id):
  claims=(entity.get('claims') or {}).get(property_id) or []
