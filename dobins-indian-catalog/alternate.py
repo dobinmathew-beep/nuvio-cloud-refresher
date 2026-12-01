@@ -16,11 +16,11 @@ def plain(name):
  return name
 def source_ids(e):
  """Extract provider IDs already present in source records and detail URLs."""
- row=e.get('sourceRecord') or {};detail=str(e.get('detail') or '')
+ row=e.get('sourceRecord') or {};detail=str(e.get('detail') or '');external=row.get('externalIds') or {}
  ids={'tmdb':None,'imdb':None,'tvmaze':None}
- for value in (row.get('tmdbId'),(row.get('tmdbDetails') or {}).get('tmdbId'),row.get('tmdb_id')):
+ for value in (row.get('tmdbId'),(row.get('tmdbDetails') or {}).get('tmdbId'),row.get('tmdb_id'),external.get('tmdbId'),external.get('tmdb')):
   if str(value or '').isdigit() and int(value)>0:ids['tmdb']=int(value);break
- for value in (row.get('imdbId'),row.get('imdb_id'),row.get('imdb'),(row.get('externalIds') or {}).get('imdb')):
+ for value in (row.get('imdbId'),row.get('imdb_id'),row.get('imdb'),external.get('imdb'),external.get('imdbId')):
   if re.fullmatch(r'tt\d{7,}',str(value or '')):ids['imdb']=str(value);break
  match=re.search(r'themoviedb\.org/(?:movie|tv)/(\d+)',detail,re.I) or re.search(r'/title/(?:movie|tv)/(\d+)',detail,re.I)
  if match and not ids['tmdb']:ids['tmdb']=int(match.group(1))
@@ -28,7 +28,7 @@ def source_ids(e):
  if match and not ids['imdb']:ids['imdb']=match.group(1)
  match=re.search(r'tvmaze\.com/shows/(\d+)',detail,re.I)
  if match:ids['tvmaze']=int(match.group(1))
- if not ids['tvmaze'] and str(row.get('tvmazeId') or '').isdigit():ids['tvmaze']=int(row['tvmazeId'])
+ if not ids['tvmaze'] and str(row.get('tvmazeId') or external.get('tvmazeId') or external.get('tvmaze') or '').isdigit():ids['tvmaze']=int(row.get('tvmazeId') or external.get('tvmazeId') or external.get('tvmaze'))
  return ids
 
 def tvmaze(e,get,norm):
