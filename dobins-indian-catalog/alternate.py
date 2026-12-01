@@ -104,17 +104,32 @@ def tmdb_find_imdb(e, get, norm):
  return result
 
 def tmdb_search(e,get,norm):
- """Discover an unlinked TMDB ID by exact title/type, then verify its detail page.
-
+ """Discover an unlinked TMDB ID by title variants, then verify its detail page.
  Search results are candidates only: the canonical detail page must independently
- confirm its media type, title and release date.
- Ambiguous same-title results are deliberately left unmatched.
+ confirm media type, title and release date. Ambiguous results remain unresolved.
  """
  name=plain(str(e.get('name') or '').strip())
  if not name:return None
  expected_path='movie' if e['type']=='movie' else 'tv'
  candidates={}
- queries=[name,re.sub(r"[^\\w\\s]",' ',name),re.sub(r'\\s*[:–—-].* if not candidates:return None
+ queries=[name,re.sub(r"[^\w\s]",' ',name),re.sub(r'\s*[:–—-].*$','',name).strip()]
+ for query in dict.fromkeys(x.strip() for x in queries if x and x.strip()):
+  url='https://www.themoviedb.org/search?query='+quote(query,safe='')
+  soup=BeautifulSoup(get(url,False),'html.parser')
+  for anchor in soup.select('a[href]'):
+   href=str(anchor.get('href') or '')
+   path=urlparse(href).path
+   match=re.fullmatch(r'/(movie|tv)/(\d+)(?:-[^/]*)?/?',path)
+   if not match or match.group(1)!=expected_path:continue
+   title=anchor.get_text(' ',strip=True)
+   if not title:
+    image=anchor.select_one('img[alt]')
+    title=str(image.get('alt') or '').strip() if image else ''
+   score=ratio(norm(name),norm(title))
+   if score<90:continue
+   tid=match.group(2)
+   candidates[tid]=max(score,candidates.get(tid,0))
+ if not candidates:return None
  ranked=sorted(candidates.items(),key=lambda x:x[1],reverse=True)
  if len(ranked)>1 and ranked[0][1]-ranked[1][1]<6:return None
  tid=ranked[0][0]
@@ -122,7 +137,7 @@ def tmdb_search(e,get,norm):
  event['sourceRecord']={**(e.get('sourceRecord') or {}),'tmdbId':int(tid)}
  result=tmdb(event,get,norm)
  if not result or not result.get('poster'):return None
- result['metadataSource']='TMDB exact-title search + verified detail page'
+ result['metadataSource']='TMDB multi-query title search + verified detail page'
  return result
 
 def _claim_values(entity, property_id):
