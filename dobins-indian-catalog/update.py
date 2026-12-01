@@ -42,9 +42,11 @@ def _year_int(value):
  match=re.search(r'\b(?:19|20)\d{2}\b',str(value or '').strip())
  return int(match.group(0)) if match else 0
 def original_language_matches(event,meta):
- original=str(meta.get('original_language') or meta.get('originalLanguage') or '').lower()
- expected=LANGS[event['language']]
- return not original or original in (expected,event['language'])
+ # Never infer original language from dubbing, subtitles, spoken-language lists,
+ # or OTT availability. Missing evidence fails closed.
+ original=str(meta.get('original_language') or meta.get('originalLanguage') or '').strip().lower()
+ original={'malayalam':'ml','tamil':'ta','telugu':'te','hindi':'hi'}.get(original,original)
+ return bool(original) and original==LANGS[event['language']]
 TYPE_OVERRIDES={'balbarbarik':'series','princeofmollywood':'series'}
 LANGUAGE_OVERRIDES={'taarini':'marathi','lawandorder':'english'}
 VERIFIED_TMDB_OVERRIDES={
@@ -80,7 +82,7 @@ def apply_verified_overrides(events):
    if verified_meta and verified_meta.get('type')==event['type'] and (is_imdb_id(verified_meta.get('id')) or verified_meta.get('id')=='tmdb:'+str(tmdb['id'])):event['_verifiedMetadata']=verified_meta
  return events
 
-def append_legacy_series(current,legacy,today,metadata_cache=None,require_metadata=False):
+def append_legacy_series(current,legacy,today,metadata_cache=None,require_metadata=False,expected_language=None):
  metadata_cache=metadata_cache or {}
  known_ids={str(m.get('id','')) for m in current}
  known_names={norm(m.get('name','')) for m in current if m.get('name')}
@@ -97,14 +99,11 @@ def append_legacy_series(current,legacy,today,metadata_cache=None,require_metada
    matched=metadata_cache.get(alias,{})
    if matched.get('imdbRating') not in (None,''):old['imdbRating']=matched['imdbRating']
   if require_metadata:
-   if not (is_imdb_id(oid) or re.fullmatch(r'tmdb:\\d+',oid)) or alternate.key(typ,oid) not in metadata_cache:continue
-   # Legacy entries bypass the normal event resolver. Re-apply original-language
-   # validation here so an old English-language series cannot survive in Malayalam.
-   if LANGUAGE_OVERRIDES.get(name) not in (None, 'malayalam'):continue
-   if oid == 'tt0098844':continue  # Law & Order (1990), TMDB 549, original language English.
+   if not (is_imdb_id(oid) or re.fullmatch(r'tmdb:\d+',oid)) or alternate.key(typ,oid) not in metadata_cache:continue
+   if LANGUAGE_OVERRIDES.get(name) not in (None, expected_language):continue
    legacy_meta=metadata_cache.get(alternate.key(typ,oid),{})
-   original=str(legacy_meta.get('original_language') or legacy_meta.get('originalLanguage') or '').lower()
-   if original and original not in ('ml','malayalam'):continue
+   if legacy_meta.get('id')!=oid or legacy_meta.get('type')!=typ:continue
+   if not expected_language or not original_language_matches({'language':expected_language},legacy_meta):continue
   if oid in DISPLAY_NAME_OVERRIDES:old['name']=DISPLAY_NAME_OVERRIDES[oid]
   if oid in IMDB_RATING_OVERRIDES:old['imdbRating']=IMDB_RATING_OVERRIDES[oid]
   if oid in known_ids:
@@ -119,15 +118,18 @@ def append_legacy_series(current,legacy,today,metadata_cache=None,require_metada
   if name:known_names.add(name)
  return current
 def validate_malayalam_catalogs(catalogs,metadata):
- # Malayalam is held to an explicit identity/metadata gate: no TVmaze-only IDs,
- # no missing metadata records, and no title/type/ID contradictions.
+ # Historical name retained for compatibility; audit all four regional movie
+ # and series catalogs and require explicit matching original-language metadata.
  checked=0;errors=[];missing_language=0
- for typ in ('movie','series'):
-  cid='dobins_ml_'+typ
-  for item in catalogs.get(cid,[]):
+ reverse={code:language for language,code in LANGS.items()}
+ for cid,items in catalogs.items():
+  match=re.fullmatch(r'dobins_(ml|ta|te|hi)_(movie|series)',cid)
+  if not match:continue
+  expected_language=reverse[match.group(1)];typ=match.group(2)
+  for item in items:
    checked+=1;mid=str(item.get('id',''));name=str(item.get('name',''))
-   if not (is_imdb_id(mid) or re.fullmatch(r'tmdb:\d+',mid)):
-    errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Malayalam entries require an IMDb or TMDB ID'});continue
+   if not (is_imdb_id(mid) or re.fullmatch(r'tmdb:\\d+',mid)):
+    errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Regional catalog entries require an IMDb or TMDB ID'});continue
    meta=metadata.get(alternate.key(typ,mid))
    if not isinstance(meta,dict) or meta.get('_partial'):
     errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Complete metadata record is missing or partial'});continue
@@ -140,11 +142,13 @@ def validate_malayalam_catalogs(catalogs,metadata):
     errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Metadata poster is missing'});continue
    if not any(meta.get(k) for k in ('description','releaseInfo','genres','videos','seasons','cast','director')):
     errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Metadata details are empty'});continue
-   original=str(meta.get('original_language') or meta.get('originalLanguage') or '').lower()
-   if original and original not in ('ml','malayalam'):
-    errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Metadata original language is '+original});continue
-   if not original:missing_language+=1
- return {'checked':checked,'passed':checked-len(errors),'failed':len(errors),'missingOriginalLanguageField':missing_language,'policy':'IMDb-or-TMDB identity; exact ID/type; title and metadata integrity'},errors
+   original=str(meta.get('original_language') or meta.get('originalLanguage') or '').strip().lower()
+   if not original:
+    missing_language+=1
+    errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Original-language metadata is missing; dubbed-language membership is not accepted'});continue
+   if not original_language_matches({'language':expected_language},meta):
+    errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Metadata original language '+original+' does not match '+expected_language});continue
+ return {'checked':checked,'passed':checked-len(errors),'failed':len(errors),'missingOriginalLanguageField':missing_language,'policy':'IMDb-or-TMDB identity; exact ID/type; complete metadata; explicit matching original language'},errors
 
 def cycle(now=NOW):
  # Use the same two-hour cycle as the lightweight schedule gate.
@@ -576,9 +580,7 @@ def build():
   if not poster:continue
   # Enforce original-language-only catalogs even when a source labels a dubbed
   # version as a separate language. Cinemeta's original_language is authoritative.
-  original=str(m.get('original_language') or m.get('originalLanguage') or '').lower()
-  original=next((lang for lang,code in LANGS.items() if original in (lang,code)),None)
-  if original and original!=e['language']:continue
+  if not original_language_matches(e,m):continue
   previous=m.get('artwork',{});m['artwork']={'posters':list(dict.fromkeys(x for x in ([f'https://api.ratingposterdb.com/t0-free-rpdb/imdb/poster-default/{mid}.jpg'] if mid.startswith('tt') else [])+[poster,m.get('poster')]+([f'https://images.metahub.space/poster/medium/{mid}/img'] if mid.startswith('tt') else []) if x)),'backgrounds':list(dict.fromkeys(x for x in [m.get('background')]+([f'https://images.metahub.space/background/medium/{mid}/img'] if mid.startswith('tt') else []) if x))}
   m['artwork']['logos']=list(dict.fromkeys(x for x in [m.get('logo')]+([f'https://images.metahub.space/logo/medium/{mid}/img'] if mid.startswith('tt') else []) if x and not x.startswith(BASE)))
   if not m.get('name'):m['name']=e.get('name') or str(mid)
@@ -606,7 +608,8 @@ def build():
   poster_url=BASE+'/art/poster/'+aid+('?badge=just-added&v=7' if just_added else '?v=8')
   catalogs[cid].append({'id':mid,'imdbId':imdb_alias,'type':e['type'],'name':m['name'],'poster':poster_url,'posterShape':'poster','background':BASE+'/art/background/'+aid,'logo':BASE+'/art/logo/'+aid,'releaseInfo':str(m.get('releaseInfo','')),'metadataSource':m.get('metadataSource','https://v3-cinemeta.strem.io/'),'imdbRating':m.get('imdbRating'),'genres':m.get('genres',[]),'description':f"{description_label} ({display_kind}): {display_date} · {', '.join(e['platforms'])}\n\n"+(m.get('description') or e.get('description') or ''),'releaseDate':e['ottDate'],'releaseKind':e.get('releaseKind','digital'),'releaseStatus':'upcoming' if display_date>TODAY else 'available','releaseLabel':release_label,'releaseLabelDate':label_date,'originalReleaseDate':original_release_date,'availability':e.get('availability',[]),'physicalReleases':e.get('physicalReleases',[]),'theatricalReleases':e.get('theatricalReleases',[]),'ottDate':digital_date,'platforms':e['platforms'],'sources':e['sources'],'language':e['language'],'releaseDateBasis':e.get('releaseDateBasis','source release'),'latestEpisodeReleasedAt':episode_at,'hasNewEpisodes':new_episodes,'nextEpisodeReleaseAt':episode_badges.upcoming(m.get('videos',[]),NOW,m.get('seasons',[])) if e['type']=='series' else None,'justAdded':just_added,'catalogAddedAt':added_at.get(added_key)})
  for cid,ms in catalogs.items():
-  append_legacy_series(ms,old_catalogs.get(cid,[]),TODAY,metas,require_metadata=cid.startswith('dobins_ml_'))
+  expected_language=next((language for language,code in LANGS.items() if cid.startswith('dobins_'+code+'_')),None)
+  append_legacy_series(ms,old_catalogs.get(cid,[]),TODAY,metas,require_metadata=True,expected_language=expected_language)
   if cid.endswith('_series'):
    for item in ms:
     item['nextEpisodeReleaseAt']=episode_badges.upcoming(metas.get(alternate.key('series',item['id']),{}).get('videos',[]),NOW,metas.get(alternate.key('series',item['id']),{}).get('seasons',[]))
@@ -628,7 +631,7 @@ def build():
  if malayalam_errors:
   save('metadata.json',metas);save('unmatched.json',unmatched)
   print('MALAYALAM METADATA AUDIT FAILED',json.dumps(malayalam_errors[:20]),flush=True)
-  raise RuntimeError('Malayalam metadata audit failed: %s of %s catalog entries failed; last-good catalogs retained' % (len(malayalam_errors),malayalam_audit['checked']))
+  raise RuntimeError('Regional original-language metadata audit failed: %s of %s catalog entries failed; last-good catalogs retained' % (len(malayalam_errors),malayalam_audit['checked']))
  if any(not catalogs[c] for c in catalogs):
   save('metadata.json',metas);save('unmatched.json',unmatched);raise RuntimeError('An empty catalog would be published; retaining last-good catalogs while metadata backfills')
  # Audit recent releases from every active discovery source, not only OTTChecker.
