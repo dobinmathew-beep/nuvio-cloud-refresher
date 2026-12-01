@@ -3,3 +3,5 @@ One-off operational trigger for the Dobins Indian Catalog workflow after the mul
 The workflow checks out dobins-catalog, runs the full regression suite, refreshes source detections and metadata matches, then persists the verified catalog snapshot.
 
 Resolver cache policy advanced to tmdb-tvmaze-v3 / tmdb-tvmaze-wikidata-v4 on 2026-12-02; rerun the post-merge catalog refresh against dobins-catalog.
+
+Final one-off trigger after stale workflow cleanup and bootstrap-policy v4 validation; execute refresh against current dobins-catalog code.
