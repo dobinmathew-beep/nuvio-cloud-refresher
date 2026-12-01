@@ -238,7 +238,7 @@ class CatalogTests(unittest.TestCase):
   self.assertIn("POLICY='tmdb-tvmaze-v3'",alternate_source)
   # A newer release policy must not trigger restoration from the older bootstrap seed.
   self.assertIn("if not (D/'catalogs.json').exists() or not status.get('releasePolicy'):",bootstrap_source)
-  self.assertIn('metadataPolicy\') in (BOOTSTRAP_POLICY,POLICY)',bootstrap_source)
+  self.assertIn("get('metadataPolicy') in (BOOTSTRAP_POLICY,POLICY)",bootstrap_source)
   self.assertNotIn("status.get('releasePolicy')!='ott-or-confirmed-physical-v1'",bootstrap_source)
 
  def test_legacy_movies_do_not_get_just_added_from_recent_catalog_reappearance(self):
