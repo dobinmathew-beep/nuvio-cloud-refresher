@@ -103,6 +103,23 @@ class MultiSourceLanguageTests(unittest.TestCase):
         self.assertEqual(result["original_language"], "ta")
         self.assertEqual(result["poster"], "poster-b")
 
+    def test_explicit_wrong_language_is_not_overwritten_by_fallback(self):
+        original = update.alternate.language_evidence
+        update.alternate.language_evidence = lambda *args: {
+            "id": "tt1234567", "original_language": "ml"
+        }
+        existing = {"id": "tt1234567", "type": "movie",
+                    "original_language": "hi", "name": "Example"}
+        try:
+            result = update.enrich_original_language(
+                {"language": "malayalam"}, existing)
+        finally:
+            update.alternate.language_evidence = original
+        self.assertEqual(result["original_language"], "hi")
+
+    def test_expanded_source_policy_invalidates_old_match_cache(self):
+        self.assertEqual(alternate.POLICY, "tmdb-tvmaze-wikidata-v3")
+
     def test_enrichment_accepts_verified_tmdb_cross_reference(self):
         original = update.alternate.language_evidence
         update.alternate.language_evidence = lambda event, meta, get, norm: {
