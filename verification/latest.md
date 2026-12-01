@@ -1,6 +1,6 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-02T00:21:26.894670+04:00 (Oman time)
+**Checked:** 2026-12-02T00:25:03.436134+04:00 (Oman time)
 **Overall stored outputs:** 3/4 passed
 **This run's scope:** addon — 1/1 passed
 
@@ -13,7 +13,7 @@
 
 ## Addon — PASS
 - **PASS** public manifest: {"name": "The Great Indian Addon", "catalogs": 8}
-- **PASS** all eight public catalog endpoints: {"catalogs": 8, "entries": {"dobins_ml_movie": 24, "dobins_ml_series": 28, "dobins_ta_movie": 4, "dobins_ta_series": 44, "dobins_te_movie": 6, "dobins_te_series": 24, "dobins_hi_movie": 15, "dobins_hi_series": 50}}
+- **PASS** all eight public catalog endpoints: {"catalogs": 8, "entries": {"dobins_ml_movie": 50, "dobins_ml_series": 50, "dobins_ta_movie": 50, "dobins_ta_series": 50, "dobins_te_movie": 50, "dobins_te_series": 50, "dobins_hi_movie": 50, "dobins_hi_series": 50}}
 - **PASS** public health endpoint: {"checkout": {"ready": false, "configured": false, "provider": "Bank Muscat", "amountMode": "provider-entered"}}
 
 ## Epg — PASS
