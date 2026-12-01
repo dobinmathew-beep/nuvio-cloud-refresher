@@ -1,4 +1,4 @@
-import unittest,json,sys
+import unittest,json,json,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import alternate,update
@@ -48,6 +48,23 @@ class AlternateTests(unittest.TestCase):
   self.assertEqual(alternate.source_ids(e)['imdb'],'tt39460608')
   e['detail']='https://www.tvmaze.com/shows/4567/example'
   self.assertEqual(alternate.source_ids(e)['tvmaze'],4567)
+ def test_source_imdb_id_resolves_via_tmdb_find_before_title_search(self):
+  e={'name':'Aaram','language':'malayalam','type':'movie','ottDate':'2026-12-11',
+     'detail':'https://www.imdb.com/title/tt39460608/'}
+  detail='<script type="application/ld+json">'+json.dumps({
+   '@type':'Movie','name':'Aaram','url':'https://www.themoviedb.org/movie/1624274-aaram',
+   'image':'https://image.tmdb.org/t/p/w500/aaram.jpg','description':'A film',
+   'datePublished':'2026-01-01'})+'</script>'
+  calls=[]
+  def get(url,*args):
+   calls.append(url)
+   if '/find/tt39460608' in url:return '<a href="/movie/1624274-aaram">Aaram</a>'
+   if 'themoviedb.org/movie/1624274' in url:return detail
+   return []
+  found=alternate.resolve(e,get,update.norm)
+  self.assertEqual(found['id'],'tmdb:1624274')
+  self.assertTrue(any('/find/tt39460608' in x for x in calls))
+
  def test_tvmaze_only_identity_is_accepted_when_no_imdb_id_exists(self):
   e={'name':'Sample Series','language':'tamil','type':'series','ottDate':'2026-12-11',
      'detail':'https://www.tvmaze.com/shows/12/sample-series'}
