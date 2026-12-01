@@ -126,7 +126,7 @@ def wikidata_language(e, meta, get, norm):
  matches=[]
  for row in rows:
   qid=str(row.get('id') or '')
-  if not re.fullmatch(r'Q\\d+',qid) or norm(row.get('label',''))!=norm(name):continue
+  if not re.fullmatch(r'Q\d+',qid) or norm(row.get('label',''))!=norm(name):continue
   try:
    data=get('https://www.wikidata.org/wiki/Special:EntityData/'+qid+'.json').get('entities',{}).get(qid,{})
   except Exception:continue
@@ -139,7 +139,7 @@ def wikidata_language(e, meta, get, norm):
   valid_types={'movie':{'Q11424'},'series':{'Q5398426','Q1259759'}}[expected_type]
   if not (types & valid_types):continue
   dates=_claim_values(data,'P577') or _claim_values(data,'P571')
-  year=next((str(x)[:4] for x in dates if re.match(r'^(?:19|20)\\d{2}',str(x))), '')
+  year=next((str(x)[:4] for x in dates if re.match(r'^(?:19|20)\d{2}',str(x))), '')
   expected_year=str(e.get('year') or '')[:4]
   if expected_year and year and year!=expected_year:continue
   language=next(iter(_claim_values(data,'P364')),None)
