@@ -47,6 +47,28 @@ def original_language_matches(event,meta):
  original=str(meta.get('original_language') or meta.get('originalLanguage') or '').strip().lower()
  original={'malayalam':'ml','tamil':'ta','telugu':'te','hindi':'hi'}.get(original,original)
  return bool(original) and original==LANGS[event['language']]
+
+def enrich_original_language(event, meta):
+ # Cinemeta's public metadata commonly omits original_language. Before rejecting
+ # an otherwise complete title, independently verify its language on the exact
+ # TMDB/TVmaze record. Never copy language from the discovery feed or infer it
+ # from dubbing/availability.
+ if not isinstance(meta, dict) or original_language_matches(event, meta):
+  return meta
+ try:
+  verified=alternate.resolve(event, get, norm)
+ except Exception:
+  return meta
+ if not isinstance(verified, dict) or verified.get('id') != meta.get('id'):
+  return meta
+ if not original_language_matches(event, verified):
+  return meta
+ result=dict(meta)
+ result['original_language']=verified.get('original_language') or verified.get('originalLanguage')
+ result['languageVerificationSource']=verified.get('metadataSource','verified alternate metadata')
+ if verified.get('tmdb_id'):result['tmdb_id']=verified['tmdb_id']
+ return result
+
 TYPE_OVERRIDES={'balbarbarik':'series','princeofmollywood':'series'}
 LANGUAGE_OVERRIDES={'taarini':'marathi','lawandorder':'english','hanumanansh':'hindi'}
 VERIFIED_TMDB_OVERRIDES={
@@ -513,7 +535,7 @@ def build():
   if c:
    mid=c['id'];previous=metas.get(alternate.key(e['type'],mid));checked=previous.get('_metadataCheckedAt') if previous else None
    force_ml=e['language']=='malayalam' and os.environ.get('FORCE_MALAYALAM_REVALIDATION')=='true'
-   if previous and checked and (NOW-datetime.fromisoformat(checked)).total_seconds()<10800 and not force_ml:m=previous
+   if previous and checked and (NOW-datetime.fromisoformat(checked)).total_seconds()<10800 and not force_ml and original_language_matches(e,previous):m=previous
    elif not m and mid.startswith('tt'):m=metadata(mid,e['type'],c)
    if m and m.get('_partial') and previous and not previous.get('_partial'):m=previous
    if m and (m.get('type')!=e['type'] or (not (e.get('_verifiedMetadata') or e.get('_verifiedImdbId')) and ratio(norm(alternate.plain(e['name'])),norm(m.get('name','')))<85)):m=None
@@ -544,6 +566,7 @@ def build():
      fresh={**previous,**fresh,'id':alias,'type':e['type'],'poster':fresh.get('poster') or previous.get('poster'),'metadataSource':'Verified IMDb title match','_partial':False}
     else:fresh={**previous,**fresh,'id':alias,'type':e['type']}
     m=fresh
+  if m:m=enrich_original_language(e,m)
   if m and e['language']=='malayalam' and not (is_imdb_id(m.get('id')) or re.fullmatch(r'tmdb:\d+',str(m.get('id','')))):m=None
   if m and not original_language_matches(e,m):m=None
   if m and m.get('id') in DISPLAY_NAME_OVERRIDES:m['name']=DISPLAY_NAME_OVERRIDES[m['id']]
@@ -650,9 +673,10 @@ def build():
   meta=metas.get(alternate.key(e['type'],mid),{}) if mid else {}
   original=str(meta.get('original_language') or meta.get('originalLanguage') or '').lower()
   expected=LANGS[e['language']]
-  complete=bool(mid and meta.get('id')==mid and meta.get('type')==e['type'] and not meta.get('_partial') and meta.get('name') and meta.get('description') and meta.get('poster'))
+  complete=bool(mid and meta.get('id')==mid and meta.get('type')==e['type'] and not meta.get('_partial') and meta.get('name') and meta.get('description') and meta.get('poster') and original_language_matches(e,meta))
   published=bool(mid and mid in catalog_ids.get(f"dobins_{expected}_{e['type']}",set()))
-  state='language_mismatch' if original and original not in (expected,e['language']) else 'published' if published else 'matched_not_published' if complete else 'metadata_incomplete' if mid else 'unmatched'
+  known_mismatch=bool(e.get('_languageMismatch')) or bool(original and original not in (expected,e['language']))
+  state='language_mismatch' if known_mismatch else 'published' if published else 'matched_not_published' if complete else 'metadata_incomplete' if mid else 'unmatched'
   reason=('Original metadata language does not match the detected catalogue language' if state=='language_mismatch' else match.get('reason') or match.get('method') or ('Title identity is not yet resolved' if not mid else 'Matched identity is not yet metadata-complete' if not complete else 'Matched metadata is not yet present in the target catalog'))
   recent_release_items.append({'title':e['name'],'language':e['language'],'type':e['type'],'releaseDate':day,'releaseDateBasis':'first-verified-digital-arrival' if e.get('type')=='movie' else 'series-release-event','id':mid or None,'matchState':state,'matchReason':reason,'platforms':e.get('platforms') or [],'sources':list(dict.fromkeys(sources)),'detail':e.get('detail')})
  recent_counts={}
