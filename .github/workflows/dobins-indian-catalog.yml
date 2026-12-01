@@ -15,6 +15,21 @@ on:
       - 'dobins-indian-catalog/tests/**'
       - 'dobins-indian-catalog/requirements.txt'
       - '.github/workflows/dobins-indian-catalog.yml'
+  pull_request:
+    types: [closed]
+    branches: [dobins-catalog]
+    paths:
+      - 'dobins-indian-catalog/update.py'
+      - 'dobins-indian-catalog/upcoming_sources.py'
+      - 'dobins-indian-catalog/alternate.py'
+      - 'dobins-indian-catalog/series_sources.py'
+      - 'dobins-indian-catalog/physical.py'
+      - 'dobins-indian-catalog/schedule.py'
+      - 'dobins-indian-catalog/bootstrap.py'
+      - 'dobins-indian-catalog/check_site.py'
+      - 'dobins-indian-catalog/tests/**'
+      - 'dobins-indian-catalog/requirements.txt'
+      - '.github/workflows/dobins-indian-catalog.yml'
   schedule:
     - cron: '0,30 * * * *'
 permissions:
@@ -24,6 +39,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
+    if: github.event_name != 'pull_request' || github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -50,9 +66,9 @@ jobs:
         id: update
         continue-on-error: true
         env:
-          FORCE_CANDIDATE_REFRESH: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && 'true' || 'false' }}
-          FORCE_MATCH_RETRY: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && 'true' || 'false' }}
-          FORCE_MALAYALAM_REVALIDATION: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && 'true' || 'false' }}
+          FORCE_CANDIDATE_REFRESH: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.merged == true)) && 'true' || 'false' }}
+          FORCE_MATCH_RETRY: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.merged == true)) && 'true' || 'false' }}
+          FORCE_MALAYALAM_REVALIDATION: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.merged == true)) && 'true' || 'false' }}
         run: python -u dobins-indian-catalog/update.py
       - name: Persist refreshed catalogs, metadata and source health
         if: always()
@@ -95,7 +111,7 @@ jobs:
         id: site_health
         continue-on-error: true
         env:
-          REGIONAL_METADATA_AUDIT: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && 'true' || 'false' }}
+          REGIONAL_METADATA_AUDIT: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.merged == true)) && 'true' || 'false' }}
         run: python3 dobins-indian-catalog/check_site.py
       - name: Persist public catalog health report
         if: always()
