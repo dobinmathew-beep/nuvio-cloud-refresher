@@ -380,7 +380,7 @@ def resolver_diagnostics(event, match=None, meta=None, candidate_pool=None):
  near.sort(reverse=True)
  ambiguous=bool(len(near)>1 and near[0][1]!=near[1][1] and near[0][0]-near[1][0]<6)
  day=str(event.get('ottDate') or '')[:10]
- date_state='confirmed_date' if re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}',day) and event.get('confirmed',True) else 'date_missing_or_unconfirmed'
+ date_state='confirmed_date' if re.fullmatch(r'\d{4}-\d{2}-\d{2}',day) and event.get('confirmed',True) else 'date_missing_or_unconfirmed'
  if not day:stage='date_missing'
  elif matched_id:stage='metadata_complete' if meta and not meta.get('_partial') else 'identity_matched_metadata_pending'
  elif ambiguous:stage='ambiguous_candidate_match'
