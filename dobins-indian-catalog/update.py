@@ -53,6 +53,10 @@ def enrich_original_language(event, meta):
  # registries. Accept only a verified matching identity, not a loose title hit.
  if not isinstance(meta, dict) or original_language_matches(event, meta):
   return meta
+ # An explicit conflicting original-language value is a source disagreement,
+ # not a missing field; never overwrite it with a weaker fallback source.
+ if str(meta.get('original_language') or meta.get('originalLanguage') or '').strip():
+  return meta
  try:
   verified=alternate.language_evidence(event, meta, get, norm)
  except Exception:
@@ -523,7 +527,7 @@ def build():
   if cached and alternate.key(e['type'],cached.get('id','')) in metas:
    checked=metas[alternate.key(e['type'],cached['id'])].get('_metadataCheckedAt')
    force_ml=e['language']=='malayalam' and os.environ.get('FORCE_MALAYALAM_REVALIDATION')=='true'
-   if checked and (NOW-datetime.fromisoformat(checked)).total_seconds()<10800 and str(cached.get('id','')).startswith('tt') and not force_ml:continue
+   if checked and (NOW-datetime.fromisoformat(checked)).total_seconds()<10800 and str(cached.get('id','')).startswith('tt') and not force_ml and original_language_matches(e,metas.get(alternate.key(e['type'],cached['id']),{})):continue
   # Revisit unmatched titles after a half-hour discovery retry; a later source page may now contain their IMDb identity.
   force_ml=e['language']=='malayalam' and os.environ.get('FORCE_MALAYALAM_REVALIDATION')=='true'
   if not force_ml and os.environ.get('FORCE_MATCH_RETRY') != 'true' and cached and cached.get('alternatePolicy')==alternate.POLICY and not cached.get('id') and not e.get('_verifiedMetadata') and not e.get('_verifiedImdbId') and (NOW-datetime.fromisoformat(cached['checkedAt'])).total_seconds()<1800:continue
