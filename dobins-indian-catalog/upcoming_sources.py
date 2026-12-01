@@ -369,7 +369,6 @@ def _new_indian_movies(soup, source_name, source_url, today, langs, norm):
     return out
 
 
-def _myvi    return out
 
 
 def _myvi(soup, source_name, source_url, today, langs, norm):
@@ -684,7 +683,6 @@ def _ottclock(soup, source_name, source_url, today, langs, norm):
             })
     return out
 
-def _calendar_cards    return out
 
 def _calendar_cards(soup, source_name, source_url, today, langs, norm):
     """Parse dated OTT calendar cards without requiring a particular CSS class.
@@ -748,7 +746,6 @@ def _dailyott(rows, source_url, today, langs):
                 'sourceRecord': row})
     return out
 
-def _recent_cinebuds    return out
 
 def _recent_cinebuds(soup, source_url, today, langs):
     out = []
@@ -780,7 +777,6 @@ def _recent_cinebuds(soup, source_url, today, langs):
                 'sourceRecord': {'title': title, 'releaseDate': day, 'source': source_url}})
     return out
 
-def _ottchecker_recent    return out
 
 def _ottchecker_recent(soup, source_url, today, langs):
     """Parse explicit streaming dates from OTTChecker's four language pages."""
