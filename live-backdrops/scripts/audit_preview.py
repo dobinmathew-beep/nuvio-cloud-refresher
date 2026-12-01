@@ -141,7 +141,7 @@ def main():
         for kind in ("movies", "series", "combined"):
             styles = BASE_STYLES + (EXTRA if kind == "combined" else [])
             keys.extend((lang, kind, style) for style in styles)
-    expected_sha = os.environ.get("GITHUB_SHA")
+    expected_sha = os.environ.get("EXPECTED_DEPLOYMENT_SHA") or os.environ.get("GITHUB_SHA")
     with ThreadPoolExecutor(max_workers=4) as pool:
         statuses = list(pool.map(lambda key: validate_status(key, feeds, today, expected_sha), keys))
     status_by_key = {tuple(item["key"].split("/")): item for item in statuses}
