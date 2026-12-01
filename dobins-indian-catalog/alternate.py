@@ -253,7 +253,7 @@ def resolve(e,get,norm):
    if found and found.get('poster'):candidates.append(found)
   except Exception:pass
  # Search both independent metadata providers; preserve only exact type/title matches.
- for fn in ((tmdb_search,tvmaze) if ids.get('tmdb') else (tmdb,tmdb_find_imdb,tmdb_search,tvmaze)):
+ for fn in ((tmdb_find_imdb,tmdb_search,tvmaze) if ids.get('tmdb') else (tmdb,tmdb_find_imdb,tmdb_search,tvmaze)):
   try:
    found=fn(e,get,norm)
    if found and found.get('poster'):candidates.append(found)
