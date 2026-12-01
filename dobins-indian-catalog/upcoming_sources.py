@@ -113,18 +113,12 @@ def _record(node, source_name, source_url, today, langs, norm, trusted_context=F
         return []
     language_node = node.select_one(".ott-lang, [data-language], [itemprop='inLanguage']")
     language_text = language_node.get_text(" ", strip=True) if language_node else text
-    # Prefer an explicitly declared original language. Otherwise accept only a
-    # single language, or the primary language before "also/dubbed/available in".
-    explicit = re.search(r"original(?:ly)?\s+language\s*[:=-]\s*(malayalam|tamil|telugu|hindi)\b", text, re.I)
-    if explicit:
-        languages = [explicit.group(1).lower()]
-    else:
-        primary_text = re.split(r"\b(?:also\s+in|dubbed\s+in|available\s+in|languages?\s*[:=-])\b", language_text, maxsplit=1, flags=re.I)[0]
-        languages = _languages(primary_text, langs)
-        if len(languages) != 1:
-            languages = _languages(language_text, langs)
-        if len(languages) != 1:
-            return []
+    # Keep every tracked language explicitly listed by this source row/card.
+    languages = _languages(language_text, langs)
+    if not languages and not language_node:
+        languages = _languages(text, langs)
+    if not languages:
+        return []
     kind_node = node.select_one(".ott-type, .ott-kind, [data-type], [itemprop='genre']")
     kind_text = (kind_node.get_text(" ", strip=True) if kind_node else "") + " " + text
     href = title_node.get("href") or ""
@@ -339,7 +333,7 @@ def _new_indian_movies(soup, source_name, source_url, today, langs, norm):
         if not day or day < today:
             continue
         languages = _languages(raw, langs)
-        if len(languages) != 1:
+        if not languages:
             continue
         platforms = [p for p in PLATFORMS if re.search(re.escape(p), raw, re.I)]
         if not platforms:
@@ -354,24 +348,28 @@ def _new_indian_movies(soup, source_name, source_url, today, langs, norm):
         name = re.sub(r'\s+', ' ', name).strip(' -–—')
         if not name:
             continue
-        key = (languages[0], norm(name))
-        if key in seen:
-            continue
-        seen.add(key)
         image = anchor.select_one('img[src]')
         href = anchor.get('href')
         detail = urljoin(source_url, href) if href else None
-        out.append({
-            'name': name, 'language': languages[0],
-            'type': 'series' if SERIES.search(raw) else 'movie',
-            'ottDate': day, 'platforms': list(dict.fromkeys(platforms)),
-            'poster': image.get('src') if image else None, 'year': None,
-            'source': source_url, 'sources': [source_url], 'detail': detail,
-            'confirmed': True, 'releaseKind': 'digital',
-            'releaseDateBasis': 'confirmed or reported OTT calendar date',
-            'sourceRecord': {'title': name, 'releaseDate': day, 'source': source_url}
-        })
+        for language in languages:
+            key = (language, norm(name))
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append({
+                'name': name, 'language': language,
+                'type': 'series' if SERIES.search(raw) else 'movie',
+                'ottDate': day, 'platforms': list(dict.fromkeys(platforms)),
+                'poster': image.get('src') if image else None, 'year': None,
+                'source': source_url, 'sources': [source_url], 'detail': detail,
+                'confirmed': True, 'releaseKind': 'digital',
+                'releaseDateBasis': 'confirmed or reported OTT calendar date',
+                'sourceRecord': {'title': name, 'releaseDate': day, 'source': source_url}
+            })
     return out
+
+
+def _myvi    return out
 
 
 def _myvi(soup, source_name, source_url, today, langs, norm):
@@ -676,7 +674,7 @@ def _ottclock(soup, source_name, source_url, today, langs, norm):
         if not kind:
             continue
         language_hits = _languages(kind.group("language"), langs)
-        if len(language_hits) != 1:
+        if not language_hits:
             continue
         prefix = rest[:kind.start()].strip()
         platform = next((p for p in platforms if prefix.lower().startswith(p.lower())), None)
@@ -686,20 +684,23 @@ def _ottclock(soup, source_name, source_url, today, langs, norm):
         if not title or len(title) > 140:
             continue
         typ = "series" if kind.group("kind").lower() == "series" else "movie"
-        key = (language_hits[0], typ, norm(title))
-        if key in seen:
-            continue
-        seen.add(key)
-        out.append({
-            "name": title, "language": language_hits[0], "type": typ,
-            "ottDate": day, "platforms": [platform], "poster": None,
-            "year": None, "source": source_url, "sources": [source_url],
-            "detail": urljoin(source_url, anchor.get("href", "")),
-            "confirmed": True, "releaseKind": "digital",
-            "releaseDateBasis": "OTTClock confirmed upcoming release",
-            "sourceRecord": {"title": title, "releaseDate": day, "source": source_url},
-        })
+        for language in language_hits:
+            key = (language, typ, norm(title))
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append({
+                "name": title, "language": language, "type": typ,
+                "ottDate": day, "platforms": [platform], "poster": None,
+                "year": None, "source": source_url, "sources": [source_url],
+                "detail": urljoin(source_url, anchor.get("href", "")),
+                "confirmed": True, "releaseKind": "digital",
+                "releaseDateBasis": "OTTClock confirmed upcoming release",
+                "sourceRecord": {"title": title, "releaseDate": day, "source": source_url},
+            })
     return out
+
+def _calendar_cards    return out
 
 def _calendar_cards(soup, source_name, source_url, today, langs, norm):
     """Parse dated OTT calendar cards without requiring a particular CSS class.
@@ -745,25 +746,25 @@ def _dailyott(rows, source_url, today, langs):
         if not (row.get('verified') or row.get('source_verified')):
             continue
         details = row.get('tmdbDetails') or {}
-        original = str(details.get('originalLanguage') or row.get('original_language') or '').lower()
-        language = next((name for name, code in langs.items() if original in (name, code)), None)
-        if not language:
-            raw = [str(x).lower() for x in row.get('languages', [])]
-            found = [name for name in langs if name in raw]
-            if len(found) != 1:
-                continue
-            language = found[0]
+        aliases = {**{name: name for name in langs}, **{code: name for name, code in langs.items()}}
+        raw = [str(x).strip().lower() for x in row.get('languages', [])]
+        languages = list(dict.fromkeys(aliases[value] for value in raw if value in aliases))
+        if not languages:
+            continue
         platform = str(row.get('platform') or '').strip()
         title = str(row.get('title') or '').strip()
         if not platform or not title:
             continue
-        out.append({'name': title, 'language': language, 'type': typ, 'ottDate': day,
-            'platforms': [platform], 'poster': row.get('posterUrl'),
-            'year': str(details.get('releaseDate') or '')[:4] or None,
-            'source': source_url, 'sources': [source_url], 'confirmed': True,
-            'releaseKind': 'digital', 'releaseDateBasis': 'verified DailyOTT date',
-            'sourceRecord': row})
+        for language in languages:
+            out.append({'name': title, 'language': language, 'type': typ, 'ottDate': day,
+                'platforms': [platform], 'poster': row.get('posterUrl'),
+                'year': str(details.get('releaseDate') or '')[:4] or None,
+                'source': source_url, 'sources': [source_url], 'confirmed': True,
+                'releaseKind': 'digital', 'releaseDateBasis': 'verified DailyOTT date',
+                'sourceRecord': row})
     return out
+
+def _recent_cinebuds    return out
 
 def _recent_cinebuds(soup, source_url, today, langs):
     out = []
@@ -777,9 +778,8 @@ def _recent_cinebuds(soup, source_url, today, langs):
         if not day or day < today:
             continue
         lang_text = lang_node.get_text(' ', strip=True)
-        primary = re.split(r'\b(?:also\s+in|dubbed\s+in|available\s+in)\b', lang_text, maxsplit=1, flags=re.I)[0]
-        found = _languages(primary, langs)
-        if len(found) != 1:
+        found = _languages(lang_text, langs)
+        if not found:
             continue
         text = row.get_text(' ', strip=True)
         platforms = [p for p in PLATFORMS if re.search(re.escape(p), text, re.I)]
@@ -788,12 +788,15 @@ def _recent_cinebuds(soup, source_url, today, langs):
         title = title_node.get_text(' ', strip=True)
         if not title:
             continue
-        out.append({'name': title, 'language': found[0], 'type': 'series' if SERIES.search(text) else 'movie',
-            'ottDate': day, 'platforms': list(dict.fromkeys(platforms)), 'poster': None,
-            'year': None, 'source': source_url, 'sources': [source_url],
-            'confirmed': True, 'releaseKind': 'digital', 'releaseDateBasis': 'Cinebuds dated OTT listing',
-            'sourceRecord': {'title': title, 'releaseDate': day, 'source': source_url}})
+        for language in found:
+            out.append({'name': title, 'language': language, 'type': 'series' if SERIES.search(text) else 'movie',
+                'ottDate': day, 'platforms': list(dict.fromkeys(platforms)), 'poster': None,
+                'year': None, 'source': source_url, 'sources': [source_url],
+                'confirmed': True, 'releaseKind': 'digital', 'releaseDateBasis': 'Cinebuds dated OTT listing',
+                'sourceRecord': {'title': title, 'releaseDate': day, 'source': source_url}})
     return out
+
+def _ottchecker_recent    return out
 
 def _ottchecker_recent(soup, source_url, today, langs):
     """Parse explicit streaming dates from OTTChecker's four language pages."""
