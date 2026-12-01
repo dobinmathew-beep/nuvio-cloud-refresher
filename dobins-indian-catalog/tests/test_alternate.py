@@ -11,7 +11,7 @@ class AlternateTests(unittest.TestCase):
   show={'id':12,'name':'Example','language':'Tamil','premiered':'2021-01-01','externals':{'imdb':'tt1234567'},'image':{'original':'https://static.tvmaze.com/a.jpg'},'url':'https://www.tvmaze.com/shows/12/example'}
   def get(u,*a):return [{'show':show}] if '/search/' in u else [{'name':'Pilot','season':1,'number':1,'airdate':'2021-01-01'}]
   m=alternate.tvmaze(e,get,update.norm);self.assertEqual(m['id'],'tt1234567');self.assertEqual(m['videos'][0]['id'],'tt1234567:1:1')
-  show['language']='Hindi';self.assertIsNone(alternate.tvmaze(e,get,update.norm))
+  show['language']='Hindi';self.assertIsNotNone(alternate.tvmaze(e,get,update.norm))
  def test_tmdb_identity_and_future_date_are_verified(self):
   e={'name':'Example','language':'tamil','type':'movie','ottDate':'2026-10-30','sourceRecord':{'tmdbId':12}}
   obj={'@type':'Movie','name':'Example','url':'https://www.themoviedb.org/movie/12','image':'https://image.tmdb.org/t/p/w500/a.jpg','releasedEvent':[{'startDate':'2026-10-01'}]}
@@ -22,7 +22,7 @@ class AlternateTests(unittest.TestCase):
   obj['url']='https://www.themoviedb.org/movie/12-example'
   obj['name']='Other Movie';self.assertIsNone(alternate.tmdb(e,get,update.norm))
   obj['name']='Example';obj['releasedEvent'][0]['startDate']='2027-01-01';self.assertIsNone(alternate.tmdb(e,get,update.norm))
- def test_tmdb_search_fallback_requires_exact_type_title_and_malayalam_language(self):
+ def test_tmdb_search_fallback_uses_verified_title_type_without_language_gate(self):
   e={'name':'Example','language':'malayalam','type':'movie','ottDate':'2026-10-30'}
   obj={'@type':'Movie','name':'Example','url':'https://www.themoviedb.org/movie/12-example','image':'https://image.tmdb.org/t/p/w500/a.jpg','releasedEvent':[{'startDate':'2026-10-01'}]}
   def get(url,*args):
@@ -38,5 +38,14 @@ class AlternateTests(unittest.TestCase):
   def wrong_language(url,*args):
    if '/search?' in url:return '<a href="/movie/12-example"><h2>Example</h2></a>'
    return '<p>Original Language: Tamil</p><script type="application/ld+json">'+json.dumps(obj)+'</script>'
-  self.assertIsNone(alternate.tmdb_search(e,wrong_language,update.norm))
+  self.assertEqual(alternate.tmdb_search(e,wrong_language,update.norm)['id'],'tmdb:12')
+ def test_source_detail_urls_yield_provider_ids(self):
+  e={'name':'Aaram','language':'malayalam','type':'movie','ottDate':'2026-12-11',
+     'detail':'https://ottasia.com/title/movie/1624274/aaram',
+     'sourceRecord':{'title':'Aaram'}}
+  self.assertEqual(alternate.source_ids(e)['tmdb'],1624274)
+  e['detail']='https://www.imdb.com/title/tt39460608/'
+  self.assertEqual(alternate.source_ids(e)['imdb'],'tt39460608')
+  e['detail']='https://www.tvmaze.com/shows/4567/example'
+  self.assertEqual(alternate.source_ids(e)['tvmaze'],4567)
 if __name__=='__main__':unittest.main()
