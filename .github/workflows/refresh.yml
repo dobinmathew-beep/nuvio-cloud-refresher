@@ -104,7 +104,8 @@ jobs:
           fi
       - name: Verify exact published reel fingerprints on the public URL
         id: reelcheck
-        if: steps.refresh.outcome == 'success'
+        # Run even when the combined refresh reports a backdrop failure: reel assets are published and verified independently.
+        if: steps.refresh.outcome != 'skipped'
         continue-on-error: true
         run: |
           python - <<'PY'
