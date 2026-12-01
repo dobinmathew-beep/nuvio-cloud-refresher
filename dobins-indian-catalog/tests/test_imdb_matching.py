@@ -91,7 +91,7 @@ class ImdbMatchingTests(unittest.TestCase):
         self.assertTrue(update.original_language_matches(event, {"original_language": "te"}))
         self.assertTrue(update.original_language_matches(event, {"original_language": "telugu"}))
         self.assertFalse(update.original_language_matches(event, {"original_language": "en"}))
-        self.assertTrue(update.original_language_matches(event, {}))
+        self.assertFalse(update.original_language_matches(event, {}))
 
 if __name__ == "__main__":
     unittest.main()
