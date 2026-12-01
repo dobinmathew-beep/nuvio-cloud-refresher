@@ -369,19 +369,30 @@ def suggestion(e):
  best.pop('_matchScore',None);best.pop('_query',None)
  return best
 
-def resolver_diagnostics(event, match=None, meta=None):
+def resolver_diagnostics(event, match=None, meta=None, candidate_pool=None):
  ids=alternate.source_ids(event)
  matched_id=(match or {}).get('id') or (meta or {}).get('id')
- if matched_id:
-  stage='metadata_complete' if meta and not meta.get('_partial') else 'identity_matched_metadata_pending'
- elif any(ids.values()):
-  stage='source_id_found_provider_verification_failed'
- else:
-  stage='no_source_id_title_search_unresolved'
- return {'stage':stage,'sourceIds':ids,
+ near=[]
+ for candidate in candidate_pool or []:
+  if candidate.get('type')!=event.get('type'):continue
+  score=ratio(norm(event.get('name','')),norm(candidate.get('name','')))
+  if score>=85:near.append((score,candidate.get('id')))
+ near.sort(reverse=True)
+ ambiguous=bool(len(near)>1 and near[0][1]!=near[1][1] and near[0][0]-near[1][0]<6)
+ day=str(event.get('ottDate') or '')[:10]
+ date_state='confirmed_date' if re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}',day) and event.get('confirmed',True) else 'date_missing_or_unconfirmed'
+ if not day:stage='date_missing'
+ elif matched_id:stage='metadata_complete' if meta and not meta.get('_partial') else 'identity_matched_metadata_pending'
+ elif ambiguous:stage='ambiguous_candidate_match'
+ elif any(ids.values()):stage='source_id_found_provider_verification_failed'
+ else:stage='no_source_id_title_search_unresolved'
+ return {'stage':stage,'sourceDetection':'detected','dateState':date_state,
+         'sourceIds':ids,'candidateMatchesAtOrAbove85':len(near),
+         'ambiguousCandidateMatch':ambiguous,
          'providersAttempted':['IMDb suggestion index','TMDB source ID/detail lookup','TMDB title search','TVmaze series lookup'],
          'sourceDetail':event.get('detail'),
          'nextAction':'retry_with_source_refresh' if not matched_id else 'complete_metadata_backfill'}
+
 
 def metadata(mid,typ,fallback):
  try:
@@ -593,7 +604,7 @@ def build():
   if m and not (is_imdb_id(m.get('id')) or re.fullmatch(r'tmdb:\d+',str(m.get('id',''))) or re.fullmatch(r'tvmaze:\d+',str(m.get('id','')))):m=None
   if m and m.get('id') in DISPLAY_NAME_OVERRIDES:m['name']=DISPLAY_NAME_OVERRIDES[m['id']]
   if m and m.get('id') in IMDB_RATING_OVERRIDES:m['imdbRating']=IMDB_RATING_OVERRIDES[m['id']]
-  if not m:return key,{'checkedAt':NOW.isoformat(),'alternatePolicy':alternate.RESOLVER_POLICY,'reason':'Provider resolution exhausted: source-linked TMDB ID, TMDB title search, TVmaze series search and IMDb title suggestions produced no unique verified identity. Retained in unresolved queue for retry.','diagnostics':resolver_diagnostics(e)},None
+  if not m:return key,{'checkedAt':NOW.isoformat(),'alternatePolicy':alternate.RESOLVER_POLICY,'reason':'Provider resolution exhausted: source-linked TMDB ID, TMDB title search, TVmaze series search and IMDb title suggestions produced no unique verified identity. Retained in unresolved queue for retry.','diagnostics':resolver_diagnostics(e,candidate_pool=pool)},None
   m['_metadataCheckedAt']=NOW.isoformat();m['_alternatePolicy']=alternate.POLICY
   return key,{'id':m['id'],'checkedAt':NOW.isoformat(),'alternatePolicy':alternate.RESOLVER_POLICY,'method':m.get('metadataSource','IMDb-matched metadata')},m
  def safe_resolve(pair):
@@ -618,7 +629,7 @@ def build():
   if mid and not (is_imdb_id(mid) or re.fullmatch(r'tmdb:\d+',str(mid)) or re.fullmatch(r'tvmaze:\d+',str(mid))):
    unmatched.append({'name':e['name'],'language':e['language'],'type':e['type'],'ottDate':e['ottDate'],'reason':'Regional catalog requires a verified IMDb or TMDB ID','sources':list(dict.fromkeys(e.get('sources') or ([e.get('source')] if e.get('source') else []))),'platforms':e.get('platforms') or [],'detail':e.get('detail'),'sourceRecord':e.get('sourceRecord') or {},'resolverDiagnostics':resolver_diagnostics(e,match,metas.get(alternate.key(e['type'],mid),{}) if mid else None)});continue
   if not mid or alternate.key(e['type'],mid) not in metas:
-   unmatched.append({'name':e['name'],'language':e['language'],'type':e['type'],'ottDate':e['ottDate'],'reason':match.get('reason','Awaiting metadata backfill'),'sources':list(dict.fromkeys(e.get('sources') or ([e.get('source')] if e.get('source') else []))),'platforms':e.get('platforms') or [],'detail':e.get('detail'),'sourceRecord':e.get('sourceRecord') or {},'resolverDiagnostics':resolver_diagnostics(e,match)});continue
+   unmatched.append({'name':e['name'],'language':e['language'],'type':e['type'],'ottDate':e['ottDate'],'reason':match.get('reason','Awaiting metadata backfill'),'sources':list(dict.fromkeys(e.get('sources') or ([e.get('source')] if e.get('source') else []))),'platforms':e.get('platforms') or [],'detail':e.get('detail'),'sourceRecord':e.get('sourceRecord') or {},'resolverDiagnostics':resolver_diagnostics(e,match,candidate_pool=pool)});continue
   if mid in seen[cid]:continue
   seen[cid].add(mid);m=metas[alternate.key(e['type'],mid)];aid=alternate.artid(e['type'],mid);poster=e.get('poster') or m.get('poster');poster=re.sub(r'/w\d+/','/w780/',poster) if poster and 'image.tmdb.org' in poster else poster
   if not poster:continue
@@ -736,7 +747,7 @@ def build():
     'confirmed':bool(e.get('confirmed')),'releaseDateBasis':e.get('releaseDateBasis'),
     'detail':e.get('detail'),'matchId':mid or None,'matchState':state,
     'matchReason':match.get('reason') or match.get('method') or ('Title identity is not yet resolved' if not mid else 'Matched identity is not yet metadata-complete' if not complete else 'Matched metadata is not yet present in the target catalog'),
-    'metadataComplete':complete,'metadataSource':meta.get('metadataSource') or match.get('method'),'resolverDiagnostics':resolver_diagnostics(e,match,meta),
+    'metadataComplete':complete,'metadataSource':meta.get('metadataSource') or match.get('method'),'resolverDiagnostics':resolver_diagnostics(e,match,meta,pool),
     'metadataFields':{'poster':bool(meta.get('poster')),'description':bool(meta.get('description')),
      'genres':bool(meta.get('genres')),'releaseInfo':bool(meta.get('releaseInfo'))},
     'catalog':cid if published else None}
