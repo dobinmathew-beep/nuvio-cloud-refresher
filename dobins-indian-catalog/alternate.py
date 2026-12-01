@@ -1,4 +1,6 @@
-"""Verified public TMDB/TVmaze fallback; no API keys or guessed IMDb IDs."""
+"""Original-language evidence from TMDB, TVmaze and Wikidata; no keys or guessed IDs.
+TMDB P-independent original_language, TVmaze series language, and Wikidata P364
+are evaluated as separate sources. External IDs and media type are mandatory."""
 import json,re
 from urllib.parse import quote,urlparse
 from bs4 import BeautifulSoup
@@ -127,11 +129,13 @@ def wikidata_language(e, meta, get, norm):
  matches=[]
  for row in rows:
   qid=str(row.get('id') or '')
-  if not re.fullmatch(r'Q\d+',qid) or norm(row.get('label',''))!=norm(name):continue
+  if not re.fullmatch(r'Q\d+',qid):continue
   try:
    data=get('https://www.wikidata.org/wiki/Special:EntityData/'+qid+'.json').get('entities',{}).get(qid,{})
   except Exception:continue
   claims=data.get('claims') or {}
+  title_values=[row.get('label','')]+[x.get('value','') for x in (data.get('aliases') or {}).get('en',[])]
+  if max((ratio(norm(name),norm(x)) for x in title_values if x),default=0)<85:continue
   imdb_ids=set(_claim_values(data,'P345'))
   tmdb_prop='P4947' if expected_type=='movie' else 'P4983'
   tmdb_ids=set(_claim_values(data,tmdb_prop))
