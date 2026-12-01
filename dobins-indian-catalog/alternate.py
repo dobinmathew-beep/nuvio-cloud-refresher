@@ -158,8 +158,8 @@ def wikidata_language(e, meta, get, norm):
  return matches[0]
 
 def language_evidence(e, meta, get, norm):
- """Collect independent original-language evidence from TMDB, TVmaze and Wikidata.
- Prefer evidence-bearing records; never use dubbing or availability as language."""
+ """Collect independent TMDB, TVmaze and Wikidata evidence. A source must
+ match the same IMDb/TMDB identity; conflicting explicit sources fail closed."""
  candidates=[]
  for fn in (tvmaze, tmdb, tmdb_search):
   try:
@@ -170,13 +170,30 @@ def language_evidence(e, meta, get, norm):
   value=wikidata_language(e,meta,get,norm)
   if value and value.get('original_language'):candidates.append(value)
  except Exception:pass
+ known_tmdb_ids=set()
+ for value in (meta.get('tmdb_id'),e.get('sourceRecord',{}).get('tmdbId'),
+               (e.get('sourceRecord',{}).get('tmdbDetails') or {}).get('tmdbId'),
+               meta.get('id')):
+  if value is not None:
+   known_tmdb_ids.add(str(value).removeprefix('tmdb:'))
+ matching=[]
  for value in candidates:
-  ids={str(x) for x in (value.get('id'),value.get('imdb_id'),meta.get('id'),meta.get('imdb_id')) if x}
-  tmdb_ids={str(x).removeprefix('tmdb:') for x in (value.get('tmdb_id'),meta.get('tmdb_id'),e.get('sourceRecord',{}).get('tmdbId'),
-       (e.get('sourceRecord',{}).get('tmdbDetails') or {}).get('tmdbId'),meta.get('id')) if x}
-  if value.get('id')==meta.get('id') or (meta.get('id') in ids and value.get('imdb_id')==meta.get('id')) or (tmdb_ids & {str(value.get('tmdb_id') or '').removeprefix('tmdb:')}):
-   return value
- return None
+  same=(value.get('id')==meta.get('id') or
+        (meta.get('id') and value.get('imdb_id')==meta.get('id')) or
+        (meta.get('imdb_id') and value.get('id')==meta.get('imdb_id')) or
+        (value.get('tmdb_id') is not None and
+         str(value.get('tmdb_id')).removeprefix('tmdb:') in known_tmdb_ids))
+  if same:matching.append(value)
+ if not matching:return None
+ def language_code(value):
+  value=str(value or '').strip().lower()
+  return {'malayalam':'ml','tamil':'ta','telugu':'te','hindi':'hi'}.get(value,value)
+ languages={language_code(x.get('original_language') or x.get('originalLanguage')) for x in matching}
+ if len(languages)!=1:return None
+ # Prefer TMDB, then Wikidata, then TVmaze when all available sources agree.
+ matching.sort(key=lambda x:('Wikidata' not in str(x.get('metadataSource','')),
+                              'TMDB' in str(x.get('metadataSource',''))),reverse=True)
+ return matching[0]
 
 def resolve(e,get,norm):
  # Do not stop at the first poster-bearing provider: TVmaze can supply artwork
