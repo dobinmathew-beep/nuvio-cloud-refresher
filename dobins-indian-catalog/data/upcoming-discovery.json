@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T06:22:05.806295+04:00",
+  "generatedAt": "2026-12-01T10:22:35.612837+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
     "total": 29,
@@ -19,9 +19,7 @@
       "metadata_incomplete": 1
     },
     "bySource": {
-      "https://www.themoviedb.org/tv/338656": 1,
-      "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json": 2,
-      "https://v3-cinemeta.strem.io/": 2,
+      "https://www.dailyott.in/": 2,
       "https://www.myvi.in/blog/ott-releases-this-week": 3,
       "https://ottasia.com/ott-releases-this-week?country=IN": 16,
       "https://newindianmovies.com/": 1,
@@ -29,30 +27,31 @@
       "https://cinebuds.com/ott-releases-this-week/": 1,
       "https://www.keralatv.in/channel/ott/": 1,
       "https://api.tvmaze.com/schedule/web": 1,
-      "https://www.dailyott.in/": 1,
+      "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json": 1,
+      "https://v3-cinemeta.strem.io/": 1,
       "https://www.myvi.in/blog/ott-releases-this-month": 5
     }
   },
   "items": [
     {
-      "title": "Lo Chudail Chali Sasural",
+      "title": "Bigg Boss Season 20",
       "language": "hindi",
       "type": "series",
       "releaseDate": "2026-12-01",
-      "platforms": [],
+      "platforms": [
+        "JioHotStar"
+      ],
       "sources": [
-        "https://www.themoviedb.org/tv/338656",
-        "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json",
-        "https://v3-cinemeta.strem.io/"
+        "https://www.dailyott.in/"
       ],
       "confirmed": true,
-      "releaseDateBasis": "episode",
+      "releaseDateBasis": null,
       "detail": null,
-      "matchId": "tt43636966",
+      "matchId": "tt1281973",
       "matchState": "published",
-      "matchReason": "https://v3-cinemeta.strem.io/",
+      "matchReason": "IMDb-matched metadata",
       "metadataComplete": true,
-      "metadataSource": "https://v3-cinemeta.strem.io/",
+      "metadataSource": "IMDb-matched metadata",
       "metadataFields": {
         "poster": true,
         "description": true,
@@ -191,7 +190,7 @@
         "poster": true,
         "description": true,
         "genres": true,
-        "releaseInfo": true
+        "releaseInfo": false
       },
       "catalog": "dobins_hi_movie"
     },
@@ -327,7 +326,7 @@
         "poster": true,
         "description": true,
         "genres": true,
-        "releaseInfo": true
+        "releaseInfo": false
       },
       "catalog": "dobins_hi_series"
     },
@@ -661,7 +660,9 @@
       "language": "malayalam",
       "type": "movie",
       "releaseDate": "2026-12-11",
-      "platforms": [],
+      "platforms": [
+        "SonyLIV"
+      ],
       "sources": [
         "https://ottasia.com/ott-releases-this-week?country=IN"
       ],
@@ -823,9 +824,9 @@
   "malayalamReview": {
     "policy": "Unmatched Malayalam source detections are held out until an unambiguous IMDb or TMDB identity and complete metadata are verified.",
     "counts": {
-      "total": 12,
+      "total": 13,
       "byType": {
-        "movie": 6,
+        "movie": 7,
         "series": 6
       }
     },
@@ -861,12 +862,54 @@
         "sources": [
           "https://ottasia.com/ott-releases-this-week?country=IN"
         ],
-        "platforms": [],
+        "platforms": [
+          "SonyLIV"
+        ],
         "detail": "https://ottasia.com/title/movie/1624274/aaram?country=IN",
         "sourceRecord": {
           "title": "Aaram",
           "releaseDate": "2026-12-11",
           "source": "https://ottasia.com/ott-releases-this-week?country=IN"
+        }
+      },
+      {
+        "name": "Pozhi",
+        "language": "malayalam",
+        "type": "movie",
+        "ottDate": "2026-11-30",
+        "reason": "No unambiguous IMDb, TMDB or TVmaze match",
+        "sources": [
+          "https://www.keralatv.in/channel/ott/"
+        ],
+        "platforms": [
+          "ManoramaMAX"
+        ],
+        "detail": "https://www.keralatv.in/pozhi-movie-ott-release-date-manoramamax/",
+        "sourceRecord": {
+          "title": "Pozhi",
+          "releaseDate": "2026-11-30",
+          "source": "https://www.keralatv.in/channel/ott/",
+          "headline": "Pozhi Malayalam Movie OTT Release Date and Platform – ManoramaMAX Started the Online Streaming Of this Title"
+        }
+      },
+      {
+        "name": "Sathyameva ZEE5 Malayalam Series Cast and Characters –  Rony David Raj Leads as Adv. Rajaram,",
+        "language": "malayalam",
+        "type": "series",
+        "ottDate": "2026-11-27",
+        "reason": "No unambiguous IMDb, TMDB or TVmaze match",
+        "sources": [
+          "https://www.keralatv.in/channel/ott/"
+        ],
+        "platforms": [
+          "ZEE5"
+        ],
+        "detail": "https://www.keralatv.in/sathyameva-zee5-malayalam-series-cast-characters/",
+        "sourceRecord": {
+          "title": "Sathyameva ZEE5 Malayalam Series Cast and Characters –  Rony David Raj Leads as Adv. Rajaram,",
+          "releaseDate": "2026-11-27",
+          "source": "https://www.keralatv.in/channel/ott/",
+          "headline": "Sathyameva ZEE5 Malayalam Series Cast and Characters –  Rony David Raj Leads as Adv. Rajaram, Streaming from 27 November"
         }
       },
       {
@@ -956,46 +999,6 @@
         }
       },
       {
-        "name": "Sathyameva ZEE5 Malayalam Series Cast and Characters –  Rony David Raj Leads as Adv. Rajaram,",
-        "language": "malayalam",
-        "type": "series",
-        "ottDate": "2026-11-27",
-        "reason": "No unambiguous IMDb, TMDB or TVmaze match",
-        "sources": [
-          "https://www.keralatv.in/channel/ott/"
-        ],
-        "platforms": [
-          "ZEE5"
-        ],
-        "detail": "https://www.keralatv.in/sathyameva-zee5-malayalam-series-cast-characters/",
-        "sourceRecord": {
-          "title": "Sathyameva ZEE5 Malayalam Series Cast and Characters –  Rony David Raj Leads as Adv. Rajaram,",
-          "releaseDate": "2026-11-27",
-          "source": "https://www.keralatv.in/channel/ott/",
-          "headline": "Sathyameva ZEE5 Malayalam Series Cast and Characters –  Rony David Raj Leads as Adv. Rajaram, Streaming from 27 November"
-        }
-      },
-      {
-        "name": "Hail Mary",
-        "language": "malayalam",
-        "type": "movie",
-        "ottDate": "2026-11-27",
-        "reason": "No unambiguous IMDb, TMDB or TVmaze match",
-        "sources": [
-          "https://www.keralatv.in/channel/ott/"
-        ],
-        "platforms": [
-          "Netflix"
-        ],
-        "detail": "https://www.keralatv.in/hail-mary-malayalam-movie-ott-release/",
-        "sourceRecord": {
-          "title": "Hail Mary",
-          "releaseDate": "2026-11-27",
-          "source": "https://www.keralatv.in/channel/ott/",
-          "headline": "Hail Mary Malayalam Movie OTT Rights Secured by Netflix, The film Now Running in cinemas with Excellent Review all Over"
-        }
-      },
-      {
         "name": "Satyameva",
         "language": "malayalam",
         "type": "series",
@@ -1016,6 +1019,26 @@
             "ZEE5"
           ],
           "source": "https://www.ottchecker.com/ott-releases/malayalam"
+        }
+      },
+      {
+        "name": "Hail Mary",
+        "language": "malayalam",
+        "type": "movie",
+        "ottDate": "2026-11-27",
+        "reason": "No unambiguous IMDb, TMDB or TVmaze match",
+        "sources": [
+          "https://www.keralatv.in/channel/ott/"
+        ],
+        "platforms": [
+          "Netflix"
+        ],
+        "detail": "https://www.keralatv.in/hail-mary-malayalam-movie-ott-release/",
+        "sourceRecord": {
+          "title": "Hail Mary",
+          "releaseDate": "2026-11-27",
+          "source": "https://www.keralatv.in/channel/ott/",
+          "headline": "Hail Mary Malayalam Movie OTT Rights Secured by Netflix, The film Now Running in cinemas with Excellent Review all Over"
         }
       },
       {
@@ -1386,7 +1409,7 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 19,
+          "detectedRecords": 22,
           "coverageStatus": "ok",
           "sources": [
             {
@@ -1484,8 +1507,8 @@
               "url": "https://www.keralatv.in/channel/ott/",
               "state": "live",
               "languageState": "records_found",
-              "records": 2,
-              "movieRecords": 1,
+              "records": 5,
+              "movieRecords": 4,
               "seriesRecords": 1
             },
             {
@@ -1556,7 +1579,7 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 22,
+          "detectedRecords": 21,
           "coverageStatus": "ok",
           "sources": [
             {
@@ -1636,8 +1659,8 @@
               "url": "https://www.keralatv.in/channel/ott/",
               "state": "live",
               "languageState": "records_found",
-              "records": 3,
-              "movieRecords": 3,
+              "records": 2,
+              "movieRecords": 2,
               "seriesRecords": 0
             },
             {
@@ -1704,7 +1727,7 @@
             "keralatv.in",
             "ottchecker.com"
           ],
-          "detectedRecords": 18,
+          "detectedRecords": 16,
           "coverageStatus": "ok",
           "sources": [
             {
@@ -1784,8 +1807,8 @@
               "url": "https://www.keralatv.in/channel/ott/",
               "state": "live",
               "languageState": "records_found",
-              "records": 4,
-              "movieRecords": 3,
+              "records": 2,
+              "movieRecords": 1,
               "seriesRecords": 1
             },
             {
@@ -2119,7 +2142,7 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 19,
+      "detectedRecords": 22,
       "coverageStatus": "ok",
       "sources": [
         {
@@ -2217,8 +2240,8 @@
           "url": "https://www.keralatv.in/channel/ott/",
           "state": "live",
           "languageState": "records_found",
-          "records": 2,
-          "movieRecords": 1,
+          "records": 5,
+          "movieRecords": 4,
           "seriesRecords": 1
         },
         {
@@ -2289,7 +2312,7 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 22,
+      "detectedRecords": 21,
       "coverageStatus": "ok",
       "sources": [
         {
@@ -2369,8 +2392,8 @@
           "url": "https://www.keralatv.in/channel/ott/",
           "state": "live",
           "languageState": "records_found",
-          "records": 3,
-          "movieRecords": 3,
+          "records": 2,
+          "movieRecords": 2,
           "seriesRecords": 0
         },
         {
@@ -2437,7 +2460,7 @@
         "keralatv.in",
         "ottchecker.com"
       ],
-      "detectedRecords": 18,
+      "detectedRecords": 16,
       "coverageStatus": "ok",
       "sources": [
         {
@@ -2517,8 +2540,8 @@
           "url": "https://www.keralatv.in/channel/ott/",
           "state": "live",
           "languageState": "records_found",
-          "records": 4,
-          "movieRecords": 3,
+          "records": 2,
+          "movieRecords": 1,
           "seriesRecords": 1
         },
         {
