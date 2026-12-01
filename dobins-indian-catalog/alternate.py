@@ -20,7 +20,7 @@ def source_ids(e):
  ids={'tmdb':None,'imdb':None,'tvmaze':None}
  for value in (row.get('tmdbId'),(row.get('tmdbDetails') or {}).get('tmdbId'),row.get('tmdb_id')):
   if str(value or '').isdigit() and int(value)>0:ids['tmdb']=int(value);break
- for value in (row.get('imdbId'),row.get('imdb_id'),row.get('imdb')):
+ for value in (row.get('imdbId'),row.get('imdb_id'),row.get('imdb'),(row.get('externalIds') or {}).get('imdb')):
   if re.fullmatch(r'tt\d{7,}',str(value or '')):ids['imdb']=str(value);break
  match=re.search(r'themoviedb\.org/(?:movie|tv)/(\d+)',detail,re.I) or re.search(r'/title/(?:movie|tv)/(\d+)',detail,re.I)
  if match and not ids['tmdb']:ids['tmdb']=int(match.group(1))
@@ -32,7 +32,16 @@ def source_ids(e):
 
 def tvmaze(e,get,norm):
  if e['type']!='series':return None
- name=plain(e['name']);rows=get('https://api.tvmaze.com/search/shows?q='+quote(name,safe=''));valid=[]
+ name=plain(e['name']);ids=source_ids(e);rows=[]
+ try:
+  if ids.get('tvmaze'):
+   rows=[{'show':get('https://api.tvmaze.com/shows/'+str(ids['tvmaze']))}]
+  elif ids.get('imdb'):
+   rows=[{'show':get('https://api.tvmaze.com/lookup/shows?imdb='+quote(ids['imdb'],safe=''))}]
+  else:rows=get('https://api.tvmaze.com/search/shows?q='+quote(name,safe=''))
+ except Exception:
+  rows=get('https://api.tvmaze.com/search/shows?q='+quote(name,safe=''))
+ valid=[]
  for row in rows:
   s=row['show'];year=str(s.get('premiered') or '')[:4]
   if ratio(norm(name),norm(s['name']))<92:continue
