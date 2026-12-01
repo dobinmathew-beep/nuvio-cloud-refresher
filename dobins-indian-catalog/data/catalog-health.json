@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-01T11:36:50.816642+00:00",
+  "checkedAt": "2026-12-01T13:29:04.958773+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
-  "state": "ok",
+  "state": "degraded",
   "checks": [
     {
       "path": "/data-health.json",
@@ -20,10 +20,10 @@
     },
     {
       "path": "/meta/* (all regional catalog audits)",
-      "state": "ok",
+      "state": "failed",
       "checked": 196,
-      "passed": 196,
-      "failed": 0,
+      "passed": 195,
+      "failed": 1,
       "missingOriginalLanguageField": 0
     },
     {
@@ -315,12 +315,20 @@
     }
   ],
   "regionalMetadataAudit": {
-    "state": "ok",
+    "state": "failed",
     "checked": 196,
-    "passed": 196,
-    "failed": 0,
+    "passed": 195,
+    "failed": 1,
     "missingOriginalLanguageField": 0,
-    "failures": [],
+    "failures": [
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tt51039257",
+        "name": "Sayoneee",
+        "error": "Metadata title mismatch (0.00)"
+      }
+    ],
     "languagesChecked": [
       "ml",
       "ta",
@@ -333,12 +341,20 @@
     ]
   },
   "malayalamMetadataAudit": {
-    "state": "ok",
+    "state": "failed",
     "checked": 196,
-    "passed": 196,
-    "failed": 0,
+    "passed": 195,
+    "failed": 1,
     "missingOriginalLanguageField": 0,
-    "failures": [],
+    "failures": [
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tt51039257",
+        "name": "Sayoneee",
+        "error": "Metadata title mismatch (0.00)"
+      }
+    ],
     "languagesChecked": [
       "ml",
       "ta",
