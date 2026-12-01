@@ -329,14 +329,16 @@ def suggestion(e):
  base=re.sub(r'\bSeason\s*\d+\b',' ',base,flags=re.I)
  base=re.sub(r'\s+',' ',base).strip(' -:–—')
  variants=[]
- for value in (raw,base,re.sub(r'\s*[:–—-].*$','',base).strip()):
+ ascii_base=unicodedata.normalize('NFKD',base).encode('ascii','ignore').decode('ascii')
+ for value in (raw,base,re.sub(r'\s*[:–—-].*$','',base).strip(),
+               re.sub(r'[^\w\s]',' ',base),ascii_base):
   value=value.strip()
   if value and norm(value) not in {norm(x) for x in variants}:variants.append(value)
  if e.get('type')=='series' and re.search(r'\s+\d+$',base):
   short=re.sub(r'\s+\d+$','',base).strip()
   if short and norm(short) not in {norm(x) for x in variants}:variants.append(short)
  options={}
- for query in variants[:3]:
+ for query in variants[:5]:
   url='https://v3.sg.media-imdb.com/suggestion/x/'+quote(query,safe='')+'.json'
   try:data=get(url).get('d',[])
   except Exception:continue
@@ -398,7 +400,7 @@ def source_history(previous_items, current_items):
                     'nextAction':'refresh_source_record' if state=='source_date_changed' else 'retain_history_only'}})
  return retired
 
-def resolver_diagnostics(event, match=None, meta=None, candidate_pool=None):
+def resolver_diagnostics(event, match=None, meta=None, candidate_pool=None, published=False):
  ids=alternate.source_ids(event)
  matched_id=(match or {}).get('id') or (meta or {}).get('id')
  near=[]
@@ -410,15 +412,17 @@ def resolver_diagnostics(event, match=None, meta=None, candidate_pool=None):
  ambiguous=bool(len(near)>1 and near[0][1]!=near[1][1] and near[0][0]-near[1][0]<6)
  day=str(event.get('ottDate') or '')[:10]
  date_state='confirmed_date' if re.fullmatch(r'\d{4}-\d{2}-\d{2}',day) and event.get('confirmed',True) else 'date_missing_or_unconfirmed'
+ meta_complete=bool(meta and not meta.get('_partial') and (meta.get('poster') or (meta.get('artwork') or {}).get('posters')) and any(meta.get(k) for k in ('description','releaseInfo','genres','videos','seasons','cast','director')))
  if not day:stage='date_missing'
- elif matched_id:stage='metadata_complete' if meta and not meta.get('_partial') else 'identity_matched_metadata_pending'
+ elif published:stage='published'
+ elif matched_id:stage='metadata_complete' if meta_complete else 'metadata_incomplete'
  elif ambiguous:stage='ambiguous_candidate_match'
  elif any(ids.values()):stage='source_id_found_provider_verification_failed'
  else:stage='no_source_id_title_search_unresolved'
  return {'stage':stage,'sourceDetection':'detected','dateState':date_state,
          'sourceIds':ids,'candidateMatchesAtOrAbove85':len(near),
          'ambiguousCandidateMatch':ambiguous,
-         'providersAttempted':['IMDb suggestion index','TMDB source ID/detail lookup','TMDB title search','TVmaze series lookup'],
+         'providersAttempted':['IMDb suggestion index','TMDB source ID/detail lookup','TMDB IMDb external-ID lookup','TMDB multi-query title search','TVmaze direct IMDb/TVmaze-ID lookup','TVmaze series title search'],
          'sourceDetail':event.get('detail'),
          'nextAction':'retry_with_source_refresh' if not matched_id else 'complete_metadata_backfill'}
 
@@ -582,7 +586,7 @@ def build():
   if cached and alternate.key(e['type'],cached.get('id','')) in metas:
    checked=metas[alternate.key(e['type'],cached['id'])].get('_metadataCheckedAt')
    force_ml=e['language']=='malayalam' and os.environ.get('FORCE_MALAYALAM_REVALIDATION')=='true'
-   if checked and (NOW-datetime.fromisoformat(checked)).total_seconds()<10800 and str(cached.get('id','')).startswith('tt') and not force_ml:continue
+   if checked and cached.get('alternatePolicy')==alternate.RESOLVER_POLICY and (NOW-datetime.fromisoformat(checked)).total_seconds()<10800 and str(cached.get('id','')).startswith('tt') and not force_ml:continue
   # Revisit unmatched titles after a half-hour discovery retry; a later source page may now contain their IMDb identity.
   force_ml=e['language']=='malayalam' and os.environ.get('FORCE_MALAYALAM_REVALIDATION')=='true'
   if not force_ml and os.environ.get('FORCE_MATCH_RETRY') != 'true' and cached and cached.get('alternatePolicy')==alternate.RESOLVER_POLICY and not cached.get('id') and not e.get('_verifiedMetadata') and not e.get('_verifiedImdbId') and (NOW-datetime.fromisoformat(cached['checkedAt'])).total_seconds()<1800:continue
@@ -590,11 +594,18 @@ def build():
   work.append((key,e));attempts+=1
  resolve_errors=[]
  def resolve(pair):
-  key,e=pair;source_ids=alternate.source_ids(e);existing=matches.get(key,{}).get('id') or e.get('_verifiedImdbId') or source_ids.get('imdb');mk=alternate.key(e['type'],existing or '')
-  c=metas.get(mk) or ({'id':existing,'name':e.get('_verifiedImdbName',e['name']),'type':e['type']} if is_imdb_id(existing) else None) or select_candidate(e,pool) or e.get('_verifiedMetadata')
+  key,e=pair;source_ids=alternate.source_ids(e)
+  # Source-supplied provider IDs outrank all title-only candidate matches.
+  direct_source_match=None
+  if source_ids.get('tmdb') or source_ids.get('tvmaze'):
+   try:direct_source_match=alternate.resolve(e,get,norm)
+   except Exception:direct_source_match=None
+  existing=matches.get(key,{}).get('id') or e.get('_verifiedImdbId') or source_ids.get('imdb');mk=alternate.key(e['type'],existing or '')
+  c=direct_source_match or metas.get(mk) or ({'id':existing,'name':e.get('_verifiedImdbName',e['name']),'type':e['type']} if is_imdb_id(existing) else None) or select_candidate(e,pool) or e.get('_verifiedMetadata')
   suggested_candidate=None
   if not c:suggested_candidate=suggestion(e);c=suggested_candidate
-  m=e.get('_verifiedMetadata') if c and e.get('_verifiedMetadata',{}).get('id')==c['id'] else None
+  m=(e.get('_verifiedMetadata') if c and e.get('_verifiedMetadata',{}).get('id')==c['id'] else
+     (direct_source_match if direct_source_match else None))
   if c:
    mid=c['id'];previous=metas.get(alternate.key(e['type'],mid));checked=previous.get('_metadataCheckedAt') if previous else None
    force_ml=e['language']=='malayalam' and os.environ.get('FORCE_MALAYALAM_REVALIDATION')=='true'
@@ -602,7 +613,7 @@ def build():
    elif not m and mid.startswith('tt'):m=metadata(mid,e['type'],c)
    if m and m.get('_partial') and previous and not previous.get('_partial'):m=previous
    if m and (m.get('type')!=e['type'] or (not (e.get('_verifiedMetadata') or e.get('_verifiedImdbId')) and ratio(norm(alternate.plain(e['name'])),norm(m.get('name','')))<85)):m=None
-  if not m or m.get('_partial') or not str(m.get('id','')).startswith('tt'):
+  if not m or m.get('_partial'):
    alt=alternate.resolve(e,get,norm)
    alt_id=str((alt or {}).get('id',''))
    alt_is_allowed=is_imdb_id(alt_id) or bool(re.fullmatch(r'tmdb:\d+',alt_id)) or bool(re.fullmatch(r'tvmaze:\d+',alt_id))
@@ -661,7 +672,13 @@ def build():
    unmatched.append({'name':e['name'],'language':e['language'],'type':e['type'],'ottDate':e['ottDate'],'reason':match.get('reason','Awaiting metadata backfill'),'sources':list(dict.fromkeys(e.get('sources') or ([e.get('source')] if e.get('source') else []))),'platforms':e.get('platforms') or [],'detail':e.get('detail'),'sourceRecord':e.get('sourceRecord') or {},'resolverDiagnostics':resolver_diagnostics(e,match,candidate_pool=pool)});continue
   if mid in seen[cid]:continue
   seen[cid].add(mid);m=metas[alternate.key(e['type'],mid)];aid=alternate.artid(e['type'],mid);poster=e.get('poster') or m.get('poster');poster=re.sub(r'/w\d+/','/w780/',poster) if poster and 'image.tmdb.org' in poster else poster
-  if not poster:continue
+  if not poster:
+   unmatched.append({'name':e['name'],'language':e['language'],'type':e['type'],'ottDate':e['ottDate'],
+    'reason':'Identity matched, but no verified poster was available; retained for metadata backfill.',
+    'sources':list(dict.fromkeys(e.get('sources') or ([e.get('source')] if e.get('source') else []))),
+    'platforms':e.get('platforms') or [],'detail':e.get('detail'),'sourceRecord':e.get('sourceRecord') or {},
+    'resolverDiagnostics':{**resolver_diagnostics(e,match,m,pool),'stage':'metadata_incomplete_missing_poster'}})
+   continue
   previous=m.get('artwork',{});m['artwork']={'posters':list(dict.fromkeys(x for x in ([f'https://api.ratingposterdb.com/t0-free-rpdb/imdb/poster-default/{mid}.jpg'] if mid.startswith('tt') else [])+[poster,m.get('poster')]+([f'https://images.metahub.space/poster/medium/{mid}/img'] if mid.startswith('tt') else []) if x)),'backgrounds':list(dict.fromkeys(x for x in [m.get('background')]+([f'https://images.metahub.space/background/medium/{mid}/img'] if mid.startswith('tt') else []) if x))}
   m['artwork']['logos']=list(dict.fromkeys(x for x in [m.get('logo')]+([f'https://images.metahub.space/logo/medium/{mid}/img'] if mid.startswith('tt') else []) if x and not x.startswith(BASE)))
   if not m.get('name'):m['name']=e.get('name') or str(mid)
@@ -712,7 +729,7 @@ def build():
  if malayalam_errors:
   save('metadata.json',metas);save('unmatched.json',unmatched)
   print('MALAYALAM METADATA AUDIT FAILED',json.dumps(malayalam_errors[:20]),flush=True)
-  raise RuntimeError('Regional original-language metadata audit failed: %s of %s catalog entries failed; last-good catalogs retained' % (len(malayalam_errors),malayalam_audit['checked']))
+  raise RuntimeError('Catalog metadata integrity audit failed: %s of %s catalog entries failed; last-good catalogs retained' % (len(malayalam_errors),malayalam_audit['checked']))
  if any(not catalogs[c] for c in catalogs):
   save('metadata.json',metas);save('unmatched.json',unmatched);raise RuntimeError('An empty catalog would be published; retaining last-good catalogs while metadata backfills')
  # Audit recent releases from every active discovery source, not only OTTChecker.
@@ -735,7 +752,7 @@ def build():
   published=bool(mid and mid in catalog_ids.get(f"dobins_{expected}_{e['type']}",set()))
   state='published' if published else 'matched_not_published' if complete else 'metadata_incomplete' if mid else 'unmatched'
   reason=match.get('reason') or match.get('method') or ('Title identity is not yet resolved' if not mid else 'Matched identity is not yet metadata-complete' if not complete else 'Matched metadata is not yet present in the target catalog')
-  recent_release_items.append({'title':e['name'],'language':e['language'],'type':e['type'],'releaseDate':day,'releaseDateBasis':'first-verified-digital-arrival' if e.get('type')=='movie' else 'series-release-event','id':mid or None,'matchState':state,'matchReason':reason,'platforms':e.get('platforms') or [],'sources':list(dict.fromkeys(sources)),'detail':e.get('detail'),'resolverDiagnostics':resolver_diagnostics(e,match,meta,pool)})
+  recent_release_items.append({'title':e['name'],'language':e['language'],'type':e['type'],'releaseDate':day,'releaseDateBasis':'first-verified-digital-arrival' if e.get('type')=='movie' else 'series-release-event','id':mid or None,'matchState':state,'matchReason':reason,'platforms':e.get('platforms') or [],'sources':list(dict.fromkeys(sources)),'detail':e.get('detail'),'resolverDiagnostics':resolver_diagnostics(e,match,meta,pool,published=published)})
  recent_counts={}
  for row in recent_release_items:recent_counts[row['matchState']]=recent_counts.get(row['matchState'],0)+1
  recent_release_audit={'generatedAt':NOW.isoformat(),'badgePolicy':'first-verified-digital-arrival-v1','windowDays':35,'source':'all active discovery sources (rolling 35-day window)','detected':len(recent_release_items),'byMatchState':recent_counts,'items':recent_release_items}
@@ -779,7 +796,7 @@ def build():
     'confirmed':bool(e.get('confirmed')),'releaseDateBasis':e.get('releaseDateBasis'),
     'detail':e.get('detail'),'matchId':mid or None,'matchState':state,
     'matchReason':match.get('reason') or match.get('method') or ('Title identity is not yet resolved' if not mid else 'Matched identity is not yet metadata-complete' if not complete else 'Matched metadata is not yet present in the target catalog'),
-    'metadataComplete':complete,'metadataSource':meta.get('metadataSource') or match.get('method'),'resolverDiagnostics':resolver_diagnostics(e,match,meta,pool),
+    'metadataComplete':complete,'metadataSource':meta.get('metadataSource') or match.get('method'),'resolverDiagnostics':resolver_diagnostics(e,match,meta,pool,published=published),
     'metadataFields':{'poster':bool(meta.get('poster')),'description':bool(meta.get('description')),
      'genres':bool(meta.get('genres')),'releaseInfo':bool(meta.get('releaseInfo'))},
     'catalog':cid if published else None}

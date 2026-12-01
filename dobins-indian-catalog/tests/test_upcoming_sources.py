@@ -136,6 +136,21 @@ class UpcomingSourceTests(unittest.TestCase):
         self.assertEqual({row["name"]: row["sourceRecord"].get("tmdbId") for row in rows},
                          {"Jindey": 1765369, "Hatela Gang": 1787832})
 
+    def test_ottasia_sibling_layout_preserves_tmdb_id_from_detail_url(self):
+        html = """<h2>Upcoming OTT releases in India: confirmed dates</h2>
+        <div><a href="/title/movie/1624274/aaram">Aaram</a></div>
+        <p>Film · Malayalam</p><p>Streaming on SonyLIV from December 11, 2026</p>
+        <h2>Predicted next on OTT</h2>"""
+        rows = upcoming_sources._ottasia(
+            BeautifulSoup(html, "html.parser"), "OTTASIA confirmed calendar",
+            "https://ottasia.com/ott-releases-this-week?country=IN", "2026-12-02",
+            {"malayalam":"ml","tamil":"ta","telugu":"te","hindi":"hi"},
+            lambda value: value.lower().replace(" ", ""),
+        )
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["name"], "Aaram")
+        self.assertEqual(rows[0]["sourceRecord"]["tmdbId"], 1624274)
+
     def test_new_indian_movies_weekly_ott_rail_is_parsed(self):
         html = """<h2>New on OTT this week</h2>
         <a href="/title/anbil-avan">Fri 20 Nov Anbil Avan Tamil·SonyLIV</a>

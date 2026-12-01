@@ -7,7 +7,7 @@ from bs4 import BeautifulSoup
 from rapidfuzz.fuzz import ratio
 
 POLICY='tmdb-tvmaze-v3'
-RESOLVER_POLICY='tmdb-tvmaze-wikidata-v4'
+RESOLVER_POLICY='tmdb-tvmaze-wikidata-v5-source-id-first'
 def key(typ,mid):return mid if mid.startswith('tt') else typ+'|'+mid
 def artid(typ,mid):return mid if mid.startswith('tt') else typ+'~'+mid
 def plain(name):
@@ -16,11 +16,11 @@ def plain(name):
  return name
 def source_ids(e):
  """Extract provider IDs already present in source records and detail URLs."""
- row=e.get('sourceRecord') or {};detail=str(e.get('detail') or '')
+ row=e.get('sourceRecord') or {};detail=str(e.get('detail') or '');external=row.get('externalIds') or {}
  ids={'tmdb':None,'imdb':None,'tvmaze':None}
- for value in (row.get('tmdbId'),(row.get('tmdbDetails') or {}).get('tmdbId'),row.get('tmdb_id')):
+ for value in (row.get('tmdbId'),(row.get('tmdbDetails') or {}).get('tmdbId'),row.get('tmdb_id'),external.get('tmdbId'),external.get('tmdb_id'),external.get('tmdb')):
   if str(value or '').isdigit() and int(value)>0:ids['tmdb']=int(value);break
- for value in (row.get('imdbId'),row.get('imdb_id'),row.get('imdb'),(row.get('externalIds') or {}).get('imdb')):
+ for value in (row.get('imdbId'),row.get('imdb_id'),row.get('imdb'),external.get('imdb'),external.get('imdbId'),external.get('imdb_id')):
   if re.fullmatch(r'tt\d{7,}',str(value or '')):ids['imdb']=str(value);break
  match=re.search(r'themoviedb\.org/(?:movie|tv)/(\d+)',detail,re.I) or re.search(r'/title/(?:movie|tv)/(\d+)',detail,re.I)
  if match and not ids['tmdb']:ids['tmdb']=int(match.group(1))
@@ -28,6 +28,7 @@ def source_ids(e):
  if match and not ids['imdb']:ids['imdb']=match.group(1)
  match=re.search(r'tvmaze\.com/shows/(\d+)',detail,re.I)
  if match:ids['tvmaze']=int(match.group(1))
+ if not ids['tvmaze'] and str(row.get('tvmazeId') or external.get('tvmazeId') or external.get('tvmaze_id') or external.get('tvmaze') or '').isdigit():ids['tvmaze']=int(row.get('tvmazeId') or external.get('tvmazeId') or external.get('tvmaze'))
  return ids
 
 def tvmaze(e,get,norm):
@@ -51,7 +52,7 @@ def tvmaze(e,get,norm):
  s=valid[0];imdb=s.get('externals',{}).get('imdb');mid=imdb if re.fullmatch(r'tt\d+',str(imdb)) else 'tvmaze:'+str(s['id'])
  episodes=get('https://api.tvmaze.com/shows/'+str(s['id'])+'/episodes')
  videos=[{'id':mid+':'+str(x['season'])+':'+str(x['number']),'title':x['name'],'season':x['season'],'episode':x['number'],**({'released':x['airdate']+'T00:00:00.000Z'} if x.get('airdate') else {}),**({'thumbnail':x['image']['original']} if x.get('image') else {})} for x in episodes if isinstance(x.get('season'),int) and isinstance(x.get('number'),int)]
- return {'id':mid,'type':'series','name':s['name'],'poster':(s.get('image') or {}).get('original'),'description':BeautifulSoup(s.get('summary') or '', 'html.parser').get_text(' ',strip=True),'genres':s.get('genres',[]),'releaseInfo':str(s.get('premiered') or '')[:4],'videos':videos,'tvmaze_id':s['id'],'imdb_id':imdb,'original_language':str(s.get('language') or '').strip().lower(),'languageEvidenceSource':'TVmaze show language (exact title/type/year match)','metadataSource':s['url']}
+ return {'id':mid,'type':'series','name':s['name'],'poster':(s.get('image') or {}).get('original') or e.get('poster') or (e.get('sourceRecord') or {}).get('posterUrl'),'description':BeautifulSoup(s.get('summary') or '', 'html.parser').get_text(' ',strip=True),'genres':s.get('genres',[]),'releaseInfo':str(s.get('premiered') or '')[:4],'videos':videos,'tvmaze_id':s['id'],'imdb_id':imdb,'original_language':str(s.get('language') or '').strip().lower(),'languageEvidenceSource':'TVmaze show language (exact title/type/year match)','metadataSource':s['url']}
 def tmdb(e,get,norm):
  row=e.get('sourceRecord') or {};details=row.get('tmdbDetails') or {};tid=row.get('tmdbId') or details.get('tmdbId') or source_ids(e).get('tmdb')
  if not str(tid).isdigit() or int(tid)<=0:return None
@@ -63,7 +64,7 @@ def tmdb(e,get,norm):
   except ValueError:continue
   for x in value if isinstance(value,list) else [value]:
    if isinstance(x,dict) and x.get('@type')==expected:obj=x;break
- if not obj or ratio(norm(plain(e['name'])),norm(obj.get('name','')))<97:return None
+ if not obj or ratio(norm(plain(e['name'])),norm(obj.get('name','')))<90:return None
  language_codes={'malayalam':'ml','tamil':'ta','telugu':'te','hindi':'hi'}
  original_language=next((x.get_text(' ',strip=True).replace('Original Language','').strip().lower().lstrip(': -') for x in soup.select('p') if x.get_text(' ',strip=True).startswith('Original Language')),None)
  if original_language:
@@ -81,34 +82,49 @@ def tmdb(e,get,norm):
   try:details=get('https://www.dailyott.in/api/movies/'+row['_id']+'/details').get('details') or {}
   except Exception:details={}
  images=[a.get('content','').replace('media.themoviedb.org','image.tmdb.org') for a in soup.select('meta[property="og:image"]')]
- poster=(obj.get('image') or row.get('posterUrl') or (images[0] if images else '')).replace('/w500/','/w780/')
+ poster=(obj.get('image') or row.get('posterUrl') or e.get('poster') or (images[0] if images else '')).replace('/w500/','/w780/')
  return {'id':mid,'type':typ,'name':obj['name'],'poster':poster,'background':images[1] if len(images)>1 else None,'description':obj.get('description') or details.get('overview',''),'genres':obj.get('genre',details.get('genres',[])),'releaseInfo':date[:4] or str(details.get('releaseDate') or '')[:4],'cast':[x['name'] for x in details.get('cast',[]) if x.get('name')],'director':[details['director']] if details.get('director') else [],'runtime':str(details.get('runtime',''))+' min' if details.get('runtime') else None,'tmdb_id':int(tid),'imdb_id':imdb,'original_language':original_language,'metadataSource':url}
-def tmdb_search(e,get,norm):
- """Discover an unlinked TMDB ID by exact title/type, then verify its detail page.
+def tmdb_find_imdb(e, get, norm):
+ """Resolve a source-supplied IMDb ID to a verified TMDB movie/TV record."""
+ imdb_id=source_ids(e).get('imdb')
+ if not imdb_id:return None
+ url='https://www.themoviedb.org/find/'+quote(imdb_id,safe='')+'?external_source=imdb_id'
+ soup=BeautifulSoup(get(url,False),'html.parser')
+ expected='movie' if e['type']=='movie' else 'tv'
+ ids=set()
+ for anchor in soup.select('a[href]'):
+  path=urlparse(str(anchor.get('href') or '')).path
+  match=re.fullmatch(r'/(movie|tv)/(\d+)(?:-[^/]*)?/?',path)
+  if match and match.group(1)==expected:ids.add(match.group(2))
+ if len(ids)!=1:return None
+ event=dict(e)
+ event['sourceRecord']={**(e.get('sourceRecord') or {}),'tmdbId':int(next(iter(ids)))}
+ result=tmdb(event,get,norm)
+ if result:result['metadataSource']='TMDB external IMDb-ID lookup + verified detail page'
+ return result
 
- Search results are candidates only: the canonical detail page must independently
- confirm its media type, title and release date.
- Ambiguous same-title results are deliberately left unmatched.
- """
+def tmdb_search(e,get,norm):
+ """Search TMDB with title variants and verify the canonical detail page."""
  name=plain(str(e.get('name') or '').strip())
  if not name:return None
- url='https://www.themoviedb.org/search?query='+quote(name,safe='')
- soup=BeautifulSoup(get(url,False),'html.parser')
  expected_path='movie' if e['type']=='movie' else 'tv'
  candidates={}
- for anchor in soup.select('a[href]'):
-  href=str(anchor.get('href') or '')
-  path=urlparse(href).path
-  match=re.fullmatch(r'/(movie|tv)/(\d+)(?:-[^/]*)?/?',path)
-  if not match or match.group(1)!=expected_path:continue
-  title=anchor.get_text(' ',strip=True)
-  if not title:
-   image=anchor.select_one('img[alt]')
-   title=str(image.get('alt') or '').strip() if image else ''
-  score=ratio(norm(name),norm(title))
-  if score<90:continue
-  tid=match.group(2)
-  candidates[tid]=max(score,candidates.get(tid,0))
+ queries=[name,re.sub(r"[^\w\s]",' ',name),re.sub(r'\s*[:–—-].*$','',name).strip()]
+ for query in dict.fromkeys(x.strip() for x in queries if x and x.strip()):
+  url='https://www.themoviedb.org/search?query='+quote(query,safe='')
+  soup=BeautifulSoup(get(url,False),'html.parser')
+  for anchor in soup.select('a[href]'):
+   path=urlparse(str(anchor.get('href') or '')).path
+   match=re.fullmatch(r'/(movie|tv)/(\d+)(?:-[^/]*)?/?',path)
+   if not match or match.group(1)!=expected_path:continue
+   title=anchor.get_text(' ',strip=True)
+   if not title:
+    image=anchor.select_one('img[alt]')
+    title=str(image.get('alt') or '').strip() if image else ''
+   score=ratio(norm(name),norm(title))
+   if score<90:continue
+   tid=match.group(2)
+   candidates[tid]=max(score,candidates.get(tid,0))
  if not candidates:return None
  ranked=sorted(candidates.items(),key=lambda x:x[1],reverse=True)
  if len(ranked)>1 and ranked[0][1]-ranked[1][1]<6:return None
@@ -117,7 +133,7 @@ def tmdb_search(e,get,norm):
  event['sourceRecord']={**(e.get('sourceRecord') or {}),'tmdbId':int(tid)}
  result=tmdb(event,get,norm)
  if not result or not result.get('poster'):return None
- result['metadataSource']='TMDB exact-title search + verified detail page'
+ result['metadataSource']='TMDB multi-query title search + verified detail page'
  return result
 
 def _claim_values(entity, property_id):
@@ -220,32 +236,27 @@ def language_evidence(e, meta, get, norm):
  return matching[0]
 
 def resolve(e,get,norm):
- """Resolve by source-supplied IDs first, then provider searches with verification.
- Source language controls catalogue assignment; original_language never rejects.
- """
+ """Resolve source IDs first, then search IMDb/TMDB/TVmaze with verification."""
  candidates=[]
  ids=source_ids(e)
- # Direct source ID is the strongest route and must be attempted before fuzzy search.
  if ids.get('tmdb'):
   try:
    event=dict(e);event['sourceRecord']={**(e.get('sourceRecord') or {}),'tmdbId':ids['tmdb']}
    found=tmdb(event,get,norm)
    if found and found.get('poster'):candidates.append(found)
   except Exception:pass
- # Search both independent metadata providers; preserve only exact type/title matches.
- for fn in ((tmdb_search,tvmaze) if ids.get('tmdb') else (tmdb,tmdb_search,tvmaze)):
+ # A supplied IMDb ID is mapped through TMDB before fuzzy title search.
+ functions=(tmdb_find_imdb,tmdb_search,tvmaze) if ids.get('tmdb') else (tmdb,tmdb_find_imdb,tmdb_search,tvmaze)
+ for fn in functions:
   try:
    found=fn(e,get,norm)
    if found and found.get('poster'):candidates.append(found)
   except Exception:continue
- # A title can be indexed on IMDb but absent from TMDB/TVmaze. IMDb's suggestion
- # endpoint is handled by update.py; never invent an identifier here.
  allowed=[m for m in candidates if re.fullmatch(r'tt\d{7,}',str(m.get('id') or '')) or
           re.fullmatch(r'tmdb:\d+',str(m.get('id') or '')) or
           re.fullmatch(r'tvmaze:\d+',str(m.get('id') or ''))]
  if not allowed:return None
- # Prefer canonical IMDb identity, then richer metadata and a poster.
- allowed.sort(key=lambda m:(bool(m.get('original_language') or m.get('originalLanguage')),
-                            bool(m.get('description')),bool(m.get('poster')),
+ allowed.sort(key=lambda m:(bool(m.get('description')),bool(m.get('poster')),
                             str(m.get('id','')).startswith('tt')),reverse=True)
  return allowed[0]
+
