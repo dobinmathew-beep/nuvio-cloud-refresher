@@ -79,8 +79,8 @@ class ImdbMatchingTests(unittest.TestCase):
 
     def test_missing_cinemeta_language_is_enriched_from_exact_verified_record(self):
         event = {"language": "malayalam", "type": "movie", "name": "Example"}
-        original = update.alternate.resolve
-        update.alternate.resolve = lambda e, get, norm: {
+        original = update.alternate.language_evidence
+        update.alternate.language_evidence = lambda e, meta, get, norm: {
             "id": "tt1234567", "type": "movie", "original_language": "ml",
             "metadataSource": "TMDB verified detail page"
         }
@@ -90,7 +90,7 @@ class ImdbMatchingTests(unittest.TestCase):
                 "description": "A film", "poster": "https://example.test/poster.jpg"
             })
         finally:
-            update.alternate.resolve = original
+            update.alternate.language_evidence = original
         self.assertEqual(result["original_language"], "ml")
         self.assertEqual(result["languageVerificationSource"], "TMDB verified detail page")
 
