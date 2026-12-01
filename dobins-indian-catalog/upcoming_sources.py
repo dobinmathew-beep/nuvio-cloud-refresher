@@ -575,27 +575,10 @@ def _keralatv(soup, source_name, source_url, today, langs, norm, get):
         day = _date_with_current_year(release_phrase.group(1), today)
         if not day or day < cutoff:
             continue
-        # Accept only a primary-language cue. A list of dubbed/audio
-        # languages is not evidence of the title's original language.
-        lang_match = re.search(
-            r"original(?:ly)?\s+language\s*[:=-]?\s*(Malayalam|Tamil|Telugu|Hindi)\b",
-            text, re.I,
-        )
-        if not lang_match:
-            lang_match = re.search(
-                r"\b(Malayalam|Tamil|Telugu|Hindi)\s+(?:original|movie|film|series|web\s+series|"
-                r"family\s+drama|romantic\s+drama|thriller|action\s+thriller|drama)\b",
-                headline, re.I,
-            )
-        if not lang_match:
-            lang_match = re.search(
-                r"\b(Malayalam|Tamil|Telugu|Hindi)\s+(?:original|movie|film|series|web\s+series)\b",
-                text[:350], re.I,
-            )
-        if not lang_match:
-            continue
-        language = lang_match.group(1).lower()
-        if language not in langs:
+        # The source page is the regional classification; keep every
+        # tracked language label shown in its headline/summary.
+        languages = _languages(headline + " " + text[:350], langs)
+        if not languages:
             continue
         platform_context = text[max(0, release_phrase.start() - 100):min(len(text), release_phrase.end() + 140)]
         platforms = [p for p in sorted(PLATFORMS, key=len, reverse=True) if re.search(re.escape(p), platform_context, re.I)]
@@ -619,19 +602,20 @@ def _keralatv(soup, source_name, source_url, today, langs, norm, get):
             typ = "movie"
         else:
             continue
-        key = (language, typ, norm(title))
-        if key in seen:
-            continue
-        seen.add(key)
-        out.append({
-            "name": title, "language": language, "type": typ, "ottDate": day,
-            "platforms": list(dict.fromkeys(platforms)), "poster": None, "year": None,
-            "source": source_url, "sources": [source_url], "detail": detail,
-            "confirmed": True, "releaseKind": "digital",
-            "releaseDateBasis": "Kerala TV dated OTT announcement",
-            "sourceRecord": {"title": title, "releaseDate": day, "source": source_url,
-                             "headline": headline},
-        })
+        for language in languages:
+            key = (language, typ, norm(title))
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append({
+                "name": title, "language": language, "type": typ, "ottDate": day,
+                "platforms": list(dict.fromkeys(platforms)), "poster": None, "year": None,
+                "source": source_url, "sources": [source_url], "detail": detail,
+                "confirmed": True, "releaseKind": "digital",
+                "releaseDateBasis": "Kerala TV dated OTT announcement",
+                "sourceRecord": {"title": title, "releaseDate": day, "source": source_url,
+                                 "headline": headline},
+            })
     return out
 
 
