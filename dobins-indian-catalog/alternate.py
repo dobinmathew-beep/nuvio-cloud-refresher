@@ -6,8 +6,8 @@ from urllib.parse import quote,urlparse
 from bs4 import BeautifulSoup
 from rapidfuzz.fuzz import ratio
 
-POLICY='tmdb-tvmaze-v2'
-RESOLVER_POLICY='tmdb-tvmaze-wikidata-v3'
+POLICY='tmdb-tvmaze-v3'
+RESOLVER_POLICY='tmdb-tvmaze-wikidata-v4'
 def key(typ,mid):return mid if mid.startswith('tt') else typ+'|'+mid
 def artid(typ,mid):return mid if mid.startswith('tt') else typ+'~'+mid
 def plain(name):
