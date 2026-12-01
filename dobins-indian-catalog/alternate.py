@@ -97,7 +97,9 @@ def tmdb_find_imdb(e, get, norm):
   path=urlparse(str(anchor.get('href') or '')).path
   match=re.fullmatch(r'/(movie|tv)/(\d+)(?:-[^/]*)?/?',path)
   if match and match.group(1)==expected:ids.add(match.group(2))
- if len(ids)!=1:return None
+ if len(ids)!=1:
+  if len(ids)>1:e['_resolverAmbiguous']={'provider':'TMDB IMDb external-ID lookup','candidateIds':sorted(ids)}
+  return None
  event=dict(e)
  event['sourceRecord']={**(e.get('sourceRecord') or {}),'tmdbId':int(next(iter(ids)))}
  result=tmdb(event,get,norm)
@@ -128,7 +130,9 @@ def tmdb_search(e,get,norm):
    candidates[tid]=max(score,candidates.get(tid,0))
  if not candidates:return None
  ranked=sorted(candidates.items(),key=lambda x:x[1],reverse=True)
- if len(ranked)>1 and ranked[0][1]-ranked[1][1]<6:return None
+ if len(ranked)>1 and ranked[0][1]-ranked[1][1]<6:
+  e['_resolverAmbiguous']={'provider':'TMDB title search','candidates':[{'id':x[0],'score':x[1]} for x in ranked[:5]]}
+  return None
  tid=ranked[0][0]
  event=dict(e)
  event['sourceRecord']={**(e.get('sourceRecord') or {}),'tmdbId':int(tid)}
@@ -239,20 +243,33 @@ def language_evidence(e, meta, get, norm):
 def resolve(e,get,norm):
  """Resolve source IDs first, then search IMDb/TMDB/TVmaze with verification."""
  candidates=[]
+ attempts=[]
  ids=source_ids(e)
+ def attempt(label,fn,event=e):
+  try:
+   found=fn(event,get,norm)
+   attempts.append({'provider':label,'status':'matched' if found else 'no_verified_candidate',
+                    **({'id':found.get('id')} if found else {})})
+   return found
+  except Exception as exc:
+   attempts.append({'provider':label,'status':'provider_error','error':type(exc).__name__})
+   return None
  if ids.get('tmdb'):
-  try:
-   event=dict(e);event['sourceRecord']={**(e.get('sourceRecord') or {}),'tmdbId':ids['tmdb']}
-   found=tmdb(event,get,norm)
-   if found and found.get('poster'):candidates.append(found)
-  except Exception:pass
+  event=dict(e);event['sourceRecord']={**(e.get('sourceRecord') or {}),'tmdbId':ids['tmdb']}
+  found=attempt('TMDB direct source ID',tmdb,event)
+  if found and found.get('poster'):candidates.append(found)
  # A supplied IMDb ID is mapped through TMDB before fuzzy title search.
- functions=(tmdb_find_imdb,tmdb_search,tvmaze) if ids.get('tmdb') else (tmdb,tmdb_find_imdb,tmdb_search,tvmaze)
- for fn in functions:
-  try:
-   found=fn(e,get,norm)
-   if found and found.get('poster'):candidates.append(found)
-  except Exception:continue
+ functions=(('TMDB IMDb external-ID lookup',tmdb_find_imdb),
+            ('TMDB title variants',tmdb_search),
+            ('TVmaze direct ID / IMDb lookup',tvmaze)) if ids.get('tmdb') else (
+            ('TMDB title search',tmdb),
+            ('TMDB IMDb external-ID lookup',tmdb_find_imdb),
+            ('TMDB title variants',tmdb_search),
+            ('TVmaze direct ID / IMDb lookup',tvmaze))
+ for label,fn in functions:
+  found=attempt(label,fn)
+  if found and found.get('poster'):candidates.append(found)
+ e['_resolverAttempts']=attempts
  allowed=[m for m in candidates if re.fullmatch(r'tt\d{7,}',str(m.get('id') or '')) or
           re.fullmatch(r'tmdb:\d+',str(m.get('id') or '')) or
           re.fullmatch(r'tvmaze:\d+',str(m.get('id') or ''))]
