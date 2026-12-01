@@ -87,7 +87,7 @@ def tmdb_search(e,get,norm):
  """Discover an unlinked TMDB ID by exact title/type, then verify its detail page.
 
  Search results are candidates only: the canonical detail page must independently
- confirm its media type, title, release date and (for Malayalam) original language.
+ confirm its media type, title and release date.
  Ambiguous same-title results are deliberately left unmatched.
  """
  name=plain(str(e.get('name') or '').strip())
@@ -241,7 +241,8 @@ def resolve(e,get,norm):
  # A title can be indexed on IMDb but absent from TMDB/TVmaze. IMDb's suggestion
  # endpoint is handled by update.py; never invent an identifier here.
  allowed=[m for m in candidates if re.fullmatch(r'tt\d{7,}',str(m.get('id') or '')) or
-          re.fullmatch(r'tmdb:\d+',str(m.get('id') or ''))]
+          re.fullmatch(r'tmdb:\d+',str(m.get('id') or '')) or
+          re.fullmatch(r'tvmaze:\d+',str(m.get('id') or ''))]
  if not allowed:return None
  # Prefer canonical IMDb identity, then richer metadata and a poster.
  allowed.sort(key=lambda m:(str(m.get('id','')).startswith('tt'),
