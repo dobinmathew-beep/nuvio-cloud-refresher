@@ -528,7 +528,7 @@ def build():
   work.append((key,e));attempts+=1
  resolve_errors=[]
  def resolve(pair):
-  key,e=pair;existing=matches.get(key,{}).get('id') or e.get('_verifiedImdbId');mk=alternate.key(e['type'],existing or '')
+  key,e=pair;source_ids=alternate.source_ids(e);existing=matches.get(key,{}).get('id') or e.get('_verifiedImdbId') or source_ids.get('imdb');mk=alternate.key(e['type'],existing or '')
   c=metas.get(mk) or ({'id':existing,'name':e.get('_verifiedImdbName',e['name']),'type':e['type']} if is_imdb_id(existing) else None) or select_candidate(e,pool) or e.get('_verifiedMetadata')
   suggested_candidate=None
   if not c:suggested_candidate=suggestion(e);c=suggested_candidate
