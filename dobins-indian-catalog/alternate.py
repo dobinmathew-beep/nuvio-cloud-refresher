@@ -233,7 +233,7 @@ def resolve(e,get,norm):
    if found and found.get('poster'):candidates.append(found)
   except Exception:pass
  # Search both independent metadata providers; preserve only exact type/title matches.
- for fn in (tmdb_search,tvmaze):
+ for fn in ((tmdb_search,tvmaze) if ids.get('tmdb') else (tmdb,tmdb_search,tvmaze)):
   try:
    found=fn(e,get,norm)
    if found and found.get('poster'):candidates.append(found)
@@ -245,6 +245,7 @@ def resolve(e,get,norm):
           re.fullmatch(r'tvmaze:\d+',str(m.get('id') or ''))]
  if not allowed:return None
  # Prefer canonical IMDb identity, then richer metadata and a poster.
- allowed.sort(key=lambda m:(str(m.get('id','')).startswith('tt'),
-                            bool(m.get('description')),bool(m.get('poster'))),reverse=True)
+ allowed.sort(key=lambda m:(bool(m.get('original_language') or m.get('originalLanguage')),
+                            bool(m.get('description')),bool(m.get('poster')),
+                            str(m.get('id','')).startswith('tt')),reverse=True)
  return allowed[0]
