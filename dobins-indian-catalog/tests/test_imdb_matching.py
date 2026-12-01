@@ -96,8 +96,8 @@ class ImdbMatchingTests(unittest.TestCase):
 
     def test_language_enrichment_rejects_a_different_identity(self):
         event = {"language": "malayalam", "type": "movie", "name": "Example"}
-        original = update.alternate.resolve
-        update.alternate.resolve = lambda e, get, norm: {
+        original = update.alternate.language_evidence
+        update.alternate.language_evidence = lambda e, meta, get, norm: {
             "id": "tt7654321", "type": "movie", "original_language": "ml"
         }
         try:
@@ -105,7 +105,7 @@ class ImdbMatchingTests(unittest.TestCase):
                 "id": "tt1234567", "type": "movie", "name": "Example"
             })
         finally:
-            update.alternate.resolve = original
+            update.alternate.language_evidence = original
         self.assertNotIn("original_language", result)
 
     def test_candidate_index_cache_expires_after_two_hours(self):
