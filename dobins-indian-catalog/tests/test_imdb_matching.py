@@ -77,6 +77,37 @@ class ImdbMatchingTests(unittest.TestCase):
         self.assertFalse(update.is_imdb_id("tmdb:123"))
         self.assertFalse(update.is_imdb_id("tt-not-an-id"))
 
+    def test_missing_cinemeta_language_is_enriched_from_exact_verified_record(self):
+        event = {"language": "malayalam", "type": "movie", "name": "Example"}
+        original = update.alternate.resolve
+        update.alternate.resolve = lambda e, get, norm: {
+            "id": "tt1234567", "type": "movie", "original_language": "ml",
+            "metadataSource": "TMDB verified detail page"
+        }
+        try:
+            result = update.enrich_original_language(event, {
+                "id": "tt1234567", "type": "movie", "name": "Example",
+                "description": "A film", "poster": "https://example.test/poster.jpg"
+            })
+        finally:
+            update.alternate.resolve = original
+        self.assertEqual(result["original_language"], "ml")
+        self.assertEqual(result["languageVerificationSource"], "TMDB verified detail page")
+
+    def test_language_enrichment_rejects_a_different_identity(self):
+        event = {"language": "malayalam", "type": "movie", "name": "Example"}
+        original = update.alternate.resolve
+        update.alternate.resolve = lambda e, get, norm: {
+            "id": "tt7654321", "type": "movie", "original_language": "ml"
+        }
+        try:
+            result = update.enrich_original_language(event, {
+                "id": "tt1234567", "type": "movie", "name": "Example"
+            })
+        finally:
+            update.alternate.resolve = original
+        self.assertNotIn("original_language", result)
+
     def test_candidate_index_cache_expires_after_two_hours(self):
         from datetime import datetime, timezone, timedelta
         now = datetime.now(timezone.utc)
