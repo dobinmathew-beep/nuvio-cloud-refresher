@@ -1,25 +1,27 @@
 {
-  "checked_at": "2026-12-01T10:30:29.353279+04:00",
+  "checked_at": "2026-12-01T13:25:05.606651+04:00",
   "results": [
     {
       "component": "media",
-      "due": "2026-12-01T10:00:00+04:00",
+      "due": "2026-12-01T12:00:00+04:00",
       "state": "public-verification-failed",
       "error": "backdrops: independent public verification failed"
     },
     {
       "component": "addon",
-      "due": "2026-12-01T10:00:00+04:00",
-      "state": "fresh"
+      "due": "2026-12-01T12:00:00+04:00",
+      "state": "stale-retry-cooldown"
     },
     {
       "component": "epg",
-      "due": "2026-12-01T10:00:00+04:00",
-      "state": "fresh"
+      "due": "2026-12-01T12:00:00+04:00",
+      "state": "catch-up-dispatched"
     }
   ],
   "errors": [
     "media: independent public verification failed: backdrops: independent public verification failed"
   ],
-  "warnings": []
+  "warnings": [
+    "addon: overdue; recent attempt has not produced a valid current cycle"
+  ]
 }
