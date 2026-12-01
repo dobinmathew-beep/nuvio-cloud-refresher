@@ -62,4 +62,36 @@ class AlternateTests(unittest.TestCase):
   found=alternate.resolve(e,get,update.norm)
   self.assertEqual(found['id'],'tvmaze:12')
   self.assertEqual(found['type'],'series')
+
+ def test_direct_imdb_id_is_mapped_to_tmdb_before_title_search(self):
+  e={'name':'Aaram','language':'malayalam','type':'movie','ottDate':'2026-12-11',
+     'detail':'https://www.imdb.com/title/tt39460608/'}
+  obj={'@type':'Movie','name':'Aaram','url':'https://www.themoviedb.org/movie/1624274-aaram',
+       'image':'https://image.tmdb.org/t/p/w500/aaram.jpg','description':'A film',
+       'datePublished':'2026-01-01'}
+  calls=[]
+  def get(url,*args):
+   calls.append(url)
+   if '/find/tt39460608' in url:return '<a href="/movie/1624274-aaram">Aaram</a>'
+   if 'themoviedb.org/movie/1624274' in url:
+    return '<script type="application/ld+json">'+json.dumps(obj)+'</script>'
+   return ''
+  found=alternate.resolve(e,get,update.norm)
+  self.assertEqual(found['id'],'tmdb:1624274')
+  self.assertTrue(any('/find/tt39460608' in url for url in calls))
+
+ def test_tvmaze_only_id_is_accepted_when_no_imdb_cross_id_exists(self):
+  e={'name':'Sample Series','language':'tamil','type':'series','ottDate':'2026-12-11',
+     'detail':'https://www.tvmaze.com/shows/12/sample-series'}
+  show={'id':12,'name':'Sample Series','language':'English','premiered':'2025-01-01',
+        'externals':{},'image':{'original':'https://static.tvmaze.com/a.jpg'},
+        'summary':'A sample series.','genres':['Drama'],'url':'https://www.tvmaze.com/shows/12/sample-series'}
+  def get(url,*args):
+   if '/episodes' in url:return []
+   if '/shows/12' in url:return show
+   return ''
+  found=alternate.resolve(e,get,update.norm)
+  self.assertEqual(found['id'],'tvmaze:12')
+  self.assertEqual(found['type'],'series')
+
 if __name__=='__main__':unittest.main()
