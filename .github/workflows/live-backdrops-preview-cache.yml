@@ -1,0 +1,55 @@
+name: Refresh Live Backdrops preview catalogue cache
+run-name: Refresh Live Backdrops preview catalogue cache
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/live-backdrops-preview-cache.yml'
+  schedule:
+    - cron: '0 1 * * *' # 05:00 Asia/Muscat; this workflow lives on the default branch
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-backdrops-preview-cache
+  cancel-in-progress: false
+
+jobs:
+  refresh-cache:
+    if: github.repository == 'dobinmathew-beep/nuvio-cloud-refresher'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: rebuild/live-backdrops-preview-20261129
+          path: preview-source
+          persist-credentials: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Refresh all eight catalogue snapshots atomically
+        run: python preview-source/live-backdrops/scripts/refresh_catalog_cache.py
+
+      - name: Validate the refreshed snapshot
+        run: python -m json.tool preview-source/live-backdrops/public/catalog-cache.json >/dev/null
+
+      - name: Commit changed cache to the preview branch
+        env:
+          PREVIEW_BRANCH: rebuild/live-backdrops-preview-20261129
+        run: |
+          set -e
+          git -C preview-source config user.name 'Nuvio Live Backdrops'
+          git -C preview-source config user.email 'nuvio-live-backdrops@users.noreply.github.com'
+          git -C preview-source add live-backdrops/public/catalog-cache.json
+          if git -C preview-source diff --cached --quiet; then
+            echo 'Preview catalogue cache is unchanged.'
+            exit 0
+          fi
+          git -C preview-source commit -m 'Refresh Live Backdrops preview catalogue cache'
+          git -C preview-source push origin "HEAD:${PREVIEW_BRANCH}"
