@@ -40,7 +40,7 @@ PLATFORMS = (
 UNCERTAIN = re.compile(r"\b(expected|prediction|predicted|tentative|rumou?red|unconfirmed|not confirmed)\b", re.I)
 REPORTED = re.compile(r"\breported\b", re.I)
 CONFIRMED = re.compile(r"\b(confirmed|announced|officially announced|makers confirmed|platform confirmed)\b", re.I)
-SERIES = re.compile(r"\b(series|web series|tv series|season \d+|mini-series)\b", re.I)
+SERIES = re.compile(r"\b(series|web series|tv series|season\s*\d+|s\s*\d+|mini-series)\b", re.I)
 DATE_PATTERNS = (
     "%Y-%m-%d", "%d %B %Y", "%b %d, %Y", "%B %d, %Y",
     "%d %b %Y", "%d/%m/%Y",
