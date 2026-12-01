@@ -1,6 +1,6 @@
 import unittest
 
-from verify_independent import validate_reel_metadata
+from verify_independent import validate_reel_metadata, verification_summary
 
 
 class ReelOpeningVerificationTests(unittest.TestCase):
@@ -50,6 +50,35 @@ class ReelOpeningVerificationTests(unittest.TestCase):
                 metadata,
                 {"id": "tmdb:1822586", "name": "Mazhalai"},
             )
+
+
+class VerificationScopeTests(unittest.TestCase):
+    def test_addon_only_scope_passes_without_hiding_stale_backdrop_failure(self):
+        outputs = {
+            "addon": {"status": "pass"},
+            "epg": {"status": "pass"},
+            "backdrops": {"status": "fail"},
+            "reels": {"status": "pass"},
+        }
+        result = verification_summary(outputs, ["addon"])
+        self.assertEqual(result["summary"], {"passed": 3, "total": 4, "status": "fail"})
+        self.assertEqual(
+            result["scope"],
+            {"outputs": ["addon"], "passed": 1, "total": 1, "status": "pass"},
+        )
+
+    def test_full_scope_still_fails_when_any_output_fails(self):
+        outputs = {
+            "addon": {"status": "pass"},
+            "epg": {"status": "pass"},
+            "backdrops": {"status": "fail"},
+            "reels": {"status": "pass"},
+        }
+        result = verification_summary(outputs, ["addon", "epg", "backdrops", "reels"])
+        self.assertEqual(result["summary"]["status"], "fail")
+        self.assertEqual(result["scope"]["status"], "fail")
+        self.assertEqual(result["scope"]["passed"], 3)
+        self.assertEqual(result["scope"]["total"], 4)
 
 
 if __name__ == "__main__":

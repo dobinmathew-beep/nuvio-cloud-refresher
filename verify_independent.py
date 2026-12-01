@@ -169,6 +169,19 @@ def reels():
    out.append({"language":lang,"status":"pass","bytes":len(data),"sha256":digest,"duration_seconds":round(duration,3),"streams":ss,**opening})
   except Exception as e:out.append({"language":lang,"status":"fail","error":str(e)[:900]})
  return {"status":"pass" if all(x["status"]=="pass" for x in out) else "fail","checked_at":T,"public_url":H,"reels":out,"method":"raw-catalog first-title comparison, public daily metadata, MP4 hash/size, ffprobe and full ffmpeg decode"}
+def verification_summary(outputs, selected):
+ names=("addon","epg","backdrops","reels")
+ scope=list(selected) or list(names)
+ overall_passed=sum(outputs.get(n,{}).get("status")=="pass" for n in names)
+ scope_passed=sum(outputs.get(n,{}).get("status")=="pass" for n in scope)
+ overall_ok=overall_passed==len(names)
+ scope_ok=scope_passed==len(scope)
+ return {
+  "summary":{"passed":overall_passed,"total":len(names),"status":"pass" if overall_ok else "fail"},
+  "scope":{"outputs":scope,"passed":scope_passed,"total":len(scope),"status":"pass" if scope_ok else "fail"}
+ }
+
+
 def main():
  prior={}
  try:prior=json.loads((O/"latest.json").read_text())
@@ -184,11 +197,12 @@ def main():
   try:outputs[n]=funcs[n]()
   except Exception as e:outputs[n]={"status":"fail","checked_at":T,"error":str(e)[:1200]}
  r={"schema_version":1,"checked_at":T,"timezone":"Asia/Muscat","verification_mode":"independent-public-output","outputs":outputs}
- passed=sum(outputs[n].get("status")=="pass" for n in ("addon","epg","backdrops","reels"))
- all_pass=all(outputs[n].get("status")=="pass" for n in ("addon","epg","backdrops","reels"))
- r["summary"]={"passed":passed,"total":4,"status":"pass" if all_pass else "fail"}
+ r.update(verification_summary(outputs,selected))
+ overall_passed=r["summary"]["passed"]
+ scope_passed=r["scope"]["passed"]
+ scope_status=r["scope"]["status"]
  (O/"latest.json").write_text(json.dumps(r,indent=2)+"\n")
- lines=["# Independent Nuvio output verification","",f"**Checked:** {T} (Oman time)",f"**Overall:** {passed}/4 outputs passed","","| Output | Result |","|---|---|"]
+ lines=["# Independent Nuvio output verification","",f"**Checked:** {T} (Oman time)",f"**Overall stored outputs:** {overall_passed}/4 passed",f"**This run's scope:** {', '.join(selected)} — {scope_passed}/{len(selected)} passed","","| Output | Result |","|---|---|"]
  for n in ("addon","epg","backdrops","reels"):lines.append(f"| {n.title()} | {r['outputs'][n].get('status','fail').upper()} |")
  for n in ("addon","epg","backdrops","reels"):
   x=r["outputs"][n];lines += ["",f"## {n.title()} — {x.get('status','fail').upper()}"]
@@ -198,5 +212,5 @@ def main():
    for y in x["reels"]:lines.append(f"- **{y['status'].upper()}** {y['language']}: {json.dumps(y.get('error',y.get('duration_seconds')),ensure_ascii=False)[:700]}")
   else:lines.append(json.dumps(x.get("details",x.get("error")),indent=2)[:2400])
  (O/"latest.md").write_text("\n".join(lines)+"\n");print(json.dumps(r,indent=2),flush=True)
- if passed!=4:raise SystemExit(1)
+ if scope_status!="pass":raise SystemExit(1)
 if __name__=="__main__":main()
