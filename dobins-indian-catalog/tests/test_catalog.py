@@ -45,6 +45,13 @@ class CatalogTests(unittest.TestCase):
    update.get,update.DATA=original_get,original_data
    if old_pages is None:update.os.environ.pop('CATALOG_CANDIDATE_PAGES',None)
    else:update.os.environ['CATALOG_CANDIDATE_PAGES']=old_pages
+ def test_hanuman_ansh_hindi_original_is_never_admitted_to_malayalam(self):
+  event={'name':'Hanuman Ansh','language':'malayalam','type':'movie'}
+  update.apply_verified_overrides([event])
+  self.assertEqual(event.get('_languageMismatch'),'hindi')
+  self.assertFalse(update.original_language_matches(
+   {'language':'malayalam'},{'original_language':'hi'}))
+
  def test_original_language_gate_rejects_dubs_and_missing_evidence_for_all_catalogs(self):
   cases=[
    ({'language':'malayalam'},{'original_language':'ml'},True),
