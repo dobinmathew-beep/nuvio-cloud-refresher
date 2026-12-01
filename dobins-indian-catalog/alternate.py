@@ -28,7 +28,8 @@ def source_ids(e):
  if match and not ids['imdb']:ids['imdb']=match.group(1)
  match=re.search(r'tvmaze\.com/shows/(\d+)',detail,re.I)
  if match:ids['tvmaze']=int(match.group(1))
- if not ids['tvmaze'] and str(row.get('tvmazeId') or external.get('tvmazeId') or external.get('tvmaze_id') or external.get('tvmaze') or '').isdigit():ids['tvmaze']=int(row.get('tvmazeId') or external.get('tvmazeId') or external.get('tvmaze'))
+ tvmaze_value=row.get('tvmazeId') or external.get('tvmazeId') or external.get('tvmaze_id') or external.get('tvmaze')
+ if not ids['tvmaze'] and str(tvmaze_value or '').isdigit():ids['tvmaze']=int(tvmaze_value)
  return ids
 
 def tvmaze(e,get,norm):
