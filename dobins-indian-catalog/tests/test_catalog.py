@@ -45,6 +45,37 @@ class CatalogTests(unittest.TestCase):
    update.get,update.DATA=original_get,original_data
    if old_pages is None:update.os.environ.pop('CATALOG_CANDIDATE_PAGES',None)
    else:update.os.environ['CATALOG_CANDIDATE_PAGES']=old_pages
+ def test_original_language_gate_rejects_dubs_and_missing_evidence_for_all_catalogs(self):
+  cases=[
+   ({'language':'malayalam'},{'original_language':'ml'},True),
+   ({'language':'malayalam'},{'original_language':'hi'},False),
+   ({'language':'malayalam'},{'originalLanguage':'Hindi'},False),
+   ({'language':'malayalam'},{},False),
+   ({'language':'tamil'},{'original_language':'ta'},True),
+   ({'language':'telugu'},{'original_language':'te'},True),
+   ({'language':'hindi'},{'original_language':'hi'},True),
+  ]
+  for event,meta,expected in cases:
+   self.assertEqual(update.original_language_matches(event,meta),expected,(event,meta))
+
+ def test_regional_catalog_audit_fails_closed_on_missing_or_wrong_original_language(self):
+  catalogs={
+   'dobins_ml_movie':[{'id':'tt1111111','type':'movie','name':'Hindi Original Dubbed in Malayalam'},
+                      {'id':'tt2222222','type':'movie','name':'Unknown Language'}],
+   'dobins_hi_movie':[{'id':'tt3333333','type':'movie','name':'Hindi Original'}]
+  }
+  metadata={
+   'tt1111111':{'id':'tt1111111','type':'movie','name':'Hindi Original Dubbed in Malayalam','poster':'p','description':'d','original_language':'hi'},
+   'tt2222222':{'id':'tt2222222','type':'movie','name':'Unknown Language','poster':'p','description':'d'},
+   'tt3333333':{'id':'tt3333333','type':'movie','name':'Hindi Original','poster':'p','description':'d','original_language':'hi'}
+  }
+  summary,errors=update.validate_malayalam_catalogs(catalogs,metadata)
+  self.assertEqual(summary['checked'],3)
+  self.assertEqual(summary['passed'],1)
+  self.assertEqual(summary['failed'],2)
+  self.assertTrue(any('does not match malayalam' in x['reason'] for x in errors))
+  self.assertTrue(any('Original-language metadata is missing' in x['reason'] for x in errors))
+
  def test_verified_title_overrides_correct_type_and_imdb_identity(self):
   events=[
    {'name':'Bal Barbarik','language':'hindi','type':'movie'},
