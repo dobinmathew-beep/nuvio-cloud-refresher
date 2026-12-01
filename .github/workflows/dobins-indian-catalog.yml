@@ -95,7 +95,7 @@ jobs:
         id: site_health
         continue-on-error: true
         env:
-          MALAYALAM_METADATA_AUDIT: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && 'true' || 'false' }}
+          REGIONAL_METADATA_AUDIT: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && 'true' || 'false' }}
         run: python3 dobins-indian-catalog/check_site.py
       - name: Persist public catalog health report
         if: always()
