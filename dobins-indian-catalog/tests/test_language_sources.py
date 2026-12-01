@@ -1,0 +1,104 @@
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import alternate
+import update
+
+
+def norm(value):
+    import re
+    return re.sub(r"[^a-z0-9]+", "", str(value).lower())
+
+
+class MultiSourceLanguageTests(unittest.TestCase):
+    def test_tvmaze_language_field_is_exposed_as_original_language(self):
+        show = {
+            "id": 77, "name": "Example Malayalam Series", "language": "Malayalam",
+            "premiered": "2024-01-01", "externals": {"imdb": "tt1234567"},
+            "image": {"original": "https://example.test/poster.jpg"},
+            "summary": "<p>Example</p>", "genres": [], "url": "https://tvmaze.test/77"
+        }
+        def fake_get(url):
+            if "search/shows" in url:
+                return [{"show": show}]
+            if "shows/77/episodes" in url:
+                return []
+            raise AssertionError(url)
+        result = alternate.tvmaze({
+            "name": "Example Malayalam Series", "language": "malayalam",
+            "type": "series", "ottDate": "2026-01-01"
+        }, fake_get, norm)
+        self.assertEqual(result["original_language"], "malayalam")
+        self.assertEqual(result["imdb_id"], "tt1234567")
+        self.assertTrue(update.original_language_matches(
+            {"language": "malayalam"}, result))
+
+    def test_wikidata_original_language_requires_matching_external_id_and_type(self):
+        entity = {
+            "claims": {
+                "P345": [{"mainsnak": {"datavalue": {"value": "tt1234567"}}}],
+                "P31": [{"mainsnak": {"datavalue": {"value": {"id": "Q11424"}}}}],
+                "P364": [{"mainsnak": {"datavalue": {"value": {"id": "Q36236"}}}}],
+                "P577": [{"mainsnak": {"datavalue": {"value": {"time": "+2024-01-01T00:00:00Z"}}}}]
+            }
+        }
+        def fake_get(url):
+            if "wbsearchentities" in url:
+                return {"search": [{"id": "Q100", "label": "Example Film"}]}
+            if "EntityData/Q100" in url:
+                return {"entities": {"Q100": entity}}
+            raise AssertionError(url)
+        result = alternate.wikidata_language(
+            {"name": "Example Film", "language": "malayalam", "type": "movie", "year": "2024"},
+            {"id": "tt1234567", "type": "movie"}, fake_get, norm)
+        self.assertEqual(result["original_language"], "ml")
+        self.assertEqual(result["wikidata_id"], "Q100")
+
+    def test_wikidata_does_not_accept_a_different_external_identity(self):
+        entity = {"claims": {
+            "P345": [{"mainsnak": {"datavalue": {"value": "tt9999999"}}}],
+            "P31": [{"mainsnak": {"datavalue": {"value": {"id": "Q11424"}}}}],
+            "P364": [{"mainsnak": {"datavalue": {"value": {"id": "Q36236"}}}}]
+        }}
+        def fake_get(url):
+            if "wbsearchentities" in url:
+                return {"search": [{"id": "Q100", "label": "Example Film"}]}
+            return {"entities": {"Q100": entity}}
+        result = alternate.wikidata_language(
+            {"name": "Example Film", "language": "malayalam", "type": "movie"},
+            {"id": "tt1234567", "type": "movie"}, fake_get, norm)
+        self.assertIsNone(result)
+
+    def test_enrichment_accepts_verified_tmdb_cross_reference(self):
+        original = update.alternate.language_evidence
+        update.alternate.language_evidence = lambda event, meta, get, norm: {
+            "id": "tmdb:123", "tmdb_id": 123, "original_language": "ta",
+            "languageEvidenceSource": "TMDB original language"
+        }
+        try:
+            result = update.enrich_original_language(
+                {"language": "tamil", "sourceRecord": {"tmdbId": 123}},
+                {"id": "tt1234567", "tmdb_id": 123, "type": "movie", "name": "Example"})
+        finally:
+            update.alternate.language_evidence = original
+        self.assertEqual(result["original_language"], "ta")
+        self.assertEqual(result["languageVerificationSource"], "TMDB original language")
+
+    def test_enrichment_rejects_wrong_tmdb_identity(self):
+        original = update.alternate.language_evidence
+        update.alternate.language_evidence = lambda event, meta, get, norm: {
+            "id": "tmdb:999", "tmdb_id": 999, "original_language": "ta"
+        }
+        try:
+            result = update.enrich_original_language(
+                {"language": "tamil", "sourceRecord": {"tmdbId": 123}},
+                {"id": "tt1234567", "tmdb_id": 123, "type": "movie", "name": "Example"})
+        finally:
+            update.alternate.language_evidence = original
+        self.assertNotIn("original_language", result)
+
+
+if __name__ == "__main__":
+    unittest.main()
