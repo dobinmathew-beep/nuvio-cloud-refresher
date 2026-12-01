@@ -194,23 +194,27 @@ if os.environ.get('REGIONAL_METADATA_AUDIT') == 'true' or os.environ.get('MALAYA
                 raise ValueError('Local verified metadata record is missing or partial')
             raw_original = str(verified_record.get('original_language') or verified_record.get('originalLanguage') or '').strip().lower()
             original = language_names.get(raw_original, raw_original)
+            # Original-language fields are diagnostic only. Regional source
+            # membership determines the catalog; missing/conflicting metadata
+            # must not reject otherwise valid titles.
             if not original:
-                raise ValueError('Original-language metadata is missing; dubbed-language membership is not accepted')
-            if original != lang:
-                raise ValueError(f'Original language mismatch: {original}; expected {lang}')
+                return {'language': lang, 'type': typ, 'id': mid, 'name': item.get('name'),
+                        'ok': True, 'languageMetadata': 'missing'}
             return {'language': lang, 'type': typ, 'id': mid, 'name': item.get('name'),
-                    'ok': True, 'originalLanguage': original}
+                    'ok': True, 'originalLanguage': original,
+                    'languageMetadata': 'matches' if original == lang else 'conflicts'}
         except Exception as error:
             return {'language': lang, 'type': typ, 'id': mid, 'name': item.get('name'),
                     'error': str(error)[:180]}
     with ThreadPoolExecutor(max_workers=8) as pool:
         inspected = list(pool.map(inspect_regional, rows))
     failures = [x for x in inspected if not x.get('ok')]
-    missing_language = sum(1 for x in failures if 'Original-language metadata is missing' in x.get('error', ''))
+    missing_language = sum(1 for x in inspected if x.get('languageMetadata') == 'missing')
+    language_conflicts = sum(1 for x in inspected if x.get('languageMetadata') == 'conflicts')
     regional_audit = {
         'state': 'ok' if not failures else 'failed', 'checked': len(inspected),
         'passed': len(inspected) - len(failures), 'failed': len(failures),
-        'missingOriginalLanguageField': missing_language, 'failures': failures[:60],
+        'missingOriginalLanguageField': missing_language, 'languageMetadataConflicts': language_conflicts, 'failures': failures[:60],
         'languagesChecked': ['ml', 'ta', 'te', 'hi'], 'typesChecked': ['movie', 'series']
     }
     checks.append({'path': '/meta/* (all regional catalog audits)', 'state': regional_audit['state'],

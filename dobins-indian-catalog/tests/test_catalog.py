@@ -45,12 +45,18 @@ class CatalogTests(unittest.TestCase):
    update.get,update.DATA=original_get,original_data
    if old_pages is None:update.os.environ.pop('CATALOG_CANDIDATE_PAGES',None)
    else:update.os.environ['CATALOG_CANDIDATE_PAGES']=old_pages
- def test_hanuman_ansh_hindi_original_is_never_admitted_to_malayalam(self):
+ def test_source_language_assignment_is_not_overridden_by_original_language(self):
   event={'name':'Hanuman Ansh','language':'malayalam','type':'movie'}
   update.apply_verified_overrides([event])
-  self.assertEqual(event.get('_languageMismatch'),'hindi')
-  self.assertFalse(update.original_language_matches(
-   {'language':'malayalam'},{'original_language':'hi'}))
+  self.assertEqual(event['language'],'malayalam')
+  self.assertNotIn('_languageMismatch',event)
+  catalogs={'dobins_ml_movie':[{'id':'tt1111111','type':'movie','name':'Hanuman Ansh'}]}
+  metadata={'tt1111111':{'id':'tt1111111','type':'movie','name':'Hanuman Ansh',
+                         'poster':'p','description':'d','original_language':'hi'}}
+  summary,errors=update.validate_malayalam_catalogs(catalogs,metadata)
+  self.assertEqual(errors,[])
+  self.assertEqual(summary['passed'],1)
+  self.assertEqual(summary['languageConflicts'],1)
 
  def test_original_language_gate_rejects_dubs_and_missing_evidence_for_all_catalogs(self):
   cases=[
@@ -65,7 +71,7 @@ class CatalogTests(unittest.TestCase):
   for event,meta,expected in cases:
    self.assertEqual(update.original_language_matches(event,meta),expected,(event,meta))
 
- def test_regional_catalog_audit_fails_closed_on_missing_or_wrong_original_language(self):
+ def test_original_language_conflicts_are_diagnostic_not_catalog_rejections(self):
   catalogs={
    'dobins_ml_movie':[{'id':'tt1111111','type':'movie','name':'Hindi Original Dubbed in Malayalam'},
                       {'id':'tt2222222','type':'movie','name':'Unknown Language'}],
@@ -78,10 +84,11 @@ class CatalogTests(unittest.TestCase):
   }
   summary,errors=update.validate_malayalam_catalogs(catalogs,metadata)
   self.assertEqual(summary['checked'],3)
-  self.assertEqual(summary['passed'],1)
-  self.assertEqual(summary['failed'],2)
-  self.assertTrue(any('does not match malayalam' in x['reason'] for x in errors))
-  self.assertTrue(any('Original-language metadata is missing' in x['reason'] for x in errors))
+  self.assertEqual(summary['passed'],3)
+  self.assertEqual(summary['failed'],0)
+  self.assertEqual(summary['missingOriginalLanguageField'],1)
+  self.assertEqual(summary['languageConflicts'],1)
+  self.assertEqual(errors,[])
 
  def test_verified_title_overrides_correct_type_and_imdb_identity(self):
   events=[
@@ -129,7 +136,7 @@ class CatalogTests(unittest.TestCase):
   result=update.append_legacy_series(current,old,'2026-11-10')
   self.assertEqual([x['name'] for x in result],['Kaakee Circus','Older Series'])
   self.assertEqual(result[0]['id'],'tt41100531')
- def test_malayalam_catalog_audit_requires_verified_id_and_complete_matching_metadata(self):
+ def test_catalog_integrity_audit_requires_verified_id_and_complete_metadata(self):
   catalogs={
    'dobins_ml_movie':[{'id':'tt1234567','type':'movie','name':'Sample Movie'},
                       {'id':'tmdb:123','type':'movie','name':'Sample Film'},
@@ -156,7 +163,7 @@ class CatalogTests(unittest.TestCase):
   self.assertEqual(events[0]['type'],'series')
   self.assertEqual(events[0]['_verifiedImdbId'],'tt44686897')
   self.assertEqual(events[1]['_verifiedImdbId'],'tt43511363')
-  self.assertEqual(events[2]['_languageMismatch'],'marathi')
+  self.assertIsNone(events[2].get('_languageMismatch'))
 
  def test_patriot_legends_hangout_tmdb_override_requires_verified_metadata(self):
   events=[{'name':'Patriot Legends Hangout','language':'malayalam','type':'series'}]
@@ -252,5 +259,20 @@ class CatalogTests(unittest.TestCase):
    {'type':'movie','releaseKind':'digital','ottDate':'2026-11-01',
     'availability':[{'kind':'digital','date':'2026-11-01'}]},now-timedelta(hours=1),now))
   self.assertTrue(update.is_just_added_title({'type':'series'},now-timedelta(days=2),now))
+
+ def test_dailyott_keeps_all_source_languages_even_when_original_language_differs(self):
+  rows=[{'releaseDate':'2026-12-02','type':'Movie','verified':True,
+         'languages':['Tamil','Telugu'],'original_language':'hi',
+         'platform':'Netflix','title':'Source Labelled Film'}]
+  found=update.upcoming_sources._dailyott(rows,'https://dailyott.test','2026-12-01',update.LANGS)
+  self.assertEqual({x['language'] for x in found},{'tamil','telugu'})
+  self.assertEqual(len(found),2)
+
+ def test_source_card_keeps_multiple_language_labels(self):
+  from bs4 import BeautifulSoup
+  html='<tr><time datetime="2026-12-02"></time><a class="ott-title">Shared Release</a><span class="ott-lang">Malayalam, Tamil</span><span>Confirmed Netflix</span></tr>'
+  rows=update.upcoming_sources._record(BeautifulSoup(html,'html.parser').select_one('tr'),
+      'test','https://example.test','2026-12-01',update.LANGS,update.norm)
+  self.assertEqual({x['language'] for x in rows},{'malayalam','tamil'})
 
 if __name__=='__main__':unittest.main()

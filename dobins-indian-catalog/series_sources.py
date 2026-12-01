@@ -124,23 +124,21 @@ def collect(get,load,save,langs,today,now,norm):
     if m.get('id')!=mid or m.get('type')!='series' or not m.get('name'):raise ValueError('Series identity mismatch')
     released,basis=latest_release(m,today,item.get('releaseDate'));platforms=[]
     if item.get('releaseDate') and (not released or item['releaseDate']>released):released,basis=item['releaseDate'],'premiere'
-    # Independent language/release confirmation also fixes festival dates (e.g. Pharma).
+    # TVmaze contributes episode dates and platform details only. The
+    # regional source page already assigned this title to its language catalog.
     try:
-     rows=get('https://api.tvmaze.com/lookup/shows?imdb='+mid);verified_lang=str(rows.get('language','')).lower()
-     if verified_lang in langs and verified_lang!=lang:raise ValueError('Original language mismatch')
+     rows=get('https://api.tvmaze.com/lookup/shows?imdb='+mid)
      if rows.get('webChannel'):
       eps=get('https://api.tvmaze.com/shows/'+str(rows['id'])+'/episodes');vm=tvmaze_meta(rows,eps);r,b=latest_release(vm,today)
       if r:released,basis=r,b
       if vm.get('videos'):m['videos']=vm['videos']
       platforms=[rows['webChannel']['name']]
-    except ValueError:raise
     except Exception:pass
    else:
     detail_url='https://www.themoviedb.org/tv/'+mid.split(':')[1];html=get(detail_url,False)
     m=alternate.tmdb(e,lambda url,json_data=True: html if url==detail_url and not json_data else get(url,json_data),norm)
     if not m:raise ValueError('TMDB series identity mismatch')
-    soup=BeautifulSoup(html,'html.parser');original=next((x.get_text(' ',strip=True).replace('Original Language','').strip().lower() for x in soup.select('p') if x.get_text(' ',strip=True).startswith('Original Language')),None)
-    if original and original!=lang:raise ValueError('Original language mismatch')
+    soup=BeautifulSoup(html,'html.parser')
     if any(x.get_text(' ',strip=True) in ('Type Talk Show','Type News') for x in soup.select('p')):raise ValueError('Not an episodic streaming series')
     released,basis=latest_release(m,today,item.get('releaseDate'));platforms=[]
     # Resolve TMDB titles to the independently published IMDb mapping when possible.

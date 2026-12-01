@@ -19,9 +19,9 @@ class UpcomingSourceTests(unittest.TestCase):
             {"malayalam":"ml","tamil":"ta","telugu":"te","hindi":"hi"},
             lambda value: value.lower().replace(" ", ""),
         )
-        self.assertEqual({x["language"] for x in rows}, {"tamil"})
+        self.assertEqual({x["language"] for x in rows}, {"tamil", "malayalam", "telugu", "hindi"})
         self.assertTrue(all(x["ottDate"] == "2026-11-12" for x in rows))
-        self.assertTrue(all(x["language"] == "tamil" for x in rows))
+        self.assertEqual(len(rows), 4)
         self.assertTrue(all(x["type"] == "movie" for x in rows))
         self.assertTrue(all(x["platforms"] for x in rows))
 
@@ -181,9 +181,9 @@ class UpcomingSourceTests(unittest.TestCase):
             {"malayalam":"ml","tamil":"ta","telugu":"te","hindi":"hi"},
             lambda value: value.lower().replace(" ", ""),
         )
-        self.assertEqual({x["name"] for x in rows}, {"Example Film", "Sample Series"})
+        self.assertEqual({x["name"] for x in rows}, {"Example Film", "Sample Series", "Dubbed Movie"})
         self.assertEqual({x["type"] for x in rows}, {"movie", "series"})
-        self.assertEqual({x["language"] for x in rows}, {"hindi", "malayalam"})
+        self.assertEqual({x["language"] for x in rows}, {"hindi", "malayalam", "tamil"})
         self.assertTrue(all(x["confirmed"] for x in rows))
 
     def test_ottasia_live_weekday_first_date_format(self):
@@ -326,7 +326,7 @@ class UpcomingSourceTests(unittest.TestCase):
         self.assertEqual([(x["name"], x["type"], x["ottDate"]) for x in rows],
                          [("Chiram", "movie", "2026-11-20")])
 
-    def test_keralatv_does_not_misclassify_dubbed_audio_languages_as_original(self):
+    def test_keralatv_preserves_all_languages_listed_by_the_source(self):
         html = """<section>
           <article><h2><a href="/rings-of-power">The Rings of Power Season 3 Now Streaming on Prime Video – Malayalam, Tamil, Telugu and Hindi Audio Available</a></h2>
             <p>Now streaming on Prime Video from 11 November 2026. Malayalam, Tamil, Telugu and Hindi audio tracks are available.</p></article>
@@ -338,7 +338,8 @@ class UpcomingSourceTests(unittest.TestCase):
             lambda value: value.lower().replace(" ", ""),
             lambda *args: "",
         )
-        self.assertEqual(rows, [])
+        self.assertEqual({x["language"] for x in rows}, {"malayalam", "tamil", "telugu", "hindi"})
+        self.assertEqual(len(rows), 4)
 
     def test_ottchecker_recent_release_is_language_scoped_and_windowed(self):
         html = """<ul>
