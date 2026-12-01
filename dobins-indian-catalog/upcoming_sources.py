@@ -1018,6 +1018,14 @@ def collect(get, today, langs, norm):
             old = merged[key]
             old["sources"] = list(dict.fromkeys(old.get("sources", []) + event.get("sources", [])))
             old["platforms"] = list(dict.fromkeys(old.get("platforms", []) + event.get("platforms", [])))
+            old.setdefault("sourceRecord", {})
+            old["sourceRecord"].update({k: v for k, v in (event.get("sourceRecord") or {}).items() if v not in (None, "")})
+            tmdb_id = _tmdb_id_from_url(event.get("detail"))
+            if tmdb_id:
+                old["sourceRecord"]["tmdbId"] = tmdb_id
+                old["detail"] = event.get("detail")
+            elif event.get("detail") and not old.get("detail"):
+                old["detail"] = event.get("detail")
             old_day = str(old.get('ottDate') or '')
             new_day = str(event.get('ottDate') or '')
             old_rank = (0, old_day) if old_day > today else (1, old_day)
