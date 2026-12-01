@@ -151,6 +151,14 @@ class CatalogTests(unittest.TestCase):
   self.assertEqual(by_title['Scene']['matchState'],'source_no_longer_listed')
   self.assertEqual(by_title['Scene']['resolverDiagnostics']['stage'],'source_no_longer_listed')
 
+ def test_resolver_diagnostics_identifies_publication_and_metadata_gaps(self):
+  event={'name':'Example','language':'tamil','type':'movie','ottDate':'2026-12-02'}
+  meta={'id':'tmdb:12','type':'movie','name':'Example','poster':'p','description':'d','_partial':False}
+  self.assertEqual(update.resolver_diagnostics(event,{'id':'tmdb:12'},meta)['stage'],'metadata_complete')
+  self.assertEqual(update.resolver_diagnostics(event,{'id':'tmdb:12'},{'id':'tmdb:12','_partial':True})['stage'],'metadata_incomplete')
+  self.assertEqual(update.resolver_diagnostics(event,{'id':'tmdb:12'},meta,published=True)['stage'],'published')
+  self.assertEqual(update.resolver_diagnostics({'name':'Example','language':'tamil','type':'movie'},{},None)['stage'],'date_missing')
+
  def test_catalog_integrity_audit_requires_verified_id_and_complete_metadata(self):
   catalogs={
    'dobins_ml_movie':[{'id':'tt1234567','type':'movie','name':'Sample Movie'},
