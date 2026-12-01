@@ -78,7 +78,7 @@ def enrich_original_language(event, meta):
  return result
 
 TYPE_OVERRIDES={'balbarbarik':'series','princeofmollywood':'series'}
-LANGUAGE_OVERRIDES={'taarini':'marathi','lawandorder':'english','hanumanansh':'hindi'}
+LANGUAGE_OVERRIDES={}  # Regional source labels are authoritative; no title-level language exclusions.
 VERIFIED_TMDB_OVERRIDES={
  'malayalam|series|patriotlegendshangout':{'id':320606,'name':'Patriot Legends Hangout'},
  'malayalam|movie|jennifer':{'id':1813865,'name':'Jennifer'}
@@ -99,7 +99,6 @@ def apply_verified_overrides(events):
  for event in events:
   event_name=norm(event['name'])
   if event_name in TYPE_OVERRIDES:event['type']=TYPE_OVERRIDES[event_name]
-  if event_name in LANGUAGE_OVERRIDES:event['_languageMismatch']=LANGUAGE_OVERRIDES[event_name]
   verified=VERIFIED_IMDB_OVERRIDES.get(event['language']+'|'+event['type']+'|'+event_name)
   if verified:
    event['_verifiedImdbId']=verified['id'];event['_verifiedImdbName']=verified['name']
@@ -130,7 +129,6 @@ def append_legacy_series(current,legacy,today,metadata_cache=None,require_metada
    if matched.get('imdbRating') not in (None,''):old['imdbRating']=matched['imdbRating']
   if require_metadata:
    if not (is_imdb_id(oid) or re.fullmatch(r'tmdb:\d+',oid)) or alternate.key(typ,oid) not in metadata_cache:continue
-   if LANGUAGE_OVERRIDES.get(name) not in (None, expected_language):continue
    legacy_meta=metadata_cache.get(alternate.key(typ,oid),{})
    if legacy_meta.get('id')!=oid or legacy_meta.get('type')!=typ:continue
   if oid in DISPLAY_NAME_OVERRIDES:old['name']=DISPLAY_NAME_OVERRIDES[oid]
@@ -195,14 +193,10 @@ def collect():
   day=str(m.get('releaseDate',''))[:10];typ={'Movie':'movie','Series':'series'}.get(m.get('type'))
   if not typ or not re.fullmatch(r'\d{4}-\d{2}-\d{2}',day):continue
   if not (m.get('verified') or m.get('source_verified')):continue
-  # Never infer a dubbed catalog from a multi-language availability list.
-  raw_langs=[str(x).lower() for x in m.get('languages',[])]
-  langs=[x for x in raw_langs if x in LANGS]
-  original=str(m.get('tmdbDetails',{}).get('originalLanguage') or m.get('original_language') or '').lower()
-  if original in LANGS:langs=[original]
-  elif original in LANGS.values():langs=[next(k for k,v in LANGS.items() if v==original)]
-  elif original:langs=[]
-  elif len(langs)!=1:langs=[]
+  # Preserve every tracked language explicitly listed by the source feed.
+  # Original-language metadata must not override or suppress source membership.
+  language_aliases={**{name:name for name in LANGS},**{code:name for name,code in LANGS.items()}}
+  langs=list(dict.fromkeys(language_aliases[x] for x in (str(v).strip().lower() for v in m.get('languages',[])) if x in language_aliases))
   for lang in langs:
    out.append({'name':m['title'],'language':lang,'type':typ,'ottDate':day,'platforms':[m.get('platform','')],'poster':m.get('posterUrl'),'description':m.get('tmdbDetails',{}).get('overview',''),'year':str(m.get('tmdbDetails',{}).get('releaseDate',''))[:4] or None,'source':'https://www.dailyott.in/','sourceId':m.get('_id'),'confirmed':True,'sourceRecord':m})
    kinds.setdefault(norm(m['title']),set()).add(typ)
@@ -497,7 +491,6 @@ def build():
  # Source collectors have already verified identity and release evidence. Do not
  # make verified backfill compete with unrelated fuzzy-search matching budgets.
  for e in ordered:
-  if e.get('_languageMismatch'):continue
   verified=e.get('_verifiedMetadata')
   if not verified or verified.get('type')!='series' or not verified.get('id'):continue
   if e['language']=='malayalam' and not (is_imdb_id(verified['id']) or re.fullmatch(r'tmdb:\d+',str(verified['id']))):continue
@@ -506,7 +499,6 @@ def build():
   matches[key]={'id':mid,'checkedAt':NOW.isoformat(),'alternatePolicy':alternate.RESOLVER_POLICY,'method':verified.get('metadataSource','Verified series source')}
  budget=int(os.environ.get('MAX_NEW_MATCHES','600'));attempts=0;work=[]
  for e in ordered:
-  if e.get('_languageMismatch'):continue
   key=e['language']+'|'+e['type']+'|'+norm(e['name']);cached=matches.get(key)
   if cached and alternate.key(e['type'],cached.get('id','')) in metas:
    checked=metas[alternate.key(e['type'],cached['id'])].get('_metadataCheckedAt')
@@ -534,7 +526,7 @@ def build():
   if not m or m.get('_partial') or not str(m.get('id','')).startswith('tt'):
    alt=alternate.resolve(e,get,norm)
    alt_id=str((alt or {}).get('id',''))
-   alt_is_allowed=is_imdb_id(alt_id) or (e['language']=='malayalam' and bool(re.fullmatch(r'tmdb:\d+',alt_id)))
+   alt_is_allowed=is_imdb_id(alt_id) or bool(re.fullmatch(r'tmdb:\d+',alt_id))
    if alt and alt_is_allowed:
     fresh=metadata(alt_id,e['type'],alt) if is_imdb_id(alt_id) else {**alt,'_partial':False}
     if fresh.get('_partial'):
@@ -558,7 +550,7 @@ def build():
      fresh={**previous,**fresh,'id':alias,'type':e['type'],'poster':fresh.get('poster') or previous.get('poster'),'metadataSource':'Verified IMDb title match','_partial':False}
     else:fresh={**previous,**fresh,'id':alias,'type':e['type']}
     m=fresh
-  if m:m=enrich_original_language(e,m)
+  # Original-language enrichment is intentionally not part of catalog assignment.
   if m and e['language']=='malayalam' and not (is_imdb_id(m.get('id')) or re.fullmatch(r'tmdb:\d+',str(m.get('id','')))):m=None
   if m and m.get('id') in DISPLAY_NAME_OVERRIDES:m['name']=DISPLAY_NAME_OVERRIDES[m['id']]
   if m and m.get('id') in IMDB_RATING_OVERRIDES:m['imdbRating']=IMDB_RATING_OVERRIDES[m['id']]
@@ -583,7 +575,6 @@ def build():
  previous_ids={cid:{str(x.get('id')) for x in items} for cid,items in old_catalogs.items()}
  added_at=filter_series_added_index(load('catalog-added.json',{}))
  for e in ordered:
-  if e.get('_languageMismatch'):continue
   key=e['language']+'|'+e['type']+'|'+norm(e['name']);match=matches.get(key,{});mid=match.get('id');cid=f'dobins_{LANGS[e["language"]]}_{e["type"]}'
   if e['language']=='malayalam' and mid and not (is_imdb_id(mid) or re.fullmatch(r'tmdb:\d+',str(mid))):
    unmatched.append({'name':e['name'],'language':e['language'],'type':e['type'],'ottDate':e['ottDate'],'reason':'Malayalam catalog requires a verified IMDb or TMDB ID','sources':list(dict.fromkeys(e.get('sources') or ([e.get('source')] if e.get('source') else []))),'platforms':e.get('platforms') or [],'detail':e.get('detail'),'sourceRecord':e.get('sourceRecord') or {}});continue
@@ -663,9 +654,8 @@ def build():
   expected=LANGS[e['language']]
   complete=bool(mid and meta.get('id')==mid and meta.get('type')==e['type'] and not meta.get('_partial') and meta.get('name') and meta.get('description') and meta.get('poster'))
   published=bool(mid and mid in catalog_ids.get(f"dobins_{expected}_{e['type']}",set()))
-  known_mismatch=bool(e.get('_languageMismatch')) or bool(original and original not in (expected,e['language']))
-  state='language_mismatch' if known_mismatch else 'published' if published else 'matched_not_published' if complete else 'metadata_incomplete' if mid else 'unmatched'
-  reason=('Original metadata language does not match the detected catalogue language' if state=='language_mismatch' else match.get('reason') or match.get('method') or ('Title identity is not yet resolved' if not mid else 'Matched identity is not yet metadata-complete' if not complete else 'Matched metadata is not yet present in the target catalog'))
+  state='published' if published else 'matched_not_published' if complete else 'metadata_incomplete' if mid else 'unmatched'
+  reason=match.get('reason') or match.get('method') or ('Title identity is not yet resolved' if not mid else 'Matched identity is not yet metadata-complete' if not complete else 'Matched metadata is not yet present in the target catalog')
   recent_release_items.append({'title':e['name'],'language':e['language'],'type':e['type'],'releaseDate':day,'releaseDateBasis':'first-verified-digital-arrival' if e.get('type')=='movie' else 'series-release-event','id':mid or None,'matchState':state,'matchReason':reason,'platforms':e.get('platforms') or [],'sources':list(dict.fromkeys(sources)),'detail':e.get('detail')})
  recent_counts={}
  for row in recent_release_items:recent_counts[row['matchState']]=recent_counts.get(row['matchState'],0)+1
