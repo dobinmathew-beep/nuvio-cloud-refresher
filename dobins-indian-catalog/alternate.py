@@ -21,12 +21,12 @@ def source_ids(e):
  for value in (row.get('tmdbId'),(row.get('tmdbDetails') or {}).get('tmdbId'),row.get('tmdb_id')):
   if str(value or '').isdigit() and int(value)>0:ids['tmdb']=int(value);break
  for value in (row.get('imdbId'),row.get('imdb_id'),row.get('imdb')):
-  if re.fullmatch(r'tt\\d{7,}',str(value or '')):ids['imdb']=str(value);break
- match=re.search(r'themoviedb\\.org/(?:movie|tv)/(\\d+)',detail,re.I) or re.search(r'/title/(?:movie|tv)/(\\d+)',detail,re.I)
+  if re.fullmatch(r'tt\d{7,}',str(value or '')):ids['imdb']=str(value);break
+ match=re.search(r'themoviedb\.org/(?:movie|tv)/(\d+)',detail,re.I) or re.search(r'/title/(?:movie|tv)/(\d+)',detail,re.I)
  if match and not ids['tmdb']:ids['tmdb']=int(match.group(1))
- match=re.search(r'imdb\\.com/title/(tt\\d{7,})',detail,re.I)
+ match=re.search(r'imdb\.com/title/(tt\d{7,})',detail,re.I)
  if match and not ids['imdb']:ids['imdb']=match.group(1)
- match=re.search(r'tvmaze\\.com/shows/(\\d+)',detail,re.I)
+ match=re.search(r'tvmaze\.com/shows/(\d+)',detail,re.I)
  if match:ids['tvmaze']=int(match.group(1))
  return ids
 
@@ -231,8 +231,8 @@ def resolve(e,get,norm):
   except Exception:continue
  # A title can be indexed on IMDb but absent from TMDB/TVmaze. IMDb's suggestion
  # endpoint is handled by update.py; never invent an identifier here.
- allowed=[m for m in candidates if re.fullmatch(r'tt\\d{7,}',str(m.get('id') or '')) or
-          re.fullmatch(r'tmdb:\\d+',str(m.get('id') or ''))]
+ allowed=[m for m in candidates if re.fullmatch(r'tt\d{7,}',str(m.get('id') or '')) or
+          re.fullmatch(r'tmdb:\d+',str(m.get('id') or ''))]
  if not allowed:return None
  # Prefer canonical IMDb identity, then richer metadata and a poster.
  allowed.sort(key=lambda m:(str(m.get('id','')).startswith('tt'),
