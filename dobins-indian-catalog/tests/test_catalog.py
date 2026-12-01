@@ -151,7 +151,7 @@ class CatalogTests(unittest.TestCase):
   self.assertEqual(summary['checked'],3)
   self.assertEqual(summary['passed'],2)
   self.assertEqual(summary['failed'],1)
-  self.assertIn('require an IMDb or TMDB ID',errors[0]['reason'])
+  self.assertIn('Complete metadata record is missing or partial',errors[0]['reason'])
 
  def test_verified_malayalam_series_overrides_and_wrong_language_exclusion(self):
   events=[
