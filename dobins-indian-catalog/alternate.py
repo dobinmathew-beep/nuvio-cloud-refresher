@@ -248,7 +248,7 @@ def resolve(e,get,norm):
  def attempt(label,fn,event=e):
   try:
    found=fn(event,get,norm)
-   attempts.append({'provider':label,'status':'matched' if found else 'no_verified_candidate',
+   attempts.append({'provider':label,'status':'matched' if found and found.get('poster') else 'matched_missing_poster' if found else 'no_verified_candidate',
                     **({'id':found.get('id')} if found else {})})
    return found
   except Exception as exc:
