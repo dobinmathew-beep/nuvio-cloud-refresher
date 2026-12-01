@@ -151,6 +151,21 @@ class UpcomingSourceTests(unittest.TestCase):
         self.assertEqual(rows[0]["name"], "Aaram")
         self.assertEqual(rows[0]["sourceRecord"]["tmdbId"], 1624274)
 
+    def test_myvi_s_numbered_title_is_classified_as_series(self):
+        html = """<table>
+        <tr><th>Movie/Show</th><th>Platform</th><th>Release Date</th><th>Language</th><th>Genre</th></tr>
+        <tr><td>Panchayat S5</td><td>Prime Video</td><td>Dec 3, 2026</td><td>Hindi</td><td>Drama</td></tr>
+        </table>"""
+        rows = upcoming_sources._myvi(
+            BeautifulSoup(html, "html.parser"), "Vi weekly OTT calendar",
+            "https://www.myvi.in/blog/ott-releases-this-week", "2026-12-02",
+            {"malayalam":"ml","tamil":"ta","telugu":"te","hindi":"hi"},
+            lambda value: value.lower().replace(" ", ""),
+        )
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["name"], "Panchayat S5")
+        self.assertEqual(rows[0]["type"], "series")
+
     def test_new_indian_movies_weekly_ott_rail_is_parsed(self):
         html = """<h2>New on OTT this week</h2>
         <a href="/title/anbil-avan">Fri 20 Nov Anbil Avan Tamil·SonyLIV</a>
