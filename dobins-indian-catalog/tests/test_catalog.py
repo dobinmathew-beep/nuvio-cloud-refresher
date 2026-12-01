@@ -157,6 +157,8 @@ class CatalogTests(unittest.TestCase):
   self.assertEqual(update.resolver_diagnostics(event,{'id':'tmdb:12'},meta)['stage'],'metadata_complete')
   self.assertEqual(update.resolver_diagnostics(event,{'id':'tmdb:12'},{'id':'tmdb:12','_partial':True})['stage'],'metadata_incomplete')
   self.assertEqual(update.resolver_diagnostics(event,{'id':'tmdb:12'},meta,published=True)['stage'],'published')
+  event['_resolverAttempts']=[{'provider':'TMDB direct source ID','status':'matched_missing_poster'}]
+  self.assertEqual(update.resolver_diagnostics(event,{'id':'tmdb:12'},meta)['providerAttempts'][0]['status'],'matched_missing_poster')
   self.assertEqual(update.resolver_diagnostics({'name':'Example','language':'tamil','type':'movie'},{},None)['stage'],'date_missing')
 
  def test_catalog_integrity_audit_requires_verified_id_and_complete_metadata(self):
