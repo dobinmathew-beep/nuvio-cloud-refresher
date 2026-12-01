@@ -48,7 +48,7 @@ def original_language_matches(event,meta):
  original={'malayalam':'ml','tamil':'ta','telugu':'te','hindi':'hi'}.get(original,original)
  return bool(original) and original==LANGS[event['language']]
 TYPE_OVERRIDES={'balbarbarik':'series','princeofmollywood':'series'}
-LANGUAGE_OVERRIDES={'taarini':'marathi','lawandorder':'english'}
+LANGUAGE_OVERRIDES={'taarini':'marathi','lawandorder':'english','hanumanansh':'hindi'}
 VERIFIED_TMDB_OVERRIDES={
  'malayalam|series|patriotlegendshangout':{'id':320606,'name':'Patriot Legends Hangout'},
  'malayalam|movie|jennifer':{'id':1813865,'name':'Jennifer'}
