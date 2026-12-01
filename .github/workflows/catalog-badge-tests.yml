@@ -1,6 +1,15 @@
 name: Catalog badge regression tests
 
 on:
+  push:
+    branches: [dobins-catalog, 'fix/**']
+    paths:
+      - 'dobins-indian-catalog/update.py'
+      - 'dobins-indian-catalog/alternate.py'
+      - 'dobins-indian-catalog/upcoming_sources.py'
+      - 'dobins-indian-catalog/tests/**'
+      - 'dobins-indian-catalog/requirements.txt'
+      - '.github/workflows/catalog-badge-tests.yml'
   pull_request:
     branches: [dobins-catalog]
     paths:
