@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-02T00:17:59.994106+04:00",
+  "generatedAt": "2026-12-02T00:40:31.147651+04:00",
   "badgePolicy": "first-verified-digital-arrival-v1",
   "windowDays": 35,
   "source": "all active discovery sources (rolling 35-day window)",
   "detected": 115,
   "byMatchState": {
-    "published": 109,
-    "unmatched": 6
+    "published": 108,
+    "unmatched": 7
   },
   "items": [
     {
@@ -15,21 +15,21 @@
       "type": "movie",
       "releaseDate": "2026-11-27",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tt39390582",
+      "id": "tmdb:1709391",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1709391",
       "platforms": [
-        "Netflix",
-        "SonyLIV"
+        "SonyLIV",
+        "Netflix"
       ],
       "sources": [
-        "https://www.ottchecker.com/ott-releases/hindi",
         "https://cinebuds.com/ott-release-dates/",
+        "https://www.ottchecker.com/ott-releases/hindi",
         "https://www.dailyott.in/"
       ],
       "detail": "https://cinebuds.com/movies/hanuman-ansh/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -42,8 +42,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/movies/hanuman-ansh/",
         "nextAction": "complete_metadata_backfill"
@@ -68,7 +70,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/garividi-lakshmi-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -81,8 +83,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/garividi-lakshmi-2026",
         "nextAction": "complete_metadata_backfill"
@@ -96,7 +100,7 @@
       "releaseDateBasis": "series-release-event",
       "id": "tmdb:342384",
       "matchState": "published",
-      "matchReason": "TMDB exact-title search + verified detail page",
+      "matchReason": "https://www.themoviedb.org/tv/342384",
       "platforms": [
         "JioHotStar"
       ],
@@ -106,7 +110,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -119,8 +123,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -156,8 +162,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "retry_with_source_refresh"
@@ -180,7 +188,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -193,8 +201,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -206,9 +216,9 @@
       "type": "movie",
       "releaseDate": "2026-11-27",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tt0221905",
+      "id": "tmdb:41656",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/41656",
       "platforms": [
         "ZEE5"
       ],
@@ -217,7 +227,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -230,8 +240,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -254,7 +266,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -267,8 +279,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -291,7 +305,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -304,8 +318,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -317,9 +333,9 @@
       "type": "movie",
       "releaseDate": "2026-11-25",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tt26445716",
+      "id": "tmdb:1755816",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1755816",
       "platforms": [
         "ZEE5"
       ],
@@ -329,7 +345,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/delhi-2021-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -342,8 +358,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/delhi-2021-2026",
         "nextAction": "complete_metadata_backfill"
@@ -355,9 +373,9 @@
       "type": "movie",
       "releaseDate": "2026-11-24",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tt37510326",
+      "id": "tmdb:1281331",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1281331",
       "platforms": [
         "Prime Video"
       ],
@@ -366,7 +384,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -379,8 +397,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -403,7 +423,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -416,8 +436,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -437,12 +459,12 @@
       ],
       "sources": [
         "https://cinebuds.com/ott-release-dates/",
-        "https://www.ottchecker.com/ott-releases/tamil",
-        "https://www.dailyott.in/"
+        "https://www.dailyott.in/",
+        "https://www.ottchecker.com/ott-releases/tamil"
       ],
       "detail": "https://cinebuds.com/movies/anbil-avan/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -455,8 +477,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/movies/anbil-avan/",
         "nextAction": "complete_metadata_backfill"
@@ -479,7 +503,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -492,8 +516,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -516,7 +542,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -529,8 +555,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -542,9 +570,9 @@
       "type": "movie",
       "releaseDate": "2026-11-06",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tt34498564",
+      "id": "tmdb:1384514",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1384514",
       "platforms": [
         "Prime Video"
       ],
@@ -553,7 +581,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -566,8 +594,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -587,12 +617,12 @@
       ],
       "sources": [
         "https://cinebuds.com/ott-release-dates/",
-        "https://www.ottchecker.com/ott-releases/tamil",
-        "https://www.dailyott.in/"
+        "https://www.dailyott.in/",
+        "https://www.ottchecker.com/ott-releases/tamil"
       ],
       "detail": "https://cinebuds.com/movies/haiku/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -605,8 +635,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/movies/haiku/",
         "nextAction": "complete_metadata_backfill"
@@ -618,9 +650,9 @@
       "type": "movie",
       "releaseDate": "2026-11-20",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tt39000001",
+      "id": "tmdb:1542674",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1542674",
       "platforms": [
         "SunNXT"
       ],
@@ -629,7 +661,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -642,8 +674,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -655,20 +689,20 @@
       "type": "movie",
       "releaseDate": "2026-11-20",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tt39309264",
+      "id": "tmdb:1610188",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1610188",
       "platforms": [
         "Aha"
       ],
       "sources": [
-        "https://www.ottchecker.com/ott-releases/telugu",
         "https://cinebuds.com/ott-release-dates/",
+        "https://www.ottchecker.com/ott-releases/telugu",
         "https://www.dailyott.in/"
       ],
       "detail": "https://cinebuds.com/movies/crazy-kalyanam/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -681,8 +715,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/movies/crazy-kalyanam/",
         "nextAction": "complete_metadata_backfill"
@@ -707,7 +743,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -720,8 +756,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -735,7 +773,7 @@
       "releaseDateBasis": "series-release-event",
       "id": "tmdb:338502",
       "matchState": "published",
-      "matchReason": "TMDB exact-title search + verified detail page",
+      "matchReason": "https://www.themoviedb.org/tv/338502",
       "platforms": [
         "JioHotStar"
       ],
@@ -745,7 +783,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -758,8 +796,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -782,7 +822,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -795,8 +835,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -812,8 +854,8 @@
       "matchState": "published",
       "matchReason": "https://v3-cinemeta.strem.io/",
       "platforms": [
-        "JioHotstar",
-        "JioHotStar"
+        "JioHotStar",
+        "JioHotstar"
       ],
       "sources": [
         "https://www.ottchecker.com/ott-releases/hindi",
@@ -824,7 +866,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/student-of-the-year-after-dark-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -837,8 +879,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/student-of-the-year-after-dark-2026",
         "nextAction": "complete_metadata_backfill"
@@ -862,7 +906,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/parivarik-manuranjan-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -875,8 +919,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/parivarik-manuranjan-2026",
         "nextAction": "complete_metadata_backfill"
@@ -893,17 +939,17 @@
       "matchReason": "IMDb-matched metadata",
       "platforms": [
         "SimplySouth",
-        "ManoramaMAX",
-        "Manorama Max"
+        "Manorama Max",
+        "ManoramaMAX"
       ],
       "sources": [
-        "https://www.ottchecker.com/ott-releases/malayalam",
         "https://cinebuds.com/ott-release-dates/",
+        "https://www.ottchecker.com/ott-releases/malayalam",
         "https://www.dailyott.in/"
       ],
       "detail": "https://cinebuds.com/movies/the-third-murder/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -916,8 +962,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/movies/the-third-murder/",
         "nextAction": "complete_metadata_backfill"
@@ -936,13 +984,13 @@
         "ZEE5"
       ],
       "sources": [
-        "https://www.ottchecker.com/ott-releases/malayalam",
         "https://cinebuds.com/ott-release-dates/",
+        "https://www.ottchecker.com/ott-releases/malayalam",
         "https://www.dailyott.in/"
       ],
       "detail": "https://cinebuds.com/malayalam-movies-ott-release-dates/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -955,8 +1003,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/malayalam-movies-ott-release-dates/",
         "nextAction": "complete_metadata_backfill"
@@ -975,13 +1025,13 @@
         "Netflix"
       ],
       "sources": [
-        "https://www.ottchecker.com/ott-releases/telugu",
         "https://cinebuds.com/ott-release-dates/",
+        "https://www.ottchecker.com/ott-releases/telugu",
         "https://www.dailyott.in/"
       ],
       "detail": "https://cinebuds.com/movies/ranabaali/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -994,8 +1044,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/movies/ranabaali/",
         "nextAction": "complete_metadata_backfill"
@@ -1016,12 +1068,12 @@
       ],
       "sources": [
         "https://cinebuds.com/ott-release-dates/",
-        "https://www.ottchecker.com/ott-releases/tamil",
-        "https://www.dailyott.in/"
+        "https://www.dailyott.in/",
+        "https://www.ottchecker.com/ott-releases/tamil"
       ],
       "detail": "https://cinebuds.com/movies/jailer-2/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1034,8 +1086,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/movies/jailer-2/",
         "nextAction": "complete_metadata_backfill"
@@ -1047,9 +1101,9 @@
       "type": "movie",
       "releaseDate": "2026-11-11",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tt26242352",
+      "id": "tmdb:1755818",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1755818",
       "platforms": [
         "ZEE5"
       ],
@@ -1059,7 +1113,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/blind-game-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1072,8 +1126,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/blind-game-2026",
         "nextAction": "complete_metadata_backfill"
@@ -1085,9 +1141,9 @@
       "type": "movie",
       "releaseDate": "2026-11-06",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tt32378175",
+      "id": "tmdb:1475799",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1475799",
       "platforms": [
         "SonyLIV",
         "Theatrical · Bahrain"
@@ -1098,7 +1154,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1111,8 +1167,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -1128,17 +1186,17 @@
       "matchState": "published",
       "matchReason": "IMDb-matched metadata",
       "platforms": [
-        "JioHotstar",
-        "JioHotStar"
+        "JioHotStar",
+        "JioHotstar"
       ],
       "sources": [
-        "https://www.ottchecker.com/ott-releases/malayalam",
         "https://cinebuds.com/ott-release-dates/",
+        "https://www.ottchecker.com/ott-releases/malayalam",
         "https://www.dailyott.in/"
       ],
       "detail": "https://cinebuds.com/movies/im-game/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1151,8 +1209,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/movies/im-game/",
         "nextAction": "complete_metadata_backfill"
@@ -1172,12 +1232,12 @@
       ],
       "sources": [
         "https://cinebuds.com/ott-release-dates/",
-        "https://www.ottchecker.com/ott-releases/tamil",
-        "https://www.dailyott.in/"
+        "https://www.dailyott.in/",
+        "https://www.ottchecker.com/ott-releases/tamil"
       ],
       "detail": "https://cinebuds.com/movies/meesaya-murukku-2/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1190,8 +1250,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/movies/meesaya-murukku-2/",
         "nextAction": "complete_metadata_backfill"
@@ -1203,19 +1265,19 @@
       "type": "movie",
       "releaseDate": "2026-11-06",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tt43716419",
+      "id": "tmdb:1555215",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1555215",
       "platforms": [
-        "Prime Video",
-        "SunNXT"
+        "SunNXT",
+        "Prime Video"
       ],
       "sources": [
         "https://www.dailyott.in/"
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1228,8 +1290,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -1241,20 +1305,20 @@
       "type": "movie",
       "releaseDate": "2026-11-05",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tt50107649",
+      "id": "tmdb:1810711",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1810711",
       "platforms": [
         "Netflix"
       ],
       "sources": [
-        "https://www.ottchecker.com/ott-releases/hindi",
         "https://cinebuds.com/ott-release-dates/",
+        "https://www.ottchecker.com/ott-releases/hindi",
         "https://www.dailyott.in/"
       ],
       "detail": "https://cinebuds.com/movies/dilwali-diwali/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1267,8 +1331,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/movies/dilwali-diwali/",
         "nextAction": "complete_metadata_backfill"
@@ -1280,9 +1346,9 @@
       "type": "movie",
       "releaseDate": "2026-11-03",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tt41221277",
+      "id": "tmdb:1690876",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1690876",
       "platforms": [
         "SunNXT"
       ],
@@ -1291,7 +1357,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1304,8 +1370,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -1331,7 +1399,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1344,8 +1412,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -1357,9 +1427,9 @@
       "type": "movie",
       "releaseDate": "2026-10-30",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tt34792531",
+      "id": "tmdb:1290035",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1290035",
       "platforms": [
         "Netflix"
       ],
@@ -1368,7 +1438,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1381,8 +1451,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -1405,7 +1477,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1418,8 +1490,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -1431,9 +1505,9 @@
       "type": "movie",
       "releaseDate": "2026-10-30",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tt39239754",
+      "id": "tmdb:1395215",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1395215",
       "platforms": [
         "Netflix"
       ],
@@ -1442,7 +1516,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1455,8 +1529,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -1468,9 +1544,9 @@
       "type": "movie",
       "releaseDate": "2026-10-30",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tt45370533",
+      "id": "tmdb:1618200",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1618200",
       "platforms": [
         "Prime Video"
       ],
@@ -1479,7 +1555,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1492,8 +1568,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -1505,9 +1583,9 @@
       "type": "movie",
       "releaseDate": "2026-10-30",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tt47421307",
+      "id": "tmdb:1811964",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1811964",
       "platforms": [
         "Netflix"
       ],
@@ -1516,7 +1594,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1529,8 +1607,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -1542,9 +1622,9 @@
       "type": "movie",
       "releaseDate": "2026-10-29",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tt44090278",
+      "id": "tmdb:1515692",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1515692",
       "platforms": [
         "Netflix"
       ],
@@ -1553,7 +1633,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1566,8 +1646,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -1579,9 +1661,9 @@
       "type": "movie",
       "releaseDate": "2026-10-29",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tt43407940",
+      "id": "tmdb:1456196",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1456196",
       "platforms": [
         "ETV Win"
       ],
@@ -1590,7 +1672,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1603,8 +1685,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -1630,7 +1714,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/dhindora-2021",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1643,8 +1727,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/dhindora-2021",
         "nextAction": "complete_metadata_backfill"
@@ -1667,7 +1753,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1680,8 +1766,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -1695,7 +1783,7 @@
       "releaseDateBasis": "series-release-event",
       "id": "tt50286925",
       "matchState": "published",
-      "matchReason": "TMDB exact-title search + verified detail page",
+      "matchReason": "https://www.themoviedb.org/tv/340197",
       "platforms": [
         "ZEE5"
       ],
@@ -1705,7 +1793,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1718,8 +1806,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -1742,7 +1832,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1755,8 +1845,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -1781,7 +1873,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1794,8 +1886,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -1821,7 +1915,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1834,8 +1928,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -1858,7 +1954,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1871,8 +1967,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -1895,7 +1993,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1908,8 +2006,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -1932,7 +2032,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1945,8 +2045,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -1972,7 +2074,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1985,8 +2087,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -2011,7 +2115,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2024,8 +2128,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -2048,7 +2154,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2061,8 +2167,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -2085,7 +2193,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2098,8 +2206,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -2125,7 +2235,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2138,8 +2248,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -2167,7 +2279,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2180,8 +2292,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -2193,19 +2307,19 @@
       "type": "movie",
       "releaseDate": "2026-11-26",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tt30768979",
+      "id": "tmdb:1496785",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "TMDB multi-query title search + verified detail page",
       "platforms": [
         "Netflix"
       ],
       "sources": [
-        "https://www.ottchecker.com/ott-releases/telugu",
-        "https://cinebuds.com/ott-release-dates/"
+        "https://cinebuds.com/ott-release-dates/",
+        "https://www.ottchecker.com/ott-releases/telugu"
       ],
       "detail": "https://cinebuds.com/movies/aadarsha-kutumbam-house-no-47-ak47/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2218,8 +2332,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/movies/aadarsha-kutumbam-house-no-47-ak47/",
         "nextAction": "complete_metadata_backfill"
@@ -2244,7 +2360,7 @@
       ],
       "detail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2257,8 +2373,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
         "nextAction": "complete_metadata_backfill"
@@ -2281,7 +2399,7 @@
       ],
       "detail": "https://cinebuds.com/movies/nayyi-navelli/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2294,8 +2412,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/movies/nayyi-navelli/",
         "nextAction": "complete_metadata_backfill"
@@ -2332,8 +2452,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
         "nextAction": "retry_with_source_refresh"
@@ -2358,7 +2480,7 @@
       ],
       "detail": "https://cinebuds.com/bollywood-movies-digital-release-dates/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2371,8 +2493,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/bollywood-movies-digital-release-dates/",
         "nextAction": "complete_metadata_backfill"
@@ -2396,7 +2520,7 @@
       ],
       "detail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2409,8 +2533,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
         "nextAction": "complete_metadata_backfill"
@@ -2435,7 +2561,7 @@
       ],
       "detail": "https://cinebuds.com/malayalam-movies-ott-release-dates/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2448,8 +2574,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/malayalam-movies-ott-release-dates/",
         "nextAction": "complete_metadata_backfill"
@@ -2468,12 +2596,12 @@
         "Sun NXT"
       ],
       "sources": [
-        "https://www.ottchecker.com/ott-releases/malayalam",
-        "https://cinebuds.com/ott-release-dates/"
+        "https://cinebuds.com/ott-release-dates/",
+        "https://www.ottchecker.com/ott-releases/malayalam"
       ],
       "detail": "https://cinebuds.com/malayalam-movies-ott-release-dates/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2486,8 +2614,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/malayalam-movies-ott-release-dates/",
         "nextAction": "complete_metadata_backfill"
@@ -2523,8 +2653,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
         "nextAction": "retry_with_source_refresh"
@@ -2548,7 +2680,7 @@
       ],
       "detail": "https://cinebuds.com/movies/daayra/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2561,8 +2693,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/movies/daayra/",
         "nextAction": "complete_metadata_backfill"
@@ -2586,7 +2720,7 @@
       ],
       "detail": "https://cinebuds.com/movies/saayavanam/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2599,8 +2733,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/movies/saayavanam/",
         "nextAction": "complete_metadata_backfill"
@@ -2623,7 +2759,7 @@
       ],
       "detail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2636,8 +2772,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
         "nextAction": "complete_metadata_backfill"
@@ -2660,7 +2798,7 @@
       ],
       "detail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2673,8 +2811,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
         "nextAction": "complete_metadata_backfill"
@@ -2698,7 +2838,7 @@
       ],
       "detail": "https://cinebuds.com/movies/nooru-kodi-vaanavil/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2711,8 +2851,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/movies/nooru-kodi-vaanavil/",
         "nextAction": "complete_metadata_backfill"
@@ -2736,7 +2878,7 @@
       ],
       "detail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2749,8 +2891,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
         "nextAction": "complete_metadata_backfill"
@@ -2775,7 +2919,7 @@
       ],
       "detail": "https://cinebuds.com/movies/the-vvaan/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2788,8 +2932,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/movies/the-vvaan/",
         "nextAction": "complete_metadata_backfill"
@@ -2826,8 +2972,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/hail-mary-2026",
         "nextAction": "retry_with_source_refresh"
@@ -2851,7 +2999,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/bachelor-party-deux-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2864,8 +3012,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/bachelor-party-deux-2026",
         "nextAction": "complete_metadata_backfill"
@@ -2888,7 +3038,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/pantham-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2901,8 +3051,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/pantham-2026",
         "nextAction": "complete_metadata_backfill"
@@ -2925,7 +3077,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/satyameva-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2938,8 +3090,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/satyameva-2026",
         "nextAction": "complete_metadata_backfill"
@@ -2963,7 +3117,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/bouma-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2976,8 +3130,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/bouma-2026",
         "nextAction": "complete_metadata_backfill"
@@ -3000,7 +3156,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/oru-vadakkan-velicham-a-northern-light-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3013,8 +3169,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/oru-vadakkan-velicham-a-northern-light-2026",
         "nextAction": "complete_metadata_backfill"
@@ -3037,7 +3195,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/titans-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3050,8 +3208,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/titans-2026",
         "nextAction": "complete_metadata_backfill"
@@ -3074,7 +3234,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/madhuramee-jeevitham-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3087,8 +3247,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/madhuramee-jeevitham-2026",
         "nextAction": "complete_metadata_backfill"
@@ -3111,7 +3273,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/dna-2024",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3124,8 +3286,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/dna-2024",
         "nextAction": "complete_metadata_backfill"
@@ -3137,9 +3301,9 @@
       "type": "movie",
       "releaseDate": "2026-11-10",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tmdb:1819380",
-      "matchState": "published",
-      "matchReason": "TMDB exact-title search + verified detail page",
+      "id": null,
+      "matchState": "unmatched",
+      "matchReason": "Provider resolution exhausted: source-linked TMDB ID, TMDB title search, TVmaze series search and IMDb title suggestions produced no unique verified identity. Retained in unresolved queue for retry.",
       "platforms": [
         "Manorama Max"
       ],
@@ -3148,7 +3312,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/tony-xavier-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "no_source_id_title_search_unresolved",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3161,11 +3325,13 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/tony-xavier-2026",
-        "nextAction": "complete_metadata_backfill"
+        "nextAction": "retry_with_source_refresh"
       }
     },
     {
@@ -3187,7 +3353,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/ottam-thullal-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3200,8 +3366,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/ottam-thullal-2026",
         "nextAction": "complete_metadata_backfill"
@@ -3224,7 +3392,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/icu-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3237,8 +3405,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/icu-2026",
         "nextAction": "complete_metadata_backfill"
@@ -3261,7 +3431,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/drones1-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3274,8 +3444,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/drones1-2026",
         "nextAction": "complete_metadata_backfill"
@@ -3289,7 +3461,7 @@
       "releaseDateBasis": "series-release-event",
       "id": "tmdb:321944",
       "matchState": "published",
-      "matchReason": "TMDB exact-title search + verified detail page",
+      "matchReason": "https://www.themoviedb.org/tv/321944",
       "platforms": [
         "Netflix"
       ],
@@ -3299,7 +3471,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/must-date-the-playboy-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3312,8 +3484,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/must-date-the-playboy-2026",
         "nextAction": "complete_metadata_backfill"
@@ -3336,7 +3510,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/others-2025",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3349,8 +3523,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/others-2025",
         "nextAction": "complete_metadata_backfill"
@@ -3373,7 +3549,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/418-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3386,8 +3562,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/418-2026",
         "nextAction": "complete_metadata_backfill"
@@ -3410,7 +3588,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/cult-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3423,8 +3601,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/cult-2026",
         "nextAction": "complete_metadata_backfill"
@@ -3447,7 +3627,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/kiku-chiranjeevi-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3460,8 +3640,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/kiku-chiranjeevi-2026",
         "nextAction": "complete_metadata_backfill"
@@ -3485,7 +3667,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/happy-journey-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3498,8 +3680,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/happy-journey-2026",
         "nextAction": "complete_metadata_backfill"
@@ -3522,7 +3706,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/blood-roses-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3535,8 +3719,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/blood-roses-2026",
         "nextAction": "complete_metadata_backfill"
@@ -3550,7 +3736,7 @@
       "releaseDateBasis": "series-release-event",
       "id": "tmdb:341828",
       "matchState": "published",
-      "matchReason": "TMDB exact-title search + verified detail page",
+      "matchReason": "https://www.themoviedb.org/tv/341828",
       "platforms": [
         "JioHotstar"
       ],
@@ -3560,7 +3746,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/pushpaka-vimanam-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3573,8 +3759,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/pushpaka-vimanam-2026",
         "nextAction": "complete_metadata_backfill"
@@ -3597,7 +3785,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/vidrohi-2025",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3610,8 +3798,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/vidrohi-2025",
         "nextAction": "complete_metadata_backfill"
@@ -3636,7 +3826,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/k-ramp-2025",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3649,8 +3839,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/k-ramp-2025",
         "nextAction": "complete_metadata_backfill"
@@ -3664,7 +3856,7 @@
       "releaseDateBasis": "series-release-event",
       "id": "tmdb:303994",
       "matchState": "published",
-      "matchReason": "TMDB exact-title search + verified detail page",
+      "matchReason": "https://www.themoviedb.org/tv/303994",
       "platforms": [
         "JioHotstar"
       ],
@@ -3674,7 +3866,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/mahabharat-ek-dharmayudh-season-2-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3687,8 +3879,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/mahabharat-ek-dharmayudh-season-2-2026",
         "nextAction": "complete_metadata_backfill"
@@ -3711,7 +3905,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/dulhaniya-le-aaeegi-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3724,8 +3918,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/dulhaniya-le-aaeegi-2026",
         "nextAction": "complete_metadata_backfill"
@@ -3748,7 +3944,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/udta-teer-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3761,8 +3957,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/udta-teer-2026",
         "nextAction": "complete_metadata_backfill"
@@ -3785,7 +3983,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/vibe-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3798,8 +3996,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/vibe-2026",
         "nextAction": "complete_metadata_backfill"
@@ -3822,7 +4022,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/bombay-stories-2026",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3835,8 +4035,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/bombay-stories-2026",
         "nextAction": "complete_metadata_backfill"
@@ -3859,7 +4061,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/rock-on-2-2016",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3872,8 +4074,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/rock-on-2-2016",
         "nextAction": "complete_metadata_backfill"
@@ -3885,9 +4089,9 @@
       "type": "movie",
       "releaseDate": "2026-11-06",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tt36267730",
+      "id": "tmdb:1574560",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1574560",
       "platforms": [
         "ZEE5",
         "Theatrical · India"
@@ -3898,7 +4102,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3911,8 +4115,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -3948,8 +4154,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.keralatv.in/pozhi-movie-ott-release-date-manoramamax/",
         "nextAction": "retry_with_source_refresh"
@@ -3973,7 +4181,7 @@
       ],
       "detail": "https://www.keralatv.in/melbourne-mates-ott-release-netflix-etv-win/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3986,8 +4194,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.keralatv.in/melbourne-mates-ott-release-netflix-etv-win/",
         "nextAction": "complete_metadata_backfill"
@@ -4023,8 +4233,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.keralatv.in/sathyameva-zee5-malayalam-series-cast-characters/",
         "nextAction": "retry_with_source_refresh"
@@ -4047,7 +4259,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -4060,8 +4272,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -4084,7 +4298,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -4097,8 +4311,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -4119,7 +4335,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -4132,8 +4348,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -4158,7 +4376,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -4171,8 +4389,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -4195,7 +4415,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -4208,8 +4428,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -4230,7 +4452,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -4243,8 +4465,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -4266,7 +4490,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -4279,8 +4503,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -4303,7 +4529,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -4316,8 +4542,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -4338,7 +4566,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -4351,8 +4579,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"

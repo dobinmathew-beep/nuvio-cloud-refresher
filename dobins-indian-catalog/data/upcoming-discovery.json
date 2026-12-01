@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T00:17:59.994106+04:00",
+  "generatedAt": "2026-12-02T00:40:31.147651+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
     "total": 28,
@@ -14,8 +14,8 @@
       "movie": 17
     },
     "byMatchState": {
-      "published": 21,
-      "unmatched": 7
+      "published": 22,
+      "unmatched": 6
     },
     "bySource": {
       "https://www.themoviedb.org/tv/338656": 1,
@@ -52,7 +52,7 @@
       "metadataComplete": true,
       "metadataSource": "https://v3-cinemeta.strem.io/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -65,8 +65,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -113,8 +115,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.myvi.in/blog/ott-releases-this-week",
         "nextAction": "retry_with_source_refresh"
@@ -145,7 +149,7 @@
       "metadataComplete": true,
       "metadataSource": "https://www.themoviedb.org/movie/1789518",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -158,8 +162,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://ottasia.com/title/movie/1789518/the-conjunction?country=IN",
         "nextAction": "complete_metadata_backfill"
@@ -192,7 +198,7 @@
       "metadataComplete": true,
       "metadataSource": "IMDb-matched metadata",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -205,8 +211,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://newindianmovies.com/movie/panchayat-season-5",
         "nextAction": "complete_metadata_backfill"
@@ -239,7 +247,7 @@
       "metadataComplete": true,
       "metadataSource": "https://www.themoviedb.org/tv/339001",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -252,8 +260,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://ottasia.com/title/tv/339001/madam-police?country=IN",
         "nextAction": "complete_metadata_backfill"
@@ -280,13 +290,13 @@
       "confirmed": true,
       "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
       "detail": "https://ottasia.com/title/movie/1645554/dalimb?country=IN",
-      "matchId": "tt40415766",
+      "matchId": "tmdb:1645554",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1645554",
       "metadataComplete": true,
-      "metadataSource": "IMDb-matched metadata",
+      "metadataSource": "https://www.themoviedb.org/movie/1645554",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -299,8 +309,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://ottasia.com/title/movie/1645554/dalimb?country=IN",
         "nextAction": "complete_metadata_backfill"
@@ -328,13 +340,13 @@
       "confirmed": true,
       "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
       "detail": "https://ottasia.com/title/movie/1608666/desu7?country=IN",
-      "matchId": "tt39444922",
+      "matchId": "tmdb:1608666",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1608666",
       "metadataComplete": true,
-      "metadataSource": "IMDb-matched metadata",
+      "metadataSource": "https://www.themoviedb.org/movie/1608666",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -347,8 +359,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://ottasia.com/title/movie/1608666/desu7?country=IN",
         "nextAction": "complete_metadata_backfill"
@@ -375,13 +389,13 @@
       "confirmed": true,
       "releaseDateBasis": "Vi dated OTT release calendar",
       "detail": "https://www.myvi.in/blog/ott-releases-this-week",
-      "matchId": null,
-      "matchState": "unmatched",
-      "matchReason": "Provider resolution exhausted: source-linked TMDB ID, TMDB title search, TVmaze series search and IMDb title suggestions produced no unique verified identity. Retained in unresolved queue for retry.",
-      "metadataComplete": false,
-      "metadataSource": null,
+      "matchId": "tmdb:1761740",
+      "matchState": "published",
+      "matchReason": "TMDB multi-query title search + verified detail page",
+      "metadataComplete": true,
+      "metadataSource": "TMDB multi-query title search + verified detail page",
       "resolverDiagnostics": {
-        "stage": "no_source_id_title_search_unresolved",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -394,19 +408,21 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.myvi.in/blog/ott-releases-this-week",
-        "nextAction": "retry_with_source_refresh"
+        "nextAction": "complete_metadata_backfill"
       },
       "metadataFields": {
-        "poster": false,
-        "description": false,
+        "poster": true,
+        "description": true,
         "genres": false,
         "releaseInfo": false
       },
-      "catalog": null
+      "catalog": "dobins_hi_movie"
     },
     {
       "title": "Sarvagunn Sampann",
@@ -426,7 +442,7 @@
       "metadataComplete": true,
       "metadataSource": "https://www.themoviedb.org/movie/1436192",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -439,8 +455,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://ottasia.com/title/movie/1436192/sarvagunn-sampann?country=IN",
         "nextAction": "complete_metadata_backfill"
@@ -468,13 +486,13 @@
       "confirmed": true,
       "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
       "detail": "https://ottasia.com/title/movie/1771556/tandob?country=IN",
-      "matchId": "tt36293840",
+      "matchId": "tmdb:1771556",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
-      "metadataComplete": true,
-      "metadataSource": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1771556",
+      "metadataComplete": false,
+      "metadataSource": "https://www.themoviedb.org/movie/1771556",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -487,15 +505,17 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://ottasia.com/title/movie/1771556/tandob?country=IN",
         "nextAction": "complete_metadata_backfill"
       },
       "metadataFields": {
         "poster": true,
-        "description": true,
+        "description": false,
         "genres": true,
         "releaseInfo": true
       },
@@ -516,13 +536,13 @@
       "confirmed": true,
       "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
       "detail": "https://ottasia.com/title/tv/328925/chaalchitro-the-ekchala-murders?country=IN",
-      "matchId": "tt51129935",
+      "matchId": "tmdb:328925",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/tv/328925",
       "metadataComplete": true,
-      "metadataSource": "IMDb-matched metadata",
+      "metadataSource": "https://www.themoviedb.org/tv/328925",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -535,8 +555,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://ottasia.com/title/tv/328925/chaalchitro-the-ekchala-murders?country=IN",
         "nextAction": "complete_metadata_backfill"
@@ -582,8 +604,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://ottasia.com/title/tv/343304/dalimp?country=IN",
         "nextAction": "retry_with_source_refresh"
@@ -610,13 +634,13 @@
       "confirmed": true,
       "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
       "detail": "https://ottasia.com/title/tv/281722/o-saathi-re?country=IN",
-      "matchId": "tt35933285",
+      "matchId": "tmdb:281722",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/tv/281722",
       "metadataComplete": true,
-      "metadataSource": "IMDb-matched metadata",
+      "metadataSource": "https://www.themoviedb.org/tv/281722",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -629,8 +653,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://ottasia.com/title/tv/281722/o-saathi-re?country=IN",
         "nextAction": "complete_metadata_backfill"
@@ -659,13 +685,13 @@
       "confirmed": true,
       "releaseDateBasis": "Vi dated OTT release calendar",
       "detail": "https://www.myvi.in/blog/ott-releases-this-week",
-      "matchId": "tt39390529",
+      "matchId": "tmdb:303410",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
-      "metadataComplete": false,
-      "metadataSource": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/tv/303410",
+      "metadataComplete": true,
+      "metadataSource": "https://www.themoviedb.org/tv/303410",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -678,16 +704,18 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.myvi.in/blog/ott-releases-this-week",
         "nextAction": "complete_metadata_backfill"
       },
       "metadataFields": {
         "poster": true,
-        "description": false,
-        "genres": false,
+        "description": true,
+        "genres": true,
         "releaseInfo": true
       },
       "catalog": "dobins_hi_series"
@@ -712,7 +740,7 @@
       "metadataComplete": true,
       "metadataSource": "https://www.themoviedb.org/movie/1402181",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -725,8 +753,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://ottasia.com/title/movie/1402181/scene?country=IN",
         "nextAction": "complete_metadata_backfill"
@@ -753,13 +783,13 @@
       "confirmed": true,
       "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
       "detail": "https://ottasia.com/title/movie/1737773/srimathi?country=IN",
-      "matchId": "tt51297349",
+      "matchId": "tmdb:1737773",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1737773",
       "metadataComplete": true,
-      "metadataSource": "IMDb-matched metadata",
+      "metadataSource": "https://www.themoviedb.org/movie/1737773",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -772,8 +802,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://ottasia.com/title/movie/1737773/srimathi?country=IN",
         "nextAction": "complete_metadata_backfill"
@@ -809,7 +841,7 @@
       "metadataComplete": true,
       "metadataSource": "https://v3-cinemeta.strem.io/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -822,8 +854,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": null,
         "nextAction": "complete_metadata_backfill"
@@ -854,7 +888,7 @@
       "metadataComplete": true,
       "metadataSource": "IMDb-matched metadata",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -867,8 +901,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://ottasia.com/title/tv/342604/itihasa-ramayana-beyond-borders-with-shashi-tharoor?country=IN",
         "nextAction": "complete_metadata_backfill"
@@ -912,8 +948,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://ottasia.com/title/movie/951687/narayan-pustika-2-endless?country=IN",
         "nextAction": "retry_with_source_refresh"
@@ -938,13 +976,13 @@
       "confirmed": true,
       "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
       "detail": "https://ottasia.com/title/movie/1759126/siddha?country=IN",
-      "matchId": "tt44175143",
+      "matchId": "tmdb:1759126",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1759126",
       "metadataComplete": true,
-      "metadataSource": "IMDb-matched metadata",
+      "metadataSource": "https://www.themoviedb.org/movie/1759126",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -957,8 +995,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://ottasia.com/title/movie/1759126/siddha?country=IN",
         "nextAction": "complete_metadata_backfill"
@@ -1005,8 +1045,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.myvi.in/blog/ott-releases-this-month",
         "nextAction": "retry_with_source_refresh"
@@ -1040,7 +1082,7 @@
       "metadataComplete": true,
       "metadataSource": "https://www.themoviedb.org/tv/283356",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1053,8 +1095,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://ottasia.com/title/tv/283356/dr-hassan?country=IN",
         "nextAction": "complete_metadata_backfill"
@@ -1081,13 +1125,13 @@
       "confirmed": true,
       "releaseDateBasis": "confirmed announcement",
       "detail": "https://ottasia.com/title/movie/1624274/aaram?country=IN",
-      "matchId": "tt39460608",
+      "matchId": "tmdb:1624274",
       "matchState": "published",
-      "matchReason": "IMDb-matched metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1624274",
       "metadataComplete": true,
-      "metadataSource": "IMDb-matched metadata",
+      "metadataSource": "https://www.themoviedb.org/movie/1624274",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1100,8 +1144,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://ottasia.com/title/movie/1624274/aaram?country=IN",
         "nextAction": "complete_metadata_backfill"
@@ -1148,8 +1194,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.myvi.in/blog/ott-releases-this-month",
         "nextAction": "retry_with_source_refresh"
@@ -1183,7 +1231,7 @@
       "metadataComplete": false,
       "metadataSource": "https://www.themoviedb.org/tv/341964",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1196,8 +1244,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://ottasia.com/title/tv/341964/kireedam-vilkkappetta-swapnangal?country=IN",
         "nextAction": "complete_metadata_backfill"
@@ -1244,8 +1294,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.myvi.in/blog/ott-releases-this-month",
         "nextAction": "retry_with_source_refresh"
@@ -1278,7 +1330,7 @@
       "metadataComplete": true,
       "metadataSource": "IMDb-matched metadata",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1291,8 +1343,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.myvi.in/blog/ott-releases-this-month",
         "nextAction": "complete_metadata_backfill"
@@ -1325,7 +1379,7 @@
       "metadataComplete": false,
       "metadataSource": "IMDb-matched metadata",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1338,8 +1392,10 @@
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
-          "TMDB title search",
-          "TVmaze series lookup"
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
         ],
         "sourceDetail": "https://www.myvi.in/blog/ott-releases-this-month",
         "nextAction": "complete_metadata_backfill"
@@ -1353,13 +1409,15 @@
       "catalog": "dobins_hi_movie"
     }
   ],
+  "retiredItems": [],
+  "retiredCounts": {},
   "malayalamReview": {
     "policy": "Unmatched Malayalam source detections are held out until an unambiguous IMDb or TMDB identity and complete metadata are verified.",
     "counts": {
-      "total": 15,
+      "total": 20,
       "byType": {
-        "movie": 10,
-        "series": 5
+        "movie": 11,
+        "series": 9
       }
     },
     "items": [
@@ -1398,8 +1456,10 @@
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
-            "TMDB title search",
-            "TVmaze series lookup"
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
           ],
           "sourceDetail": "https://www.myvi.in/blog/ott-releases-this-month",
           "nextAction": "retry_with_source_refresh"
@@ -1438,8 +1498,10 @@
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
-            "TMDB title search",
-            "TVmaze series lookup"
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
           ],
           "sourceDetail": "https://www.keralatv.in/sathyameva-zee5-malayalam-series-cast-characters/",
           "nextAction": "retry_with_source_refresh"
@@ -1478,8 +1540,10 @@
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
-            "TMDB title search",
-            "TVmaze series lookup"
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
           ],
           "sourceDetail": "https://www.keralatv.in/pozhi-movie-ott-release-date-manoramamax/",
           "nextAction": "retry_with_source_refresh"
@@ -1584,8 +1648,10 @@
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
-            "TMDB title search",
-            "TVmaze series lookup"
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
           ],
           "sourceDetail": null,
           "nextAction": "retry_with_source_refresh"
@@ -1625,8 +1691,10 @@
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
-            "TMDB title search",
-            "TVmaze series lookup"
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
           ],
           "sourceDetail": "https://www.ottchecker.com/movie/hail-mary-2026",
           "nextAction": "retry_with_source_refresh"
@@ -1676,10 +1744,57 @@
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
-            "TMDB title search",
-            "TVmaze series lookup"
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
           ],
           "sourceDetail": null,
+          "nextAction": "retry_with_source_refresh"
+        }
+      },
+      {
+        "name": "Tony Xavier",
+        "language": "malayalam",
+        "type": "movie",
+        "ottDate": "2026-11-10",
+        "reason": "Provider resolution exhausted: source-linked TMDB ID, TMDB title search, TVmaze series search and IMDb title suggestions produced no unique verified identity. Retained in unresolved queue for retry.",
+        "sources": [
+          "https://www.ottchecker.com/ott-releases/malayalam"
+        ],
+        "platforms": [
+          "Manorama Max"
+        ],
+        "detail": "https://www.ottchecker.com/movie/tony-xavier-2026",
+        "sourceRecord": {
+          "title": "Tony Xavier",
+          "releaseDate": "2026-11-10",
+          "language": "malayalam",
+          "platforms": [
+            "Manorama Max"
+          ],
+          "source": "https://www.ottchecker.com/ott-releases/malayalam"
+        },
+        "resolverDiagnostics": {
+          "stage": "no_source_id_title_search_unresolved",
+          "sourceDetection": "detected",
+          "dateState": "confirmed_date",
+          "sourceIds": {
+            "tmdb": null,
+            "imdb": null,
+            "tvmaze": null
+          },
+          "candidateMatchesAtOrAbove85": 0,
+          "ambiguousCandidateMatch": false,
+          "providersAttempted": [
+            "IMDb suggestion index",
+            "TMDB source ID/detail lookup",
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
+          ],
+          "sourceDetail": "https://www.ottchecker.com/movie/tony-xavier-2026",
           "nextAction": "retry_with_source_refresh"
         }
       },
@@ -1727,8 +1842,10 @@
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
-            "TMDB title search",
-            "TVmaze series lookup"
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
           ],
           "sourceDetail": null,
           "nextAction": "retry_with_source_refresh"
@@ -1777,11 +1894,118 @@
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
-            "TMDB title search",
-            "TVmaze series lookup"
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
           ],
           "sourceDetail": null,
           "nextAction": "retry_with_source_refresh"
+        }
+      },
+      {
+        "name": "Durga",
+        "language": "malayalam",
+        "type": "series",
+        "ottDate": "2026-04-28",
+        "reason": "Provider resolution exhausted: source-linked TMDB ID, TMDB title search, TVmaze series search and IMDb title suggestions produced no unique verified identity. Retained in unresolved queue for retry.",
+        "sources": [
+          "https://www.dailyott.in/"
+        ],
+        "platforms": [
+          "ZEE5"
+        ],
+        "detail": null,
+        "sourceRecord": {
+          "_id": "69f02de730958fd1b959e7b9",
+          "title": "Durga",
+          "platform": "ZEE5",
+          "createdAt": "2026-04-28T03:47:50.929Z",
+          "genre": "Drama",
+          "imdbRating": null,
+          "languages": [
+            "Malayalam"
+          ],
+          "releaseDate": "2026-04-28",
+          "source_verified": true,
+          "type": "Series",
+          "updatedAt": "2026-04-28T03:48:06.951Z",
+          "posterUrl": "https://image.tmdb.org/t/p/w300/o930uPaXiIdn6K0Ja8iYnrHrYTr.jpg",
+          "verified": true
+        },
+        "resolverDiagnostics": {
+          "stage": "no_source_id_title_search_unresolved",
+          "sourceDetection": "detected",
+          "dateState": "confirmed_date",
+          "sourceIds": {
+            "tmdb": null,
+            "imdb": null,
+            "tvmaze": null
+          },
+          "candidateMatchesAtOrAbove85": 0,
+          "ambiguousCandidateMatch": false,
+          "providersAttempted": [
+            "IMDb suggestion index",
+            "TMDB source ID/detail lookup",
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
+          ],
+          "sourceDetail": null,
+          "nextAction": "retry_with_source_refresh"
+        }
+      },
+      {
+        "name": "Snehapoorvam Shyama",
+        "language": "malayalam",
+        "type": "series",
+        "ottDate": "2026-04-28",
+        "reason": "Identity matched, but no verified poster was available; retained for metadata backfill.",
+        "sources": [
+          "https://www.dailyott.in/"
+        ],
+        "platforms": [
+          "ZEE5"
+        ],
+        "detail": null,
+        "sourceRecord": {
+          "_id": "69f02de730958fd1b959e7bb",
+          "title": "Snehapoorvam Shyama",
+          "platform": "ZEE5",
+          "createdAt": "2026-04-28T03:47:51.308Z",
+          "genre": "Drama",
+          "imdbRating": null,
+          "languages": [
+            "Malayalam"
+          ],
+          "releaseDate": "2026-04-28",
+          "source_verified": true,
+          "type": "Series",
+          "updatedAt": "2026-04-28T03:47:51.308Z",
+          "verified": true
+        },
+        "resolverDiagnostics": {
+          "stage": "metadata_incomplete_missing_poster",
+          "sourceDetection": "detected",
+          "dateState": "confirmed_date",
+          "sourceIds": {
+            "tmdb": null,
+            "imdb": null,
+            "tvmaze": null
+          },
+          "candidateMatchesAtOrAbove85": 0,
+          "ambiguousCandidateMatch": false,
+          "providersAttempted": [
+            "IMDb suggestion index",
+            "TMDB source ID/detail lookup",
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
+          ],
+          "sourceDetail": null,
+          "nextAction": "complete_metadata_backfill"
         }
       },
       {
@@ -1827,11 +2051,117 @@
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
-            "TMDB title search",
-            "TVmaze series lookup"
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
           ],
           "sourceDetail": null,
           "nextAction": "retry_with_source_refresh"
+        }
+      },
+      {
+        "name": "Manjil Virinja Poovu",
+        "language": "malayalam",
+        "type": "series",
+        "ottDate": "2026-04-28",
+        "reason": "Identity matched, but no verified poster was available; retained for metadata backfill.",
+        "sources": [
+          "https://www.dailyott.in/"
+        ],
+        "platforms": [
+          "ManoramaMAX"
+        ],
+        "detail": null,
+        "sourceRecord": {
+          "_id": "69f02de730958fd1b959e7be",
+          "platform": "ManoramaMAX",
+          "title": "Manjil Virinja Poovu",
+          "createdAt": "2026-04-28T03:47:51.877Z",
+          "genre": "Drama",
+          "imdbRating": 6.5,
+          "languages": [
+            "Malayalam"
+          ],
+          "releaseDate": "2026-04-28",
+          "source_verified": true,
+          "type": "Series",
+          "updatedAt": "2026-04-28T03:47:51.877Z",
+          "verified": true
+        },
+        "resolverDiagnostics": {
+          "stage": "metadata_incomplete_missing_poster",
+          "sourceDetection": "detected",
+          "dateState": "confirmed_date",
+          "sourceIds": {
+            "tmdb": null,
+            "imdb": null,
+            "tvmaze": null
+          },
+          "candidateMatchesAtOrAbove85": 0,
+          "ambiguousCandidateMatch": false,
+          "providersAttempted": [
+            "IMDb suggestion index",
+            "TMDB source ID/detail lookup",
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
+          ],
+          "sourceDetail": null,
+          "nextAction": "complete_metadata_backfill"
+        }
+      },
+      {
+        "name": "Oru Chiri Iru Chiri Bumper Chiri 3",
+        "language": "malayalam",
+        "type": "series",
+        "ottDate": "2026-04-28",
+        "reason": "Identity matched, but no verified poster was available; retained for metadata backfill.",
+        "sources": [
+          "https://www.dailyott.in/"
+        ],
+        "platforms": [
+          "ManoramaMAX"
+        ],
+        "detail": null,
+        "sourceRecord": {
+          "_id": "69f02de830958fd1b959e7bf",
+          "title": "Oru Chiri Iru Chiri Bumper Chiri 3",
+          "platform": "ManoramaMAX",
+          "createdAt": "2026-04-28T03:47:52.066Z",
+          "genre": "Comedy, Reality",
+          "imdbRating": null,
+          "languages": [
+            "Malayalam"
+          ],
+          "releaseDate": "2026-04-28",
+          "source_verified": true,
+          "type": "Series",
+          "updatedAt": "2026-04-28T03:47:52.066Z",
+          "verified": true
+        },
+        "resolverDiagnostics": {
+          "stage": "metadata_incomplete_missing_poster",
+          "sourceDetection": "detected",
+          "dateState": "confirmed_date",
+          "sourceIds": {
+            "tmdb": null,
+            "imdb": null,
+            "tvmaze": null
+          },
+          "candidateMatchesAtOrAbove85": 0,
+          "ambiguousCandidateMatch": false,
+          "providersAttempted": [
+            "IMDb suggestion index",
+            "TMDB source ID/detail lookup",
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
+          ],
+          "sourceDetail": null,
+          "nextAction": "complete_metadata_backfill"
         }
       },
       {
@@ -1900,8 +2230,10 @@
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
-            "TMDB title search",
-            "TVmaze series lookup"
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
           ],
           "sourceDetail": null,
           "nextAction": "retry_with_source_refresh"
@@ -2005,8 +2337,10 @@
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
-            "TMDB title search",
-            "TVmaze series lookup"
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
           ],
           "sourceDetail": null,
           "nextAction": "retry_with_source_refresh"
@@ -2056,8 +2390,10 @@
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
-            "TMDB title search",
-            "TVmaze series lookup"
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
           ],
           "sourceDetail": null,
           "nextAction": "retry_with_source_refresh"
@@ -2107,8 +2443,10 @@
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
-            "TMDB title search",
-            "TVmaze series lookup"
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
           ],
           "sourceDetail": null,
           "nextAction": "retry_with_source_refresh"
@@ -2174,8 +2512,10 @@
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
-            "TMDB title search",
-            "TVmaze series lookup"
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
           ],
           "sourceDetail": null,
           "nextAction": "retry_with_source_refresh"
@@ -2225,8 +2565,10 @@
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
-            "TMDB title search",
-            "TVmaze series lookup"
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
           ],
           "sourceDetail": null,
           "nextAction": "retry_with_source_refresh"
