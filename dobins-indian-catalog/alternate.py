@@ -100,6 +100,7 @@ def _claim_values(entity, property_id):
  for claim in claims:
   value=((claim.get('mainsnak') or {}).get('datavalue') or {}).get('value')
   if isinstance(value,dict) and value.get('id'):values.append(str(value['id']))
+  elif isinstance(value,dict) and value.get('time'):values.append(str(value['time']))
   elif value is not None:values.append(str(value))
  return values
 
