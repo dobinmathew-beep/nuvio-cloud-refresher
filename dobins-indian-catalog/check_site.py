@@ -1,4 +1,4 @@
-"""Read-only public catalog, snapshot provenance and Malayalam metadata audits."""
+"""Read-only public catalog, snapshot provenance and all-regional original-language audits."""
 from pathlib import Path
 from datetime import datetime, timezone
 from urllib.parse import urlparse
@@ -43,6 +43,10 @@ try:
     local_status = json.loads((D / 'status.json').read_text())
 except Exception:
     local_status = {}
+try:
+    local_metadata = json.loads((D / 'metadata.json').read_text())
+except Exception:
+    local_metadata = {}
 
 checks = []
 data_health = {}
@@ -184,7 +188,11 @@ if os.environ.get('REGIONAL_METADATA_AUDIT') == 'true' or os.environ.get('MALAYA
                 raise ValueError('Metadata poster is missing')
             if not any(meta.get(key) for key in ('description', 'releaseInfo', 'genres', 'videos', 'seasons')):
                 raise ValueError('Metadata details are missing')
-            raw_original = str(meta.get('original_language') or meta.get('originalLanguage') or '').strip().lower()
+            metadata_key = mid if mid.startswith('tt') else f'{typ}|{mid}'
+            verified_record = local_metadata.get(metadata_key) if isinstance(local_metadata, dict) else None
+            if not isinstance(verified_record, dict) or verified_record.get('_partial') or verified_record.get('id') != mid or verified_record.get('type') != typ:
+                raise ValueError('Local verified metadata record is missing or partial')
+            raw_original = str(verified_record.get('original_language') or verified_record.get('originalLanguage') or '').strip().lower()
             original = language_names.get(raw_original, raw_original)
             if not original:
                 raise ValueError('Original-language metadata is missing; dubbed-language membership is not accepted')
