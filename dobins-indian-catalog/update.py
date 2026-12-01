@@ -369,6 +369,35 @@ def suggestion(e):
  best.pop('_matchScore',None);best.pop('_query',None)
  return best
 
+def source_history(previous_items, current_items):
+ """Retain explicit outcomes when a previously detected upcoming title changes or disappears."""
+ current_exact={(x.get('language'),x.get('type'),norm(x.get('title','')),str(x.get('releaseDate') or '')[:10]) for x in current_items}
+ current_by_title={}
+ for row in current_items:
+  key=(row.get('language'),row.get('type'),norm(row.get('title','')))
+  current_by_title[key]=row
+ retired=[]
+ for old in previous_items or []:
+  day=str(old.get('releaseDate') or '')[:10]
+  key=(old.get('language'),old.get('type'),norm(old.get('title','')))
+  if (*key,day) in current_exact:continue
+  replacement=current_by_title.get(key)
+  if replacement:
+   state='source_date_changed'
+   new_date=str(replacement.get('releaseDate') or '')[:10]
+  elif day and day<TODAY:
+   state='release_date_elapsed'
+   new_date=None
+  else:
+   state='source_no_longer_listed'
+   new_date=None
+  retired.append({**old,'previousReleaseDate':day,'replacementReleaseDate':new_date,
+                  'matchState':state,
+                  'resolverDiagnostics':{**(old.get('resolverDiagnostics') or {}),
+                    'stage':state,'sourceDetection':'previously_detected',
+                    'nextAction':'refresh_source_record' if state=='source_date_changed' else 'retain_history_only'}})
+ return retired
+
 def resolver_diagnostics(event, match=None, meta=None, candidate_pool=None):
  ids=alternate.source_ids(event)
  matched_id=(match or {}).get('id') or (meta or {}).get('id')
@@ -724,6 +753,9 @@ def build():
  # Keep a full discovery ledger alongside the strict public feed. This makes
  # source coverage and unresolved titles visible without weakening publication
  # rules or assigning speculative IDs.
+ previous_discovery=load('upcoming-discovery.json',{})
+ previous_discovery_items=previous_discovery.get('items',[]) if isinstance(previous_discovery,dict) else []
+ previous_retired_items=previous_discovery.get('retiredItems',[]) if isinstance(previous_discovery,dict) else []
  catalog_ids={cid:{str(x.get('id')) for x in items} for cid,items in catalogs.items()}
  discovery={}
  for e in events:
@@ -760,6 +792,13 @@ def build():
    if prior['matchState']!='published' and state=='published':
     prior.update(matchId=mid,matchState=state,matchReason=match.get('reason') or match.get('method'),metadataComplete=complete,metadataSource=meta.get('metadataSource') or match.get('method'),catalog=cid)
  discovery_rows=sorted(discovery.values(),key=lambda x:(x['releaseDate'],x['language'],x['type'],x['title']))
+ newly_retired=source_history(previous_discovery_items,discovery_rows)
+ retained_retired={ (x.get('language'),x.get('type'),norm(x.get('title','')),x.get('previousReleaseDate'),x.get('matchState')):x for x in previous_retired_items if isinstance(x,dict) }
+ for row in newly_retired:
+  retained_retired[(row.get('language'),row.get('type'),norm(row.get('title','')),row.get('previousReleaseDate'),row.get('matchState'))]=row
+ retired_rows=sorted(retained_retired.values(),key=lambda x:(x.get('previousReleaseDate') or '',x.get('language') or '',x.get('title') or ''),reverse=True)[:300]
+ retired_counts={}
+ for row in retired_rows:retired_counts[row['matchState']]=retired_counts.get(row['matchState'],0)+1
  discovery_counts={'total':len(discovery_rows),'byLanguage':{},'byType':{},'byMatchState':{},'bySource':{}}
  for row in discovery_rows:
   for field,value in [('byLanguage',row['language']),('byType',row['type']),('byMatchState',row['matchState'])]:
@@ -775,7 +814,7 @@ def build():
  malayalam_review=[x for x in unmatched if x.get('language')=='malayalam']
  malayalam_review_counts={'total':len(malayalam_review),'byType':{}}
  for row in malayalam_review:malayalam_review_counts['byType'][row['type']]=malayalam_review_counts['byType'].get(row['type'],0)+1
- save('upcoming-discovery.json',{'generatedAt':NOW.isoformat(),'policy':'source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json','counts':discovery_counts,'items':discovery_rows,'malayalamReview':{'policy':'Unmatched Malayalam source detections are held out until an unambiguous IMDb or TMDB identity and complete metadata are verified.','counts':malayalam_review_counts,'items':malayalam_review},'sourceHealth':health,'sourceCoverage':source_coverage,'coveragePolicy':'Each language requires at least two healthy independent publisher domains with actual movie and series detections; failed feeds remain visible and trigger retry.'})
+ save('upcoming-discovery.json',{'generatedAt':NOW.isoformat(),'policy':'source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json','counts':discovery_counts,'items':discovery_rows,'retiredItems':retired_rows,'retiredCounts':retired_counts,'malayalamReview':{'policy':'Unmatched Malayalam source detections are held out until an unambiguous IMDb or TMDB identity and complete metadata are verified.','counts':malayalam_review_counts,'items':malayalam_review},'sourceHealth':health,'sourceCoverage':source_coverage,'coveragePolicy':'Each language requires at least two healthy independent publisher domains with actual movie and series detections; failed feeds remain visible and trigger retry.'})
  upcoming_source_summary={}
  for item in upcoming_rows:
   for source in item['sources']:
