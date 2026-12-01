@@ -18,7 +18,7 @@ jobs:
     outputs:
       pending: ${{ steps.plan.outputs.pending }}
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
         with:
@@ -58,9 +58,20 @@ jobs:
 
           git commit -m 'Refresh Dobins Indian Catalog digital releases'
 
-          # Serialize refresh runs and rebase generated data onto any intervening
-          # maintenance commits. Retry if the remote branch advances during push.
+          # A timeout can interrupt an atomic JSON save between staging and commit.
+          # Remove only the updater's temporary JSON files, then fold any remaining
+          # generated-data changes into the same commit before every rebase.
           for attempt in 1 2 3 4 5; do
+            find dobins-indian-catalog/data -maxdepth 1 -type f -name '*.tmp' -delete
+            git add -A dobins-indian-catalog/data
+            if ! git diff --cached --quiet; then
+              git commit --amend --no-edit
+            fi
+            if [ -n "$(git status --porcelain)" ]; then
+              echo 'Generated catalog worktree is still changing; refusing to rebase an unstable snapshot.'
+              git status --short
+              exit 1
+            fi
             git fetch origin dobins-catalog
             if ! git rebase origin/dobins-catalog; then
               git rebase --abort || true
