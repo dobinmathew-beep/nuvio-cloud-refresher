@@ -320,7 +320,7 @@ def _ottasia(soup, source_name, source_url, today, langs, norm):
                     "confirmed": True,
                     "releaseKind": "digital",
                     "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
-                    "sourceRecord": {"title": title, "releaseDate": day, "source": source_url},
+                    "sourceRecord": {"title": title, "releaseDate": day, "source": source_url, **({"tmdbId": _tmdb_id_from_url(detail)} if _tmdb_id_from_url(detail) else {})},
                 })
     return out
 
