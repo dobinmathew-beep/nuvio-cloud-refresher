@@ -71,6 +71,38 @@ class MultiSourceLanguageTests(unittest.TestCase):
             {"id": "tt1234567", "type": "movie"}, fake_get, norm)
         self.assertIsNone(result)
 
+    def test_wikidata_maps_all_four_original_languages(self):
+        expected = {"Q36236": "ml", "Q5885": "ta", "Q8097": "te", "Q1568": "hi"}
+        for qid, code in expected.items():
+            entity = {"claims": {
+                "P345": [{"mainsnak": {"datavalue": {"value": "tt1234567"}}}],
+                "P31": [{"mainsnak": {"datavalue": {"value": {"id": "Q11424"}}}}],
+                "P364": [{"mainsnak": {"datavalue": {"value": {"id": qid}}}}]
+            }}
+            def fake_get(url):
+                if "wbsearchentities" in url:
+                    return {"search": [{"id": "Q100", "label": "Example Film"}]}
+                return {"entities": {"Q100": entity}}
+            result = alternate.wikidata_language(
+                {"name": "Example Film", "language": "malayalam", "type": "movie"},
+                {"id": "tt1234567", "type": "movie"}, fake_get, norm)
+            self.assertEqual(result["original_language"], code)
+
+    def test_resolver_prefers_language_evidence_over_first_poster_result(self):
+        old_tvmaze, old_tmdb, old_search = alternate.tvmaze, alternate.tmdb, alternate.tmdb_search
+        alternate.tvmaze = lambda *args: {"id": "tt1234567", "poster": "poster-a"}
+        alternate.tmdb = lambda *args: {"id": "tt1234567", "poster": "poster-b",
+                                        "original_language": "ta"}
+        alternate.tmdb_search = lambda *args: None
+        try:
+            result = alternate.resolve(
+                {"name": "Example", "language": "tamil", "type": "movie"},
+                lambda *args: {}, norm)
+        finally:
+            alternate.tvmaze, alternate.tmdb, alternate.tmdb_search = old_tvmaze, old_tmdb, old_search
+        self.assertEqual(result["original_language"], "ta")
+        self.assertEqual(result["poster"], "poster-b")
+
     def test_enrichment_accepts_verified_tmdb_cross_reference(self):
         original = update.alternate.language_evidence
         update.alternate.language_evidence = lambda event, meta, get, norm: {
