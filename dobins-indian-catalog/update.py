@@ -478,6 +478,33 @@ def metadata_is_complete(meta,typ=None):
  structured=bool(meta.get('genres') or meta.get('videos') or meta.get('seasons') or meta.get('cast') or meta.get('director'))
  return bool(poster and len(description)>=20 and release and structured)
 
+
+def merge_same_identity_metadata(previous, fresh):
+ """Merge a fresh provider result without erasing cached fields for the same exact ID/type."""
+ if not isinstance(fresh,dict):return dict(previous or {})
+ if (not isinstance(previous,dict) or previous.get('id')!=fresh.get('id')
+     or previous.get('type')!=fresh.get('type')):return dict(fresh)
+ merged=dict(previous)
+ for key,value in fresh.items():
+  if value not in (None,'',[],{}):
+   if isinstance(value,dict) and isinstance(merged.get(key),dict):merged[key]={**merged[key],**value}
+   else:merged[key]=value
+ missing=merged.get('_metadataMissingFields')
+ if isinstance(missing,list):
+  description=str(merged.get('description') or merged.get('overview') or '').strip()
+  satisfied={
+   'poster':bool(merged.get('poster') or (merged.get('artwork') or {}).get('posters')),
+   'description':len(description)>=20,
+   'releaseInfo':bool(merged.get('releaseInfo') or merged.get('releaseDate') or merged.get('released') or merged.get('premiered')),
+   'structured_metadata':bool(merged.get('genres') or merged.get('videos') or merged.get('seasons') or merged.get('cast') or merged.get('director')),
+  }
+  remaining=[field for field in missing if field not in satisfied or not satisfied[field]]
+  if remaining:merged['_metadataMissingFields']=remaining
+  else:merged.pop('_metadataMissingFields',None)
+ merged['_partial']=not metadata_is_complete(merged,merged.get('type'))
+ return merged
+
+
 def metadata(mid,typ,fallback):
  try:
   m=get(f'https://v3-cinemeta.strem.io/meta/{typ}/{mid}.json').get('meta',{})
@@ -706,6 +733,9 @@ def build():
   suggested_candidate=None
   if not c:suggested_candidate=suggestion(e);c=suggested_candidate
   m=verified or direct_source_match
+  if m:
+   cached=metas.get(alternate.key(e['type'],str(m.get('id') or '')))
+   if cached:m=merge_same_identity_metadata(cached,m)
   if not m and c:
    mid=c['id'];previous=metas.get(alternate.key(e['type'],mid));checked=previous.get('_metadataCheckedAt') if previous else None
    force_ml=e['language']=='malayalam' and os.environ.get('FORCE_MALAYALAM_REVALIDATION')=='true'
@@ -862,7 +892,7 @@ def build():
   meta=metas.get(alternate.key(e['type'],mid),{}) if mid else {}
   original=str(meta.get('original_language') or meta.get('originalLanguage') or '').lower()
   expected=LANGS[e['language']]
-  complete=bool(mid and meta.get('id')==mid and meta.get('type')==e['type'] and not meta.get('_partial') and meta.get('name') and meta.get('description') and meta.get('poster'))
+  complete=bool(mid and meta.get('id')==mid and metadata_is_complete(meta,e['type']))
   published=bool(mid and mid in catalog_ids.get(f"dobins_{expected}_{e['type']}",set()))
   state='published' if published else 'matched_not_published' if complete else 'metadata_incomplete' if mid else 'unmatched'
   reason=match.get('reason') or match.get('method') or ('Title identity is not yet resolved' if not mid else 'Matched identity is not yet metadata-complete' if not complete else 'Matched metadata is not yet present in the target catalog')
@@ -898,7 +928,7 @@ def build():
   match=matches.get(key,{})
   mid=str(match.get('id') or e.get('_verifiedImdbId') or '')
   meta=metas.get(alternate.key(typ,mid),{}) if mid else {}
-  complete=bool(mid and meta.get('id')==mid and meta.get('type')==typ and not meta.get('_partial') and meta.get('name') and meta.get('poster') and meta.get('description'))
+  complete=bool(mid and meta.get('id')==mid and metadata_is_complete(meta,typ))
   cid=f'dobins_{LANGS[lang]}_{typ}'
   published=bool(mid and mid in catalog_ids.get(cid,set()))
   state='published' if published else 'matched_not_published' if complete else 'metadata_incomplete' if mid else 'unmatched'
