@@ -88,19 +88,19 @@ class MultiSourceLanguageTests(unittest.TestCase):
                 {"id": "tt1234567", "type": "movie"}, fake_get, norm)
             self.assertEqual(result["original_language"], code)
 
-    def test_resolver_prefers_language_evidence_over_first_poster_result(self):
-        old_tvmaze, old_tmdb, old_search = alternate.tvmaze, alternate.tmdb, alternate.tmdb_search
-        alternate.tvmaze = lambda *args: {"id": "tt1234567", "poster": "poster-a"}
-        alternate.tmdb = lambda *args: {"id": "tt1234567", "poster": "poster-b",
-                                        "original_language": "ta"}
-        alternate.tmdb_search = lambda *args: None
+    def test_resolver_uses_verified_tmdb_title_match_before_tvmaze_title_match(self):
+        old_tvmaze, old_search = alternate.tvmaze, alternate.tmdb_search
+        alternate.tvmaze = lambda *args: {"id": "tvmaze:12", "type":"series", "poster": "poster-a"}
+        alternate.tmdb_search = lambda *args: {"id": "tmdb:12", "type":"movie",
+                                               "poster": "poster-b",
+                                               "description":"A complete TMDB description."}
         try:
             result = alternate.resolve(
                 {"name": "Example", "language": "tamil", "type": "movie"},
                 lambda *args: {}, norm)
         finally:
-            alternate.tvmaze, alternate.tmdb, alternate.tmdb_search = old_tvmaze, old_tmdb, old_search
-        self.assertEqual(result["original_language"], "ta")
+            alternate.tvmaze, alternate.tmdb_search = old_tvmaze, old_search
+        self.assertEqual(result["id"], "tmdb:12")
         self.assertEqual(result["poster"], "poster-b")
 
     def test_explicit_wrong_language_is_not_overwritten_by_fallback(self):
