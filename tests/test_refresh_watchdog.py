@@ -1,6 +1,6 @@
 import unittest
 from datetime import datetime,timedelta
-from refresh_watchdog import due,fresh,may_dispatch,ZONE
+from refresh_watchdog import addon_health_issue,due,fresh,may_dispatch,ZONE
 
 class WatchdogTests(unittest.TestCase):
     def test_late_start_catches_up_todays_missed_cycle(self):
@@ -34,8 +34,10 @@ class WatchdogTests(unittest.TestCase):
         self.assertTrue(fresh(state,'media',due(at,'media')))
         self.assertFalse(fresh({'checked_utc':'2026-11-02T04:10:00+00:00','matched_ids':642},'epg',due(at,'epg')))
         self.assertTrue(fresh({'checked_utc':'2026-11-02T10:10:00+00:00','matched_ids':642},'epg',due(at,'epg')))
-        self.assertFalse(fresh({'lastSuccessCycle':'2026-11-02T06:00:00+04:00'},'addon',due(at,'addon')))
-        self.assertTrue(fresh({'lastSuccessCycle':'2026-11-02T14:00:00+04:00'},'addon',due(at,'addon')))
+        healthy_catalog_health={'checkedAt':due(at,'addon').isoformat(),'state':'ok','catalogs':[
+            {'catalogId':f'dobins_{i}','state':'ok','check':'ok','sortedNewestToOldest':True} for i in range(8)]}
+        self.assertFalse(fresh({'lastSuccessCycle':'2026-11-02T06:00:00+04:00','errors':[],'catalog_health':healthy_catalog_health},'addon',due(at,'addon')))
+        self.assertTrue(fresh({'lastSuccessCycle':'2026-11-02T14:00:00+04:00','errors':[],'catalog_health':healthy_catalog_health},'addon',due(at,'addon')))
     def test_every_two_hour_boundary_for_all_components(self):
         for kind in ('media','addon','epg'):
             for hour in range(24):
@@ -102,6 +104,24 @@ class WatchdogTests(unittest.TestCase):
         self.assertFalse(may_dispatch([current],now,target))
         active={'status':'in_progress','created_at':'2026-11-14T17:40:00+04:00'}
         self.assertFalse(may_dispatch([active],now,target))
+
+    def test_addon_requires_a_current_healthy_eight_catalog_audit(self):
+        target=datetime(2026,11,2,14,tzinfo=ZONE)
+        health={'checkedAt':target.isoformat(),'state':'ok','catalogs':[
+            {'catalogId':f'dobins_{i}','state':'ok','check':'ok','sortedNewestToOldest':True} for i in range(8)]}
+        state={'lastSuccessCycle':target.isoformat(),'errors':[],'catalog_health':health}
+        self.assertIsNone(addon_health_issue(state,target))
+        self.assertTrue(fresh(state,'addon',target))
+        degraded={'lastSuccessCycle':target.isoformat(),'errors':[],'catalog_health':{
+            **health,'state':'degraded','catalogs':[dict(health['catalogs'][0]),
+                {'catalogId':'dobins_ta_series','state':'catalog_release_order_mismatch','check':'ok','sortedNewestToOldest':False},
+                *health['catalogs'][2:]]}}
+        self.assertIn('dobins_ta_series',addon_health_issue(degraded,target))
+        self.assertFalse(fresh(degraded,'addon',target))
+        stale={'lastSuccessCycle':target.isoformat(),'errors':[],'catalog_health':{
+            **health,'checkedAt':(target-timedelta(minutes=1)).isoformat()}}
+        self.assertIn('stale',addon_health_issue(stale,target))
+        self.assertFalse(fresh(stale,'addon',target))
 
     def test_no_duplicate_or_runaway_dispatch(self):
         now=datetime(2026,11,2,11,30,tzinfo=ZONE)
