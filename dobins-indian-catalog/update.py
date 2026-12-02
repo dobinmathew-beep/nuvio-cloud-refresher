@@ -11,6 +11,7 @@ from rapidfuzz.fuzz import ratio
 import ast,json,re,subprocess,os,unicodedata,threading,base64,io,textwrap
 from PIL import Image,ImageDraw,ImageFont
 import alternate,physical,series_sources,episode_badges,upcoming_sources
+from catalog_ordering import series_catalog_sort_date
 ROOT=Path(__file__).resolve().parent;DATA=ROOT/'data';DATA.mkdir(exist_ok=True)
 LANGS={'malayalam':'ml','tamil':'ta','telugu':'te','hindi':'hi'};ZONE=ZoneInfo('Asia/Muscat');NOW=datetime.now(ZONE);TODAY=NOW.date().isoformat()
 BASE=os.environ.get('ADDON_ORIGIN','https://dobins-indian-catalog.quickfield138.chatgpt.site');POLICY='confirmed-digital-imdb-v3'
@@ -601,7 +602,7 @@ def catalog_sort_date(item):
  def valid(values):
   return sorted({str(value)[:10] for value in values if re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(value or '')[:10])})
  if item.get('type')=='series':
-  return str(item.get('latestEpisodeReleasedAt') or item.get('releaseDate') or item.get('ottDate') or '')[:10]
+  return series_catalog_sort_date(item)
  availability=item.get('availability') or []
  digital=[x.get('date') for x in availability if isinstance(x,dict) and x.get('kind')=='digital' and x.get('date')]
  if item.get('releaseKind')=='digital':digital.append(item.get('ottDate') or item.get('releaseDate'))
