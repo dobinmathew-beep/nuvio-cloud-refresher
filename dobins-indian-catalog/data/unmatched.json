@@ -469,60 +469,6 @@
     }
   },
   {
-    "name": "Hey Kannamma",
-    "language": "telugu",
-    "type": "movie",
-    "ottDate": "2026-12-04",
-    "reason": "Provider identity found but metadata is incomplete: ",
-    "sources": [
-      "https://www.keralatv.in/channel/ott/"
-    ],
-    "platforms": [
-      "Netflix"
-    ],
-    "detail": "https://www.keralatv.in/hey-kannamma-ott-release-date-zee5/",
-    "sourceRecord": {
-      "title": "Hey Kannamma",
-      "releaseDate": "2026-12-04",
-      "source": "https://www.keralatv.in/channel/ott/",
-      "headline": "Hey Kannamma OTT Release Date: Upcoming Telugu Movie to Stream on ZEE5 in December 2026"
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "matched",
-          "id": "tmdb:1849432"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": "https://www.keralatv.in/hey-kannamma-ott-release-date-zee5/",
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Narayan Pustika 2 - Endless",
     "language": "hindi",
     "type": "movie",
@@ -1111,11 +1057,6 @@
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "matched",
-          "id": "tt50369328"
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -1220,7 +1161,7 @@
     "language": "hindi",
     "type": "series",
     "ottDate": "2026-11-24",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "reason": "Provider identity found but metadata is incomplete: ",
     "sources": [
       "https://www.ottchecker.com/ott-releases/hindi"
     ],
@@ -1250,21 +1191,12 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "matched",
+          "id": "tmdb:303994"
         },
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "ambiguous",
-          "candidateIds": [
-            "tt38781492",
-            "tt3212600",
-            "tt0158417"
-          ]
         }
       ],
       "ambiguousProviderCandidates": {
@@ -1300,13 +1232,13 @@
     "ottDate": "2026-11-05",
     "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
     "sources": [
-      "https://cinebuds.com/ott-release-dates/",
+      "https://www.ottchecker.com/ott-releases/malayalam",
       "https://www.dailyott.in/",
-      "https://www.ottchecker.com/ott-releases/malayalam"
+      "https://cinebuds.com/ott-release-dates/"
     ],
     "platforms": [
-      "JioHotStar",
-      "JioHotstar"
+      "JioHotstar",
+      "JioHotStar"
     ],
     "detail": "https://cinebuds.com/movies/im-game/",
     "sourceRecord": {
@@ -1331,8 +1263,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -1394,7 +1325,7 @@
       "source": "https://www.ottchecker.com/ott-releases/malayalam"
     },
     "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
+      "stage": "ambiguous_candidate_match",
       "sourceDetection": "detected",
       "dateState": "confirmed_date",
       "sourceIds": {
@@ -1406,21 +1337,39 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "matched",
-          "id": "tt40868717"
         }
       ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
+      "ambiguousProviderCandidates": {
+        "provider": "TMDB title search",
+        "candidates": [
+          {
+            "id": "1102533",
+            "score": 100.0
+          },
+          {
+            "id": "1301795",
+            "score": 100.0
+          },
+          {
+            "id": "1236021",
+            "score": 100.0
+          },
+          {
+            "id": "858958",
+            "score": 100.0
+          },
+          {
+            "id": "61767",
+            "score": 100.0
+          }
+        ]
+      },
+      "ambiguousCandidateMatch": true,
       "providersAttempted": [
         "IMDb suggestion index",
         "TMDB source ID/detail lookup",
@@ -1686,11 +1635,6 @@
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "matched",
-          "id": "tt38551357"
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -1820,11 +1764,6 @@
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "matched",
-          "id": "tt38551379"
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -1883,8 +1822,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -2025,17 +1963,11 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "matched",
-          "id": "tt34657185"
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -2099,11 +2031,6 @@
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "matched",
-          "id": "tt9885436"
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -2164,8 +2091,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -2544,11 +2470,6 @@
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "matched",
-          "id": "tt42954536"
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -2648,7 +2569,7 @@
     "language": "telugu",
     "type": "series",
     "ottDate": "2026-04-28",
-    "reason": "Provider identity found but metadata is incomplete: ",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
     "sources": [
       "https://www.dailyott.in/"
     ],
@@ -2686,12 +2607,19 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "matched",
-          "id": "tmdb:276197"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Padamati Sandhyaragam"
+          ]
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -2713,7 +2641,7 @@
     "language": "malayalam",
     "type": "series",
     "ottDate": "2026-04-05",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "reason": "Provider identity found but metadata is incomplete: ",
     "sources": [
       "https://www.dailyott.in/"
     ],
@@ -2751,19 +2679,12 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "matched",
+          "id": "tmdb:50454"
         },
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Shadow Play"
-          ]
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -3006,8 +2927,7 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -3083,11 +3003,6 @@
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "matched",
-          "id": "tt39045220"
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -3146,8 +3061,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -3376,11 +3290,6 @@
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "matched",
-          "id": "tt41829681"
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -3460,8 +3369,7 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -3602,7 +3510,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -3635,7 +3544,7 @@
     "language": "telugu",
     "type": "series",
     "ottDate": "2026-03-22",
-    "reason": "Provider identity found but metadata is incomplete: ",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
     "sources": [
       "https://www.dailyott.in/"
     ],
@@ -3672,12 +3581,19 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "matched",
-          "id": "tmdb:333328"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Katha Sudha"
+          ]
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -3822,8 +3738,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -3898,11 +3813,6 @@
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "matched",
-          "id": "tt33525859"
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -4007,7 +3917,7 @@
       "verified": true
     },
     "resolverDiagnostics": {
-      "stage": "ambiguous_candidate_match",
+      "stage": "source_id_found_provider_verification_failed",
       "sourceDetection": "detected",
       "dateState": "confirmed_date",
       "sourceIds": {
@@ -4023,7 +3933,8 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4037,32 +3948,8 @@
           ]
         }
       ],
-      "ambiguousProviderCandidates": {
-        "provider": "TMDB title search",
-        "candidates": [
-          {
-            "id": "7445",
-            "score": 100.0
-          },
-          {
-            "id": "616446",
-            "score": 100.0
-          },
-          {
-            "id": "820925",
-            "score": 100.0
-          },
-          {
-            "id": "748806",
-            "score": 100.0
-          },
-          {
-            "id": "91025",
-            "score": 100.0
-          }
-        ]
-      },
-      "ambiguousCandidateMatch": true,
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
       "providersAttempted": [
         "IMDb suggestion index",
         "TMDB source ID/detail lookup",
@@ -4189,8 +4076,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -4203,72 +4089,6 @@
             "Chikoo Vs Bunty: Kushti Ki Jung",
             "Chikoo Vs Bunty"
           ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
-    "name": "Ishqa Ishqa",
-    "language": "hindi",
-    "type": "series",
-    "ottDate": "2026-10-07",
-    "reason": "Provider identity found but metadata is incomplete: ",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "Prime Video / MX Player"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6ac5ac0c3249ff69efd9011d",
-      "title": "Ishqa Ishqa",
-      "platform": "Prime Video / MX Player",
-      "createdAt": "2026-10-07T02:18:52.061Z",
-      "genre": "Romantic Thriller, Suspense, Drama",
-      "imdbRating": null,
-      "languages": [
-        "Hindi"
-      ],
-      "original_language": "Hindi",
-      "releaseDate": "2026-10-07",
-      "source_verified": true,
-      "type": "Series",
-      "updatedAt": "2026-10-08T02:19:36.782Z",
-      "posterUrl": "https://image.tmdb.org/t/p/w300/a8zQAF27Lo7AjWZ8zkFOX8d4OLG.jpg",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "matched",
-          "id": "tmdb:337653"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -4551,7 +4371,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4649,7 +4470,8 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -5122,72 +4944,6 @@
     }
   },
   {
-    "name": "India ke Top 1%",
-    "language": "hindi",
-    "type": "series",
-    "ottDate": "2026-09-19",
-    "reason": "Provider identity found but metadata is incomplete: ",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "JioHotStar"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6aadf1071ead14133825572f",
-      "title": "India ke Top 1%",
-      "platform": "JioHotStar",
-      "createdAt": "2026-09-19T02:18:47.210Z",
-      "genre": "Quiz/Game Show",
-      "imdbRating": null,
-      "languages": [
-        "Hindi"
-      ],
-      "original_language": "Hindi",
-      "releaseDate": "2026-09-19",
-      "source_verified": true,
-      "type": "Series",
-      "updatedAt": "2026-09-20T02:19:42.666Z",
-      "posterUrl": "https://image.tmdb.org/t/p/w300/hsqunqD1vYDv1TRPNkIkV68Frc4.jpg",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "matched",
-          "id": "tmdb:335782"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Clean Up Company",
     "language": "hindi",
     "type": "movie",
@@ -5232,8 +4988,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -5447,7 +5202,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -5575,7 +5331,8 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -5645,7 +5402,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -5911,9 +5669,9 @@
       "https://www.dailyott.in/"
     ],
     "platforms": [
-      "Shreyas ET",
+      "BookMyShow Stream",
       "Zeeplex",
-      "BookMyShow Stream"
+      "Shreyas ET"
     ],
     "detail": null,
     "sourceRecord": {
@@ -5984,11 +5742,6 @@
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "matched",
-          "id": "tt34586883"
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -6365,8 +6118,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -6711,11 +6463,6 @@
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "matched",
-          "id": "tt8706868"
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -6856,16 +6603,12 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "matched",
-          "id": "tt41822043"
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -7007,8 +6750,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -7569,7 +7311,8 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -7831,11 +7574,6 @@
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "matched",
-          "id": "tt12871314"
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -7986,7 +7724,7 @@
     "language": "hindi",
     "type": "series",
     "ottDate": "2026-03-29",
-    "reason": "Provider resolution exhausted: source-linked TMDB ID, TMDB title search, TVmaze series search and IMDb title suggestions produced no unique verified identity. Retained in unresolved queue for retry.",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
     "sources": [
       "https://www.dailyott.in/"
     ],
@@ -8020,7 +7758,23 @@
         "tvmaze": null
       },
       "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [],
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "World On My Plate With Shipra Khanna"
+          ]
+        }
+      ],
       "ambiguousProviderCandidates": null,
       "ambiguousCandidateMatch": false,
       "providersAttempted": [
@@ -8040,8 +7794,7 @@
     "language": "telugu",
     "type": "movie",
     "ottDate": "2014-09-10",
-    "reason": "Provider ID resolved, but required IMDb/TMDB/TVmaze metadata is incomplete.",
-    "metadataMissingFields": [],
+    "reason": "Provider identity found but metadata is incomplete: ",
     "sources": [
       "https://www.themoviedb.org/movie/308237/releases"
     ],
@@ -8053,7 +7806,7 @@
       "tmdbId": 308237
     },
     "resolverDiagnostics": {
-      "stage": "metadata_complete",
+      "stage": "source_id_found_provider_verification_failed",
       "sourceDetection": "detected",
       "dateState": "confirmed_date",
       "sourceIds": {
@@ -8062,270 +7815,13 @@
         "tvmaze": null
       },
       "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
+      "providerAttempts": [
+        {
+          "provider": "TMDB direct source ID",
+          "status": "matched",
+          "id": "tmdb:308237"
+        }
       ],
-      "sourceDetail": null,
-      "nextAction": "none"
-    }
-  },
-  {
-    "name": "The Conversion",
-    "language": "hindi",
-    "type": "movie",
-    "ottDate": "2022-06-05",
-    "reason": "Provider ID resolved, but required IMDb/TMDB/TVmaze metadata is incomplete.",
-    "metadataMissingFields": [],
-    "sources": [
-      "https://www.themoviedb.org/movie/972116/releases"
-    ],
-    "platforms": [
-      "Theatrical · United States"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "tmdbId": 972116
-    },
-    "resolverDiagnostics": {
-      "stage": "metadata_complete",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": 972116,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "none"
-    }
-  },
-  {
-    "name": "Guilt 2",
-    "language": "hindi",
-    "type": "movie",
-    "ottDate": "2022-02-02",
-    "reason": "Provider ID resolved, but required IMDb/TMDB/TVmaze metadata is incomplete.",
-    "metadataMissingFields": [],
-    "sources": [
-      "https://www.themoviedb.org/movie/1088228/releases"
-    ],
-    "platforms": [
-      "Theatrical · United States"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "tmdbId": 1088228
-    },
-    "resolverDiagnostics": {
-      "stage": "metadata_complete",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": 1088228,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "none"
-    }
-  },
-  {
-    "name": "Angithee",
-    "language": "hindi",
-    "type": "movie",
-    "ottDate": "2021-09-01",
-    "reason": "Provider ID resolved, but required IMDb/TMDB/TVmaze metadata is incomplete.",
-    "metadataMissingFields": [],
-    "sources": [
-      "https://www.themoviedb.org/movie/1080376/releases"
-    ],
-    "platforms": [
-      "Theatrical · United States"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "tmdbId": 1080376
-    },
-    "resolverDiagnostics": {
-      "stage": "metadata_complete",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": 1080376,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "none"
-    }
-  },
-  {
-    "name": "Happy Birthday",
-    "language": "hindi",
-    "type": "movie",
-    "ottDate": "2021-05-05",
-    "reason": "Provider ID resolved, but required IMDb/TMDB/TVmaze metadata is incomplete.",
-    "metadataMissingFields": [],
-    "sources": [
-      "https://www.themoviedb.org/movie/1127644/releases"
-    ],
-    "platforms": [
-      "Theatrical · United States"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "tmdbId": 1127644
-    },
-    "resolverDiagnostics": {
-      "stage": "metadata_complete",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": 1127644,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "none"
-    }
-  },
-  {
-    "name": "Line of Descent",
-    "language": "hindi",
-    "type": "movie",
-    "ottDate": "2020-11-02",
-    "reason": "Provider ID resolved, but required IMDb/TMDB/TVmaze metadata is incomplete.",
-    "metadataMissingFields": [],
-    "sources": [
-      "https://www.themoviedb.org/movie/431582/releases"
-    ],
-    "platforms": [
-      "Blu-ray · United States"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "tmdbId": 431582
-    },
-    "resolverDiagnostics": {
-      "stage": "metadata_complete",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": 431582,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "none"
-    }
-  },
-  {
-    "name": "The Society Season 2",
-    "language": "hindi",
-    "type": "series",
-    "ottDate": "2026-03-09",
-    "reason": "No unambiguous IMDb, TMDB or TVmaze match",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "JioHotstar"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "69ae3d7624b45e3c38561f9b",
-      "platform": "JioHotstar",
-      "title": "The Society Season 2",
-      "releaseDate": "2026-03-09",
-      "createdAt": "2026-03-09T03:24:38.851Z",
-      "genre": "Reality",
-      "languages": [
-        "Hindi"
-      ],
-      "source_verified": true,
-      "type": "Series",
-      "updatedAt": "2026-03-09T03:24:38.851Z",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [],
       "ambiguousProviderCandidates": null,
       "ambiguousCandidateMatch": false,
       "providersAttempted": [
@@ -8341,44 +7837,179 @@
     }
   },
   {
-    "name": "Andha Pyaar 2",
+    "name": "The Conversion",
     "language": "hindi",
-    "type": "series",
-    "ottDate": "2026-02-28",
-    "reason": "No unambiguous IMDb, TMDB or TVmaze match",
+    "type": "movie",
+    "ottDate": "2022-06-05",
+    "reason": "Provider identity found but metadata is incomplete: ",
     "sources": [
-      "https://www.dailyott.in/"
+      "https://www.themoviedb.org/movie/972116/releases"
     ],
     "platforms": [
-      "ZEE5"
+      "Theatrical · United States"
     ],
     "detail": null,
     "sourceRecord": {
-      "_id": "69a25d9e0265db77952a9b2f",
-      "platform": "ZEE5",
-      "releaseDate": "2026-02-28",
-      "title": "Andha Pyaar 2",
-      "createdAt": "2026-02-28T03:14:38.101Z",
-      "languages": [
-        "Hindi"
-      ],
-      "source_verified": true,
-      "type": "Series",
-      "updatedAt": "2026-03-19T03:58:47.232Z",
-      "posterUrl": "https://image.tmdb.org/t/p/w300/uPXUye85JCYW00eX1PynwOJ6Y8R.jpg",
-      "verified": true
+      "tmdbId": 972116
     },
     "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
+      "stage": "source_id_found_provider_verification_failed",
       "sourceDetection": "detected",
       "dateState": "confirmed_date",
       "sourceIds": {
-        "tmdb": null,
+        "tmdb": 972116,
         "imdb": null,
         "tvmaze": null
       },
       "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [],
+      "providerAttempts": [
+        {
+          "provider": "TMDB direct source ID",
+          "status": "matched",
+          "id": "tmdb:972116"
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
+    "name": "Guilt 2",
+    "language": "hindi",
+    "type": "movie",
+    "ottDate": "2022-02-02",
+    "reason": "Provider identity found but metadata is incomplete: ",
+    "sources": [
+      "https://www.themoviedb.org/movie/1088228/releases"
+    ],
+    "platforms": [
+      "Theatrical · United States"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "tmdbId": 1088228
+    },
+    "resolverDiagnostics": {
+      "stage": "source_id_found_provider_verification_failed",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": 1088228,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB direct source ID",
+          "status": "matched",
+          "id": "tmdb:1088228"
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
+    "name": "Angithee",
+    "language": "hindi",
+    "type": "movie",
+    "ottDate": "2021-09-01",
+    "reason": "Provider identity found but metadata is incomplete: ",
+    "sources": [
+      "https://www.themoviedb.org/movie/1080376/releases"
+    ],
+    "platforms": [
+      "Theatrical · United States"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "tmdbId": 1080376
+    },
+    "resolverDiagnostics": {
+      "stage": "source_id_found_provider_verification_failed",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": 1080376,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB direct source ID",
+          "status": "matched",
+          "id": "tmdb:1080376"
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
+    "name": "Happy Birthday",
+    "language": "hindi",
+    "type": "movie",
+    "ottDate": "2021-05-05",
+    "reason": "Provider identity found but metadata is incomplete: ",
+    "sources": [
+      "https://www.themoviedb.org/movie/1127644/releases"
+    ],
+    "platforms": [
+      "Theatrical · United States"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "tmdbId": 1127644
+    },
+    "resolverDiagnostics": {
+      "stage": "source_id_found_provider_verification_failed",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": 1127644,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB direct source ID",
+          "status": "matched",
+          "id": "tmdb:1127644"
+        }
+      ],
       "ambiguousProviderCandidates": null,
       "ambiguousCandidateMatch": false,
       "providersAttempted": [
@@ -8398,7 +8029,7 @@
     "language": "hindi",
     "type": "series",
     "ottDate": "2026-02-26",
-    "reason": "No unambiguous IMDb, TMDB or TVmaze match",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
     "sources": [
       "https://www.dailyott.in/"
     ],
@@ -8431,7 +8062,24 @@
         "tvmaze": null
       },
       "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [],
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Bridgerton Season 4 Part 2",
+            "Bridgerton Part"
+          ]
+        }
+      ],
       "ambiguousProviderCandidates": null,
       "ambiguousCandidateMatch": false,
       "providersAttempted": [
