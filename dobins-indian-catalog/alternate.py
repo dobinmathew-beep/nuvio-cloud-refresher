@@ -89,6 +89,7 @@ def imdb(e,get,norm):
  if isinstance(directors,dict):directors=[directors]
  poster=obj.get('image') or e.get('poster') or (e.get('sourceRecord') or {}).get('posterUrl')
  if isinstance(poster,list):poster=poster[0] if poster else None
+ if isinstance(poster,dict):poster=poster.get('url')
  description=str(obj.get('description') or '').strip()
  return {'id':mid,'imdb_id':mid,'type':e['type'],'name':name,'poster':poster,
          'description':description,'genres':genres,
@@ -304,8 +305,9 @@ def resolve(e,get,norm):
   if found and found.get('poster'):candidates.append(found)
   found=attempt('TMDB IMDb external-ID lookup',tmdb_find_imdb)
   if found and found.get('poster'):candidates.append(found)
- found=attempt('TMDB title search',tmdb)
- if found and found.get('poster'):candidates.append(found)
+ if not ids.get('tmdb'):
+  found=attempt('TMDB title search',tmdb)
+  if found and found.get('poster'):candidates.append(found)
  found=attempt('TMDB title variants',tmdb_search)
  if found and found.get('poster'):candidates.append(found)
  if e.get('type')=='series':
