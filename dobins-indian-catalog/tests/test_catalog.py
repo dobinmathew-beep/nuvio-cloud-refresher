@@ -348,6 +348,37 @@ class CatalogTests(unittest.TestCase):
   self.assertFalse(result['_partial'])
   self.assertTrue(update.metadata_is_complete(result,'movie'))
 
+ def test_pantham_tmdb_override_wins_over_stale_cached_imdb_identity(self):
+  events=[{'name':'Pantham','language':'malayalam','type':'movie','sourceRecord':{}}]
+  verified={'id':'tmdb:1570366','type':'movie','name':'Pantham',
+            'poster':'https://image.tmdb.org/p/w780/pantham.jpg',
+            'description':'A verified Pantham feature-film synopsis longer than twenty characters.',
+            'releaseInfo':'2026','genres':['Drama']}
+  with patch.object(update.alternate,'tmdb',return_value=verified):
+   update.apply_verified_overrides(events)
+  self.assertEqual(events[0]['sourceRecord']['tmdbId'],1570366)
+  self.assertEqual(events[0]['_verifiedMetadata']['id'],'tmdb:1570366')
+  self.assertEqual(events[0]['_verifiedMetadata']['metadataSource'],'TMDB')
+
+ def test_catalog_integrity_rejects_poster_only_or_empty_metadata_records(self):
+  item={'id':'tt12871314','type':'movie','name':'BAKI-DOU: The Invincible Samurai',
+        'poster':'https://img.example/poster.jpg','artwork':{'posters':['https://img.example/poster.jpg']}}
+  self.assertFalse(update.metadata_is_complete(item,'movie'))
+  catalogs={'dobins_hi_movie':[{'id':'tt12871314','type':'movie','name':item['name']}]}
+  summary,errors=update.validate_malayalam_catalogs(catalogs,{'tt12871314':item})
+  self.assertEqual(summary['failed'],1)
+  self.assertIn('incomplete',errors[0]['reason'].lower())
+
+ def test_complete_source_labelled_series_survives_legacy_retain_even_if_original_language_differs(self):
+  old={'id':'tt12345678','type':'series','name':'Example Malayalam Source Series','releaseDate':'2026-11-01'}
+  meta={'id':'tt12345678','type':'series','name':old['name'],'poster':'poster',
+        'description':'A complete series synopsis with enough detail to pass metadata integrity.',
+        'releaseInfo':'2026','genres':['Drama'],'original_language':'en'}
+  kept=update.append_legacy_series([], [old], '2026-12-02',
+                                  {'series|tt12345678':meta},require_metadata=True,
+                                  expected_language='malayalam')
+  self.assertEqual([x['id'] for x in kept],['tt12345678'])
+
  def test_candidate_matching_uses_source_language_not_metadata_catalog_language(self):
   event={'name':'Pantham','language':'malayalam','type':'movie','ottDate':'2026-11-27','year':'2026'}
   candidate={'id':'tt32729408','name':'Pantham','language':'telugu','type':'movie','releaseInfo':'2026'}
