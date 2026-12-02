@@ -13,6 +13,8 @@ on:
 permissions:
   contents: write
 
+# Manual catch-up: the 2026-12-02 05:00 Asia/Muscat preview-cache schedule did not create a run.
+
 concurrency:
   group: live-backdrops-preview-cache
   cancel-in-progress: false
