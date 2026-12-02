@@ -119,7 +119,8 @@ def apply_verified_overrides(events):
  for event in events:
   source_name=str(event.get('name') or '')
   # Some source titles append a year, e.g. Pantham 2026.
-  override_name=re.sub(r'\s*\(?\s*(?:19|20)\d{2}\)?\s*
+  override_name=re.sub(r'\s*\(?\s*(?:19|20)\d{2}\)?\s*$','',source_name).strip()
+  source_key=norm(override_name or source_name)
   type_override=TYPE_OVERRIDES.get(event.get('language','')+'|'+source_key) or TYPE_OVERRIDES.get(source_key)
   if type_override:event['type']=type_override
   title_override=TITLE_OVERRIDES.get(event.get('language','')+'|'+source_key)
