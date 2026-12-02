@@ -666,7 +666,8 @@ def build():
   key,e=pair;source_ids=alternate.source_ids(e)
   # Explicit source/provider IDs and verified overrides always outrank cached title matches.
   direct_source_match=None
-  if any(source_ids.values()):
+  cache_policy_current=matches.get(key,{}).get('alternatePolicy')==alternate.RESOLVER_POLICY
+  if any(source_ids.values()) or not cache_policy_current:
    try:direct_source_match=alternate.resolve(e,get,norm)
    except Exception:direct_source_match=None
   verified=e.get('_verifiedMetadata') if isinstance(e.get('_verifiedMetadata'),dict) else None
@@ -679,7 +680,7 @@ def build():
   if not m and c:
    mid=c['id'];previous=metas.get(alternate.key(e['type'],mid));checked=previous.get('_metadataCheckedAt') if previous else None
    force_ml=e['language']=='malayalam' and os.environ.get('FORCE_MALAYALAM_REVALIDATION')=='true'
-   if previous and metadata_is_complete(previous,e['type']) and checked and (NOW-datetime.fromisoformat(checked)).total_seconds()<10800 and not force_ml:m=previous
+   if previous and metadata_is_complete(previous,e['type']) and checked and cache_policy_current and (NOW-datetime.fromisoformat(checked)).total_seconds()<10800 and not force_ml:m=previous
    elif mid.startswith('tt'):m=metadata(mid,e['type'],c)
    if m and m.get('type')!=e['type']:m=None
    if m and not (verified or e.get('_verifiedImdbId')) and ratio(norm(alternate.plain(e['name'])),norm(m.get('name','')))<85:m=None
