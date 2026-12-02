@@ -5,7 +5,7 @@ from urllib.parse import urlencode
 from bs4 import BeautifulSoup
 import json,re,subprocess,os
 import alternate
-POLICY='multi-source-series-v1'
+POLICY='multi-source-series-v2-complete-metadata'
 REGIONAL='https://83e20802dcf1-indian-streams.baby-beamup.club'
 PROMO=re.compile(r'\b(trailer|teaser|hangout|press meet|grand launch|promotional|behind the scenes|making of)\b',re.I)
 def day(value,today):
@@ -15,7 +15,7 @@ def day(value,today):
  return s if s<=today else None
 def metadata_complete(meta):
  if not isinstance(meta,dict) or meta.get('_partial'):return False
- if not (re.fullmatch(r'tt\\d{7,}',str(meta.get('id') or '')) or
+ if not (re.fullmatch(r'tt\d{7,}',str(meta.get('id') or '')) or
          re.fullmatch(r'tmdb:\\d+',str(meta.get('id') or '')) or
          re.fullmatch(r'tvmaze:\\d+',str(meta.get('id') or ''))):return False
  if meta.get('type')!='series' or not meta.get('name') or not meta.get('poster'):return False
