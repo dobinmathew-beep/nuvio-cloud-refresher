@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-02T10:21:13.526822+04:00",
+  "checked_at": "2026-12-02T10:21:45.964147+04:00",
   "results": [
     {
       "component": "media",
@@ -10,16 +10,18 @@
     {
       "component": "addon",
       "due": "2026-12-02T10:00:00+04:00",
-      "state": "refresh-in-progress"
+      "state": "stale-retry-cooldown"
     },
     {
       "component": "epg",
       "due": "2026-12-02T10:00:00+04:00",
-      "state": "catch-up-dispatched"
+      "state": "refresh-in-progress"
     }
   ],
   "errors": [
     "media: independent public verification failed: backdrops: independent public verification failed"
   ],
-  "warnings": []
+  "warnings": [
+    "addon: overdue; recent attempt has not produced a valid current cycle"
+  ]
 }
