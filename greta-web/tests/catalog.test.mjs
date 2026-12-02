@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import worker from '../lib/core.mjs';import {buildManifest,replaceOrigin,buildConfiguredPosterUrl,buildSharedRendererUrl} from '../api/service.mjs';import {buildCatalogPosterUrl,buildJustAddedRendererUrl} from '../lib/core.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import worker from '../lib/core.mjs';import {buildManifest,replaceOrigin,buildConfiguredPosterUrl,buildSharedRendererUrl} from '../api/service.mjs';import {buildCatalogPosterUrl,buildJustAddedRendererUrl,sortSeriesCatalog} from '../lib/core.mjs';
 
 test('only Just Added-eligible catalog entries receive a badge poster request',()=>{
  assert.equal(buildCatalogPosterUrl('https://addon.example','movie','tt1234567',true),'https://addon.example/art/poster/tt1234567?badge=just-added&v=8');
@@ -97,6 +97,19 @@ test('configured poster proxy delegates once to the shared core renderer and pre
 });
 
 test('all 255 catalog selections contain exactly the requested language/type bits',()=>{for(let mask=1;mask<256;mask++){const m=buildManifest('https://greta.example',mask);assert.equal(m.catalogs.length,mask.toString(2).replace(/0/g,'').length);for(const c of m.catalogs){assert.equal(c.pageSize,50);assert(c.extra.some(x=>x.name==='skip'));const i=['ml','ta','te','hi'].indexOf(c.id.split('_')[1])*2+(c.type==='series'?1:0);assert(mask&(1<<i))}assert(m.resources.every(r=>r.name==='catalog'));assert.equal(m.name,'The Great Indian Addon');assert.equal(m.version,'2.3.3');assert(!JSON.stringify(m).includes('chatgpt'))}assert.equal(buildManifest('https://greta.example',0),null)});
+
+test('series catalogs follow canonical episode/release dates without prioritising the New Episodes badge',()=>{
+ const rows=[
+  {id:'old-new-episodes',name:'Old New Episodes',latestEpisodeReleasedAt:'2026-11-20T00:00:00Z',releaseDate:'2026-11-20',hasNewEpisodes:true},
+  {id:'future-zeta',name:'Zeta',releaseDate:'2026-12-03',hasNewEpisodes:false},
+  {id:'future-alpha',name:'Alpha',releaseDate:'2026-12-03',hasNewEpisodes:false},
+  {id:'latest-episode',name:'Latest Episode',latestEpisodeReleasedAt:'2026-12-04T00:00:00Z',releaseDate:'2026-11-01',hasNewEpisodes:false},
+  {id:'ott-fallback',name:'OTT Fallback',ottDate:'2026-12-02',hasNewEpisodes:false}
+ ];
+ assert.deepEqual(sortSeriesCatalog(rows).map(x=>x.id),[
+  'latest-episode','future-zeta','future-alpha','ott-fallback','old-new-episodes'
+ ]);
+});
 
 test('catalog endpoints expose 50-item pages and continue with skip pagination',async()=>{
  const originalFetch=globalThis.fetch;globalThis.fetch=async()=>{throw Error('offline fixture')};
