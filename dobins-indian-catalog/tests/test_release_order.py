@@ -18,7 +18,7 @@ class ReleaseOrderTests(unittest.TestCase):
         self.assertEqual([x["date"] for x in rows], ["2026-10-10", "2026-10-12"])
         self.assertEqual(rows[0]["country"], "India")
 
-    def test_movie_uses_theatrical_date_even_when_ott_arrives_later(self):
+    def test_movie_uses_digital_date_when_ott_arrives_after_theatrical(self):
         events = [
             {"name": "Example Film", "language": "malayalam", "type": "movie",
              "ottDate": "2026-11-15", "releaseKind": "digital",
