@@ -176,7 +176,7 @@ class CatalogTests(unittest.TestCase):
   self.assertEqual(summary['checked'],3)
   self.assertEqual(summary['passed'],2)
   self.assertEqual(summary['failed'],1)
-  self.assertIn('Complete metadata record is missing or partial',errors[0]['reason'])
+  self.assertIn('Complete provider metadata record',errors[0]['reason'])
 
  def test_verified_malayalam_series_overrides_and_wrong_language_exclusion(self):
   events=[
@@ -352,6 +352,27 @@ class CatalogTests(unittest.TestCase):
   event={'name':'Pantham','language':'malayalam','type':'movie','ottDate':'2026-11-27','year':'2026'}
   candidate={'id':'tt32729408','name':'Pantham','language':'telugu','type':'movie','releaseInfo':'2026'}
   self.assertEqual(update.select_candidate(event,[candidate])['id'],'tt32729408')
+
+ def test_identity_only_imdb_suggestion_is_not_complete_provider_metadata(self):
+  identity_only={'id':'tt32729408','type':'movie','name':'Pantham',
+    'metadataSource':'Verified IMDb title/year match','artwork':{'posters':['source-poster']},
+    'cast':['Meccartin'],'director':['Aju Ajeesh'],'_partial':False}
+  self.assertFalse(update.metadata_is_complete(identity_only,'movie'))
+  provider={'id':'tt32729408','type':'movie','name':'Pantham',
+    'metadataSource':'TMDB external IMDb-ID lookup + verified detail page',
+    'poster':'tmdb-poster','description':'A verified synopsis for the Pantham feature film.',
+    'genres':['Drama'],'_partial':False}
+  self.assertTrue(update.metadata_is_complete(provider,'movie'))
+
+ def test_metadata_integrity_gate_applies_to_non_malayalam_catalogs_too(self):
+  catalogs={'dobins_hi_movie':[{'id':'tt1234567','type':'movie','name':'Hindi Sample'}]}
+  metadata={'tt1234567':{'id':'tt1234567','type':'movie','name':'Hindi Sample',
+    'metadataSource':'Verified IMDb title/year match','artwork':{'posters':['poster']},
+    'cast':['Actor'],'_partial':False}}
+  summary,errors=update.validate_malayalam_catalogs(catalogs,metadata)
+  self.assertEqual(summary['checked'],1)
+  self.assertEqual(summary['failed'],1)
+  self.assertIn('Complete provider metadata',errors[0]['reason'])
 
  def test_identity_only_imdb_suggestion_is_not_complete_provider_metadata(self):
   identity_only={'id':'tt32729408','type':'movie','name':'Pantham',
