@@ -568,7 +568,7 @@ def catalog_sort_date(item):
  # an earlier theatrical date is also recorded. Theatrical is the fallback,
  # followed by physical, then provider premiere/release metadata.
  def valid(values):
-  return sorted({str(value)[:10] for value in values if re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}',str(value or '')[:10])})
+  return sorted({str(value)[:10] for value in values if re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(value or '')[:10])})
  if item.get('type')=='series':
   return str(item.get('latestEpisodeReleasedAt') or item.get('releaseDate') or item.get('ottDate') or '')[:10]
  availability=item.get('availability') or []
