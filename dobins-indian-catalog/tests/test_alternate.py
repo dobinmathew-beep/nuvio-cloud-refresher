@@ -112,7 +112,7 @@ class AlternateTests(unittest.TestCase):
   obj={'@type':'Movie','name':'Pantham','url':'https://www.themoviedb.org/movie/1570366-pntm',
        'image':'https://image.tmdb.org/t/p/w500/pantham.jpg',
        'description':'A verified synopsis for the Pantham feature film.',
-       'datePublished':'2026-12-01','genre':['Drama','Thriller']}
+       'datePublished':'2026-01-16','genre':['Drama','Thriller']}
   calls=[]
   def get(url,*args):
    calls.append(url)
