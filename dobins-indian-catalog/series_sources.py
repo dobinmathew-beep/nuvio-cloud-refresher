@@ -13,6 +13,25 @@ def day(value,today):
  try:datetime.strptime(s,'%Y-%m-%d')
  except ValueError:return None
  return s if s<=today else None
+def metadata_complete(meta):
+ if not isinstance(meta,dict) or meta.get('_partial'):return False
+ if not (re.fullmatch(r'tt\\d{7,}',str(meta.get('id') or '')) or
+         re.fullmatch(r'tmdb:\\d+',str(meta.get('id') or '')) or
+         re.fullmatch(r'tvmaze:\\d+',str(meta.get('id') or ''))):return False
+ if meta.get('type')!='series' or not meta.get('name') or not meta.get('poster'):return False
+ if len(str(meta.get('description') or '').strip())<20:return False
+ if not (meta.get('releaseInfo') or meta.get('released') or meta.get('premiered')):return False
+ return bool(meta.get('genres') or meta.get('videos') or meta.get('seasons') or meta.get('cast') or meta.get('director'))
+
+def verified_cached_events(titles,today):
+ events=[]
+ for value in titles.values():
+  event=value.get('event') if isinstance(value,dict) else None
+  if not isinstance(event,dict) or not day(event.get('ottDate'),today):continue
+  if not metadata_complete(event.get('_verifiedMetadata')):continue
+  events.append(event)
+ return events
+
 def latest_release(m,today,fallback=None):
  # Episode dates are release evidence; modification dates never affect ordering.
  dates=[d for d in [day(v.get('released') or v.get('airdate'),today) for v in m.get('videos',[])] if d]
@@ -150,6 +169,8 @@ def collect(get,load,save,langs,today,now,norm):
     except Exception:pass
    m['poster']=m.get('poster') or item.get('poster')
    if not released or not m.get('poster') or PROMO.search(m.get('name','')):raise ValueError('No confirmed released series with artwork')
+   m['_partial']=False
+   if not metadata_complete(m):raise ValueError('Series provider metadata incomplete: poster, synopsis, release info and structured fields are required')
    m['_partial']=False;m['_metadataCheckedAt']=now.isoformat();m['metadataSource']=m.get('metadataSource') or 'https://v3-cinemeta.strem.io/'
    e.update(name=m['name'],ottDate=released,year=None,poster=m['poster'],platforms=platforms,source=item['source'],sources=list(dict.fromkeys([item['source'],m['metadataSource']]+item.get('additionalSources',[]))),confirmed=True,releaseKind='digital',releaseDateBasis=basis,_verifiedMetadata=m)
    return key,{'checkedAt':now.isoformat(),'policy':POLICY,'event':e}
@@ -160,6 +181,6 @@ def collect(get,load,save,langs,today,now,norm):
    titles[key]=value
    if i%20==0:save('series-sources.json',cache);print('SERIES VERIFIED',i,'/',min(len(work),max_checks),flush=True)
  save('series-sources.json',cache)
- events=[v['event'] for v in titles.values() if v.get('event') and day(v['event'].get('ottDate'),today)]
+ events=verified_cached_events(titles,today)
  health.append({'source':'Verified multi-source series backfill','policy':POLICY,'records':len(events),'counts':{l:sum(e['language']==l for e in events) for l in langs},'state':'live' if events else 'failed'})
  return events,health
