@@ -21,7 +21,8 @@ class AlternateTests(unittest.TestCase):
   obj['url']='https://www.themoviedb.org/movie/123-example';self.assertIsNone(alternate.tmdb(e,get,update.norm))
   obj['url']='https://www.themoviedb.org/movie/12-example'
   obj['name']='Other Movie';self.assertIsNone(alternate.tmdb(e,get,update.norm))
-  obj['name']='Example';obj['releasedEvent'][0]['startDate']='2027-01-01';self.assertEqual(alternate.tmdb(e,get,update.norm)['id'],'tmdb:12'))
+  obj['name']='Example';obj['releasedEvent'][0]['startDate']='2027-01-01';self.assertEqual(alternate.tmdb(e,get,update.norm)['id'],'tmdb:12')
+  e['year']='2025';self.assertEqual(alternate.tmdb(e,get,update.norm)['id'],'tmdb:12'))
  def test_tmdb_search_fallback_uses_verified_title_type_without_language_gate(self):
   e={'name':'Example','language':'malayalam','type':'movie','ottDate':'2026-10-30'}
   obj={'@type':'Movie','name':'Example','url':'https://www.themoviedb.org/movie/12-example','image':'https://image.tmdb.org/t/p/w500/a.jpg','releasedEvent':[{'startDate':'2026-10-01'}]}
