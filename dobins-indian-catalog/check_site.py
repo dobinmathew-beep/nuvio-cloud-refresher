@@ -136,6 +136,17 @@ for lang in ('ml', 'ta', 'te', 'hi'):
                 'endpointPageSize': 50, 'missingIds': missing_ids[:20], 'extraIds': extra_ids[:20],
                 'endpointLatestEntry': latest_entry(all_metas), 'localLatestEntry': latest_entry(local_rows)
             })
+            # Independently verify public ordering across every page. Movies use
+            # the digital premiere when present (ottDate), otherwise releaseDate;
+            # series use the latest verified episode date.
+            ordered_dates = []
+            for item in all_metas:
+                day = (item.get('latestEpisodeReleasedAt') or item.get('ottDate') or item.get('releaseDate') or '')
+                ordered_dates.append(str(day)[:10])
+            valid_dates = [day for day in ordered_dates if re.fullmatch(r'\d{4}-\d{2}-\d{2}', day)]
+            sort_order_ok = len(valid_dates) == len(ordered_dates) and valid_dates == sorted(valid_dates, reverse=True)
+            result['sortedNewestToOldest'] = sort_order_ok
+            result['missingReleaseDates'] = len(ordered_dates) - len(valid_dates)
             endpoint_latest = result['endpointLatestEntry']
             local_latest = result['localLatestEntry']
             latest_id_present = bool(local_latest and local_latest.get('id') in seen_ids)
@@ -151,6 +162,8 @@ for lang in ('ml', 'ta', 'te', 'hi'):
                 result['state'] = 'duplicate_catalog_ids'
             elif missing_ids or extra_ids:
                 result['state'] = 'catalog_id_set_mismatch'
+            elif not sort_order_ok:
+                result['state'] = 'catalog_release_order_mismatch'
             elif not result['latestEntryMatches']:
                 result['state'] = 'latest_entry_mismatch'
             else:
@@ -173,7 +186,7 @@ if os.environ.get('REGIONAL_METADATA_AUDIT') == 'true' or os.environ.get('MALAYA
         mid = str(item.get('id') or '')
         if not (re.fullmatch(r'tt\d+', mid) or re.fullmatch(r'tmdb:\d+', mid) or re.fullmatch(r'tvmaze:\d+', mid)):
             return {'language': lang, 'type': typ, 'id': mid, 'name': item.get('name'),
-                    'error': 'ID must be a verified IMDb tt-ID or TMDB ID'}
+                    'error': 'ID must be a verified IMDb tt-ID, TMDB ID or TVmaze series ID'}
         try:
             payload = fetch_json(base + f'/meta/{typ}/{mid}.json?health_check={int(datetime.now(timezone.utc).timestamp())}')
             meta = payload.get('meta') if isinstance(payload, dict) else None
