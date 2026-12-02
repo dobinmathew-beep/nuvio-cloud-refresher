@@ -202,6 +202,30 @@ def validate_malayalam_catalogs(catalogs,metadata):
          'languageConflictsSample':conflicts[:60],
          'policy':'source-assigned regional catalog; original-language metadata is diagnostic only'},errors
 
+def series_catalog_audit(series_events,catalogs,matches,metadata):
+ summary={language:{'detected':0,'completeMetadata':0,'published':0,'metadataIncomplete':0,'notPublished':[]} for language in LANGS}
+ for event in series_events:
+  language=event.get('language')
+  if language not in summary:continue
+  row=summary[language];row['detected']+=1
+  key=language+'|series|'+norm(event.get('name',''))
+  match=matches.get(key,{})
+  mid=str(match.get('id') or (event.get('_verifiedMetadata') or {}).get('id') or '')
+  meta=metadata.get(alternate.key('series',mid)) if mid else event.get('_verifiedMetadata')
+  if not metadata_is_complete(meta,'series'):
+   row['metadataIncomplete']+=1
+   continue
+  row['completeMetadata']+=1
+  cid='dobins_'+LANGS[language]+'_series'
+  published_ids={str(item.get('id')) for item in catalogs.get(cid,[])}
+  if mid in published_ids:
+   row['published']+=1
+  else:
+   row['notPublished'].append({'name':event.get('name'),'id':mid,'reason':'Complete series metadata was resolved but no matching ID exists in the target catalog'})
+ failed=sum(len(row['notPublished']) for row in summary.values())
+ return {'checkedAt':NOW.isoformat(),'state':'failed' if failed else 'ok','failed':failed,'byLanguage':summary,
+         'policy':'Every source-discovered series with complete verified provider metadata must appear in its source-labelled regional series catalog'}
+
 def cycle(now=NOW):
  # Use the same two-hour cycle as the lightweight schedule gate.
  from schedule import due
@@ -792,6 +816,11 @@ def build():
   sort_audit[cid]={'count':len(items),'sortedNewestToOldest':dates==sorted(dates,reverse=True),'newestDate':dates[0] if dates else None,'oldestDate':dates[-1] if dates else None,'missingReleaseDates':sum(1 for day in dates if not day),'releaseKinds':{kind:sum(1 for item in items if str(item.get('releaseKind') or 'unknown')==kind) for kind in kinds}}
   if not sort_audit[cid]['sortedNewestToOldest']:
    raise RuntimeError('Catalog ordering audit failed for '+cid)
+ series_audit=series_catalog_audit(series_events,catalogs,matches,metas)
+ save('series-catalog-audit.json',series_audit)
+ if series_audit['failed']:
+  save('metadata.json',metas);save('unmatched.json',unmatched)
+  raise RuntimeError('Complete source-discovered series were not published: '+str(series_audit['failed']))
  malayalam_audit,malayalam_errors=validate_malayalam_catalogs(catalogs,metas)
  if malayalam_errors:
   save('metadata.json',metas);save('unmatched.json',unmatched)
@@ -916,7 +945,7 @@ def build():
  for cid,items in catalogs.items():
   latest=max(items,key=lambda x:str(x.get('latestEpisodeReleasedAt') or x.get('ottDate') or x.get('releaseDate') or ''),default=None)
   freshness[cid]={'count':len(items),'generatedAt':NOW.isoformat(),'latestEntry':None if not latest else {'id':latest.get('id'),'name':latest.get('name'),'releaseDate':latest.get('latestEpisodeReleasedAt') or latest.get('ottDate') or latest.get('releaseDate'),'hasNewEpisodes':latest.get('hasNewEpisodes',False)}}
- status={'name':'Dobins Indian Catalog','policy':POLICY,'releasePolicy':physical.POLICY,'metadataPolicy':alternate.POLICY,'seriesPolicy':series_sources.POLICY,'updatedAt':NOW.isoformat(),'lastMatchRetryAt':NOW.isoformat(),'lastSuccessCycle':cycle(),'timezone':'Asia/Muscat','schedule':'Every two hours daily, including 00:00 (Asia/Muscat); checked every 30 minutes with retries','sources':health,'counts':{k:len(v) for k,v in catalogs.items()},'catalogFreshness':freshness,'pendingMatchesByCatalog':pending_by_catalog,'checkedCandidatesByCatalog':checked_by_catalog,'artworkPolicy':'BetterPosters proxy for Just Added and upcoming date badges; RPDB/source artwork fallbacks; original title logos with readable PNG fallback','catalogSortAudit':sort_audit,'movieSortPolicy':'Earliest verified release date wins: theatrical, then digital/OTT, then physical; catalog arrays newest-to-oldest.','pendingMatches':len(unmatched),'checkedCandidates':len(events),'malayalamMetadataAudit':malayalam_audit,'upcoming':{'matchedTitles':len(upcoming_rows),'bySource':upcoming_source_summary,'policy':'Only confirmed future dates with validated IMDb, TMDB or TVmaze catalog IDs are published; IMDb aliases are included when verified.'},'upcomingDiscovery':{**discovery_counts,'malayalamReviewCount':malayalam_review_counts['total']},'recentReleaseAudit':recent_release_audit,'sourceCoverage':source_coverage,'coveragePolicy':'Each language requires at least two healthy independent publisher domains with actual movie and series detections; failed feeds remain visible and trigger retry.','errors':resolve_errors}
+ status={'name':'Dobins Indian Catalog','policy':POLICY,'releasePolicy':physical.POLICY,'metadataPolicy':alternate.POLICY,'seriesPolicy':series_sources.POLICY,'updatedAt':NOW.isoformat(),'lastMatchRetryAt':NOW.isoformat(),'lastSuccessCycle':cycle(),'timezone':'Asia/Muscat','schedule':'Every two hours daily, including 00:00 (Asia/Muscat); checked every 30 minutes with retries','sources':health,'counts':{k:len(v) for k,v in catalogs.items()},'catalogFreshness':freshness,'pendingMatchesByCatalog':pending_by_catalog,'checkedCandidatesByCatalog':checked_by_catalog,'artworkPolicy':'BetterPosters proxy for Just Added and upcoming date badges; RPDB/source artwork fallbacks; original title logos with readable PNG fallback','catalogSortAudit':sort_audit,'seriesCatalogAudit':series_audit,'movieSortPolicy':'Earliest verified digital/OTT date wins; if none, earliest theatrical date, then physical/metadata fallback; catalog arrays newest-to-oldest.','pendingMatches':len(unmatched),'checkedCandidates':len(events),'malayalamMetadataAudit':malayalam_audit,'upcoming':{'matchedTitles':len(upcoming_rows),'bySource':upcoming_source_summary,'policy':'Only confirmed future dates with validated IMDb, TMDB or TVmaze catalog IDs are published; IMDb aliases are included when verified.'},'upcomingDiscovery':{**discovery_counts,'malayalamReviewCount':malayalam_review_counts['total']},'recentReleaseAudit':recent_release_audit,'sourceCoverage':source_coverage,'coveragePolicy':'Each language requires at least two healthy independent publisher domains with actual movie and series detections; failed feeds remain visible and trigger retry.','errors':resolve_errors}
  save('status.json',status);print('SUCCESS',json.dumps(status),flush=True)
 if __name__=='__main__':
  try:build()
