@@ -50,10 +50,10 @@ def metadata_complete(meta):
               meta.get('seasons') or meta.get('cast') or meta.get('director'))
  return poster and details
 
-def resolve_imdb_series(mid,item,get,norm):
+def resolve_imdb_series(mid,item,get,norm,today):
  """Use Cinemeta first, then IMDb/TMDB/TVmaze for a real metadata payload."""
  event={'name':item['name'],'language':item['language'],'type':'series',
-        'ottDate':item.get('releaseDate') or '2026-12-02',
+        'ottDate':item.get('releaseDate') or today,
         'poster':item.get('poster'),'sourceRecord':{'imdbId':mid}}
  try:meta=get('https://v3-cinemeta.strem.io/meta/series/'+mid+'.json').get('meta',{})
  except Exception:meta={}
@@ -151,7 +151,7 @@ def collect(get,load,save,langs,today,now,norm):
    if typ=='tvmaze':
     show=item['show'];episodes=get('https://api.tvmaze.com/shows/'+str(show['id'])+'/episodes');m=tvmaze_meta(show,episodes);released,basis=latest_release(m,today,item.get('releaseDate'));platforms=[show['webChannel']['name']]
    elif mid.startswith('tt'):
-    m=resolve_imdb_series(mid,item,get,norm)
+    m=resolve_imdb_series(mid,item,get,norm,today)
     released,basis=latest_release(m,today,item.get('releaseDate'));platforms=[]
     if item.get('releaseDate') and (not released or item['releaseDate']>released):released,basis=item['releaseDate'],'premiere'
     # TVmaze contributes episode dates and platform details only. The
