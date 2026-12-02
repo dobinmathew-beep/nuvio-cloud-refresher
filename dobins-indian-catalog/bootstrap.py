@@ -4,7 +4,8 @@ from concurrent.futures import ThreadPoolExecutor
 import subprocess,json,re,tempfile
 ROOT=Path(__file__).resolve().parent;D=ROOT/'data';D.mkdir(exist_ok=True)
 FILES=['catalogs.json','metadata.json','status.json','matches.json','candidates.json','sources.json','unmatched.json','physical.json']
-POLICY='tmdb-tvmaze-v3'
+POLICY='imdb-tmdb-tvmaze-v4-provider-metadata'
+LEGACY_POLICY='tmdb-tvmaze-v3'
 BOOTSTRAP_POLICY='tmdb-tvmaze-v2'
 try:status=json.loads((D/'status.json').read_text())
 except Exception:status={}
@@ -16,7 +17,7 @@ if not (D/'catalogs.json').exists() or not status.get('releasePolicy'):
    b=subprocess.check_output(['curl','-fsSL','--retry','1','--connect-timeout','15','--max-time','120','https://dobins-indian-catalog.quickfield138.chatgpt.site/bootstrap/'+name]);obj=json.loads(b);(stage/name).write_bytes(b);return name,obj
   with ThreadPoolExecutor(max_workers=4) as p:objects=dict(p.map(one,FILES))
   catalogs=objects['catalogs.json'];metadata=objects['metadata.json'];assert len(catalogs)==8 and all(catalogs.values())
-  assert objects['status.json'].get('metadataPolicy') in (BOOTSTRAP_POLICY,POLICY) and objects['status.json'].get('releasePolicy')=='ott-or-confirmed-physical-v1','Published migration snapshot is not ready; keep last-good data'
+  assert objects['status.json'].get('metadataPolicy') in (BOOTSTRAP_POLICY,LEGACY_POLICY,POLICY) and objects['status.json'].get('releasePolicy')=='ott-or-confirmed-physical-v1','Published migration snapshot is not ready; keep last-good data'
   for ms in catalogs.values():
    for m in ms:
     assert re.fullmatch(r'(?:tt\d+|(?:tmdb|tvmaze):\d+)',m['id']) and m['type'] in ('movie','series')
