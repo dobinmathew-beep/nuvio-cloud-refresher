@@ -12,6 +12,29 @@ def get(url,timeout=120):
  q=urllib.request.Request(url+("&" if "?" in url else "?")+"verify="+str(time.time_ns()),headers={"User-Agent":U,"Cache-Control":"no-cache"})
  with urllib.request.urlopen(q,timeout=timeout) as x:return x.status,dict(x.headers.items()),x.read()
 def js(url):return json.loads(get(url)[2])
+
+RAW_CATALOG_BASE="https://raw.githubusercontent.com/dobinmathew-beep/nuvio-cloud-refresher/"
+
+def catalog_order_date(item,kind):
+ if kind=="series":
+  value=item.get("latestEpisodeReleasedAt") or item.get("releaseDate") or item.get("ottDate")
+ else:
+  value=item.get("latestEpisodeReleasedAt") or item.get("ottDate") or item.get("releaseDate")
+ return str(value or "")[:10]
+
+def validate_catalog_order(public_rows,source_rows,kind,catalog_id):
+ expected=[str(x.get("id","")) for x in source_rows]
+ actual=[str(x.get("id","")) for x in public_rows]
+ assert len(actual)==len(expected),f"{catalog_id} count mismatch: expected {len(expected)}, got {len(actual)}"
+ for index,(got,want) in enumerate(zip(actual,expected)):
+  assert got==want,f"{catalog_id} public ID order differs from canonical snapshot at index {index}: expected {want}, got {got}"
+ dates=[catalog_order_date(x,kind) for x in public_rows]
+ missing=[i for i,value in enumerate(dates) if not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}",value)]
+ assert not missing,f"{catalog_id} has missing/invalid release dates at indexes {missing[:8]}"
+ if dates!=sorted(dates,reverse=True):
+  inversion=next(i for i in range(1,len(dates)) if dates[i-1]<dates[i])
+  raise AssertionError(f"{catalog_id} is not newest-to-oldest at index {inversion}: {dates[inversion-1]} then {dates[inversion]}")
+ return {"entries":len(actual),"order":"matches-canonical-snapshot","newest":dates[0] if dates else None,"oldest":dates[-1] if dates else None}
 def addon():
  c=[]
  def check(label,fn):
@@ -23,14 +46,33 @@ def addon():
   return {"name":m["name"],"catalogs":len(m["catalogs"])}
  check("public manifest",manifest)
  def cats():
-  m=js(A+"/manifest.json");counts={}
+  m=js(A+"/manifest.json")
+  data_health=js(A+"/data-health.json")
+  source_commit=str(data_health.get("sourceCommit") or "")
+  assert re.fullmatch(r"[a-f0-9]{40}",source_commit),"public data-health did not identify its catalog source commit"
+  source_url=RAW_CATALOG_BASE+source_commit+"/dobins-indian-catalog/data/catalogs.json"
+  source_catalogs=json.loads(get(source_url,120)[2])
+  assert isinstance(source_catalogs,dict),"invalid canonical catalog snapshot"
+  counts={};order_checks={}
   for x in m["catalogs"]:
    i,t=x.get("id"),x.get("type");assert i and t in ("movie","series"),str(x)
-   d=js(A+"/install/ff/catalog/"+t+"/"+urllib.parse.quote(i,safe="")+".json")
-   assert isinstance(d.get("metas"),list) and d["metas"],"empty catalog "+i
-   counts[i]=len(d["metas"])
+   source_rows=source_catalogs.get(i)
+   assert isinstance(source_rows,list) and source_rows,"missing canonical source catalog "+str(i)
+   rows=[];skip=0
+   while True:
+    route=A+"/install/ff/catalog/"+t+"/"+urllib.parse.quote(i,safe="")
+    if skip:route+="/skip="+str(skip)
+    page=js(route+".json").get("metas")
+    assert isinstance(page,list),"invalid catalog page "+i
+    assert len(page)<=50,"catalog page exceeds configured size: "+i
+    rows.extend(page)
+    if len(page)<50:break
+    skip+=len(page)
+    assert skip<=len(source_rows)+50,"catalog pagination did not terminate: "+i
+   order_checks[i]=validate_catalog_order(rows,source_rows,t,i)
+   counts[i]=len(rows)
   assert len(counts)==8
-  return {"catalogs":8,"entries":counts}
+  return {"catalogs":8,"entries":counts,"source_commit":source_commit,"order_checks":order_checks}
  check("all eight public catalog endpoints",cats)
  def health():
   h=js(A+"/health.json");v=h.get("checkout",{})
