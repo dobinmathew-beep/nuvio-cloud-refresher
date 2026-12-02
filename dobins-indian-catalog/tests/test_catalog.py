@@ -375,7 +375,7 @@ class CatalogTests(unittest.TestCase):
         'description':'A complete series synopsis with enough detail to pass metadata integrity.',
         'releaseInfo':'2026','genres':['Drama'],'original_language':'en'}
   kept=update.append_legacy_series([], [old], '2026-12-02',
-                                  {'series|tt12345678':meta},require_metadata=True,
+                                  {'tt12345678':meta},require_metadata=True,
                                   expected_language='malayalam')
   self.assertEqual([x['id'] for x in kept],['tt12345678'])
 
