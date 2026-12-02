@@ -1,0 +1,34 @@
+name: The Great Indian Addon source tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/greta-addon-tests.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout the deployed addon source branch
+        uses: actions/checkout@v4
+        with:
+          ref: greta-site
+          path: source
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: source/greta-web/package-lock.json
+      - name: Install locked dependencies
+        working-directory: source/greta-web
+        run: npm ci
+      - name: Prepare the same verified catalog snapshot used by Vercel
+        working-directory: source/greta-web
+        run: node scripts/prepare.mjs
+      - name: Run the production build test suite
+        working-directory: source/greta-web
+        run: npm test
