@@ -192,6 +192,8 @@ if os.environ.get('REGIONAL_METADATA_AUDIT') == 'true' or os.environ.get('MALAYA
             verified_record = local_metadata.get(metadata_key) if isinstance(local_metadata, dict) else None
             if not isinstance(verified_record, dict) or verified_record.get('_partial') or verified_record.get('id') != mid or verified_record.get('type') != typ:
                 raise ValueError('Local verified metadata record is missing or partial')
+            if str(verified_record.get('metadataSource') or '').lower() in ('verified imdb title/year match', 'imdb suggestion index'):
+                raise ValueError('IMDb identity suggestion is not a complete provider metadata record')
             raw_original = str(verified_record.get('original_language') or verified_record.get('originalLanguage') or '').strip().lower()
             original = language_names.get(raw_original, raw_original)
             # Original-language fields are diagnostic only. Regional source
