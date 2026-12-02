@@ -153,9 +153,9 @@ def append_legacy_series(current,legacy,today,metadata_cache=None,require_metada
    matched=metadata_cache.get(alias,{})
    if matched.get('imdbRating') not in (None,''):old['imdbRating']=matched['imdbRating']
   if require_metadata:
-   if not (is_imdb_id(oid) or re.fullmatch(r'tmdb:\d+',oid) or re.fullmatch(r'tvmaze:\d+',oid)) or alternate.key(typ,oid) not in metadata_cache:continue
+   if not (is_imdb_id(oid) or re.fullmatch(r'tmdb:\d+',oid) or re.fullmatch(r'tvmaze:\d+',oid)):continue
    legacy_meta=metadata_cache.get(alternate.key(typ,oid),{})
-   if legacy_meta.get('id')!=oid or legacy_meta.get('type')!=typ:continue
+   if legacy_meta.get('id')!=oid or not metadata_is_complete(legacy_meta,typ):continue
   if oid in DISPLAY_NAME_OVERRIDES:old['name']=DISPLAY_NAME_OVERRIDES[oid]
   if oid in IMDB_RATING_OVERRIDES:old['imdbRating']=IMDB_RATING_OVERRIDES[oid]
   if oid in known_ids:
@@ -186,8 +186,8 @@ def validate_malayalam_catalogs(catalogs,metadata):
     conflicts.append({'catalog':cid,'name':name,'id':mid,'originalLanguage':original})
    if not (is_imdb_id(mid) or re.fullmatch(r'tmdb:\d+',mid) or re.fullmatch(r'tvmaze:\d+',mid)):
     errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Regional catalog entries require an IMDb, TMDB or TVmaze ID'});continue
-   if not isinstance(meta,dict) or meta.get('_partial'):
-    errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Complete metadata record is missing or partial'});continue
+   if not metadata_is_complete(meta,typ):
+    errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Complete provider metadata record is missing or incomplete'});continue
    if meta.get('id')!=mid or meta.get('type')!=typ:
     errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Metadata ID/type mismatch'});continue
    if not meta.get('name') or ratio(norm(name),norm(meta.get('name','')))<80:
@@ -464,11 +464,15 @@ def metadata_is_complete(meta,typ=None):
  if not isinstance(meta,dict) or meta.get('_partial'):return False
  if not meta.get('id') or meta.get('type') not in ('movie','series') or not meta.get('name'):return False
  if typ and meta.get('type')!=typ:return False
- poster=meta.get('poster') or next(iter((meta.get('artwork') or {}).get('posters',[])),None)
- description=str(meta.get('description') or meta.get('overview') or '').strip()
- release=meta.get('releaseInfo') or meta.get('releaseDate') or meta.get('released') or meta.get('premiered')
- structured=bool(meta.get('genres') or meta.get('videos') or meta.get('seasons') or meta.get('cast') or meta.get('director'))
- return bool(poster and len(description)>=20 and release and structured)
+ # IMDb suggestion results verify identity only, not the metadata payload.
+ if str(meta.get('metadataSource') or '').lower() in ('verified imdb title/year match','imdb suggestion index'):
+  return False
+ poster=bool(meta.get('poster') or (meta.get('artwork') or {}).get('posters'))
+ details=bool(str(meta.get('description') or meta.get('overview') or '').strip() or
+              meta.get('releaseInfo') or meta.get('releaseDate') or meta.get('released') or
+              meta.get('premiered') or meta.get('genres') or meta.get('videos') or
+              meta.get('seasons') or meta.get('cast') or meta.get('director'))
+ return bool(poster and details)
 
 def metadata(mid,typ,fallback):
  try:
@@ -663,21 +667,24 @@ def build():
    elif not m and mid.startswith('tt'):m=metadata(mid,e['type'],c)
    if m and m.get('_partial') and previous and metadata_is_complete(previous,e['type']):m=previous
    if m and (m.get('type')!=e['type'] or (not (e.get('_verifiedMetadata') or e.get('_verifiedImdbId')) and ratio(norm(alternate.plain(e['name'])),norm(m.get('name','')))<85)):m=None
-  if not m or m.get('_partial'):
+  if c and is_imdb_id(c.get('id')) and not source_ids.get('imdb'):
+   # An IMDb title suggestion confirms identity only; pass it to TMDB's external-ID lookup.
+   e['_verifiedImdbId']=str(c['id']);e['_verifiedImdbName']=c.get('name') or e.get('name')
+  if not m or not metadata_is_complete(m,e['type']):
    alt=alternate.resolve(e,get,norm)
    alt_id=str((alt or {}).get('id',''))
    alt_is_allowed=is_imdb_id(alt_id) or bool(re.fullmatch(r'tmdb:\d+',alt_id)) or bool(re.fullmatch(r'tvmaze:\d+',alt_id))
    if alt and alt_is_allowed:
-    fresh=metadata(alt_id,e['type'],alt) if is_imdb_id(alt_id) else {**alt,'_partial':False}
-    if fresh.get('_partial'):
-     fresh={**alt,**fresh,'id':alt_id,'type':e['type'],'poster':fresh.get('poster') or alt.get('poster'),'metadataSource':alt.get('metadataSource','Verified metadata match'),'_partial':False}
+    fresh=metadata(alt_id,e['type'],alt) if is_imdb_id(alt_id) else {**alt,'_partial':not metadata_is_complete(alt,e['type'])}
+    if fresh.get('_partial') or not metadata_is_complete(fresh,e['type']):
+     fresh={**alt,**fresh,'id':alt_id,'type':e['type'],'poster':fresh.get('poster') or alt.get('poster'),'metadataSource':alt.get('metadataSource','Verified metadata match'),'_partial':not metadata_is_complete({**alt,**fresh,'id':alt_id,'type':e['type'],'poster':fresh.get('poster') or alt.get('poster')},e['type'])}
     m=fresh
    else:
     suggested=None if norm(e.get('name',''))=='femaledog' else (suggested_candidate or suggestion(e))
     if suggested:
      fresh=metadata(suggested['id'],e['type'],suggested)
      if fresh.get('_partial'):
-      fresh={**(alt or m or {}),**fresh,'id':suggested['id'],'type':e['type'],'poster':fresh.get('poster') or suggested.get('poster') or (alt or {}).get('poster'),'metadataSource':'Verified IMDb title/year match','_partial':False}
+      fresh={**(alt or m or {}),**fresh,'id':suggested['id'],'type':e['type'],'poster':fresh.get('poster') or suggested.get('poster') or (alt or {}).get('poster'),'metadataSource':'Verified IMDb title/year match','_partial':True}
      m=fresh
     elif not m or m.get('_partial'):m=alt or m
   if m and not m.get('poster') and c and c.get('poster'):
@@ -695,8 +702,10 @@ def build():
   if m and m.get('id') in DISPLAY_NAME_OVERRIDES:m['name']=DISPLAY_NAME_OVERRIDES[m['id']]
   if m and m.get('id') in IMDB_RATING_OVERRIDES:m['imdbRating']=IMDB_RATING_OVERRIDES[m['id']]
   if not m:return key,{'checkedAt':NOW.isoformat(),'alternatePolicy':alternate.RESOLVER_POLICY,'reason':'Provider resolution exhausted: source-linked TMDB ID, TMDB title search, TVmaze series search and IMDb title suggestions produced no unique verified identity. Retained in unresolved queue for retry.','diagnostics':resolver_diagnostics(e,candidate_pool=pool)},None
+  m['_partial']=not metadata_is_complete(m,e['type'])
+  if m['_partial']:m['_metadataMissingFields']=['provider_metadata_payload_incomplete']
   m['_metadataCheckedAt']=NOW.isoformat();m['_alternatePolicy']=alternate.POLICY
-  return key,{'id':m['id'],'checkedAt':NOW.isoformat(),'alternatePolicy':alternate.RESOLVER_POLICY,'method':m.get('metadataSource','IMDb-matched metadata')},m
+  return key,{'id':m['id'],'checkedAt':NOW.isoformat(),'alternatePolicy':alternate.RESOLVER_POLICY,'method':m.get('metadataSource','IMDb-matched metadata'),**({'reason':'Identity matched but provider metadata is incomplete; retained for retry'} if m['_partial'] else {})},m
  def safe_resolve(pair):
   try:return resolve(pair)
   except Exception as exc:
@@ -718,8 +727,8 @@ def build():
   key=e['language']+'|'+e['type']+'|'+norm(e['name']);match=matches.get(key,{});mid=match.get('id');cid=f'dobins_{LANGS[e["language"]]}_{e["type"]}'
   if mid and not (is_imdb_id(mid) or re.fullmatch(r'tmdb:\d+',str(mid)) or re.fullmatch(r'tvmaze:\d+',str(mid))):
    unmatched.append({'name':e['name'],'language':e['language'],'type':e['type'],'ottDate':e['ottDate'],'reason':'Regional catalog requires a verified IMDb, TMDB or TVmaze ID','sources':list(dict.fromkeys(e.get('sources') or ([e.get('source')] if e.get('source') else []))),'platforms':e.get('platforms') or [],'detail':e.get('detail'),'sourceRecord':e.get('sourceRecord') or {},'resolverDiagnostics':resolver_diagnostics(e,match,metas.get(alternate.key(e['type'],mid),{}) if mid else None,pool)});continue
-  if not mid or alternate.key(e['type'],mid) not in metas:
-   unmatched.append({'name':e['name'],'language':e['language'],'type':e['type'],'ottDate':e['ottDate'],'reason':match.get('reason','Awaiting metadata backfill'),'sources':list(dict.fromkeys(e.get('sources') or ([e.get('source')] if e.get('source') else []))),'platforms':e.get('platforms') or [],'detail':e.get('detail'),'sourceRecord':e.get('sourceRecord') or {},'resolverDiagnostics':resolver_diagnostics(e,match,candidate_pool=pool)});continue
+  if not mid or not metadata_is_complete(metas.get(alternate.key(e['type'],mid)),e['type']):
+   unmatched.append({'name':e['name'],'language':e['language'],'type':e['type'],'ottDate':e['ottDate'],'reason':match.get('reason','Matched identity but provider metadata is incomplete; retained for backfill'),'sources':list(dict.fromkeys(e.get('sources') or ([e.get('source')] if e.get('source') else []))),'platforms':e.get('platforms') or [],'detail':e.get('detail'),'sourceRecord':e.get('sourceRecord') or {},'resolverDiagnostics':resolver_diagnostics(e,match,metas.get(alternate.key(e['type'],mid),{}) if mid else None,pool)});continue
   if mid in seen[cid]:continue
   seen[cid].add(mid);m=metas[alternate.key(e['type'],mid)];aid=alternate.artid(e['type'],mid);poster=e.get('poster') or m.get('poster');poster=re.sub(r'/w\d+/','/w780/',poster) if poster and 'image.tmdb.org' in poster else poster
   if not poster:
