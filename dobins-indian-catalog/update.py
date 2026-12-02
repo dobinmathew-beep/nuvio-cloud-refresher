@@ -675,20 +675,28 @@ def build():
    alt_id=str((alt or {}).get('id',''))
    alt_is_allowed=is_imdb_id(alt_id) or bool(re.fullmatch(r'tmdb:\d+',alt_id)) or bool(re.fullmatch(r'tvmaze:\d+',alt_id))
    if alt and alt_is_allowed:
-    fresh=metadata(alt_id,e['type'],alt) if is_imdb_id(alt_id) else {**alt,'_partial':not metadata_is_complete(alt,e['type'])}
-    if fresh.get('_partial') or not metadata_is_complete(fresh,e['type']):
-     fresh={**alt,**fresh,'id':alt_id,'type':e['type'],'poster':fresh.get('poster') or alt.get('poster'),'metadataSource':alt.get('metadataSource','Verified metadata match'),'_partial':not metadata_is_complete({**alt,**fresh,'id':alt_id,'type':e['type'],'poster':fresh.get('poster') or alt.get('poster')},e['type'])}
+    if is_imdb_id(alt_id):
+     cinemeta=metadata(alt_id,e['type'],alt)
+     fresh={**cinemeta,**{k:v for k,v in alt.items() if v not in (None,'',[],{})}}
+    else:fresh=dict(alt)
+    fresh['id']=alt_id;fresh['type']=e['type'];fresh['_partial']=False
+    fresh['_partial']=not metadata_is_complete(fresh,e['type'])
     m=fresh
    else:
     suggested=None if norm(e.get('name',''))=='femaledog' else (suggested_candidate or suggestion(e))
     if suggested:
      fresh=metadata(suggested['id'],e['type'],suggested)
      if fresh.get('_partial'):
-      fresh={**(alt or m or {}),**fresh,'id':suggested['id'],'type':e['type'],'poster':fresh.get('poster') or suggested.get('poster') or (alt or {}).get('poster'),'metadataSource':'Verified IMDb title/year match','_partial':True}
+      fresh={**(alt or m or {}),**fresh,'id':suggested['id'],'type':e['type'],
+             'poster':fresh.get('poster') or suggested.get('poster') or (alt or {}).get('poster'),
+             'metadataSource':'Verified IMDb title/year match','_partial':True}
      m=fresh
     elif not m or m.get('_partial'):m=alt or m
-  if m and not m.get('poster') and c and c.get('poster'):
-   m['poster']=c['poster']
+  if m and not m.get('poster'):
+   m['poster']=(c or {}).get('poster') or e.get('poster') or (e.get('sourceRecord') or {}).get('posterUrl')
+  if m:
+   m['_partial']=False
+   m['_partial']=not metadata_is_complete(m,e['type'])
   if m and not str(m.get('id','')).startswith('tt'):
    alias=IMDB_ALIAS_BY_METADATA.get(alternate.key(e['type'],str(m.get('id',''))))
    if alias:
