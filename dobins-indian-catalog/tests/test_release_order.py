@@ -61,7 +61,7 @@ class ReleaseOrderTests(unittest.TestCase):
 
     def test_catalog_release_sort_date_uses_canonical_movie_date(self):
         movie = {"type": "movie", "releaseDate": "2026-08-10",
-                 "ottDate": "2026-11-15"}
+                 "ottDate": "2026-11-15", "releaseKind": "digital"}
         self.assertEqual(physical.catalog_release_date(movie), "2026-11-15")
 
     def test_series_sort_date_uses_latest_episode_release(self):
