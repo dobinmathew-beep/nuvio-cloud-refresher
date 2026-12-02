@@ -79,7 +79,7 @@ def tmdb(e,get,norm):
  # A provider's default release date can differ from a confirmed OTT premiere.
  # Dates are not identity constraints: validate type, canonical ID, title and year.
  # Do not reject a verified TMDB identity solely because OTT is earlier/later.
- if e.get('year') and date and date[:4]!=str(e['year']):return None
+ if e.get('year') and date and date[:4]!=str(e['year']) and not any(source_ids(e).values()):return None
  imdb=next((re.search(r'tt\d+',a['href']).group() for a in soup.select('a[href]') if re.search(r'imdb\.com/title/tt\d+',a['href'])),None)
  mid=imdb or 'tmdb:'+str(tid)
  if not details and row.get('_id'):
