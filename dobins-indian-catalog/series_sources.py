@@ -23,9 +23,14 @@ def latest_release(m,today,fallback=None):
 def tmdb_rows(html,today):
  soup=BeautifulSoup(html,'html.parser');out={}
  for card in soup.select('[data-object-id], div.card, div.item.poster, .media-card'):
-  a=card.select_one('a[href^="/tv/"] h2, h2 a[href^="/tv/"]');date_node=card.select_one('.release_date, .content p, time');img=card.select_one('img.poster, img')
-  if not a or not date_node:continue
-  name=a.get_text(' ',strip=True);link=(a if a.name=='a' else a.find_parent('a'))['href'];mid=re.match(r'/tv/(\d+)',link)
+  anchor=card.select_one('a[href^="/tv/"]')
+  date_node=card.select_one('.release_date, .content p, time')
+  img=card.select_one('img.poster, img')
+  if not anchor or not date_node:continue
+  title_node=anchor.select_one('h2, h3, .title') or card.select_one('h2, h3, .title')
+  name=(title_node.get_text(' ',strip=True) if title_node else '') or str((anchor.select_one('img[alt]') or {}).get('alt') or '').strip() or anchor.get_text(' ',strip=True)
+  link=anchor.get('href','');mid=re.match(r'/tv/(\d+)',link)
+  if not name:continue
   text=date_node.get('datetime') or date_node.get_text(' ',strip=True);d=None
   for fmt in ['%d %B %Y','%b %d, %Y','%B %d, %Y','%Y-%m-%d']:
    try:d=datetime.strptime(text,fmt).date().isoformat();break
@@ -198,5 +203,12 @@ def collect(get,load,save,langs,today,now,norm):
  save('series-sources.json',cache)
  events=[v['event'] for v in titles.values() if v.get('event') and metadata_complete(v['event'].get('_verifiedMetadata')) and day(v['event'].get('ottDate'),today)]
  health.append({'source':'Verified multi-source series backfill','policy':POLICY,'records':len(events),'counts':{l:sum(e['language']==l for e in events) for l in langs},'state':'live' if events else 'failed'})
- health.append({'source':'Series metadata retry queue','state':'queued' if pending else 'clear','queuedRecords':len(pending),'queuedByLanguage':pending_counts,'maxChecksPerCycle':max_checks,'policy':POLICY})
+ retry_rows=[(key,value) for key,value in titles.items() if value.get('lastError') and not metadata_complete((value.get('event') or {}).get('_verifiedMetadata'))]
+ retry_counts={lang:sum(1 for key,_ in retry_rows if key.startswith(lang+'|')) for lang in langs}
+ queued_by_language={lang:pending_counts.get(lang,0)+retry_counts.get(lang,0) for lang in langs}
+ health.append({'source':'Series metadata retry queue','state':'queued' if pending or retry_rows else 'clear',
+                'queuedRecords':len(pending)+len(retry_rows),'queuedByLanguage':queued_by_language,
+                'overCycleLimit':len(pending),'failedProviderAttempts':len(retry_rows),
+                'retrySample':[{'key':key,'error':value.get('lastError')} for key,value in retry_rows[:20]],
+                'maxChecksPerCycle':max_checks,'policy':POLICY})
  return events,health
