@@ -462,7 +462,7 @@ def resolver_diagnostics(event, match=None, meta=None, candidate_pool=None, publ
 
 
 def metadata_is_complete(meta,typ=None):
- if not isinstance(meta,dict) or meta.get('_partial'):return False
+ if not isinstance(meta,dict):return False
  if not meta.get('id') or meta.get('type') not in ('movie','series') or not meta.get('name'):return False
  if typ and meta.get('type')!=typ:return False
  poster=meta.get('poster') or next(iter((meta.get('artwork') or {}).get('posters',[])),None)
