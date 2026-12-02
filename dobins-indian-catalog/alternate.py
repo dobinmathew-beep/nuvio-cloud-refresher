@@ -278,9 +278,10 @@ def resolve(e,get,norm):
   found=attempt(label,fn)
   if found and found.get('poster'):candidates.append(found)
  e['_resolverAttempts']=attempts
- allowed=[m for m in candidates if re.fullmatch(r'tt\d{7,}',str(m.get('id') or '')) or
-          re.fullmatch(r'tmdb:\d+',str(m.get('id') or '')) or
-          re.fullmatch(r'tvmaze:\d+',str(m.get('id') or ''))]
+ allowed=[m for m in candidates if m.get('type')==e.get('type') and
+          (re.fullmatch(r'tt\d{7,}',str(m.get('id') or '')) or
+           re.fullmatch(r'tmdb:\d+',str(m.get('id') or '')) or
+           re.fullmatch(r'tvmaze:\d+',str(m.get('id') or '')))]
  if not allowed:return None
  allowed.sort(key=lambda m:(bool(m.get('description')),bool(m.get('poster')),
                             str(m.get('id','')).startswith('tt')),reverse=True)
