@@ -173,6 +173,9 @@ class MediaScheduleTests(unittest.TestCase):
         self.assertLess(invalidate,persist_invalidated)
         self.assertLess(persist_invalidated,incomplete)
         self.assertIn('time.sleep(delay)',source)
+        self.assertIn('for attempt in range(14):',source)
+        self.assertIn('if attempt<13:',source)
+        self.assertIn('delay=min(10+5*attempt,60)',source)
         self.assertIn('fetch(origin+path+\'?freshness=\'+expected[:16],expected)',source)
 
 if __name__=='__main__':unittest.main()
