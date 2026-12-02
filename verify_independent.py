@@ -29,7 +29,7 @@ def validate_catalog_order(public_rows,source_rows,kind,catalog_id):
  for index,(got,want) in enumerate(zip(actual,expected)):
   assert got==want,f"{catalog_id} public ID order differs from canonical snapshot at index {index}: expected {want}, got {got}"
  dates=[catalog_order_date(x,kind) for x in public_rows]
- missing=[i for i,value in enumerate(dates) if not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}",value)]
+ missing=[i for i,value in enumerate(dates) if not re.fullmatch(r"\d{4}-\d{2}-\d{2}",value)]
  assert not missing,f"{catalog_id} has missing/invalid release dates at indexes {missing[:8]}"
  if dates!=sorted(dates,reverse=True):
   inversion=next(i for i in range(1,len(dates)) if dates[i-1]<dates[i])
