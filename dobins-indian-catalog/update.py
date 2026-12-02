@@ -563,7 +563,29 @@ def release_classification(event,meta):
  return label,original,label_date
 
 def catalog_sort_date(item):
- return physical.catalog_release_date(item)
+ # Explicit catalog-level rule: series use their latest verified episode;
+ # movies use the earliest verified digital date whenever one exists, even if
+ # an earlier theatrical date is also recorded. Theatrical is the fallback,
+ # followed by physical, then provider premiere/release metadata.
+ def valid(values):
+  return sorted({str(value)[:10] for value in values if re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}',str(value or '')[:10])})
+ if item.get('type')=='series':
+  return str(item.get('latestEpisodeReleasedAt') or item.get('releaseDate') or item.get('ottDate') or '')[:10]
+ availability=item.get('availability') or []
+ digital=[x.get('date') for x in availability if isinstance(x,dict) and x.get('kind')=='digital' and x.get('date')]
+ if item.get('releaseKind')=='digital':digital.append(item.get('ottDate') or item.get('releaseDate'))
+ dates=valid(digital)
+ if dates:return dates[0]
+ theatrical=[x.get('date') for x in availability if isinstance(x,dict) and x.get('kind')=='theatrical' and x.get('date')]
+ theatrical.extend(x.get('date') for x in item.get('theatricalReleases',[]) if isinstance(x,dict))
+ theatrical.append(item.get('originalReleaseDate'))
+ dates=valid(theatrical)
+ if dates:return dates[0]
+ physical_dates=[x.get('date') for x in availability if isinstance(x,dict) and x.get('kind')=='physical' and x.get('date')]
+ physical_dates.extend(x.get('date') for x in item.get('physicalReleases',[]) if isinstance(x,dict))
+ dates=valid(physical_dates)
+ if dates:return dates[0]
+ return str(item.get('releaseDate') or item.get('ottDate') or '')[:10]
 
 def catalog_upcoming_index(catalogs, today=TODAY):
  upcoming_by_id={}
