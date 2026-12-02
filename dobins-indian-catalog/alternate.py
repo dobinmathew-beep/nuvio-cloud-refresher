@@ -78,6 +78,8 @@ def imdb(e,get,norm):
    exact=[x for x in found if ratio(norm(plain(e['name'])),norm(x.get('name','')))>=85]
    if len(exact)==1:obj=exact[0];break
  if not obj:return None
+ canonical=urlparse(str(obj.get('url') or ''))
+ if canonical.hostname not in ('www.imdb.com','imdb.com') or not re.fullmatch(r'/title/'+re.escape(mid)+r'/?',canonical.path):return None
  name=str(obj.get('name') or '').strip()
  if ratio(norm(plain(e['name'])),norm(name))<85:return None
  date=str(obj.get('datePublished') or obj.get('dateCreated') or '')
