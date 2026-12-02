@@ -1,10 +1,25 @@
 // Preserve the verified BTTR poster host and IMDb alias resolver in production.
-import {hasNewEpisodes,releaseSortTime} from './episodes.mjs';
 import {readFileSync} from 'node:fs';
 const SEED=Object.fromEntries(['catalogs.json','metadata.json','status.json'].map(n=>{try{return [n,JSON.parse(readFileSync(new URL('../seed/'+n,import.meta.url),'utf8'))]}catch{return [n,{}]}}));
 const PAGE='';const ICON='';
 // Keep response payloads bounded; Stremio/Nuvio clients fetch later pages with skip=50.
 const CATALOG_PAGE_SIZE=50;
+/**
+ * Keep the public series endpoint on the same canonical order as the publisher:
+ * latest verified episode date, then release date, then OTT date.
+ * New Episodes is a badge, not a catalogue-priority group.
+ */
+export function seriesCatalogSortDate(item){
+ return String(item?.latestEpisodeReleasedAt||item?.releaseDate||item?.ottDate||'').slice(0,10);
+}
+export function sortSeriesCatalog(items){
+ return [...items].sort((a,b)=>{
+  const leftDate=seriesCatalogSortDate(a),rightDate=seriesCatalogSortDate(b);
+  if(leftDate!==rightDate)return leftDate<rightDate?1:-1;
+  const leftName=String(a?.name||''),rightName=String(b?.name||'');
+  return leftName<rightName?1:leftName>rightName?-1:0;
+ });
+}
 const ORIGIN='https://dobins-indian-catalog.quickfield138.chatgpt.site';
 const RAW='https://raw.githubusercontent.com/dobinmathew-beep/nuvio-cloud-refresher/';
 const REF_API='https://api.github.com/repos/dobinmathew-beep/nuvio-cloud-refresher/commits/dobins-catalog';
@@ -192,7 +207,7 @@ export default {async fetch(request){const url=new URL(request.url);try{url.path
  else if(url.pathname==='/status.json')response=json(await data('status.json'));
  else if(url.pathname==='/upcoming-discovery.json')response=json(await data('upcoming-discovery.json'));
  else {const a=url.pathname.match(/^\/art\/(poster|background|logo)\/((?:tt\d+)|(?:(?:movie|series)~(?:tmdb|tvmaze):\d+))$/),m=url.pathname.match(/^\/meta\/(movie|series)\/((?:tt\d+)|(?:(?:tmdb|tvmaze):\d+))\.json$/),c=url.pathname.match(/^\/catalog\/(movie|series)\/(dobins_(?:ml|ta|te|hi)_(?:movie|series))(?:\/(.*))?\.json$/);
-  if(a)response=await art(a[1],a[2],request);else if(m)response=json({meta:await meta(m[1],m[2])});else if(c){const def=catalogDefs.find(d=>d.id===c[2]&&d.type===c[1]);if(!def)response=json({metas:[]});else {let p;try{p=new URLSearchParams(c[3]?decodeURIComponent(c[3]):url.search);}catch{p=new URLSearchParams();}const skip=Math.max(0,parseInt(p.get('skip')||'0',10)||0),search=(p.get('search')||'').toLowerCase();let all=(await data('catalogs.json'))[c[2]]||[];const details=await data('metadata.json');if(c[1]==='series')all=[...all].sort((a,b)=>Number(hasNewEpisodes(b))-Number(hasNewEpisodes(a))||releaseSortTime(b)-releaseSortTime(a));response=json({metas:all.filter(x=>!search||x.name.toLowerCase().includes(search)).slice(skip,skip+CATALOG_PAGE_SIZE).map(m=>{const d=details[metaKey(c[1],m.id)]||{};const enriched={...m};for(const key of ['released','releaseDate','release_date','ottDate','ott','releaseKind','availability','digitalReleaseDate','nextReleaseDate','nextEpisodeReleaseAt','nextSeasonReleaseAt','videos','seasons','imdb_id','imdbId','imdb','externals','externalIds','ids'])if(d[key]!==undefined)enriched[key]=d[key];const aliasImdb=IMDB_BY_META[metaKey(c[1],m.id)];if(!enriched.imdb_id&&aliasImdb)enriched.imdb_id=aliasImdb;return {...enriched,poster:buildCatalogPosterUrl(ORIGIN,m.type,m.id,m.justAdded===true),background:ORIGIN+'/art/background/'+artId(m.type,m.id),logo:ORIGIN+'/art/logo/'+artId(m.type,m.id)}})});}}else response=json({error:'Not found'},404);
+  if(a)response=await art(a[1],a[2],request);else if(m)response=json({meta:await meta(m[1],m[2])});else if(c){const def=catalogDefs.find(d=>d.id===c[2]&&d.type===c[1]);if(!def)response=json({metas:[]});else {let p;try{p=new URLSearchParams(c[3]?decodeURIComponent(c[3]):url.search);}catch{p=new URLSearchParams();}const skip=Math.max(0,parseInt(p.get('skip')||'0',10)||0),search=(p.get('search')||'').toLowerCase();let all=(await data('catalogs.json'))[c[2]]||[];const details=await data('metadata.json');if(c[1]==='series')all=sortSeriesCatalog(all);response=json({metas:all.filter(x=>!search||x.name.toLowerCase().includes(search)).slice(skip,skip+CATALOG_PAGE_SIZE).map(m=>{const d=details[metaKey(c[1],m.id)]||{};const enriched={...m};for(const key of ['released','releaseDate','release_date','ottDate','ott','releaseKind','availability','digitalReleaseDate','nextReleaseDate','nextEpisodeReleaseAt','nextSeasonReleaseAt','videos','seasons','imdb_id','imdbId','imdb','externals','externalIds','ids'])if(d[key]!==undefined)enriched[key]=d[key];const aliasImdb=IMDB_BY_META[metaKey(c[1],m.id)];if(!enriched.imdb_id&&aliasImdb)enriched.imdb_id=aliasImdb;return {...enriched,poster:buildCatalogPosterUrl(ORIGIN,m.type,m.id,m.justAdded===true),background:ORIGIN+'/art/background/'+artId(m.type,m.id),logo:ORIGIN+'/art/logo/'+artId(m.type,m.id)}})});}}else response=json({error:'Not found'},404);
  }
  return request.method==='HEAD'?new Response(null,{status:response.status,headers:response.headers}):response;
 }};
