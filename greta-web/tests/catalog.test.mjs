@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import worker from '../lib/core.mjs';import {buildManifest,replaceOrigin,buildConfiguredPosterUrl,buildSharedRendererUrl} from '../api/service.mjs';import {buildCatalogPosterUrl,buildJustAddedRendererUrl,sortSeriesCatalog} from '../lib/core.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import worker from '../lib/core.mjs';import {buildManifest,replaceOrigin,buildConfiguredPosterUrl,buildSharedRendererUrl} from '../api/service.mjs';import {buildCatalogPosterUrl,buildJustAddedRendererUrl} from '../lib/core.mjs';
 
 test('only Just Added-eligible catalog entries receive a badge poster request',()=>{
  assert.equal(buildCatalogPosterUrl('https://addon.example','movie','tt1234567',true),'https://addon.example/art/poster/tt1234567?badge=just-added&v=8');
@@ -98,18 +98,6 @@ test('configured poster proxy delegates once to the shared core renderer and pre
 
 test('all 255 catalog selections contain exactly the requested language/type bits',()=>{for(let mask=1;mask<256;mask++){const m=buildManifest('https://greta.example',mask);assert.equal(m.catalogs.length,mask.toString(2).replace(/0/g,'').length);for(const c of m.catalogs){assert.equal(c.pageSize,50);assert(c.extra.some(x=>x.name==='skip'));const i=['ml','ta','te','hi'].indexOf(c.id.split('_')[1])*2+(c.type==='series'?1:0);assert(mask&(1<<i))}assert(m.resources.every(r=>r.name==='catalog'));assert.equal(m.name,'The Great Indian Addon');assert.equal(m.version,'2.3.3');assert(!JSON.stringify(m).includes('chatgpt'))}assert.equal(buildManifest('https://greta.example',0),null)});
 
-test('series catalogs follow canonical episode/release dates without prioritising the New Episodes badge',()=>{
- const rows=[
-  {id:'old-new-episodes',name:'Old New Episodes',latestEpisodeReleasedAt:'2026-11-20T00:00:00Z',releaseDate:'2026-11-20',hasNewEpisodes:true},
-  {id:'future-zeta',name:'Zeta',releaseDate:'2026-12-03',hasNewEpisodes:false},
-  {id:'future-alpha',name:'Alpha',releaseDate:'2026-12-03',hasNewEpisodes:false},
-  {id:'latest-episode',name:'Latest Episode',latestEpisodeReleasedAt:'2026-12-04T00:00:00Z',releaseDate:'2026-11-01',hasNewEpisodes:false},
-  {id:'ott-fallback',name:'OTT Fallback',ottDate:'2026-12-02',hasNewEpisodes:false}
- ];
- assert.deepEqual(sortSeriesCatalog(rows).map(x=>x.id),[
-  'latest-episode','future-zeta','future-alpha','ott-fallback','old-new-episodes'
- ]);
-});
 
 test('catalog endpoints expose 50-item pages and continue with skip pagination',async()=>{
  const originalFetch=globalThis.fetch;globalThis.fetch=async()=>{throw Error('offline fixture')};
@@ -126,6 +114,32 @@ test('catalog endpoints expose 50-item pages and continue with skip pagination',
 
 test('origins are rewritten throughout nested artwork and metadata',()=>{const x=replaceOrigin({a:['https://dobins-indian-catalog.quickfield138.chatgpt.site/art/poster/tt1']},'https://greta.example');assert.equal(x.a[0],'https://greta.example/art/poster/tt1')});
 import handler from '../api/service.mjs';import {readFileSync} from 'node:fs';
+test('public series catalogs preserve canonical release-date order across all pages',async()=>{
+ const originalFetch=globalThis.fetch;
+ globalThis.fetch=async()=>{throw Error('offline fixture')};
+ try{
+  const source=JSON.parse(readFileSync(new URL('../seed/catalogs.json',import.meta.url),'utf8'));
+  for(const code of ['ml','ta','te','hi']){
+   const rows=source['dobins_'+code+'_series'];
+   assert(Array.isArray(rows)&&rows.length>0,code+' series seed is missing');
+   const expected=rows.map(x=>x.id);
+   const dates=rows.map(x=>String(x.latestEpisodeReleasedAt||x.releaseDate||x.ottDate||'').slice(0,10));
+   assert.deepEqual(dates,[...dates].sort().reverse(),code+' source series are not newest-to-oldest');
+   const actual=[];
+   for(let skip=0;skip<expected.length;skip+=50){
+    const route='/catalog/series/dobins_'+code+'_series'+(skip?'/skip='+skip:'')+'.json';
+    const response=await worker.fetch(new Request('https://addon.example'+route));
+    assert.equal(response.status,200);
+    const payload=await response.json();
+    assert(Array.isArray(payload.metas),code+' returned no metas array');
+    actual.push(...payload.metas.map(x=>x.id));
+    if(payload.metas.length<50)break;
+   }
+   assert.deepEqual(actual,expected,code+' public series order differs from canonical snapshot');
+  }
+ }finally{globalThis.fetch=originalFetch}
+});
+
 test('personalised and standalone install bases serve catalogs, extras and selected languages',async()=>{const originalFetch=globalThis.fetch;globalThis.fetch=async()=>{throw Error('offline fixture')};try{async function request(route){const req={url:route,method:'GET',headers:{host:'addon.example'},query:{path:route.split('?')[0]}};const res={headers:{},setHeader(k,v){this.headers[k]=v;this.headers[k.replace(/(^|-)([a-z])/g,(_,p,ch)=>p+ch.toUpperCase())]=v},end(body){this.body=JSON.parse(body)}};await handler(req,res);return res}const root=await request('/catalog/movie/dobins_ml_movie.json');assert(root.body.metas.length>1);const selected=await request('/install/01/catalog/movie/dobins_ml_movie.json');assert.equal(selected.statusCode,200);assert.deepEqual(selected.body,root.body);const paged=await request('/install/01/catalog/movie/dobins_ml_movie/skip=1.json');assert.equal(paged.body.metas[0].id,root.body.metas[1].id);const query=await request('/install/01/catalog/movie/dobins_ml_movie.json?skip=1');assert.equal(query.body.metas[0].id,root.body.metas[1].id);const searched=await request('/install/01/catalog/movie/dobins_ml_movie/search='+encodeURIComponent(root.body.metas[0].name)+'.json');assert.equal(searched.body.metas[0].id,root.body.metas[0].id);assert.deepEqual((await request('/install/01/catalog/series/dobins_ml_series.json')).body,{metas:[]});assert.equal((await request('/install/00/catalog/movie/dobins_ml_movie.json')).statusCode,400);assert.deepEqual((await request('/standalone/catalog/movie/dobins_ml_movie.json')).body,root.body);const config=JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url)));for(const source of ['/install/:mask/:rest*','/standalone/:rest*'])assert(config.rewrites.some(r=>r.source===source));}finally{globalThis.fetch=originalFetch}});
 import {normalizePosterTemplate,encodePosterConfig,decodePosterConfig,ratedPoster} from '../public/poster-config.js';
 test('poster URL settings preserve provider options and substitute only matching IMDb titles',()=>{const t=normalizePosterTemplate('https://posters.example/key/poster/tt0133093.jpg?ratings=imdb,rt');assert.equal(t,'https://posters.example/key/poster/{imdbId}.jpg?ratings=imdb,rt');assert.equal(decodePosterConfig(encodePosterConfig(t)),t);assert.equal(ratedPoster(t,'tt34792531','fallback'), 'https://posters.example/key/poster/tt34792531.jpg?ratings=imdb,rt');assert.equal(ratedPoster(t,'tmdb:123','fallback'),'fallback');assert.equal(encodePosterConfig(''),'');for(const invalid of ['http://posters.example/{id}','https://localhost/{id}','https://user:pass@posters.example/{id}','https://posters.example/no-id','https://posters.example/{unknown}'])assert.throws(()=>normalizePosterTemplate(invalid));});
