@@ -14,6 +14,21 @@ class SeriesTests(unittest.TestCase):
   self.assertEqual(set(s.tmdb_rows(html,'2026-10-31')),{'1'})
   legacy='<div class="card style_1"><div class="content"><h2><a href="/tv/243826-pharma">Pharma</a></h2><p>Dec 19, 2025</p></div></div>'
   self.assertEqual(s.tmdb_rows(legacy,'2026-10-31')['243826']['date'],'2025-12-19')
+ def test_verified_cached_series_events_keep_eyes_and_prince_of_mollywood(self):
+  def event(name,mid):
+   meta={'id':mid,'type':'series','name':name,'poster':'poster',
+         'description':'A complete synopsis with enough detail for the metadata integrity audit.',
+         'releaseInfo':'2026','genres':['Drama']}
+   return {'name':name,'language':'malayalam','type':'series','ottDate':'2026-11-27',
+           '_verifiedMetadata':meta}
+  cache={'eyes':{'event':event('Eyes','tt48461761')},
+         'prince':{'event':event('Prince of Mollywood','tt44686897')},
+         'incomplete':{'event':{**event('Incomplete','tt12345678'),
+                                '_verifiedMetadata':{'id':'tt12345678','type':'series','name':'Incomplete'}}}}
+  rows=s.verified_cached_events(cache,'2026-12-02')
+  self.assertEqual({x['name'] for x in rows},{'Eyes','Prince of Mollywood'})
+  self.assertTrue(all(x['language']=='malayalam' and x['type']=='series' for x in rows))
+
  def test_tvmaze_uses_published_imdb_id_and_episode_identifiers(self):
   m=s.tvmaze_meta({'id':89299,'name':'Pharma','externals':{'imdb':'tt29540636'},'url':'https://tvmaze.com/shows/89299','premiered':'2025-12-19','image':{'original':'poster'}},[{'season':1,'number':1,'name':'Start','airdate':'2025-12-19'}])
   self.assertEqual(m['id'],'tt29540636');self.assertEqual(m['videos'][0]['id'],'tt29540636:1:1')
