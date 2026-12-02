@@ -105,4 +105,22 @@ class AlternateTests(unittest.TestCase):
   self.assertEqual(alternate.plain('Call Me Bae S2'),'Call Me Bae')
   self.assertEqual(alternate.plain('Octopus (Series)'),'Octopus')
 
+ def test_pantham_source_tmdb_url_resolves_canonical_metadata(self):
+  e={'name':'Pantham','language':'malayalam','type':'movie','ottDate':'2026-11-27',
+     'detail':'https://www.themoviedb.org/movie/1570366-pntm',
+     'poster':'https://source.example/pantham.jpg'}
+  obj={'@type':'Movie','name':'Pantham','url':'https://www.themoviedb.org/movie/1570366-pntm',
+       'image':'https://image.tmdb.org/t/p/w500/pantham.jpg',
+       'description':'A verified synopsis for the Pantham feature film.',
+       'datePublished':'2026-01-16','genre':['Drama','Thriller']}
+  def get(url,*args):
+   if 'themoviedb.org/movie/1570366' in url:
+    return '<script type="application/ld+json">'+json.dumps(obj)+'</script>'
+   return ''
+  found=alternate.resolve(e,get,update.norm)
+  self.assertEqual(found['id'],'tmdb:1570366')
+  self.assertEqual(found['name'],'Pantham')
+  self.assertIn('verified detail page',found['metadataSource'])
+  self.assertTrue(found['poster'])
+
 if __name__=='__main__':unittest.main()
