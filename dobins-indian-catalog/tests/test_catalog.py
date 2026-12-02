@@ -80,7 +80,7 @@ class CatalogTests(unittest.TestCase):
   metadata={
    'tt1111111':{'id':'tt1111111','type':'movie','name':'Hindi Original Dubbed in Malayalam','poster':'p','description':'A complete verified metadata synopsis for this title.','releaseInfo':'2026','genres':['Drama'],'original_language':'hi'},
    'tt2222222':{'id':'tt2222222','type':'movie','name':'Unknown Language','poster':'p','description':'A complete verified metadata synopsis for this title.','releaseInfo':'2026','genres':['Drama']},
-   'tt3333333':{'id':'tt3333333','type':'movie','name':'Hindi Original','poster':'p','description':'d','original_language':'hi'}
+   'tt3333333':{'id':'tt3333333','type':'movie','name':'Hindi Original','poster':'p','description':'A complete verified metadata synopsis for this title.','releaseInfo':'2026','genres':['Drama'],'original_language':'hi'}
   }
   summary,errors=update.validate_malayalam_catalogs(catalogs,metadata)
   self.assertEqual(summary['checked'],3)
