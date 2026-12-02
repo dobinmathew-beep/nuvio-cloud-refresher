@@ -124,7 +124,7 @@ def apply_verified_overrides(events):
   if title_override:
    event.setdefault('sourceRecord',{})['sourceTitle']=source_name
    event['name']=title_override
-  event_name=norm(event.get('name') or '')
+  event_name=norm(override_name or event.get('name') or '')
   verified=VERIFIED_IMDB_OVERRIDES.get(event['language']+'|'+event['type']+'|'+event_name)
   if verified:
    event['_verifiedImdbId']=verified['id'];event['_verifiedImdbName']=verified['name']
