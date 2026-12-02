@@ -1,5 +1,6 @@
 import unittest
 import physical
+import update
 
 class ReleaseOrderTests(unittest.TestCase):
     def test_theatrical_release_date_is_parsed_and_future_rows_are_ignored(self):
@@ -63,6 +64,21 @@ class ReleaseOrderTests(unittest.TestCase):
         movie = {"type": "movie", "releaseDate": "2026-08-10",
                  "ottDate": "2026-11-15", "releaseKind": "digital"}
         self.assertEqual(physical.catalog_release_date(movie), "2026-11-15")
+
+    def test_catalog_sort_date_uses_digital_even_when_theatrical_is_earlier(self):
+        movie = {"type": "movie", "releaseDate": "2026-11-09",
+                 "releaseKind": "theatrical", "ottDate": "2026-10-09",
+                 "availability": [
+                     {"kind": "digital", "date": "2026-10-09"},
+                     {"kind": "theatrical", "date": "2026-11-09"}
+                 ]}
+        self.assertEqual(update.catalog_sort_date(movie), "2026-10-09")
+
+    def test_catalog_sort_date_uses_theatrical_when_no_digital_date_exists(self):
+        movie = {"type": "movie", "releaseDate": "2026-10-10",
+                 "releaseKind": "theatrical",
+                 "theatricalReleases": [{"date": "2026-10-10"}]}
+        self.assertEqual(update.catalog_sort_date(movie), "2026-10-10")
 
     def test_series_sort_date_uses_latest_episode_release(self):
         series = {"type": "series", "releaseDate": "2026-09-01",

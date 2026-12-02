@@ -72,6 +72,22 @@ class ImdbMatchingTests(unittest.TestCase):
         self.assertEqual(update._year_int("None"), 0)
         self.assertEqual(update._year_int("2024-05-12"), 2024)
 
+    def test_year_suffixed_source_title_uses_verified_provider_override(self):
+        event = {"name": "I'm Game (2026)", "language": "malayalam",
+                 "type": "movie", "ottDate": "2026-11-06"}
+        original = update.alternate.tmdb
+        update.alternate.tmdb = lambda e, get, norm: {
+            "id": "tmdb:1250502", "type": "movie", "name": "I'm Game",
+            "poster": "poster.jpg", "description": "A complete verified synopsis for this feature film.",
+            "releaseInfo": "2026", "genres": ["Drama"]}
+        try:
+            update.apply_verified_overrides([event])
+        finally:
+            update.alternate.tmdb = original
+        self.assertEqual(event["_verifiedImdbId"], "tt34284946")
+        self.assertEqual(event["sourceRecord"]["tmdbId"], 1250502)
+        self.assertEqual(event["_verifiedMetadata"]["id"], "tmdb:1250502")
+
     def test_imdb_id_filter_accepts_real_title_ids(self):
         self.assertTrue(update.is_imdb_id("tt1234567"))
         self.assertFalse(update.is_imdb_id("tmdb:123"))
