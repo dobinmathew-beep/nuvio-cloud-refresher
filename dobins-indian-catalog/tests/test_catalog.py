@@ -358,7 +358,7 @@ class CatalogTests(unittest.TestCase):
    update.apply_verified_overrides(events)
   self.assertEqual(events[0]['sourceRecord']['tmdbId'],1570366)
   self.assertEqual(events[0]['_verifiedMetadata']['id'],'tmdb:1570366')
-  self.assertEqual(events[0]['_verifiedMetadata']['metadataSource'],'TMDB')
+  self.assertEqual(events[0]['sourceRecord']['idVerificationSource'],'TMDB')
 
  def test_catalog_integrity_rejects_poster_only_or_empty_metadata_records(self):
   item={'id':'tt12871314','type':'movie','name':'BAKI-DOU: The Invincible Samurai',
