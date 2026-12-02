@@ -52,7 +52,7 @@ class CatalogTests(unittest.TestCase):
   self.assertNotIn('_languageMismatch',event)
   catalogs={'dobins_ml_movie':[{'id':'tt1111111','type':'movie','name':'Hanuman Ansh'}]}
   metadata={'tt1111111':{'id':'tt1111111','type':'movie','name':'Hanuman Ansh',
-                         'poster':'p','description':'d','original_language':'hi'}}
+                         'poster':'p','description':'A complete verified metadata synopsis for this title.','releaseInfo':'2026','genres':['Drama'],'original_language':'hi'}}
   summary,errors=update.validate_malayalam_catalogs(catalogs,metadata)
   self.assertEqual(errors,[])
   self.assertEqual(summary['passed'],1)
@@ -78,8 +78,8 @@ class CatalogTests(unittest.TestCase):
    'dobins_hi_movie':[{'id':'tt3333333','type':'movie','name':'Hindi Original'}]
   }
   metadata={
-   'tt1111111':{'id':'tt1111111','type':'movie','name':'Hindi Original Dubbed in Malayalam','poster':'p','description':'d','original_language':'hi'},
-   'tt2222222':{'id':'tt2222222','type':'movie','name':'Unknown Language','poster':'p','description':'d'},
+   'tt1111111':{'id':'tt1111111','type':'movie','name':'Hindi Original Dubbed in Malayalam','poster':'p','description':'A complete verified metadata synopsis for this title.','releaseInfo':'2026','genres':['Drama'],'original_language':'hi'},
+   'tt2222222':{'id':'tt2222222','type':'movie','name':'Unknown Language','poster':'p','description':'A complete verified metadata synopsis for this title.','releaseInfo':'2026','genres':['Drama']},
    'tt3333333':{'id':'tt3333333','type':'movie','name':'Hindi Original','poster':'p','description':'d','original_language':'hi'}
   }
   summary,errors=update.validate_malayalam_catalogs(catalogs,metadata)
@@ -169,14 +169,14 @@ class CatalogTests(unittest.TestCase):
    'dobins_ml_series':[]
   }
   metadata={
-   'tt1234567':{'id':'tt1234567','type':'movie','name':'Sample Movie','poster':'https://img.example/a.jpg','description':'A complete title','original_language':'ml','_partial':False},
-   'movie|tmdb:123':{'id':'tmdb:123','type':'movie','name':'Sample Film','poster':'https://img.example/b.jpg','genres':['Drama'],'original_language':'ml','_partial':False}
+   'tt1234567':{'id':'tt1234567','type':'movie','name':'Sample Movie','poster':'https://img.example/a.jpg','description':'A complete metadata synopsis with enough detail.','releaseInfo':'2026','genres':['Drama'],'original_language':'ml','_partial':False},
+   'movie|tmdb:123':{'id':'tmdb:123','type':'movie','name':'Sample Film','poster':'https://img.example/b.jpg','description':'A complete metadata synopsis with enough detail.','releaseInfo':'2026','genres':['Drama'],'original_language':'ml','_partial':False}
   }
   summary,errors=update.validate_malayalam_catalogs(catalogs,metadata)
   self.assertEqual(summary['checked'],3)
   self.assertEqual(summary['passed'],2)
   self.assertEqual(summary['failed'],1)
-  self.assertIn('Complete metadata record is missing or partial',errors[0]['reason'])
+  self.assertIn('Provider metadata is incomplete',errors[0]['reason'])
 
  def test_verified_malayalam_series_overrides_and_wrong_language_exclusion(self):
   events=[
@@ -338,7 +338,7 @@ class CatalogTests(unittest.TestCase):
   with patch.object(update,'get',return_value={'meta':incomplete}):
    result=update.metadata('tt32729408','movie',{'name':'Pantham','poster':'source-poster'})
   self.assertTrue(result['_partial'])
-  self.assertIn('poster',result['_metadataMissingFields'])
+  self.assertNotIn('poster',result['_metadataMissingFields'])
   self.assertIn('description',result['_metadataMissingFields'])
   complete={'id':'tt32729408','type':'movie','name':'Pantham','poster':'poster',
             'description':'A complete verified movie synopsis.','releaseInfo':'2026',
