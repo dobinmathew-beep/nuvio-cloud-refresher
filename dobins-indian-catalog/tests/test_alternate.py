@@ -123,4 +123,22 @@ class AlternateTests(unittest.TestCase):
   self.assertIn('themoviedb.org/movie/1570366',found['metadataSource'])
   self.assertTrue(found['poster'])
 
+ def test_verified_imdb_suggestion_id_is_used_for_tmdb_external_lookup(self):
+  e={'name':'Aaram','language':'malayalam','type':'movie','ottDate':'2026-12-11',
+     '_verifiedImdbId':'tt39460608'}
+  obj={'@type':'Movie','name':'Aaram','url':'https://www.themoviedb.org/movie/1624274-aaram',
+       'image':'https://image.tmdb.org/t/p/w500/aaram.jpg',
+       'description':'A complete verified synopsis for Aaram.',
+       'datePublished':'2026-01-01','genre':['Drama']}
+  calls=[]
+  def get(url,*args):
+   calls.append(url)
+   if '/find/tt39460608' in url:return '<a href="/movie/1624274-aaram">Aaram</a>'
+   if 'themoviedb.org/movie/1624274' in url:
+    return '<script type="application/ld+json">'+json.dumps(obj)+'</script>'
+   return ''
+  found=alternate.resolve(e,get,update.norm)
+  self.assertEqual(found['id'],'tmdb:1624274')
+  self.assertTrue(any('/find/tt39460608' in url for url in calls))
+
 if __name__=='__main__':unittest.main()
