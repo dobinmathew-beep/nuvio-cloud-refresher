@@ -75,7 +75,8 @@ def tmdb(e,get,norm):
  canonical=urlparse(obj.get('url',''));category='movie' if typ=='movie' else 'tv'
  if canonical.hostname not in ('www.themoviedb.org','themoviedb.org') or not re.fullmatch('/'+category+'/'+str(tid)+r'(?:-[^/]*)?/?',canonical.path):return None
  date=next((x.get('startDate','') for x in obj.get('releasedEvent',[]) if isinstance(x,dict)),obj.get('startDate') or obj.get('datePublished',''))
- if date and date[:10]>e['ottDate']:return None
+ # A digital/OTT release may precede or follow a provider's theatrical date;
+ # the source date is not a valid upper bound for the title's identity date.
  if e.get('year') and date and date[:4]!=str(e['year']):return None
  imdb=next((re.search(r'tt\d+',a['href']).group() for a in soup.select('a[href]') if re.search(r'imdb\.com/title/tt\d+',a['href'])),None)
  mid=imdb or 'tmdb:'+str(tid)
@@ -241,10 +242,9 @@ def language_evidence(e, meta, get, norm):
  return matching[0]
 
 def resolve(e,get,norm):
- """Resolve source IDs first, then search IMDb/TMDB/TVmaze with verification."""
- candidates=[]
- attempts=[]
+ """Resolve explicit provider IDs first; only then use title-based discovery."""
  ids=source_ids(e)
+ attempts=[]
  def attempt(label,fn,event=e):
   try:
    found=fn(event,get,norm)
@@ -254,19 +254,28 @@ def resolve(e,get,norm):
   except Exception as exc:
    attempts.append({'provider':label,'status':'provider_error','error':type(exc).__name__})
    return None
+ # A provider-supplied TMDB URL/ID is authoritative after canonical detail-page,
+ # media-type and title verification. Do not let a fuzzy title result replace it.
  if ids.get('tmdb'):
   event=dict(e);event['sourceRecord']={**(e.get('sourceRecord') or {}),'tmdbId':ids['tmdb']}
   found=attempt('TMDB direct source ID',tmdb,event)
-  if found and found.get('poster'):candidates.append(found)
- # A supplied IMDb ID is mapped through TMDB before fuzzy title search.
- functions=(('TMDB IMDb external-ID lookup',tmdb_find_imdb),
-            ('TMDB title variants',tmdb_search),
-            ('TVmaze direct ID / IMDb lookup',tvmaze)) if ids.get('tmdb') else (
-            ('TMDB title search',tmdb),
-            ('TMDB IMDb external-ID lookup',tmdb_find_imdb),
-            ('TMDB title variants',tmdb_search),
-            ('TVmaze direct ID / IMDb lookup',tvmaze))
- for label,fn in functions:
+  if found and found.get('poster'):
+   e['_resolverAttempts']=attempts
+   return found
+ # A source IMDb ID is mapped through TMDB's external-ID index before any title search.
+ if ids.get('imdb'):
+  found=attempt('TMDB IMDb external-ID lookup',tmdb_find_imdb)
+  if found and found.get('poster'):
+   e['_resolverAttempts']=attempts
+   return found
+ # A direct TVmaze ID is also stronger than a title-only match.
+ if ids.get('tvmaze') and e.get('type')=='series':
+  found=attempt('TVmaze direct source ID',tvmaze)
+  if found and found.get('poster'):
+   e['_resolverAttempts']=attempts
+   return found
+ candidates=[]
+ for label,fn in (('TMDB title search',tmdb_search),('TVmaze title search',tvmaze)):
   found=attempt(label,fn)
   if found and found.get('poster'):candidates.append(found)
  e['_resolverAttempts']=attempts
@@ -277,4 +286,3 @@ def resolve(e,get,norm):
  allowed.sort(key=lambda m:(bool(m.get('description')),bool(m.get('poster')),
                             str(m.get('id','')).startswith('tt')),reverse=True)
  return allowed[0]
-
