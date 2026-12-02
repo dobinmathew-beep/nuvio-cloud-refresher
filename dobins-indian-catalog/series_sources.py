@@ -5,7 +5,7 @@ from urllib.parse import urlencode
 from bs4 import BeautifulSoup
 import json,re,subprocess,os
 import alternate
-POLICY='multi-source-series-v1'
+POLICY='multi-source-series-v2-provider-metadata'
 REGIONAL='https://83e20802dcf1-indian-streams.baby-beamup.club'
 PROMO=re.compile(r'\b(trailer|teaser|hangout|press meet|grand launch|promotional|behind the scenes|making of)\b',re.I)
 def day(value,today):
@@ -39,6 +39,37 @@ def tvmaze_meta(show,episodes):
  imdb=(show.get('externals') or {}).get('imdb');mid=imdb if re.fullmatch(r'tt\d+',str(imdb)) else 'tvmaze:'+str(show['id'])
  videos=[{'id':mid+':'+str(e['season'])+':'+str(e['number']),'title':e.get('name',''),'season':e['season'],'episode':e['number'],**({'released':e['airdate']+'T00:00:00.000Z'} if e.get('airdate') else {}),**({'thumbnail':e['image']['original']} if e.get('image') else {})} for e in episodes if isinstance(e.get('season'),int) and isinstance(e.get('number'),int)]
  return {'id':mid,'type':'series','name':show['name'],'poster':(show.get('image') or {}).get('original'),'description':BeautifulSoup(show.get('summary') or '','html.parser').get_text(' ',strip=True),'genres':show.get('genres',[]),'released':show.get('premiered'),'releaseInfo':str(show.get('premiered') or '')[:4],'videos':videos,'tvmaze_id':show['id'],'imdb_id':imdb,'metadataSource':show['url']}
+
+def metadata_complete(meta):
+ if not isinstance(meta,dict) or meta.get('_partial'):return False
+ if meta.get('type')!='series' or not meta.get('id') or not meta.get('name'):return False
+ if str(meta.get('metadataSource') or '').lower() in ('verified imdb title/year match','imdb suggestion index'):return False
+ poster=bool(meta.get('poster') or (meta.get('artwork') or {}).get('posters'))
+ details=bool(str(meta.get('description') or meta.get('overview') or '').strip() or meta.get('releaseInfo') or
+              meta.get('released') or meta.get('premiered') or meta.get('genres') or meta.get('videos') or
+              meta.get('seasons') or meta.get('cast') or meta.get('director'))
+ return poster and details
+
+def resolve_imdb_series(mid,item,get,norm):
+ """Use Cinemeta first, then IMDb/TMDB/TVmaze for a real metadata payload."""
+ event={'name':item['name'],'language':item['language'],'type':'series',
+        'ottDate':item.get('releaseDate') or '2026-12-02',
+        'poster':item.get('poster'),'sourceRecord':{'imdbId':mid}}
+ try:meta=get('https://v3-cinemeta.strem.io/meta/series/'+mid+'.json').get('meta',{})
+ except Exception:meta={}
+ if meta.get('id')!=mid or meta.get('type')!='series' or not meta.get('name'):meta={}
+ if not metadata_complete(meta):
+  provider=alternate.resolve(event,get,norm)
+  if provider:
+   merged={**meta,**{k:v for k,v in provider.items() if v not in (None,'',[],{})}}
+   merged['id']=provider.get('id') or mid
+   merged['type']='series'
+   merged['_partial']=False
+   meta=merged
+ if not meta.get('poster'):meta['poster']=item.get('poster')
+ if not metadata_complete(meta):
+  raise ValueError('IMDb identity found but complete IMDb/TMDB/TVmaze series metadata is unavailable')
+ return meta
 
 def collect(get,load,save,langs,today,now,norm):
  cache=load('series-sources.json',{'discovery':{},'titles':{}});discovery=cache.setdefault('discovery',{});titles=cache.setdefault('titles',{});health=[];candidates={}
@@ -115,13 +146,12 @@ def collect(get,load,save,langs,today,now,norm):
  buckets={l:sorted([x for x in work if x[1]['language']==l],key=lambda x:x[1].get('releaseDate') or '',reverse=True) for l in langs}
  work=[rows[i] for i in range(max(map(len,buckets.values()),default=0)) for rows in buckets.values() if i<len(rows)]
  def inspect(pair):
-  key,item=pair;lang=item['language'];mid=item['id'];typ=item['discoveryKind'];e={'name':item['name'],'language':lang,'type':'series','ottDate':item.get('releaseDate') or today,'platforms':[],'sourceRecord':{'tmdbId':mid.split(':')[1]} if mid.startswith('tmdb:') else {}}
+  key,item=pair;lang=item['language'];mid=item['id'];typ=item['discoveryKind'];e={'name':item['name'],'language':lang,'type':'series','ottDate':item.get('releaseDate') or today,'platforms':[],'sourceRecord':({'tmdbId':mid.split(':')[1]} if mid.startswith('tmdb:') else {'imdbId':mid} if mid.startswith('tt') else {'tvmazeId':mid.split(':')[1]})}
   try:
    if typ=='tvmaze':
     show=item['show'];episodes=get('https://api.tvmaze.com/shows/'+str(show['id'])+'/episodes');m=tvmaze_meta(show,episodes);released,basis=latest_release(m,today,item.get('releaseDate'));platforms=[show['webChannel']['name']]
    elif mid.startswith('tt'):
-    m=get('https://v3-cinemeta.strem.io/meta/series/'+mid+'.json').get('meta',{})
-    if m.get('id')!=mid or m.get('type')!='series' or not m.get('name'):raise ValueError('Series identity mismatch')
+    m=resolve_imdb_series(mid,item,get,norm)
     released,basis=latest_release(m,today,item.get('releaseDate'));platforms=[]
     if item.get('releaseDate') and (not released or item['releaseDate']>released):released,basis=item['releaseDate'],'premiere'
     # TVmaze contributes episode dates and platform details only. The
@@ -149,17 +179,24 @@ def collect(get,load,save,langs,today,now,norm):
       if r and (not released or r>released):released,basis=r,b
     except Exception:pass
    m['poster']=m.get('poster') or item.get('poster')
-   if not released or not m.get('poster') or PROMO.search(m.get('name','')):raise ValueError('No confirmed released series with artwork')
+   if not released or not metadata_complete(m) or PROMO.search(m.get('name','')):raise ValueError('No confirmed released series with complete provider metadata')
    m['_partial']=False;m['_metadataCheckedAt']=now.isoformat();m['metadataSource']=m.get('metadataSource') or 'https://v3-cinemeta.strem.io/'
    e.update(name=m['name'],ottDate=released,year=None,poster=m['poster'],platforms=platforms,source=item['source'],sources=list(dict.fromkeys([item['source'],m['metadataSource']]+item.get('additionalSources',[]))),confirmed=True,releaseKind='digital',releaseDateBasis=basis,_verifiedMetadata=m)
    return key,{'checkedAt':now.isoformat(),'policy':POLICY,'event':e}
-  except Exception as error:return key,{**titles.get(key,{}),'lastAttemptAt':now.isoformat(),'lastError':str(error)}
+  except Exception as error:
+   old=dict(titles.get(key,{}))
+   if old.get('event') and not metadata_complete(old['event'].get('_verifiedMetadata')):
+    old.pop('event',None)
+   return key,{**old,'lastAttemptAt':now.isoformat(),'lastError':str(error)}
  max_checks=int(os.environ.get('MAX_SERIES_CHECKS','500'))
+ pending=work[max_checks:]
+ pending_counts={lang:sum(1 for _,item in pending if item['language']==lang) for lang in langs}
  with ThreadPoolExecutor(max_workers=4) as pool:
   for i,(key,value) in enumerate(pool.map(inspect,work[:max_checks]),1):
    titles[key]=value
    if i%20==0:save('series-sources.json',cache);print('SERIES VERIFIED',i,'/',min(len(work),max_checks),flush=True)
  save('series-sources.json',cache)
- events=[v['event'] for v in titles.values() if v.get('event') and day(v['event'].get('ottDate'),today)]
+ events=[v['event'] for v in titles.values() if v.get('event') and metadata_complete(v['event'].get('_verifiedMetadata')) and day(v['event'].get('ottDate'),today)]
  health.append({'source':'Verified multi-source series backfill','policy':POLICY,'records':len(events),'counts':{l:sum(e['language']==l for e in events) for l in langs},'state':'live' if events else 'failed'})
+ health.append({'source':'Series metadata retry queue','state':'queued' if pending else 'clear','queuedRecords':len(pending),'queuedByLanguage':pending_counts,'maxChecksPerCycle':max_checks,'policy':POLICY})
  return events,health
