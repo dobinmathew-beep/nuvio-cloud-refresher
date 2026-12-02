@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-02T06:24:50.836719+00:00",
+  "checkedAt": "2026-12-02T06:35:14.537541+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
   "state": "degraded",
   "checks": [
@@ -14,7 +14,7 @@
       "statusTimestampMatches": true,
       "catalogCountsMatch": true,
       "catalogIdsMatch": true,
-      "metadataRecords": 1531,
+      "metadataRecords": 1541,
       "warning": null,
       "error": null
     },
@@ -22,9 +22,9 @@
       "path": "/meta/* (all regional catalog audits)",
       "state": "failed",
       "checked": 1090,
-      "passed": 1089,
-      "failed": 1,
-      "missingOriginalLanguageField": 494
+      "passed": 1086,
+      "failed": 4,
+      "missingOriginalLanguageField": 492
     },
     {
       "path": "/manifest.json",
@@ -334,17 +334,38 @@
   "regionalMetadataAudit": {
     "state": "failed",
     "checked": 1090,
-    "passed": 1089,
-    "failed": 1,
-    "missingOriginalLanguageField": 494,
-    "languageMetadataConflicts": 34,
+    "passed": 1086,
+    "failed": 4,
+    "missingOriginalLanguageField": 492,
+    "languageMetadataConflicts": 35,
     "failures": [
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt34284946",
+        "name": "I'm Game",
+        "error": "Local verified metadata record is missing or partial"
+      },
+      {
+        "language": "ta",
+        "type": "series",
+        "id": "tt1921518",
+        "name": "Crime Patrol Satark",
+        "error": "Metadata title mismatch (0.79)"
+      },
       {
         "language": "te",
         "type": "series",
         "id": "tvmaze:95269",
         "name": "Seoul Trip",
         "error": "ID must be a verified IMDb tt-ID or TMDB ID"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tt38235589",
+        "name": "Kurukshetra: The Great War of Mahabharata",
+        "error": "Metadata title mismatch (0.10)"
       }
     ],
     "languagesChecked": [
@@ -361,17 +382,38 @@
   "malayalamMetadataAudit": {
     "state": "failed",
     "checked": 1090,
-    "passed": 1089,
-    "failed": 1,
-    "missingOriginalLanguageField": 494,
-    "languageMetadataConflicts": 34,
+    "passed": 1086,
+    "failed": 4,
+    "missingOriginalLanguageField": 492,
+    "languageMetadataConflicts": 35,
     "failures": [
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tt34284946",
+        "name": "I'm Game",
+        "error": "Local verified metadata record is missing or partial"
+      },
+      {
+        "language": "ta",
+        "type": "series",
+        "id": "tt1921518",
+        "name": "Crime Patrol Satark",
+        "error": "Metadata title mismatch (0.79)"
+      },
       {
         "language": "te",
         "type": "series",
         "id": "tvmaze:95269",
         "name": "Seoul Trip",
         "error": "ID must be a verified IMDb tt-ID or TMDB ID"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tt38235589",
+        "name": "Kurukshetra: The Great War of Mahabharata",
+        "error": "Metadata title mismatch (0.10)"
       }
     ],
     "languagesChecked": [
