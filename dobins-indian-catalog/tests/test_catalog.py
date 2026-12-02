@@ -333,4 +333,24 @@ class CatalogTests(unittest.TestCase):
   self.assertEqual(by_source['Hail Mary']['_verifiedImdbId'],'tt44090225')
   self.assertEqual(by_source['Tony Xavier']['sourceRecord']['tmdbId'],1819380)
 
+ def test_incomplete_cinemeta_metadata_is_not_accepted_as_complete(self):
+  incomplete={'id':'tt32729408','type':'movie','name':'Pantham'}
+  with patch.object(update,'get',return_value={'meta':incomplete}):
+   result=update.metadata('tt32729408','movie',{'name':'Pantham','poster':'source-poster'})
+  self.assertTrue(result['_partial'])
+  self.assertIn('poster',result['_metadataMissingFields'])
+  self.assertIn('description',result['_metadataMissingFields'])
+  complete={'id':'tt32729408','type':'movie','name':'Pantham','poster':'poster',
+            'description':'A complete verified movie synopsis.','releaseInfo':'2026',
+            'genres':['Drama']}
+  with patch.object(update,'get',return_value={'meta':complete}):
+   result=update.metadata('tt32729408','movie',{'name':'Pantham'})
+  self.assertFalse(result['_partial'])
+  self.assertTrue(update.metadata_is_complete(result,'movie'))
+
+ def test_candidate_matching_uses_source_language_not_metadata_catalog_language(self):
+  event={'name':'Pantham','language':'malayalam','type':'movie','ottDate':'2026-11-27','year':'2026'}
+  candidate={'id':'tt32729408','name':'Pantham','language':'telugu','type':'movie','releaseInfo':'2026'}
+  self.assertEqual(update.select_candidate(event,[candidate])['id'],'tt32729408')
+
 if __name__=='__main__':unittest.main()
