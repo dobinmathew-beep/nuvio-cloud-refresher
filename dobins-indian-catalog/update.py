@@ -92,7 +92,8 @@ VERIFIED_TMDB_OVERRIDES={
  'malayalam|movie|tonyxavier':{'id':1819380,'name':'Tony Xavier','source':'TMDB'},
  'hindi|series|callmebae':{'id':238108,'name':'Call Me Bae','source':'TMDB'},
  'malayalam|movie|pantham':{'id':1570366,'name':'Pantham','source':'TMDB'},
- 'malayalam|movie|imgame':{'id':1250502,'name':"I'm Game",'source':'TMDB'}
+ 'malayalam|movie|imgame':{'id':1250502,'name':"I'm Game",'source':'TMDB'},
+ 'hindi|series|kurukshetragreatwarofmahabharata':{'id':300894,'name':'Kurukshetra: The Great War of Mahabharata','source':'TMDB'}
 }
 VERIFIED_IMDB_OVERRIDES={
  'malayalam|series|princeofmollywood':{'id':'tt44686897','name':'Prince of Mollywood'},
@@ -111,7 +112,8 @@ VERIFIED_IMDB_OVERRIDES={
  'tamil|movie|drones':{'id':'tt43723233','name':'Drones','source':'IMDb'},
  'malayalam|movie|hailmary':{'id':'tt44090225','name':'Hail Mary','source':'IMDb'},
  'malayalam|movie|imgame':{'id':'tt34284946','name':"I'm Game",'source':'IMDb'},
- 'hindi|series|panchayat':{'id':'tt12004706','name':'Panchayat','source':'IMDb'}
+ 'hindi|series|panchayat':{'id':'tt12004706','name':'Panchayat','source':'IMDb'},
+ 'hindi|series|kurukshetragreatwarofmahabharata':{'id':'tt28036189','name':'Kurukshetra: The Great War of Mahabharata','source':'IMDb'}
 }
 def apply_verified_overrides(events):
  for event in events:
