@@ -443,7 +443,7 @@ def resolver_diagnostics(event, match=None, meta=None, candidate_pool=None, publ
  ambiguous=bool(event.get('_resolverAmbiguous') or (len(near)>1 and near[0][1]!=near[1][1] and near[0][0]-near[1][0]<6))
  day=str(event.get('ottDate') or '')[:10]
  date_state='confirmed_date' if re.fullmatch(r'\d{4}-\d{2}-\d{2}',day) and event.get('confirmed',True) else 'date_missing_or_unconfirmed'
- meta_complete=bool(meta and not meta.get('_partial') and (meta.get('poster') or (meta.get('artwork') or {}).get('posters')) and any(meta.get(k) for k in ('description','releaseInfo','genres','videos','seasons','cast','director')))
+ meta_complete=metadata_is_complete(meta,event.get('type'))
  if not day:stage='date_missing'
  elif published:stage='published'
  elif matched_id:stage='metadata_complete' if meta_complete else 'metadata_incomplete'
