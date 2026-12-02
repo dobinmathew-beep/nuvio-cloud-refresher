@@ -5,6 +5,7 @@ from urllib.parse import urlparse
 from concurrent.futures import ThreadPoolExecutor
 from difflib import SequenceMatcher
 import os, json, subprocess, re, time
+from catalog_ordering import series_catalog_sort_date
 
 D = Path(__file__).resolve().parent / 'data'
 D.mkdir(exist_ok=True)
@@ -23,14 +24,16 @@ def fetch_json(url):
     ])
     return json.loads(raw)
 
-def latest_entry(rows):
-    dated = [x for x in rows if isinstance(x, dict) and
-             (x.get('releaseDate') or x.get('ottDate') or x.get('latestEpisodeReleasedAt'))]
+def latest_entry(rows, kind):
+    def sort_date(item):
+        if kind == 'series':
+            return series_catalog_sort_date(item)
+        return str(item.get('latestEpisodeReleasedAt') or item.get('ottDate') or item.get('releaseDate') or '')[:10]
+    dated = [x for x in rows if isinstance(x, dict) and sort_date(x)]
     if not dated:
         return None
-    item = max(dated, key=lambda x: str(x.get('latestEpisodeReleasedAt') or x.get('ottDate') or x.get('releaseDate') or ''))
-    return {'id': item.get('id'), 'name': item.get('name'),
-            'releaseDate': item.get('latestEpisodeReleasedAt') or item.get('ottDate') or item.get('releaseDate')}
+    item = max(dated, key=sort_date)
+    return {'id': item.get('id'), 'name': item.get('name'), 'releaseDate': sort_date(item)}
 
 def title_key(value):
     return re.sub(r'[^a-z0-9]+', '', str(value or '').lower().replace('&', 'and'))
@@ -134,15 +137,16 @@ for lang in ('ml', 'ta', 'te', 'hi'):
                 'endpointDuplicateIdCount': endpoint_duplicates,
                 'endpointInvalidIdCount': endpoint_invalid, 'endpointPageCounts': page_counts,
                 'endpointPageSize': 50, 'missingIds': missing_ids[:20], 'extraIds': extra_ids[:20],
-                'endpointLatestEntry': latest_entry(all_metas), 'localLatestEntry': latest_entry(local_rows)
+                'endpointLatestEntry': latest_entry(all_metas, typ), 'localLatestEntry': latest_entry(local_rows, typ)
             })
-            # Independently verify public ordering across every page. Movies use
-            # the digital premiere when present (ottDate), otherwise releaseDate;
-            # series use the latest verified episode date.
+            # Mirror the publisher's ordering key across every public page.
+            # Series: latest verified episode, then source release date, then OTT date.
+            # Movies: digital premiere when present, otherwise releaseDate.
             ordered_dates = []
             for item in all_metas:
-                day = (item.get('latestEpisodeReleasedAt') or item.get('ottDate') or item.get('releaseDate') or '')
-                ordered_dates.append(str(day)[:10])
+                day = (series_catalog_sort_date(item) if typ == 'series' else
+                       str(item.get('latestEpisodeReleasedAt') or item.get('ottDate') or item.get('releaseDate') or '')[:10])
+                ordered_dates.append(day)
             valid_dates = [day for day in ordered_dates if re.fullmatch(r'\d{4}-\d{2}-\d{2}', day)]
             sort_order_ok = len(valid_dates) == len(ordered_dates) and valid_dates == sorted(valid_dates, reverse=True)
             result['sortedNewestToOldest'] = sort_order_ok
