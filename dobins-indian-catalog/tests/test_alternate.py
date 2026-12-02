@@ -141,4 +141,22 @@ class AlternateTests(unittest.TestCase):
   self.assertEqual(found['id'],'tmdb:1624274')
   self.assertTrue(any('/find/tt39460608' in url for url in calls))
 
+ def test_imdb_direct_title_page_supplies_real_metadata(self):
+  e={'name':'Pantham','language':'malayalam','type':'movie','ottDate':'2026-11-27',
+     '_verifiedImdbId':'tt32729408','poster':'https://source.example/pantham.jpg'}
+  obj={'@type':'Movie','name':'Pantham','url':'https://www.imdb.com/title/tt32729408/',
+       'image':'https://m.media-amazon.com/images/pantham.jpg',
+       'description':'A verified synopsis from the IMDb title page.',
+       'datePublished':'2026-01-16','genre':['Drama','Thriller'],
+       'actor':[{'name':'Meccartin'}],'director':[{'name':'Aju Ajeesh'}]}
+  def get(url,*args):
+   if 'imdb.com/title/tt32729408' in url:
+    return '<script type="application/ld+json">'+json.dumps(obj)+'</script>'
+   return ''
+  found=alternate.resolve(e,get,update.norm)
+  self.assertEqual(found['id'],'tt32729408')
+  self.assertEqual(found['metadataSource'],'IMDb verified title page')
+  self.assertEqual(found['description'],obj['description'])
+  self.assertEqual(found['genres'],['Drama','Thriller'])
+
 if __name__=='__main__':unittest.main()
