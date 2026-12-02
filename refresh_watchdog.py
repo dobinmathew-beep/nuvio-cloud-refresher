@@ -15,6 +15,27 @@ def due(now, kind):
     local=now.astimezone(ZONE)
     return local.replace(hour=(local.hour//2)*2,minute=0,second=0,microsecond=0)
 
+def addon_health_issue(state,target=None):
+    health=state.get('catalog_health')
+    if not isinstance(health,dict): return 'missing public catalog health report'
+    try: checked=datetime.fromisoformat(str(health.get('checkedAt','')).replace('Z','+00:00'))
+    except (TypeError,ValueError): return 'invalid public catalog health timestamp'
+    if target is not None and checked<target: return 'public catalog health report is stale for the current cycle'
+    catalogs=health.get('catalogs')
+    if not isinstance(catalogs,list) or len(catalogs)!=8:
+        count=len(catalogs) if isinstance(catalogs,list) else 0
+        return f'public catalog health checked {count}/8 catalogs'
+    bad=[]
+    for item in catalogs:
+        catalog_id=item.get('catalogId','unknown')
+        state_value=item.get('state')
+        if state_value!='ok' or item.get('check')!='ok' or item.get('sortedNewestToOldest') is not True:
+            bad.append(f"{catalog_id}={state_value or item.get('check') or 'invalid'}")
+    if health.get('state')!='ok' or bad:
+        detail=', '.join(bad) if bad else 'catalog summary is not healthy'
+        return 'public catalog health '+str(health.get('state') or 'unknown')+': '+detail
+    return None
+
 def fresh(state, kind, target):
     if kind=='media':
         ids=state.get('featured_ids',{})
@@ -36,6 +57,7 @@ def fresh(state, kind, target):
             and state.get('featured_cycle')==target.isoformat() and valid_ids
             and state.get('heroes',{}).get('opening_version')==1
             and state.get('heroes',{}).get('selection_policy')=='catalog-order-v3')
+    if kind=='addon' and addon_health_issue(state,target): return False
     field='lastSuccessCycle' if kind=='addon' else 'checked_utc'
     try: checked=datetime.fromisoformat(state.get(field,''))
     except (TypeError,ValueError): return False
@@ -78,13 +100,24 @@ def main():
         verification=repository_json('verification/latest.json')
         state['public_verification']=verification.get('outputs',{}) if isinstance(verification,dict) else {}
         return state
+    def addon_state():
+        state=repository_json('dobins-indian-catalog/data/status.json','dobins-catalog')
+        state['catalog_health']=repository_json('dobins-indian-catalog/data/catalog-health.json','dobins-catalog')
+        return state
     sources=[('media','refresh.yml',media_state),
-        ('addon','dobins-indian-catalog.yml',lambda:repository_json('dobins-indian-catalog/data/status.json','dobins-catalog')),
+        ('addon','dobins-indian-catalog.yml',addon_state),
         ('epg','india-epg.yml',lambda:request('https://dobin-india-epg-feed.quickfield138.chatgpt.site/status.json'))]
     for kind,workflow,read in sources:
         target=due(now,kind);row={'component':kind,'due':target.isoformat()}
         try:
             state=read();states[kind]=state
+            if kind=='addon':
+                issue=addon_health_issue(state,target)
+                if issue:
+                    row['state']='public-verification-failed';row['error']=issue
+                    errors.append('addon: '+issue)
+                    results.append(row)
+                    continue
             if kind=='media':
                 public=state.get('public_verification',{})
                 failed=[(name,public.get(name,{})) for name in ('backdrops','reels')
