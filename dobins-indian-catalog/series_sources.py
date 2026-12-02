@@ -14,10 +14,10 @@ def day(value,today):
  except ValueError:return None
  return s if s<=today else None
 def metadata_complete(meta):
- if not isinstance(meta,dict) or meta.get('_partial'):return False
+ if not isinstance(meta,dict):return False
  if not (re.fullmatch(r'tt\d{7,}',str(meta.get('id') or '')) or
-         re.fullmatch(r'tmdb:\\d+',str(meta.get('id') or '')) or
-         re.fullmatch(r'tvmaze:\\d+',str(meta.get('id') or ''))):return False
+         re.fullmatch(r'tmdb:\d+',str(meta.get('id') or '')) or
+         re.fullmatch(r'tvmaze:\d+',str(meta.get('id') or ''))):return False
  if meta.get('type')!='series' or not meta.get('name') or not meta.get('poster'):return False
  if len(str(meta.get('description') or '').strip())<20:return False
  if not (meta.get('releaseInfo') or meta.get('released') or meta.get('premiered')):return False
