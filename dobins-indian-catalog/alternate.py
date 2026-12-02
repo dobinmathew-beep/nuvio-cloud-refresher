@@ -75,8 +75,7 @@ def tmdb(e,get,norm):
  canonical=urlparse(obj.get('url',''));category='movie' if typ=='movie' else 'tv'
  if canonical.hostname not in ('www.themoviedb.org','themoviedb.org') or not re.fullmatch('/'+category+'/'+str(tid)+r'(?:-[^/]*)?/?',canonical.path):return None
  date=next((x.get('startDate','') for x in obj.get('releasedEvent',[]) if isinstance(x,dict)),obj.get('startDate') or obj.get('datePublished',''))
- # A digital/OTT release may precede or follow a provider's theatrical date;
- # the source date is not a valid upper bound for the title's identity date.
+ if date and date[:10]>e['ottDate']:return None
  if e.get('year') and date and date[:4]!=str(e['year']):return None
  imdb=next((re.search(r'tt\d+',a['href']).group() for a in soup.select('a[href]') if re.search(r'imdb\.com/title/tt\d+',a['href'])),None)
  mid=imdb or 'tmdb:'+str(tid)
