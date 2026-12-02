@@ -3,7 +3,7 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from verify_independent import backdrops, first_catalog_movie, validate_catalog_order
+from verify_independent import backdrops, first_catalog_movie, validate_catalog_order, validate_catalog_order
 
 
 class IndependentAddonOrderingTests(unittest.TestCase):
@@ -25,6 +25,42 @@ class IndependentAddonOrderingTests(unittest.TestCase):
         public = list(reversed(source))
         with self.assertRaisesRegex(AssertionError, "public ID order differs"):
             validate_catalog_order(public, source, "series", "dobins_ta_series")
+
+    def test_unsorted_canonical_snapshot_fails_closed(self):
+        rows = [
+            {"id": "older", "releaseDate": "2026-11-30"},
+            {"id": "newer", "releaseDate": "2026-12-03"},
+        ]
+        with self.assertRaisesRegex(AssertionError, "not newest-to-oldest"):
+            validate_catalog_order(rows, rows, "series", "dobins_hi_series")
+
+    def test_movie_order_uses_ott_date_before_original_release_date(self):
+        rows = [
+            {"id": "digital", "ottDate": "2026-12-03", "releaseDate": "2020-01-01"},
+            {"id": "older", "releaseDate": "2026-11-30"},
+        ]
+        result = validate_catalog_order(rows, rows, "movie", "dobins_hi_movie")
+        self.assertEqual(result["newest"], "2026-12-03")
+
+
+class IndependentAddonOrderingTests(unittest.TestCase):
+    def test_canonical_series_order_is_accepted(self):
+        rows = [
+            {"id": "new-episode", "latestEpisodeReleasedAt": "2026-12-02T00:00:00Z", "releaseDate": "2026-11-01"},
+            {"id": "ott-release", "releaseDate": "2026-12-01"},
+            {"id": "older", "ottDate": "2026-11-30"},
+        ]
+        result = validate_catalog_order(rows, rows, "series", "dobins_ta_series")
+        self.assertEqual(result["entries"], 3)
+        self.assertEqual(result["order"], "matches-canonical-snapshot")
+
+    def test_public_series_reordering_is_rejected_even_when_ids_are_complete(self):
+        source = [
+            {"id": "newer", "releaseDate": "2026-12-03"},
+            {"id": "older", "releaseDate": "2026-11-30"},
+        ]
+        with self.assertRaisesRegex(AssertionError, "public ID order differs"):
+            validate_catalog_order(list(reversed(source)), source, "series", "dobins_ta_series")
 
     def test_unsorted_canonical_snapshot_fails_closed(self):
         rows = [
