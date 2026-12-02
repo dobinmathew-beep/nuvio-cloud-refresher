@@ -111,16 +111,14 @@ VERIFIED_IMDB_OVERRIDES={
  'tamil|series|octopus':{'id':'tt50986623','name':'Octopus','source':'IMDb'},
  'tamil|movie|drones':{'id':'tt43723233','name':'Drones','source':'IMDb'},
  'malayalam|movie|hailmary':{'id':'tt44090225','name':'Hail Mary','source':'IMDb'},
- 'malayalam|movie|imgame':{'id':'tt34284946','name':"I'm Game",'source':'IMDb'},
  'hindi|series|panchayat':{'id':'tt12004706','name':'Panchayat','source':'IMDb'},
+ 'malayalam|movie|imgame':{'id':'tt34284946','name':"I'm Game",'source':'IMDb'},
  'hindi|series|kurukshetragreatwarofmahabharata':{'id':'tt28036189','name':'Kurukshetra: The Great War of Mahabharata','source':'IMDb'}
 }
 def apply_verified_overrides(events):
  for event in events:
   source_name=str(event.get('name') or '')
-  # Some source titles append a year, e.g. Pantham 2026.
-  override_name=re.sub(r'\s*\(?\s*(?:19|20)\d{2}\)?\s*$','',source_name).strip()
-  source_key=norm(override_name or source_name)
+  override_name=re.sub(r'\s*\(?\s*(?:19|20)\d{2}\)?\s*
   type_override=TYPE_OVERRIDES.get(event.get('language','')+'|'+source_key) or TYPE_OVERRIDES.get(source_key)
   if type_override:event['type']=type_override
   title_override=TITLE_OVERRIDES.get(event.get('language','')+'|'+source_key)
@@ -566,7 +564,7 @@ def release_classification(event,meta):
  return label,original,label_date
 
 def catalog_sort_date(item):
- # Explicit catalog-level rule: series use their latest verified episode;
+ # Explicit catalog-level rule: series use latest verified episode;
  # movies use the earliest verified digital date whenever one exists, even if
  # an earlier theatrical date is also recorded. Theatrical is the fallback,
  # followed by physical, then provider premiere/release metadata.
