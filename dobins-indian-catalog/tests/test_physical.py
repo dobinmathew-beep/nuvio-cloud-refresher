@@ -98,15 +98,19 @@ class PhysicalTests(unittest.TestCase):
   self.assertFalse(update.is_just_added_title(event,now-timedelta(days=15),now))
   self.assertFalse(update.is_just_added_movie(event,now-timedelta(days=1),now))
 
- def test_legacy_law_and_order_is_not_retained_in_malayalam_series(self):
+ def test_legacy_series_with_complete_metadata_is_retained_regardless_of_original_language(self):
   old={'id':'tt0098844','type':'series','name':'Law & Order','releaseDate':'1990-09-13'}
-  metadata={'series|tt0098844':{'id':'tt0098844','type':'series','original_language':'en'}}
-  self.assertEqual(update.append_legacy_series([], [old], '2026-11-20', metadata, require_metadata=True), [])
+  meta={'id':'tt0098844','type':'series','name':'Law & Order','poster':'poster',
+        'description':'A complete series synopsis with enough detail for metadata integrity.',
+        'releaseInfo':'1990','genres':['Crime'],'original_language':'en'}
+  kept=update.append_legacy_series([], [old], '2026-11-20', {'tt0098844':meta},
+                                  require_metadata=True,expected_language='malayalam')
+  self.assertEqual([x['id'] for x in kept],['tt0098844'])
 
- def test_legacy_non_malayalam_original_language_is_rejected(self):
-  old={'id':'tt1234567','type':'series','name':'Example English Series','releaseDate':'2020-01-01'}
-  metadata={'series|tt1234567':{'id':'tt1234567','type':'series','original_language':'en'}}
-  self.assertEqual(update.append_legacy_series([], [old], '2026-11-20', metadata, require_metadata=True), [])
+ def test_incomplete_legacy_series_metadata_is_not_retained(self):
+  old={'id':'tt1234567','type':'series','name':'Example Series','releaseDate':'2020-01-01'}
+  meta={'id':'tt1234567','type':'series','name':'Example Series','original_language':'en'}
+  self.assertEqual(update.append_legacy_series([], [old], '2026-11-20', {'tt1234567':meta}, require_metadata=True), [])
 
 
  def test_recent_release_audit_skips_movie_without_verified_digital_date(self):

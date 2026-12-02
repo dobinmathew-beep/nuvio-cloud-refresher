@@ -113,7 +113,9 @@ class AlternateTests(unittest.TestCase):
        'image':'https://image.tmdb.org/t/p/w500/pantham.jpg',
        'description':'A verified synopsis for the Pantham feature film.',
        'datePublished':'2026-01-16','genre':['Drama','Thriller']}
+  calls=[]
   def get(url,*args):
+   calls.append(url)
    if 'themoviedb.org/movie/1570366' in url:
     return '<script type="application/ld+json">'+json.dumps(obj)+'</script>'
    return ''
@@ -122,5 +124,6 @@ class AlternateTests(unittest.TestCase):
   self.assertEqual(found['name'],'Pantham')
   self.assertIn('themoviedb.org/movie/1570366',found['metadataSource'])
   self.assertTrue(found['poster'])
+  self.assertFalse(any('/search?' in url for url in calls))
 
 if __name__=='__main__':unittest.main()

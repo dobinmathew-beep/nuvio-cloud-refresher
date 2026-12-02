@@ -52,7 +52,7 @@ class CatalogTests(unittest.TestCase):
   self.assertNotIn('_languageMismatch',event)
   catalogs={'dobins_ml_movie':[{'id':'tt1111111','type':'movie','name':'Hanuman Ansh'}]}
   metadata={'tt1111111':{'id':'tt1111111','type':'movie','name':'Hanuman Ansh',
-                         'poster':'p','description':'d','original_language':'hi'}}
+                         'poster':'p','description':'A complete verified metadata synopsis for this title.','releaseInfo':'2026','genres':['Drama'],'original_language':'hi'}}
   summary,errors=update.validate_malayalam_catalogs(catalogs,metadata)
   self.assertEqual(errors,[])
   self.assertEqual(summary['passed'],1)
@@ -78,9 +78,9 @@ class CatalogTests(unittest.TestCase):
    'dobins_hi_movie':[{'id':'tt3333333','type':'movie','name':'Hindi Original'}]
   }
   metadata={
-   'tt1111111':{'id':'tt1111111','type':'movie','name':'Hindi Original Dubbed in Malayalam','poster':'p','description':'d','original_language':'hi'},
-   'tt2222222':{'id':'tt2222222','type':'movie','name':'Unknown Language','poster':'p','description':'d'},
-   'tt3333333':{'id':'tt3333333','type':'movie','name':'Hindi Original','poster':'p','description':'d','original_language':'hi'}
+   'tt1111111':{'id':'tt1111111','type':'movie','name':'Hindi Original Dubbed in Malayalam','poster':'p','description':'A complete verified metadata synopsis for this title.','releaseInfo':'2026','genres':['Drama'],'original_language':'hi'},
+   'tt2222222':{'id':'tt2222222','type':'movie','name':'Unknown Language','poster':'p','description':'A complete verified metadata synopsis for this title.','releaseInfo':'2026','genres':['Drama']},
+   'tt3333333':{'id':'tt3333333','type':'movie','name':'Hindi Original','poster':'p','description':'A complete verified metadata synopsis for this title.','releaseInfo':'2026','genres':['Drama'],'original_language':'hi'}
   }
   summary,errors=update.validate_malayalam_catalogs(catalogs,metadata)
   self.assertEqual(summary['checked'],3)
@@ -169,14 +169,14 @@ class CatalogTests(unittest.TestCase):
    'dobins_ml_series':[]
   }
   metadata={
-   'tt1234567':{'id':'tt1234567','type':'movie','name':'Sample Movie','poster':'https://img.example/a.jpg','description':'A complete title','original_language':'ml','_partial':False},
-   'movie|tmdb:123':{'id':'tmdb:123','type':'movie','name':'Sample Film','poster':'https://img.example/b.jpg','genres':['Drama'],'original_language':'ml','_partial':False}
+   'tt1234567':{'id':'tt1234567','type':'movie','name':'Sample Movie','poster':'https://img.example/a.jpg','description':'A complete metadata synopsis with enough detail.','releaseInfo':'2026','genres':['Drama'],'original_language':'ml','_partial':False},
+   'movie|tmdb:123':{'id':'tmdb:123','type':'movie','name':'Sample Film','poster':'https://img.example/b.jpg','description':'A complete metadata synopsis with enough detail.','releaseInfo':'2026','genres':['Drama'],'original_language':'ml','_partial':False}
   }
   summary,errors=update.validate_malayalam_catalogs(catalogs,metadata)
   self.assertEqual(summary['checked'],3)
   self.assertEqual(summary['passed'],2)
   self.assertEqual(summary['failed'],1)
-  self.assertIn('Complete metadata record is missing or partial',errors[0]['reason'])
+  self.assertIn('Provider metadata is incomplete',errors[0]['reason'])
 
  def test_verified_malayalam_series_overrides_and_wrong_language_exclusion(self):
   events=[
@@ -338,7 +338,7 @@ class CatalogTests(unittest.TestCase):
   with patch.object(update,'get',return_value={'meta':incomplete}):
    result=update.metadata('tt32729408','movie',{'name':'Pantham','poster':'source-poster'})
   self.assertTrue(result['_partial'])
-  self.assertIn('poster',result['_metadataMissingFields'])
+  self.assertNotIn('poster',result['_metadataMissingFields'])
   self.assertIn('description',result['_metadataMissingFields'])
   complete={'id':'tt32729408','type':'movie','name':'Pantham','poster':'poster',
             'description':'A complete verified movie synopsis.','releaseInfo':'2026',
@@ -347,6 +347,37 @@ class CatalogTests(unittest.TestCase):
    result=update.metadata('tt32729408','movie',{'name':'Pantham'})
   self.assertFalse(result['_partial'])
   self.assertTrue(update.metadata_is_complete(result,'movie'))
+
+ def test_pantham_tmdb_override_wins_over_stale_cached_imdb_identity(self):
+  events=[{'name':'Pantham','language':'malayalam','type':'movie','sourceRecord':{}}]
+  verified={'id':'tmdb:1570366','type':'movie','name':'Pantham',
+            'poster':'https://image.tmdb.org/p/w780/pantham.jpg',
+            'description':'A verified Pantham feature-film synopsis longer than twenty characters.',
+            'releaseInfo':'2026','genres':['Drama']}
+  with patch.object(update.alternate,'tmdb',return_value=verified):
+   update.apply_verified_overrides(events)
+  self.assertEqual(events[0]['sourceRecord']['tmdbId'],1570366)
+  self.assertEqual(events[0]['_verifiedMetadata']['id'],'tmdb:1570366')
+  self.assertEqual(events[0]['sourceRecord']['idVerificationSource'],'TMDB')
+
+ def test_catalog_integrity_rejects_poster_only_or_empty_metadata_records(self):
+  item={'id':'tt12871314','type':'movie','name':'BAKI-DOU: The Invincible Samurai',
+        'poster':'https://img.example/poster.jpg','artwork':{'posters':['https://img.example/poster.jpg']}}
+  self.assertFalse(update.metadata_is_complete(item,'movie'))
+  catalogs={'dobins_hi_movie':[{'id':'tt12871314','type':'movie','name':item['name']}]}
+  summary,errors=update.validate_malayalam_catalogs(catalogs,{'tt12871314':item})
+  self.assertEqual(summary['failed'],1)
+  self.assertIn('incomplete',errors[0]['reason'].lower())
+
+ def test_complete_source_labelled_series_survives_legacy_retain_even_if_original_language_differs(self):
+  old={'id':'tt12345678','type':'series','name':'Example Malayalam Source Series','releaseDate':'2026-11-01'}
+  meta={'id':'tt12345678','type':'series','name':old['name'],'poster':'poster',
+        'description':'A complete series synopsis with enough detail to pass metadata integrity.',
+        'releaseInfo':'2026','genres':['Drama'],'original_language':'en'}
+  kept=update.append_legacy_series([], [old], '2026-12-02',
+                                  {'tt12345678':meta},require_metadata=True,
+                                  expected_language='malayalam')
+  self.assertEqual([x['id'] for x in kept],['tt12345678'])
 
  def test_candidate_matching_uses_source_language_not_metadata_catalog_language(self):
   event={'name':'Pantham','language':'malayalam','type':'movie','ottDate':'2026-11-27','year':'2026'}

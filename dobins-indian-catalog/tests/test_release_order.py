@@ -18,7 +18,7 @@ class ReleaseOrderTests(unittest.TestCase):
         self.assertEqual([x["date"] for x in rows], ["2026-10-10", "2026-10-12"])
         self.assertEqual(rows[0]["country"], "India")
 
-    def test_movie_uses_theatrical_date_even_when_ott_arrives_later(self):
+    def test_movie_uses_digital_date_when_ott_arrives_after_theatrical(self):
         events = [
             {"name": "Example Film", "language": "malayalam", "type": "movie",
              "ottDate": "2026-11-15", "releaseKind": "digital",
@@ -30,8 +30,8 @@ class ReleaseOrderTests(unittest.TestCase):
         merged = physical.merge_events(events, lambda x: x.lower().replace(" ", ""),
                                        "2026-11-19")
         self.assertEqual(len(merged), 1)
-        self.assertEqual(merged[0]["releaseKind"], "theatrical")
-        self.assertEqual(merged[0]["ottDate"], "2026-08-10")
+        self.assertEqual(merged[0]["releaseKind"], "digital")
+        self.assertEqual(merged[0]["ottDate"], "2026-11-15")
         self.assertEqual({x["kind"] for x in merged[0]["availability"]},
                          {"theatrical", "digital"})
 
@@ -61,8 +61,8 @@ class ReleaseOrderTests(unittest.TestCase):
 
     def test_catalog_release_sort_date_uses_canonical_movie_date(self):
         movie = {"type": "movie", "releaseDate": "2026-08-10",
-                 "ottDate": "2026-11-15"}
-        self.assertEqual(physical.catalog_release_date(movie), "2026-08-10")
+                 "ottDate": "2026-11-15", "releaseKind": "digital"}
+        self.assertEqual(physical.catalog_release_date(movie), "2026-11-15")
 
     def test_series_sort_date_uses_latest_episode_release(self):
         series = {"type": "series", "releaseDate": "2026-09-01",

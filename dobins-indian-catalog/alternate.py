@@ -7,7 +7,7 @@ from bs4 import BeautifulSoup
 from rapidfuzz.fuzz import ratio
 
 POLICY='tmdb-tvmaze-v3'
-RESOLVER_POLICY='tmdb-tvmaze-wikidata-v5-source-id-first'
+RESOLVER_POLICY='tmdb-tvmaze-wikidata-v6-provider-first-complete'
 def key(typ,mid):return mid if mid.startswith('tt') else typ+'|'+mid
 def artid(typ,mid):return mid if mid.startswith('tt') else typ+'~'+mid
 def plain(name):
@@ -241,10 +241,9 @@ def language_evidence(e, meta, get, norm):
  return matching[0]
 
 def resolve(e,get,norm):
- """Resolve source IDs first, then search IMDb/TMDB/TVmaze with verification."""
- candidates=[]
- attempts=[]
+ """Resolve explicit provider IDs first; only then use title-based discovery."""
  ids=source_ids(e)
+ attempts=[]
  def attempt(label,fn,event=e):
   try:
    found=fn(event,get,norm)
@@ -254,27 +253,36 @@ def resolve(e,get,norm):
   except Exception as exc:
    attempts.append({'provider':label,'status':'provider_error','error':type(exc).__name__})
    return None
+ # A provider-supplied TMDB URL/ID is authoritative after canonical detail-page,
+ # media-type and title verification. Do not let a fuzzy title result replace it.
  if ids.get('tmdb'):
   event=dict(e);event['sourceRecord']={**(e.get('sourceRecord') or {}),'tmdbId':ids['tmdb']}
   found=attempt('TMDB direct source ID',tmdb,event)
-  if found and found.get('poster'):candidates.append(found)
- # A supplied IMDb ID is mapped through TMDB before fuzzy title search.
- functions=(('TMDB IMDb external-ID lookup',tmdb_find_imdb),
-            ('TMDB title variants',tmdb_search),
-            ('TVmaze direct ID / IMDb lookup',tvmaze)) if ids.get('tmdb') else (
-            ('TMDB title search',tmdb),
-            ('TMDB IMDb external-ID lookup',tmdb_find_imdb),
-            ('TMDB title variants',tmdb_search),
-            ('TVmaze direct ID / IMDb lookup',tvmaze))
- for label,fn in functions:
+  if found and found.get('poster'):
+   e['_resolverAttempts']=attempts
+   return found
+ # A source IMDb ID is mapped through TMDB's external-ID index before any title search.
+ if ids.get('imdb'):
+  found=attempt('TMDB IMDb external-ID lookup',tmdb_find_imdb)
+  if found and found.get('poster'):
+   e['_resolverAttempts']=attempts
+   return found
+ # A direct TVmaze ID is also stronger than a title-only match.
+ if ids.get('tvmaze') and e.get('type')=='series':
+  found=attempt('TVmaze direct source ID',tvmaze)
+  if found and found.get('poster'):
+   e['_resolverAttempts']=attempts
+   return found
+ candidates=[]
+ for label,fn in (('TMDB title search',tmdb_search),('TVmaze title search',tvmaze)):
   found=attempt(label,fn)
   if found and found.get('poster'):candidates.append(found)
  e['_resolverAttempts']=attempts
- allowed=[m for m in candidates if re.fullmatch(r'tt\d{7,}',str(m.get('id') or '')) or
-          re.fullmatch(r'tmdb:\d+',str(m.get('id') or '')) or
-          re.fullmatch(r'tvmaze:\d+',str(m.get('id') or ''))]
+ allowed=[m for m in candidates if m.get('type')==e.get('type') and
+          (re.fullmatch(r'tt\d{7,}',str(m.get('id') or '')) or
+           re.fullmatch(r'tmdb:\d+',str(m.get('id') or '')) or
+           re.fullmatch(r'tvmaze:\d+',str(m.get('id') or '')))]
  if not allowed:return None
  allowed.sort(key=lambda m:(bool(m.get('description')),bool(m.get('poster')),
                             str(m.get('id','')).startswith('tt')),reverse=True)
  return allowed[0]
-
