@@ -21,7 +21,7 @@ class AlternateTests(unittest.TestCase):
   obj['url']='https://www.themoviedb.org/movie/123-example';self.assertIsNone(alternate.tmdb(e,get,update.norm))
   obj['url']='https://www.themoviedb.org/movie/12-example'
   obj['name']='Other Movie';self.assertIsNone(alternate.tmdb(e,get,update.norm))
-  obj['name']='Example';obj['releasedEvent'][0]['startDate']='2027-01-01';self.assertIsNone(alternate.tmdb(e,get,update.norm))
+  obj['name']='Example';obj['releasedEvent'][0]['startDate']='2027-01-01';self.assertEqual(alternate.tmdb(e,get,update.norm)['id'],'tmdb:12'))
  def test_tmdb_search_fallback_uses_verified_title_type_without_language_gate(self):
   e={'name':'Example','language':'malayalam','type':'movie','ottDate':'2026-10-30'}
   obj={'@type':'Movie','name':'Example','url':'https://www.themoviedb.org/movie/12-example','image':'https://image.tmdb.org/t/p/w500/a.jpg','releasedEvent':[{'startDate':'2026-10-01'}]}
@@ -104,6 +104,8 @@ class AlternateTests(unittest.TestCase):
   self.assertEqual(alternate.plain('Panchayat S5'),'Panchayat')
   self.assertEqual(alternate.plain('Call Me Bae S2'),'Call Me Bae')
   self.assertEqual(alternate.plain('Octopus (Series)'),'Octopus')
+  self.assertEqual(alternate.plain('Pantham 2026'),'Pantham')
+  self.assertEqual(alternate.plain('I\'m Game (2026)'),"I'm Game")
 
  def test_pantham_source_tmdb_url_resolves_canonical_metadata(self):
   e={'name':'Pantham','language':'malayalam','type':'movie','ottDate':'2026-11-27',
@@ -125,5 +127,14 @@ class AlternateTests(unittest.TestCase):
   self.assertIn('themoviedb.org/movie/1570366',found['metadataSource'])
   self.assertTrue(found['poster'])
   self.assertFalse(any('/search?' in url for url in calls))
+
+ def test_verified_tmdb_override_matches_source_title_with_year_suffix(self):
+  event={'name':'Pantham 2026','language':'malayalam','type':'movie','ottDate':'2026-11-27'}
+  original=alternate.tmdb
+  alternate.tmdb=lambda e,get,norm:{'id':'tmdb:1570366','type':'movie','name':'Pantham','poster':'p','description':'A verified synopsis longer than twenty chars.','releaseInfo':'2026','genres':['Drama']}
+  try:update.apply_verified_overrides([event])
+  finally:alternate.tmdb=original
+  self.assertEqual(event['sourceRecord']['tmdbId'],1570366)
+  self.assertEqual(event['_verifiedMetadata']['id'],'tmdb:1570366')
 
 if __name__=='__main__':unittest.main()
