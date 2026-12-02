@@ -1,27 +1,27 @@
 {
-  "checked_at": "2026-12-02T19:51:33.591377+04:00",
+  "checked_at": "2026-12-02T20:07:52.290854+04:00",
   "results": [
     {
       "component": "media",
-      "due": "2026-12-02T18:00:00+04:00",
+      "due": "2026-12-02T20:00:00+04:00",
       "state": "public-verification-failed",
       "error": "backdrops: independent public verification failed"
     },
     {
       "component": "addon",
-      "due": "2026-12-02T18:00:00+04:00",
+      "due": "2026-12-02T20:00:00+04:00",
       "state": "public-verification-failed",
-      "error": "public catalog health degraded: dobins_ta_series=catalog_release_order_mismatch, dobins_te_series=catalog_release_order_mismatch, dobins_hi_series=catalog_release_order_mismatch"
+      "error": "public catalog health report is stale for the current cycle"
     },
     {
       "component": "epg",
-      "due": "2026-12-02T18:00:00+04:00",
-      "state": "fresh"
+      "due": "2026-12-02T20:00:00+04:00",
+      "state": "catch-up-dispatched"
     }
   ],
   "errors": [
     "media: independent public verification failed: backdrops: independent public verification failed",
-    "addon: public catalog health degraded: dobins_ta_series=catalog_release_order_mismatch, dobins_te_series=catalog_release_order_mismatch, dobins_hi_series=catalog_release_order_mismatch"
+    "addon: public catalog health report is stale for the current cycle"
   ],
   "warnings": []
 }
