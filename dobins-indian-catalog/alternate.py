@@ -11,6 +11,10 @@ RESOLVER_POLICY='tmdb-tvmaze-wikidata-v7-year-variant-no-ott-date-rejection'
 def key(typ,mid):return mid if mid.startswith('tt') else typ+'|'+mid
 def artid(typ,mid):return mid if mid.startswith('tt') else typ+'~'+mid
 def plain(name):
+ name=re.sub(r'\s*\((?:series|web series|season\s*\d+)\)|\bseason\s*\d+|\s+s\s*\d+$','',name,flags=re.I).strip()
+ if name.lower().startswith(('bigg boss','koffee with karan')):name=re.sub(r'\s+\d+(?::.*)?$','',name)
+ name=re.sub(r'\s*\(?\s*(?:19|20)\d{2}\)?\s*$','',name).strip()
+ return name
 def source_ids(e):
  """Extract provider IDs already present in source records and detail URLs."""
  row=e.get('sourceRecord') or {};detail=str(e.get('detail') or '');external=row.get('externalIds') or {}
