@@ -128,7 +128,7 @@ class ImdbMatchingTests(unittest.TestCase):
         key = update.alternate.key("movie", "tt1234567")
         catalogs = {"dobins_ml_movie": [{"id": "tt1234567", "name": "Example"}]}
         metadata = {key: {"id": "tt1234567", "type": "movie", "name": "Example",
-                          "poster": "poster.jpg", "description": "A complete title", "_partial": False}}
+                          "poster": "poster.jpg", "description": "A complete verified synopsis with enough metadata detail.", "releaseInfo":"2026", "genres":["Drama"], "_partial": False}}
         summary, errors = update.validate_malayalam_catalogs(catalogs, metadata)
         self.assertEqual(errors, [])
         self.assertEqual(summary["failed"], 0)
@@ -138,8 +138,8 @@ class ImdbMatchingTests(unittest.TestCase):
         key = update.alternate.key("movie", "tt1234567")
         catalogs = {"dobins_ml_movie": [{"id": "tt1234567", "name": "Example"}]}
         metadata = {key: {"id": "tt1234567", "type": "movie", "name": "Example",
-                          "poster": "poster.jpg", "description": "A complete title",
-                          "original_language": "hi", "_partial": False}}
+                          "poster": "poster.jpg", "description": "A complete verified synopsis with enough metadata detail.",
+                          "releaseInfo":"2026", "genres":["Drama"], "original_language": "hi", "_partial": False}}
         summary, errors = update.validate_malayalam_catalogs(catalogs, metadata)
         self.assertEqual(errors, [])
         self.assertEqual(summary["failed"], 0)
