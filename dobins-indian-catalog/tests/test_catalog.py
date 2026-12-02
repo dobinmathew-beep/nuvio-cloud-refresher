@@ -395,4 +395,24 @@ class CatalogTests(unittest.TestCase):
   self.assertEqual(summary['failed'],1)
   self.assertIn('Complete provider metadata',errors[0]['reason'])
 
+ def test_every_complete_source_discovered_series_is_audited_into_its_regional_catalog(self):
+  events=[
+   {'name':'Eyes','language':'malayalam','type':'series','_verifiedMetadata':{'id':'tmdb:1'}},
+   {'name':'Tamil Show','language':'tamil','type':'series','_verifiedMetadata':{'id':'tmdb:2'}},
+   {'name':'Telugu Show','language':'telugu','type':'series','_verifiedMetadata':{'id':'tmdb:3'}},
+   {'name':'Hindi Show','language':'hindi','type':'series','_verifiedMetadata':{'id':'tmdb:4'}}
+  ]
+  matches={f"{e['language']}|series|{update.norm(e['name'])}":{'id':e['_verifiedMetadata']['id']} for e in events}
+  metadata={f"series|tmdb:{n}":{'id':f'tmdb:{n}','type':'series','name':events[n-1]['name'],
+    'poster':'poster','description':'A verified series synopsis.','genres':['Drama'],
+    'metadataSource':'TMDB verified detail page','_partial':False} for n in range(1,5)}
+  catalogs={f"dobins_{code}_series":[{'id':f'tmdb:{n}'}] for n,code in enumerate(('ml','ta','te'),1)}
+  catalogs['dobins_hi_series']=[]
+  audit=update.series_catalog_audit(events,catalogs,matches,metadata)
+  self.assertEqual(audit['failed'],1)
+  self.assertEqual(audit['byLanguage']['malayalam']['published'],1)
+  self.assertEqual(audit['byLanguage']['tamil']['published'],1)
+  self.assertEqual(audit['byLanguage']['telugu']['published'],1)
+  self.assertEqual(audit['byLanguage']['hindi']['notPublished'][0]['name'],'Hindi Show')
+
 if __name__=='__main__':unittest.main()
