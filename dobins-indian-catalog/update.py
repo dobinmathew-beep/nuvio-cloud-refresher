@@ -335,7 +335,7 @@ def candidate_index():
 def select_candidate(e,pool):
  matches=[]
  for m in pool:
-  if m.get('type')!=e['type'] or m.get('language')!=e['language']:continue
+  if m.get('type')!=e['type']:continue
   score=ratio(norm(e['name']),norm(m.get('name','')))
   year=int(str(m.get('releaseInfo','0'))[:4]) if str(m.get('releaseInfo','0'))[:4].isdigit() else 0
   if year>int(e['ottDate'][:4]) or (e.get('year') and year and str(year)!=str(e['year'])):continue
@@ -460,12 +460,29 @@ def resolver_diagnostics(event, match=None, meta=None, candidate_pool=None, publ
          'nextAction':('confirm_release_date' if stage=='date_missing' else 'retry_provider_metadata' if stage in ('source_id_found_provider_verification_failed','no_source_id_title_search_unresolved','ambiguous_candidate_match') else 'complete_metadata_backfill' if stage=='metadata_incomplete' else 'none')}
 
 
+def metadata_is_complete(meta,typ=None):
+ if not isinstance(meta,dict) or meta.get('_partial'):return False
+ if not meta.get('id') or meta.get('type') not in ('movie','series') or not meta.get('name'):return False
+ if typ and meta.get('type')!=typ:return False
+ poster=meta.get('poster') or next(iter((meta.get('artwork') or {}).get('posters',[])),None)
+ description=str(meta.get('description') or meta.get('overview') or '').strip()
+ release=meta.get('releaseInfo') or meta.get('releaseDate') or meta.get('released') or meta.get('premiered')
+ structured=bool(meta.get('genres') or meta.get('videos') or meta.get('seasons') or meta.get('cast') or meta.get('director'))
+ return bool(poster and len(description)>=20 and release and structured)
+
 def metadata(mid,typ,fallback):
  try:
   m=get(f'https://v3-cinemeta.strem.io/meta/{typ}/{mid}.json').get('meta',{})
   if m.get('id')!=mid or m.get('type')!=typ:raise ValueError('IMDb metadata mismatch')
-  m['_metadataCheckedAt']=NOW.isoformat();m['_partial']=False;return m
- except Exception:return {'_metadataCheckedAt':NOW.isoformat(),'_partial':True,'id':mid,'type':typ,'name':fallback['name'],'poster':fallback.get('poster'),'releaseInfo':str(fallback.get('releaseInfo',''))}
+  m['_metadataCheckedAt']=NOW.isoformat()
+  m['_partial']=not metadata_is_complete(m,typ)
+  if m['_partial']:m['_metadataMissingFields']=[name for name,ok in (
+   ('poster',bool(m.get('poster') or (m.get('artwork') or {}).get('posters'))),
+   ('description',len(str(m.get('description') or '').strip())>=20),
+   ('releaseInfo',bool(m.get('releaseInfo') or m.get('releaseDate') or m.get('released') or m.get('premiered'))),
+   ('structured_metadata',bool(m.get('genres') or m.get('videos') or m.get('seasons') or m.get('cast') or m.get('director')))) if not ok]
+  return m
+ except Exception:return {'_metadataCheckedAt':NOW.isoformat(),'_partial':True,'id':mid,'type':typ,'name':fallback.get('name'),'poster':fallback.get('poster'),'releaseInfo':str(fallback.get('releaseInfo','')),'_metadataMissingFields':['provider_record_unavailable']}
 
 def event_digital_date(event,today=TODAY):
  # A shared poster represents the title's first verified digital arrival worldwide.
@@ -619,7 +636,7 @@ def build():
   if cached and alternate.key(e['type'],cached.get('id','')) in metas:
    checked=metas[alternate.key(e['type'],cached['id'])].get('_metadataCheckedAt')
    force_ml=e['language']=='malayalam' and os.environ.get('FORCE_MALAYALAM_REVALIDATION')=='true'
-   if checked and cached.get('alternatePolicy')==alternate.RESOLVER_POLICY and (NOW-datetime.fromisoformat(checked)).total_seconds()<10800 and str(cached.get('id','')).startswith('tt') and not force_ml:continue
+   if checked and metadata_is_complete(metas[alternate.key(e['type'],cached['id'])],e['type']) and cached.get('alternatePolicy')==alternate.RESOLVER_POLICY and (NOW-datetime.fromisoformat(checked)).total_seconds()<10800 and not force_ml:continue
   # Revisit unmatched titles after a half-hour discovery retry; a later source page may now contain their IMDb identity.
   force_ml=e['language']=='malayalam' and os.environ.get('FORCE_MALAYALAM_REVALIDATION')=='true'
   if not force_ml and os.environ.get('FORCE_MATCH_RETRY') != 'true' and cached and cached.get('alternatePolicy')==alternate.RESOLVER_POLICY and not cached.get('id') and not e.get('_verifiedMetadata') and not e.get('_verifiedImdbId') and (NOW-datetime.fromisoformat(cached['checkedAt'])).total_seconds()<1800:continue
@@ -642,9 +659,9 @@ def build():
   if c:
    mid=c['id'];previous=metas.get(alternate.key(e['type'],mid));checked=previous.get('_metadataCheckedAt') if previous else None
    force_ml=e['language']=='malayalam' and os.environ.get('FORCE_MALAYALAM_REVALIDATION')=='true'
-   if previous and checked and (NOW-datetime.fromisoformat(checked)).total_seconds()<10800 and not force_ml:m=previous
+   if previous and metadata_is_complete(previous,e['type']) and checked and (NOW-datetime.fromisoformat(checked)).total_seconds()<10800 and not force_ml:m=previous
    elif not m and mid.startswith('tt'):m=metadata(mid,e['type'],c)
-   if m and m.get('_partial') and previous and not previous.get('_partial'):m=previous
+   if m and m.get('_partial') and previous and metadata_is_complete(previous,e['type']):m=previous
    if m and (m.get('type')!=e['type'] or (not (e.get('_verifiedMetadata') or e.get('_verifiedImdbId')) and ratio(norm(alternate.plain(e['name'])),norm(m.get('name','')))<85)):m=None
   if not m or m.get('_partial'):
    alt=alternate.resolve(e,get,norm)
