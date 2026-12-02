@@ -1,6 +1,7 @@
 import sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from unittest.mock import patch
 import series_sources as s
 class SeriesTests(unittest.TestCase):
  def test_release_order_uses_latest_released_episode_not_future_or_modified_date(self):
