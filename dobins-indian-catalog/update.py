@@ -476,6 +476,10 @@ def metadata(mid,typ,fallback):
   m=get(f'https://v3-cinemeta.strem.io/meta/{typ}/{mid}.json').get('meta',{})
   if m.get('id')!=mid or m.get('type')!=typ:raise ValueError('IMDb metadata mismatch')
   m['_metadataCheckedAt']=NOW.isoformat()
+  if not metadata_is_complete(m,typ):
+   fallback=dict(fallback or {})
+   for field in ('poster','description','overview','releaseInfo','releaseDate','released','premiered','genres','videos','seasons','cast','director','metadataSource'):
+    if not m.get(field) and fallback.get(field):m[field]=fallback[field]
   m['_partial']=not metadata_is_complete(m,typ)
   if m['_partial']:m['_metadataMissingFields']=[name for name,ok in (
    ('poster',bool(m.get('poster') or (m.get('artwork') or {}).get('posters'))),
