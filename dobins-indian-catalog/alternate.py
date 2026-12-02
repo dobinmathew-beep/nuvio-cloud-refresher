@@ -54,6 +54,49 @@ def tvmaze(e,get,norm):
  episodes=get('https://api.tvmaze.com/shows/'+str(s['id'])+'/episodes')
  videos=[{'id':mid+':'+str(x['season'])+':'+str(x['number']),'title':x['name'],'season':x['season'],'episode':x['number'],**({'released':x['airdate']+'T00:00:00.000Z'} if x.get('airdate') else {}),**({'thumbnail':x['image']['original']} if x.get('image') else {})} for x in episodes if isinstance(x.get('season'),int) and isinstance(x.get('number'),int)]
  return {'id':mid,'type':'series','name':s['name'],'poster':(s.get('image') or {}).get('original') or e.get('poster') or (e.get('sourceRecord') or {}).get('posterUrl'),'description':BeautifulSoup(s.get('summary') or '', 'html.parser').get_text(' ',strip=True),'genres':s.get('genres',[]),'releaseInfo':str(s.get('premiered') or '')[:4],'videos':videos,'tvmaze_id':s['id'],'imdb_id':imdb,'original_language':str(s.get('language') or '').strip().lower(),'languageEvidenceSource':'TVmaze show language (exact title/type/year match)','metadataSource':s['url']}
+def imdb(e,get,norm):
+ """Fetch the IMDb title page for an already-verified IMDb identifier."""
+ mid=source_ids(e).get('imdb')
+ if not mid:return None
+ url='https://www.imdb.com/title/'+mid+'/'
+ soup=BeautifulSoup(get(url,False),'html.parser')
+ expected={'movie':{'Movie','TVMovie'},'series':{'TVSeries','TVMiniSeries'}}
+ obj=None
+ def walk(value):
+  if isinstance(value,dict):
+   typ=value.get('@type')
+   types=set(typ if isinstance(typ,list) else [typ])
+   if types & expected[e['type']]:yield value
+   for child in value.values():yield from walk(child)
+  elif isinstance(value,list):
+   for child in value:yield from walk(child)
+ for node in soup.select('script[type="application/ld+json"]'):
+  try:raw=json.loads(node.get_text())
+  except Exception:continue
+  found=list(walk(raw))
+  if found:
+   exact=[x for x in found if ratio(norm(plain(e['name'])),norm(x.get('name','')))>=85]
+   if len(exact)==1:obj=exact[0];break
+ if not obj:return None
+ name=str(obj.get('name') or '').strip()
+ if ratio(norm(plain(e['name'])),norm(name))<85:return None
+ date=str(obj.get('datePublished') or obj.get('dateCreated') or '')
+ genres=obj.get('genre') or []
+ if isinstance(genres,str):genres=[genres]
+ actors=obj.get('actor') or []
+ if isinstance(actors,dict):actors=[actors]
+ directors=obj.get('director') or []
+ if isinstance(directors,dict):directors=[directors]
+ poster=obj.get('image') or e.get('poster') or (e.get('sourceRecord') or {}).get('posterUrl')
+ if isinstance(poster,list):poster=poster[0] if poster else None
+ description=str(obj.get('description') or '').strip()
+ return {'id':mid,'imdb_id':mid,'type':e['type'],'name':name,'poster':poster,
+         'description':description,'genres':genres,
+         'releaseInfo':date[:4] if date else '',
+         'cast':[x.get('name') for x in actors if isinstance(x,dict) and x.get('name')],
+         'director':[x.get('name') for x in directors if isinstance(x,dict) and x.get('name')],
+         'runtime':obj.get('duration'),'metadataSource':'IMDb verified title page'}
+
 def tmdb(e,get,norm):
  row=e.get('sourceRecord') or {};details=row.get('tmdbDetails') or {};tid=row.get('tmdbId') or details.get('tmdbId') or source_ids(e).get('tmdb')
  if not str(tid).isdigit() or int(tid)<=0:return None
@@ -241,10 +284,8 @@ def language_evidence(e, meta, get, norm):
  return matching[0]
 
 def resolve(e,get,norm):
- """Resolve source IDs first, then search IMDb/TMDB/TVmaze with verification."""
- candidates=[]
- attempts=[]
- ids=source_ids(e)
+ """Resolve provider IDs first, then independently verify IMDb/TMDB/TVmaze metadata."""
+ candidates=[];attempts=[];ids=source_ids(e)
  def attempt(label,fn,event=e):
   try:
    found=fn(event,get,norm)
@@ -258,16 +299,17 @@ def resolve(e,get,norm):
   event=dict(e);event['sourceRecord']={**(e.get('sourceRecord') or {}),'tmdbId':ids['tmdb']}
   found=attempt('TMDB direct source ID',tmdb,event)
   if found and found.get('poster'):candidates.append(found)
- # A supplied IMDb ID is mapped through TMDB before fuzzy title search.
- functions=(('TMDB IMDb external-ID lookup',tmdb_find_imdb),
-            ('TMDB title variants',tmdb_search),
-            ('TVmaze direct ID / IMDb lookup',tvmaze)) if ids.get('tmdb') else (
-            ('TMDB title search',tmdb),
-            ('TMDB IMDb external-ID lookup',tmdb_find_imdb),
-            ('TMDB title variants',tmdb_search),
-            ('TVmaze direct ID / IMDb lookup',tvmaze))
- for label,fn in functions:
-  found=attempt(label,fn)
+ if ids.get('imdb'):
+  found=attempt('IMDb direct title ID',imdb)
+  if found and found.get('poster'):candidates.append(found)
+  found=attempt('TMDB IMDb external-ID lookup',tmdb_find_imdb)
+  if found and found.get('poster'):candidates.append(found)
+ found=attempt('TMDB title search',tmdb)
+ if found and found.get('poster'):candidates.append(found)
+ found=attempt('TMDB title variants',tmdb_search)
+ if found and found.get('poster'):candidates.append(found)
+ if e.get('type')=='series':
+  found=attempt('TVmaze direct ID / IMDb lookup',tvmaze)
   if found and found.get('poster'):candidates.append(found)
  e['_resolverAttempts']=attempts
  allowed=[m for m in candidates if re.fullmatch(r'tt\d{7,}',str(m.get('id') or '')) or
