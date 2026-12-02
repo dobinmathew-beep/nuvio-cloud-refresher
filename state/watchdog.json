@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-02T19:30:40.356806+04:00",
+  "checked_at": "2026-12-02T19:31:02.950352+04:00",
   "results": [
     {
       "component": "media",
@@ -10,7 +10,8 @@
     {
       "component": "addon",
       "due": "2026-12-02T18:00:00+04:00",
-      "state": "fresh"
+      "state": "public-verification-failed",
+      "error": "public catalog health degraded: dobins_ta_series=catalog_release_order_mismatch, dobins_te_series=catalog_release_order_mismatch, dobins_hi_series=catalog_release_order_mismatch"
     },
     {
       "component": "epg",
@@ -19,7 +20,8 @@
     }
   ],
   "errors": [
-    "media: independent public verification failed: backdrops: independent public verification failed"
+    "media: independent public verification failed: backdrops: independent public verification failed",
+    "addon: public catalog health degraded: dobins_ta_series=catalog_release_order_mismatch, dobins_te_series=catalog_release_order_mismatch, dobins_hi_series=catalog_release_order_mismatch"
   ],
   "warnings": []
 }
