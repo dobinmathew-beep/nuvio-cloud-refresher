@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-02T06:36:10.497629+00:00",
+  "checkedAt": "2026-12-02T06:53:41.126962+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
   "state": "degraded",
   "checks": [
@@ -14,7 +14,7 @@
       "statusTimestampMatches": true,
       "catalogCountsMatch": true,
       "catalogIdsMatch": true,
-      "metadataRecords": 1541,
+      "metadataRecords": 1582,
       "warning": null,
       "error": null
     },
@@ -22,9 +22,9 @@
       "path": "/meta/* (all regional catalog audits)",
       "state": "failed",
       "checked": 1090,
-      "passed": 1086,
-      "failed": 4,
-      "missingOriginalLanguageField": 492
+      "passed": 1085,
+      "failed": 5,
+      "missingOriginalLanguageField": 479
     },
     {
       "path": "/manifest.json",
@@ -334,10 +334,10 @@
   "regionalMetadataAudit": {
     "state": "failed",
     "checked": 1090,
-    "passed": 1086,
-    "failed": 4,
-    "missingOriginalLanguageField": 492,
-    "languageMetadataConflicts": 35,
+    "passed": 1085,
+    "failed": 5,
+    "missingOriginalLanguageField": 479,
+    "languageMetadataConflicts": 39,
     "failures": [
       {
         "language": "ml",
@@ -363,6 +363,13 @@
       {
         "language": "hi",
         "type": "series",
+        "id": "tt35051210",
+        "name": "Untitled Mike Tyson Documentary Series",
+        "error": "Metadata title mismatch (0.26)"
+      },
+      {
+        "language": "hi",
+        "type": "series",
         "id": "tt38235589",
         "name": "Kurukshetra: The Great War of Mahabharata",
         "error": "Metadata title mismatch (0.10)"
@@ -382,10 +389,10 @@
   "malayalamMetadataAudit": {
     "state": "failed",
     "checked": 1090,
-    "passed": 1086,
-    "failed": 4,
-    "missingOriginalLanguageField": 492,
-    "languageMetadataConflicts": 35,
+    "passed": 1085,
+    "failed": 5,
+    "missingOriginalLanguageField": 479,
+    "languageMetadataConflicts": 39,
     "failures": [
       {
         "language": "ml",
@@ -407,6 +414,13 @@
         "id": "tvmaze:95269",
         "name": "Seoul Trip",
         "error": "ID must be a verified IMDb tt-ID or TMDB ID"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tt35051210",
+        "name": "Untitled Mike Tyson Documentary Series",
+        "error": "Metadata title mismatch (0.26)"
       },
       {
         "language": "hi",
