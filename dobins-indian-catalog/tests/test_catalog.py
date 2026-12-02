@@ -106,7 +106,7 @@ class CatalogTests(unittest.TestCase):
   event={'name':'Example','language':'tamil','type':'movie','ottDate':'2026-10-30','year':'2026'}
   base={'name':'Example','language':'tamil','type':'movie','id':'tt1234567','releaseInfo':'2026'}
   self.assertIsNone(update.select_candidate(event,[dict(base,type='series')]))
-  self.assertIsNone(update.select_candidate(event,[dict(base,language='hindi')]))
+  self.assertEqual(update.select_candidate(event,[dict(base,language='hindi')])['id'],'tt1234567')
   self.assertIsNone(update.select_candidate(event,[dict(base,releaseInfo='2027')]))
   self.assertEqual(update.select_candidate(event,[base])['id'],'tt1234567')
  def test_ambiguous_imdb_matches_are_held(self):

@@ -31,7 +31,7 @@ class AlternateTests(unittest.TestCase):
   found=alternate.tmdb_search(e,get,update.norm)
   self.assertEqual(found['id'],'tmdb:12')
   self.assertEqual(found['original_language'],'ml')
-  self.assertIn('verified detail page',found['metadataSource'])
+  self.assertIn('themoviedb.org/movie/1570366',found['metadataSource'])
   obj['name']='Other Title'
   self.assertIsNone(alternate.tmdb_search(e,get,update.norm))
   obj['name']='Example'
