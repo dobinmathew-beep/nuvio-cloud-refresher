@@ -55,9 +55,10 @@ class PhysicalTests(unittest.TestCase):
   label,original,digital=update.release_classification(e,{'releaseInfo':'2023'})
   self.assertEqual(label,'New physical release')
   self.assertIsNone(digital)
- def test_movie_sorting_prefers_original_theatrical_date_over_later_ott_arrival(self):
-  item={'type':'movie','releaseDate':'2023-11-10','ottDate':'2026-11-13'}
-  self.assertEqual(update.catalog_sort_date(item),'2023-11-10')
+ def test_movie_sorting_prefers_digital_date_over_older_theatrical_date(self):
+  item={'type':'movie','releaseKind':'digital','releaseDate':'2023-11-10','ottDate':'2026-11-13',
+        'availability':[{'kind':'theatrical','date':'2023-11-10'},{'kind':'digital','date':'2026-11-13'}]}
+  self.assertEqual(update.catalog_sort_date(item),'2026-11-13')
 
  def test_movie_sorting_falls_back_to_ott_date_when_no_original_release_exists(self):
   item={'type':'movie','ottDate':'2026-11-13'}
@@ -111,5 +112,26 @@ class PhysicalTests(unittest.TestCase):
  def test_recent_release_audit_skips_movie_without_verified_digital_date(self):
   event={'type':'movie','releaseKind':'physical','ottDate':'2026-11-23','availability':[{'kind':'physical','date':'2026-11-23'}]}
   self.assertEqual(update.recent_release_audit_date(event),'')
+
+ def test_merge_events_prefers_digital_over_theatrical_regardless_of_input_order(self):
+  theatrical={'name':'Pantham','type':'movie','language':'malayalam','ottDate':'2025-06-01',
+              'releaseKind':'theatrical','theatricalReleases':[{'date':'2025-06-01'}]}
+  digital={'name':'Pantham','type':'movie','language':'malayalam','ottDate':'2026-11-27',
+           'releaseKind':'digital','availability':[{'kind':'digital','date':'2026-11-27'}]}
+  for events in ([theatrical,digital],[digital,theatrical]):
+   merged=physical.merge_events(events,update.norm,'2026-12-02')[0]
+   self.assertEqual(merged['releaseKind'],'digital')
+   self.assertEqual(merged['ottDate'],'2026-11-27')
+   self.assertEqual({x['kind'] for x in merged['availability']},{'digital','theatrical'})
+
+ def test_theatrical_only_movie_sorting_uses_first_theatrical_date(self):
+  item={'type':'movie','releaseKind':'theatrical','releaseDate':'2026-10-10',
+        'theatricalReleases':[{'date':'2026-10-10'},{'date':'2026-10-12'}]}
+  self.assertEqual(update.catalog_sort_date(item),'2026-10-10')
+
+ def test_digital_date_wins_when_availability_array_has_both_release_types(self):
+  item={'type':'movie','releaseKind':'theatrical','releaseDate':'2025-01-01',
+        'availability':[{'kind':'theatrical','date':'2025-01-01'},{'kind':'digital','date':'2026-02-01'}]}
+  self.assertEqual(update.catalog_sort_date(item),'2026-02-01')
 
 if __name__=='__main__':unittest.main()
