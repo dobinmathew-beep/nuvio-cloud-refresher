@@ -1,12 +1,11 @@
 {
-  "generatedAt": "2026-12-02T11:24:20.866651+04:00",
+  "generatedAt": "2026-12-02T18:55:42.719114+04:00",
   "badgePolicy": "first-verified-digital-arrival-v1",
   "windowDays": 35,
   "source": "all active discovery sources (rolling 35-day window)",
-  "detected": 111,
+  "detected": 114,
   "byMatchState": {
-    "published": 103,
-    "matched_not_published": 2,
+    "published": 108,
     "unmatched": 6
   },
   "items": [
@@ -20,13 +19,15 @@
       "matchState": "published",
       "matchReason": "https://www.themoviedb.org/movie/1709391",
       "platforms": [
+        "Netflix",
         "SonyLIV",
-        "Netflix"
+        "Theatrical · United States"
       ],
       "sources": [
         "https://www.dailyott.in/",
+        "https://cinebuds.com/ott-release-dates/",
         "https://www.ottchecker.com/ott-releases/hindi",
-        "https://cinebuds.com/ott-release-dates/"
+        "https://www.themoviedb.org/movie/1709391/releases"
       ],
       "detail": "https://cinebuds.com/movies/hanuman-ansh/",
       "resolverDiagnostics": {
@@ -39,7 +40,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1709391"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -82,7 +89,17 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "matched",
+            "id": "tmdb:1555847"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -254,8 +271,8 @@
       "releaseDate": "2026-11-27",
       "releaseDateBasis": "series-release-event",
       "id": "tt50986623",
-      "matchState": "matched_not_published",
-      "matchReason": "Provider identity found but metadata is incomplete: description",
+      "matchState": "published",
+      "matchReason": "https://www.tvmaze.com/shows/96118/octopus",
       "platforms": [
         "ZEE5"
       ],
@@ -264,7 +281,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -353,7 +370,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1496785"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -376,7 +399,7 @@
       "releaseDateBasis": "series-release-event",
       "id": "tt31038430",
       "matchState": "published",
-      "matchReason": "https://www.tvmaze.com/shows/72427/the-hunting-wives",
+      "matchReason": "IMDb/TMDB/TVmaze verified metadata",
       "platforms": [
         "Netflix"
       ],
@@ -436,7 +459,21 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TMDB title search",
+            "status": "matched",
+            "id": "tmdb:254521"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -477,7 +514,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1281331"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -550,14 +593,16 @@
       "releaseDateBasis": "first-verified-digital-arrival",
       "id": "tmdb:1431738",
       "matchState": "published",
-      "matchReason": "TMDB multi-query title search + verified detail page",
+      "matchReason": "https://www.themoviedb.org/movie/1431738",
       "platforms": [
-        "SonyLIV"
+        "SonyLIV",
+        "Theatrical · United States"
       ],
       "sources": [
         "https://www.dailyott.in/",
+        "https://www.ottchecker.com/ott-releases/tamil",
         "https://cinebuds.com/ott-release-dates/",
-        "https://www.ottchecker.com/ott-releases/tamil"
+        "https://www.themoviedb.org/movie/1431738/releases"
       ],
       "detail": "https://cinebuds.com/movies/anbil-avan/",
       "resolverDiagnostics": {
@@ -632,9 +677,9 @@
       "type": "series",
       "releaseDate": "2026-11-20",
       "releaseDateBasis": "series-release-event",
-      "id": "tt50943841",
+      "id": "tmdb:342646",
       "matchState": "published",
-      "matchReason": "IMDb/TMDB/TVmaze verified metadata",
+      "matchReason": "TMDB multi-query title search + verified detail page",
       "platforms": [
         "ZEE5"
       ],
@@ -652,7 +697,17 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "matched",
+            "id": "tmdb:342646"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -693,7 +748,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1384514"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -722,8 +783,8 @@
       ],
       "sources": [
         "https://www.dailyott.in/",
-        "https://cinebuds.com/ott-release-dates/",
-        "https://www.ottchecker.com/ott-releases/tamil"
+        "https://www.ottchecker.com/ott-releases/tamil",
+        "https://cinebuds.com/ott-release-dates/"
       ],
       "detail": "https://cinebuds.com/movies/haiku/",
       "resolverDiagnostics": {
@@ -777,7 +838,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1542674"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -806,8 +873,8 @@
       ],
       "sources": [
         "https://www.dailyott.in/",
-        "https://www.ottchecker.com/ott-releases/telugu",
-        "https://cinebuds.com/ott-release-dates/"
+        "https://cinebuds.com/ott-release-dates/",
+        "https://www.ottchecker.com/ott-releases/telugu"
       ],
       "detail": "https://cinebuds.com/movies/crazy-kalyanam/",
       "resolverDiagnostics": {
@@ -820,7 +887,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1610188"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -981,8 +1054,8 @@
       "matchState": "published",
       "matchReason": "https://v3-cinemeta.strem.io/",
       "platforms": [
-        "JioHotstar",
-        "JioHotStar"
+        "JioHotStar",
+        "JioHotstar"
       ],
       "sources": [
         "https://www.dailyott.in/",
@@ -1065,18 +1138,20 @@
       "type": "movie",
       "releaseDate": "2026-11-10",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tt27512908",
+      "id": "tmdb:922673",
       "matchState": "published",
-      "matchReason": "IMDb/TMDB/TVmaze verified metadata",
+      "matchReason": "https://www.themoviedb.org/movie/922673",
       "platforms": [
-        "SimplySouth",
         "Manorama Max",
-        "ManoramaMAX"
+        "ManoramaMAX",
+        "SimplySouth",
+        "Theatrical · India"
       ],
       "sources": [
-        "https://www.ottchecker.com/ott-releases/malayalam",
         "https://www.dailyott.in/",
-        "https://cinebuds.com/ott-release-dates/"
+        "https://www.ottchecker.com/ott-releases/malayalam",
+        "https://cinebuds.com/ott-release-dates/",
+        "https://www.themoviedb.org/movie/922673/releases"
       ],
       "detail": "https://cinebuds.com/movies/the-third-murder/",
       "resolverDiagnostics": {
@@ -1117,8 +1192,8 @@
         "ZEE5"
       ],
       "sources": [
-        "https://www.ottchecker.com/ott-releases/malayalam",
         "https://www.dailyott.in/",
+        "https://www.ottchecker.com/ott-releases/malayalam",
         "https://cinebuds.com/ott-release-dates/"
       ],
       "detail": "https://cinebuds.com/malayalam-movies-ott-release-dates/",
@@ -1171,8 +1246,8 @@
       ],
       "sources": [
         "https://www.dailyott.in/",
-        "https://www.ottchecker.com/ott-releases/telugu",
-        "https://cinebuds.com/ott-release-dates/"
+        "https://cinebuds.com/ott-release-dates/",
+        "https://www.ottchecker.com/ott-releases/telugu"
       ],
       "detail": "https://cinebuds.com/movies/ranabaali/",
       "resolverDiagnostics": {
@@ -1206,17 +1281,17 @@
       "type": "movie",
       "releaseDate": "2026-11-11",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tmdb:1234139",
+      "id": "tt33318732",
       "matchState": "published",
-      "matchReason": "TMDB multi-query title search + verified detail page",
+      "matchReason": "IMDb/TMDB/TVmaze verified metadata",
       "platforms": [
         "Prime Video",
         "Amazon Prime Video"
       ],
       "sources": [
         "https://www.dailyott.in/",
-        "https://cinebuds.com/ott-release-dates/",
-        "https://www.ottchecker.com/ott-releases/tamil"
+        "https://www.ottchecker.com/ott-releases/tamil",
+        "https://cinebuds.com/ott-release-dates/"
       ],
       "detail": "https://cinebuds.com/movies/jailer-2/",
       "resolverDiagnostics": {
@@ -1229,7 +1304,22 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 2,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "provider_error",
+            "error": "RuntimeError"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "matched",
+            "id": "tt33318732"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1271,7 +1361,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1755818"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1314,7 +1410,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1475799"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1340,12 +1442,14 @@
       "matchReason": "https://www.themoviedb.org/movie/1250502",
       "platforms": [
         "JioHotStar",
-        "JioHotstar"
+        "JioHotstar",
+        "Theatrical · United States"
       ],
       "sources": [
-        "https://www.ottchecker.com/ott-releases/malayalam",
         "https://www.dailyott.in/",
-        "https://cinebuds.com/ott-release-dates/"
+        "https://www.ottchecker.com/ott-releases/malayalam",
+        "https://cinebuds.com/ott-release-dates/",
+        "https://www.themoviedb.org/movie/1250502/releases"
       ],
       "detail": "https://cinebuds.com/movies/im-game/",
       "resolverDiagnostics": {
@@ -1385,16 +1489,16 @@
       "type": "movie",
       "releaseDate": "2026-11-05",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tmdb:1538457",
+      "id": "tt38097205",
       "matchState": "published",
-      "matchReason": "TMDB multi-query title search + verified detail page",
+      "matchReason": "IMDb/TMDB/TVmaze verified metadata",
       "platforms": [
         "SonyLIV"
       ],
       "sources": [
         "https://www.dailyott.in/",
-        "https://cinebuds.com/ott-release-dates/",
-        "https://www.ottchecker.com/ott-releases/tamil"
+        "https://www.ottchecker.com/ott-releases/tamil",
+        "https://cinebuds.com/ott-release-dates/"
       ],
       "detail": "https://cinebuds.com/movies/meesaya-murukku-2/",
       "resolverDiagnostics": {
@@ -1407,7 +1511,22 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "provider_error",
+            "error": "RuntimeError"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "matched",
+            "id": "tt38097205"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1433,10 +1552,12 @@
       "matchReason": "https://www.themoviedb.org/movie/1555215",
       "platforms": [
         "Prime Video",
-        "SunNXT"
+        "SunNXT",
+        "Theatrical · India"
       ],
       "sources": [
-        "https://www.dailyott.in/"
+        "https://www.dailyott.in/",
+        "https://www.themoviedb.org/movie/1555215/releases"
       ],
       "detail": null,
       "resolverDiagnostics": {
@@ -1449,7 +1570,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1555215"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1478,8 +1605,8 @@
       ],
       "sources": [
         "https://www.dailyott.in/",
-        "https://www.ottchecker.com/ott-releases/hindi",
-        "https://cinebuds.com/ott-release-dates/"
+        "https://cinebuds.com/ott-release-dates/",
+        "https://www.ottchecker.com/ott-releases/hindi"
       ],
       "detail": "https://cinebuds.com/movies/dilwali-diwali/",
       "resolverDiagnostics": {
@@ -1492,7 +1619,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1810711"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1517,10 +1650,12 @@
       "matchState": "published",
       "matchReason": "https://www.themoviedb.org/movie/1690876",
       "platforms": [
-        "SunNXT"
+        "SunNXT",
+        "Theatrical · India"
       ],
       "sources": [
-        "https://www.dailyott.in/"
+        "https://www.dailyott.in/",
+        "https://www.themoviedb.org/movie/1690876/releases"
       ],
       "detail": null,
       "resolverDiagnostics": {
@@ -1533,7 +1668,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1690876"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1602,10 +1743,12 @@
       "matchState": "published",
       "matchReason": "https://www.themoviedb.org/movie/1290035",
       "platforms": [
-        "Netflix"
+        "Netflix",
+        "Theatrical · United States"
       ],
       "sources": [
-        "https://www.dailyott.in/"
+        "https://www.dailyott.in/",
+        "https://www.themoviedb.org/movie/1290035/releases"
       ],
       "detail": null,
       "resolverDiagnostics": {
@@ -1645,14 +1788,16 @@
       "type": "movie",
       "releaseDate": "2026-10-30",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tt36931126",
+      "id": "tmdb:1505305",
       "matchState": "published",
-      "matchReason": "IMDb/TMDB/TVmaze verified metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1505305",
       "platforms": [
-        "SonyLIV"
+        "SonyLIV",
+        "Theatrical · India"
       ],
       "sources": [
-        "https://www.dailyott.in/"
+        "https://www.dailyott.in/",
+        "https://www.themoviedb.org/movie/1505305/releases"
       ],
       "detail": null,
       "resolverDiagnostics": {
@@ -1665,9 +1810,46 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          }
+        ],
+        "ambiguousProviderCandidates": {
+          "provider": "TMDB title search",
+          "candidates": [
+            {
+              "id": "1505305",
+              "score": 100.0
+            },
+            {
+              "id": "5552",
+              "score": 100.0
+            },
+            {
+              "id": "624275",
+              "score": 100.0
+            },
+            {
+              "id": "731776",
+              "score": 100.0
+            },
+            {
+              "id": "714142",
+              "score": 100.0
+            }
+          ]
+        },
+        "ambiguousCandidateMatch": true,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -1690,10 +1872,12 @@
       "matchState": "published",
       "matchReason": "https://www.themoviedb.org/movie/1395215",
       "platforms": [
-        "Netflix"
+        "Netflix",
+        "Theatrical · United States"
       ],
       "sources": [
-        "https://www.dailyott.in/"
+        "https://www.dailyott.in/",
+        "https://www.themoviedb.org/movie/1395215/releases"
       ],
       "detail": null,
       "resolverDiagnostics": {
@@ -1706,7 +1890,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1395215"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1747,7 +1937,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1618200"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1772,10 +1968,12 @@
       "matchState": "published",
       "matchReason": "https://www.themoviedb.org/movie/1811964",
       "platforms": [
-        "Netflix"
+        "Netflix",
+        "Theatrical · India"
       ],
       "sources": [
-        "https://www.dailyott.in/"
+        "https://www.dailyott.in/",
+        "https://www.themoviedb.org/movie/1811964/releases"
       ],
       "detail": null,
       "resolverDiagnostics": {
@@ -1788,7 +1986,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1811964"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1813,10 +2017,12 @@
       "matchState": "published",
       "matchReason": "https://www.themoviedb.org/movie/1515692",
       "platforms": [
-        "Netflix"
+        "Netflix",
+        "Theatrical · United States"
       ],
       "sources": [
-        "https://www.dailyott.in/"
+        "https://www.dailyott.in/",
+        "https://www.themoviedb.org/movie/1515692/releases"
       ],
       "detail": null,
       "resolverDiagnostics": {
@@ -1829,7 +2035,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1515692"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1854,10 +2066,12 @@
       "matchState": "published",
       "matchReason": "https://www.themoviedb.org/movie/1456196",
       "platforms": [
-        "ETV Win"
+        "ETV Win",
+        "Theatrical · United States"
       ],
       "sources": [
-        "https://www.dailyott.in/"
+        "https://www.dailyott.in/",
+        "https://www.themoviedb.org/movie/1456196/releases"
       ],
       "detail": null,
       "resolverDiagnostics": {
@@ -1870,7 +2084,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1456196"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1955,7 +2175,23 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB IMDb external-ID lookup",
+            "status": "provider_error",
+            "error": "RuntimeError"
+          },
+          {
+            "provider": "TMDB title search",
+            "status": "matched",
+            "id": "tmdb:14544"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "matched",
+            "id": "tt0445883"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -2016,11 +2252,11 @@
       "title": "Bigg Boss Season 20",
       "language": "hindi",
       "type": "series",
-      "releaseDate": "2026-11-11",
+      "releaseDate": "2026-12-02",
       "releaseDateBasis": "series-release-event",
       "id": "tt1281973",
       "matchState": "published",
-      "matchReason": "https://www.tvmaze.com/shows/8514/bigg-boss",
+      "matchReason": "IMDb/TMDB/TVmaze verified metadata",
       "platforms": [
         "JioHotStar"
       ],
@@ -2189,7 +2425,7 @@
       "releaseDateBasis": "series-release-event",
       "id": "tt7084920",
       "matchState": "published",
-      "matchReason": "https://www.tvmaze.com/shows/31247/bigg-boss-tamil",
+      "matchReason": "IMDb/TMDB/TVmaze verified metadata",
       "platforms": [
         "JioHotStar"
       ],
@@ -2317,9 +2553,50 @@
       "releaseDateBasis": "series-release-event",
       "id": "tt38195069",
       "matchState": "published",
-      "matchReason": "https://www.tvmaze.com/shows/94253/tumm-se-tumm-tak",
+      "matchReason": "IMDb/TMDB/TVmaze verified metadata",
       "platforms": [
         "ZEE5"
+      ],
+      "sources": [
+        "https://www.dailyott.in/"
+      ],
+      "detail": null,
+      "resolverDiagnostics": {
+        "stage": "published",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": null,
+        "nextAction": "none"
+      }
+    },
+    {
+      "title": "Kaun Banega Crorepati: Season 18",
+      "language": "hindi",
+      "type": "series",
+      "releaseDate": "2026-11-20",
+      "releaseDateBasis": "series-release-event",
+      "id": "tt0250875",
+      "matchState": "published",
+      "matchReason": "IMDb/TMDB/TVmaze verified metadata",
+      "platforms": [
+        "SonyLIV"
       ],
       "sources": [
         "https://www.dailyott.in/"
@@ -2448,13 +2725,13 @@
       "releaseDateBasis": "first-verified-digital-arrival",
       "id": "tmdb:1496785",
       "matchState": "published",
-      "matchReason": "TMDB multi-query title search + verified detail page",
+      "matchReason": "https://www.themoviedb.org/movie/1496785",
       "platforms": [
         "Netflix"
       ],
       "sources": [
-        "https://www.ottchecker.com/ott-releases/telugu",
-        "https://cinebuds.com/ott-release-dates/"
+        "https://cinebuds.com/ott-release-dates/",
+        "https://www.ottchecker.com/ott-releases/telugu"
       ],
       "detail": "https://cinebuds.com/movies/aadarsha-kutumbam-house-no-47-ak47/",
       "resolverDiagnostics": {
@@ -2496,8 +2773,8 @@
         "ZEE5"
       ],
       "sources": [
-        "https://cinebuds.com/ott-release-dates/",
-        "https://www.ottchecker.com/ott-releases/tamil"
+        "https://www.ottchecker.com/ott-releases/tamil",
+        "https://cinebuds.com/ott-release-dates/"
       ],
       "detail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
       "resolverDiagnostics": {
@@ -2510,7 +2787,17 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "matched",
+            "id": "tmdb:1800255"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -2573,18 +2860,18 @@
       "releaseDate": "2026-11-27",
       "releaseDateBasis": "series-release-event",
       "id": "tt50986623",
-      "matchState": "matched_not_published",
-      "matchReason": "Provider identity found but metadata is incomplete: description",
+      "matchState": "published",
+      "matchReason": "https://www.tvmaze.com/shows/96118/octopus",
       "platforms": [
         "ZEE5"
       ],
       "sources": [
-        "https://cinebuds.com/ott-release-dates/",
-        "https://www.ottchecker.com/ott-releases/tamil"
+        "https://www.ottchecker.com/ott-releases/tamil",
+        "https://cinebuds.com/ott-release-dates/"
       ],
       "detail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
       "resolverDiagnostics": {
-        "stage": "metadata_complete",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2651,14 +2938,16 @@
       "releaseDateBasis": "first-verified-digital-arrival",
       "id": "tmdb:1640396",
       "matchState": "published",
-      "matchReason": "TMDB multi-query title search + verified detail page",
+      "matchReason": "https://www.themoviedb.org/movie/1640396",
       "platforms": [
         "Prime Video",
-        "Amazon Prime Video"
+        "Amazon Prime Video",
+        "Theatrical · India"
       ],
       "sources": [
         "https://www.ottchecker.com/ott-releases/hindi",
-        "https://cinebuds.com/ott-release-dates/"
+        "https://cinebuds.com/ott-release-dates/",
+        "https://www.themoviedb.org/movie/1640396/releases"
       ],
       "detail": "https://cinebuds.com/bollywood-movies-digital-release-dates/",
       "resolverDiagnostics": {
@@ -2699,8 +2988,8 @@
         "Aha"
       ],
       "sources": [
-        "https://cinebuds.com/ott-release-dates/",
-        "https://www.ottchecker.com/ott-releases/tamil"
+        "https://www.ottchecker.com/ott-releases/tamil",
+        "https://cinebuds.com/ott-release-dates/"
       ],
       "detail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
       "resolverDiagnostics": {
@@ -2713,7 +3002,17 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "matched",
+            "id": "tmdb:343170"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -2794,13 +3093,15 @@
       "releaseDateBasis": "first-verified-digital-arrival",
       "id": "tmdb:1778302",
       "matchState": "published",
-      "matchReason": "TMDB multi-query title search + verified detail page",
+      "matchReason": "https://www.themoviedb.org/movie/1778302",
       "platforms": [
-        "Sun NXT"
+        "Sun NXT",
+        "Theatrical · India"
       ],
       "sources": [
         "https://www.ottchecker.com/ott-releases/malayalam",
-        "https://cinebuds.com/ott-release-dates/"
+        "https://cinebuds.com/ott-release-dates/",
+        "https://www.themoviedb.org/movie/1778302/releases"
       ],
       "detail": "https://cinebuds.com/malayalam-movies-ott-release-dates/",
       "resolverDiagnostics": {
@@ -2813,17 +3114,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "matched",
-            "id": "tmdb:1778302"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -2864,9 +3155,47 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
+        "providerAttempts": [
+          {
+            "provider": "TMDB IMDb external-ID lookup",
+            "status": "provider_error",
+            "error": "RuntimeError"
+          },
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          }
+        ],
+        "ambiguousProviderCandidates": {
+          "provider": "TMDB title search",
+          "candidates": [
+            {
+              "id": "1728763",
+              "score": 100.0
+            },
+            {
+              "id": "228933",
+              "score": 100.0
+            },
+            {
+              "id": "1716531",
+              "score": 100.0
+            },
+            {
+              "id": "49250",
+              "score": 100.0
+            },
+            {
+              "id": "1707418",
+              "score": 100.0
+            }
+          ]
+        },
+        "ambiguousCandidateMatch": true,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -2906,7 +3235,17 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "matched",
+            "id": "tmdb:1215889"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -2934,8 +3273,8 @@
         "Aha"
       ],
       "sources": [
-        "https://cinebuds.com/ott-release-dates/",
-        "https://www.ottchecker.com/ott-releases/tamil"
+        "https://www.ottchecker.com/ott-releases/tamil",
+        "https://cinebuds.com/ott-release-dates/"
       ],
       "detail": "https://cinebuds.com/movies/saayavanam/",
       "resolverDiagnostics": {
@@ -2948,7 +3287,17 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "matched",
+            "id": "tmdb:1310458"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -2971,12 +3320,14 @@
       "releaseDateBasis": "first-verified-digital-arrival",
       "id": "tmdb:1819399",
       "matchState": "published",
-      "matchReason": "TMDB multi-query title search + verified detail page",
+      "matchReason": "https://www.themoviedb.org/movie/1819399",
       "platforms": [
-        "Aha"
+        "Aha",
+        "Theatrical · India"
       ],
       "sources": [
-        "https://cinebuds.com/ott-release-dates/"
+        "https://cinebuds.com/ott-release-dates/",
+        "https://www.themoviedb.org/movie/1819399/releases"
       ],
       "detail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
       "resolverDiagnostics": {
@@ -2984,12 +3335,18 @@
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
-          "tmdb": null,
+          "tmdb": 1819399,
           "imdb": null,
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1819399"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -3010,14 +3367,16 @@
       "type": "movie",
       "releaseDate": "2026-11-06",
       "releaseDateBasis": "first-verified-digital-arrival",
-      "id": "tt39089210",
+      "id": "tmdb:1786905",
       "matchState": "published",
-      "matchReason": "IMDb/TMDB/TVmaze verified metadata",
+      "matchReason": "https://www.themoviedb.org/movie/1786905",
       "platforms": [
-        "Prime Video"
+        "Prime Video",
+        "Theatrical · India"
       ],
       "sources": [
-        "https://cinebuds.com/ott-release-dates/"
+        "https://cinebuds.com/ott-release-dates/",
+        "https://www.themoviedb.org/movie/1786905/releases"
       ],
       "detail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
       "resolverDiagnostics": {
@@ -3025,12 +3384,18 @@
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
-          "tmdb": null,
+          "tmdb": 1786905,
           "imdb": null,
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1786905"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -3058,8 +3423,8 @@
         "ZEE5"
       ],
       "sources": [
-        "https://cinebuds.com/ott-release-dates/",
-        "https://www.ottchecker.com/ott-releases/tamil"
+        "https://www.ottchecker.com/ott-releases/tamil",
+        "https://cinebuds.com/ott-release-dates/"
       ],
       "detail": "https://cinebuds.com/movies/nooru-kodi-vaanavil/",
       "resolverDiagnostics": {
@@ -3100,8 +3465,8 @@
         "Sun NXT"
       ],
       "sources": [
-        "https://cinebuds.com/ott-release-dates/",
-        "https://www.ottchecker.com/ott-releases/tamil"
+        "https://www.ottchecker.com/ott-releases/tamil",
+        "https://cinebuds.com/ott-release-dates/"
       ],
       "detail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
       "resolverDiagnostics": {
@@ -3184,6 +3549,51 @@
           "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/movies/the-vvaan/",
+        "nextAction": "none"
+      }
+    },
+    {
+      "title": "Kiska Kasoor",
+      "language": "hindi",
+      "type": "series",
+      "releaseDate": "2026-12-02",
+      "releaseDateBasis": "series-release-event",
+      "id": "tmdb:344424",
+      "matchState": "published",
+      "matchReason": "https://www.themoviedb.org/tv/344424",
+      "platforms": [],
+      "sources": [
+        "https://ottasia.com/ott-releases-this-week?country=IN"
+      ],
+      "detail": "https://ottasia.com/title/tv/344424/kiska-kasoor?country=IN",
+      "resolverDiagnostics": {
+        "stage": "published",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": 344424,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:344424"
+          }
+        ],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://ottasia.com/title/tv/344424/kiska-kasoor?country=IN",
         "nextAction": "none"
       }
     },
@@ -3768,7 +4178,7 @@
       ],
       "detail": "https://www.ottchecker.com/movie/icu-2026",
       "resolverDiagnostics": {
-        "stage": "ambiguous_candidate_match",
+        "stage": "no_source_id_title_search_unresolved",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -3780,39 +4190,16 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
             "status": "no_verified_candidate"
           }
         ],
-        "ambiguousProviderCandidates": {
-          "provider": "TMDB title search",
-          "candidates": [
-            {
-              "id": "1102533",
-              "score": 100.0
-            },
-            {
-              "id": "1301795",
-              "score": 100.0
-            },
-            {
-              "id": "1236021",
-              "score": 100.0
-            },
-            {
-              "id": "858958",
-              "score": 100.0
-            },
-            {
-              "id": "61767",
-              "score": 100.0
-            }
-          ]
-        },
-        "ambiguousCandidateMatch": true,
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -3977,7 +4364,17 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "matched",
+            "id": "tmdb:1741770"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -4100,7 +4497,17 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "matched",
+            "id": "tmdb:1748499"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -4183,9 +4590,47 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
+        "providerAttempts": [
+          {
+            "provider": "TMDB IMDb external-ID lookup",
+            "status": "provider_error",
+            "error": "RuntimeError"
+          },
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          }
+        ],
+        "ambiguousProviderCandidates": {
+          "provider": "TMDB title search",
+          "candidates": [
+            {
+              "id": "1629729",
+              "score": 100.0
+            },
+            {
+              "id": "461514",
+              "score": 100.0
+            },
+            {
+              "id": "1684300",
+              "score": 100.0
+            },
+            {
+              "id": "90887",
+              "score": 94.73684210526316
+            },
+            {
+              "id": "1053955",
+              "score": 94.73684210526316
+            }
+          ]
+        },
+        "ambiguousCandidateMatch": true,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -4266,9 +4711,35 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
+        "providerAttempts": [
+          {
+            "provider": "TMDB IMDb external-ID lookup",
+            "status": "provider_error",
+            "error": "RuntimeError"
+          },
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          }
+        ],
+        "ambiguousProviderCandidates": {
+          "provider": "TMDB title search",
+          "candidates": [
+            {
+              "id": "1771670",
+              "score": 100.0
+            },
+            {
+              "id": "1097123",
+              "score": 100.0
+            }
+          ]
+        },
+        "ambiguousCandidateMatch": true,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -4413,7 +4884,17 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "matched",
+            "id": "tmdb:1720201"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -4454,7 +4935,17 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "matched",
+            "id": "tmdb:1375156"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -4536,7 +5027,17 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "matched",
+            "id": "tmdb:1727033"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -4577,7 +5078,17 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "matched",
+            "id": "tmdb:413588"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -4700,13 +5211,14 @@
       "releaseDateBasis": "series-release-event",
       "id": "tmdb:344186",
       "matchState": "published",
-      "matchReason": "TMDB multi-query title search + verified detail page",
+      "matchReason": "https://www.themoviedb.org/tv/344186",
       "platforms": [
         "Netflix",
         "ETV Win"
       ],
       "sources": [
-        "https://www.keralatv.in/channel/ott/"
+        "https://www.keralatv.in/channel/ott/",
+        "https://www.themoviedb.org/tv/344186"
       ],
       "detail": "https://www.keralatv.in/melbourne-mates-ott-release-netflix-etv-win/",
       "resolverDiagnostics": {
@@ -4738,7 +5250,7 @@
       "title": "Prince of Mollywood",
       "language": "malayalam",
       "type": "series",
-      "releaseDate": "2026-11-20",
+      "releaseDate": "2026-11-13",
       "releaseDateBasis": "series-release-event",
       "id": "tmdb:332061",
       "matchState": "published",
@@ -4794,7 +5306,7 @@
       "title": "Part-Timers",
       "language": "telugu",
       "type": "series",
-      "releaseDate": "2026-11-20",
+      "releaseDate": "2026-11-27",
       "releaseDateBasis": "series-release-event",
       "id": "tt44841089",
       "matchState": "published",
@@ -5020,6 +5532,45 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": null,
+        "nextAction": "none"
+      }
+    },
+    {
+      "title": "Bhedh: Sach Ki Keemat",
+      "language": "hindi",
+      "type": "series",
+      "releaseDate": "2026-11-26",
+      "releaseDateBasis": "series-release-event",
+      "id": "tmdb:343711",
+      "matchState": "published",
+      "matchReason": "https://www.themoviedb.org/tv/343711",
+      "platforms": [],
+      "sources": [
+        "https://www.themoviedb.org/tv/343711"
+      ],
+      "detail": null,
+      "resolverDiagnostics": {
+        "stage": "published",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": 343711,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
         "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
