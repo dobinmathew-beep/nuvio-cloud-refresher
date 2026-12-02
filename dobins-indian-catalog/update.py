@@ -156,7 +156,7 @@ def append_legacy_series(current,legacy,today,metadata_cache=None,require_metada
   if require_metadata:
    if not (is_imdb_id(oid) or re.fullmatch(r'tmdb:\d+',oid) or re.fullmatch(r'tvmaze:\d+',oid)) or alternate.key(typ,oid) not in metadata_cache:continue
    legacy_meta=metadata_cache.get(alternate.key(typ,oid),{})
-   if legacy_meta.get('id')!=oid or legacy_meta.get('type')!=typ:continue
+   if legacy_meta.get('id')!=oid or legacy_meta.get('type')!=typ or not metadata_is_complete(legacy_meta,typ):continue
   if oid in DISPLAY_NAME_OVERRIDES:old['name']=DISPLAY_NAME_OVERRIDES[oid]
   if oid in IMDB_RATING_OVERRIDES:old['imdbRating']=IMDB_RATING_OVERRIDES[oid]
   if oid in known_ids:
