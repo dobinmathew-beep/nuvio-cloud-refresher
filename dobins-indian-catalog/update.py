@@ -126,13 +126,15 @@ def apply_verified_overrides(events):
   if title_override:
    event.setdefault('sourceRecord',{})['sourceTitle']=source_name
    event['name']=title_override
-  event_name=norm(override_name or event.get('name') or '')
-  verified=VERIFIED_IMDB_OVERRIDES.get(event['language']+'|'+event['type']+'|'+event_name)
+  event_name=norm(event.get('name') or '')
+  source_event_name=norm(override_name or '')
+  override_keys=[event['language']+'|'+event['type']+'|'+event_name,event['language']+'|'+event['type']+'|'+source_event_name]
+  verified=next((VERIFIED_IMDB_OVERRIDES[key] for key in override_keys if key in VERIFIED_IMDB_OVERRIDES),None)
   if verified:
    event['_verifiedImdbId']=verified['id'];event['_verifiedImdbName']=verified['name']
    event.setdefault('sourceRecord',{})['imdbId']=verified['id']
    event['sourceRecord']['idVerificationSource']=verified.get('source','verified IMDb title record')
-  tmdb=VERIFIED_TMDB_OVERRIDES.get(event['language']+'|'+event['type']+'|'+event_name)
+  tmdb=next((VERIFIED_TMDB_OVERRIDES[key] for key in override_keys if key in VERIFIED_TMDB_OVERRIDES),None)
   if tmdb:
    event.setdefault('sourceRecord',{})['tmdbId']=tmdb['id']
    event['sourceRecord']['idVerificationSource']=tmdb.get('source','verified TMDB title record')
