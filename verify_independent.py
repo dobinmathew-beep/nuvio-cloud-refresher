@@ -53,7 +53,7 @@ def addon():
   source_url=RAW_CATALOG_BASE+source_commit+"/dobins-indian-catalog/data/catalogs.json"
   source_catalogs=json.loads(get(source_url,120)[2])
   assert isinstance(source_catalogs,dict),"invalid canonical catalog snapshot"
-  counts={};order_checks={}
+  counts={};order_checks={};order_errors=[]
   for x in m["catalogs"]:
    i,t=x.get("id"),x.get("type");assert i and t in ("movie","series"),str(x)
    source_rows=source_catalogs.get(i)
@@ -69,9 +69,13 @@ def addon():
     if len(page)<50:break
     skip+=len(page)
     assert skip<=len(source_rows)+50,"catalog pagination did not terminate: "+i
-   order_checks[i]=validate_catalog_order(rows,source_rows,t,i)
    counts[i]=len(rows)
+   try:order_checks[i]=validate_catalog_order(rows,source_rows,t,i)
+   except Exception as e:
+    order_checks[i]={"status":"fail","error":str(e)[:500]}
+    order_errors.append({"catalog":i,"error":str(e)[:500]})
   assert len(counts)==8
+  assert not order_errors,"catalog release-order verification failed: "+json.dumps(order_errors,ensure_ascii=False)
   return {"catalogs":8,"entries":counts,"source_commit":source_commit,"order_checks":order_checks}
  check("all eight public catalog endpoints",cats)
  def health():
