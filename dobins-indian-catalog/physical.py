@@ -6,7 +6,7 @@ from bs4 import BeautifulSoup
 import subprocess,re,os
 import alternate
 
-POLICY='theatrical-first-multipage-v3'
+POLICY='digital-first-multipage-v4'
 PRIORITY={'digital':0,'theatrical':1,'physical':2}
 
 def merge_events(events,norm,today=None):
