@@ -5,17 +5,17 @@ const CACHE_MS = 30 * 60 * 1000;
 const NEGATIVE_CACHE_MS = 5 * 60 * 1000;
 
 function posterImageUrl(posterPath) {
-  if (typeof posterPath !== 'string' || !/^\\/[^/][^?#]*\\.(?:jpe?g|png|webp)$/i.test(posterPath)) return null;
+  if (typeof posterPath !== 'string' || !/^\/[^/][^?#]*\.(?:jpe?g|png|webp)$/i.test(posterPath)) return null;
   return 'https://image.tmdb.org/t/p/w500' + posterPath;
 }
 
 function normalizedTitle(value) {
   return String(value || '').normalize('NFKC').toLocaleLowerCase('en')
-    .replace(/[^\\p{L}\\p{N}]+/gu, '');
+    .replace(/[^\p{L}\p{N}]+/gu, '');
 }
 
 function yearFrom(value) {
-  const match = String(value || '').match(/\\b(?:19|20)\\d{2}\\b/);
+  const match = String(value || '').match(/\b(?:19|20)\d{2}\b/);
   return match ? Number(match[0]) : null;
 }
 
@@ -37,7 +37,7 @@ function collectJsonLd(value, output = []) {
 }
 
 function titleAndYearFromImdbHtml(html) {
-  const scripts = String(html || '').matchAll(/<script[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi);
+  const scripts = String(html || '').matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi);
   for (const match of scripts) {
     try {
       const nodes = collectJsonLd(JSON.parse(match[1]));
@@ -86,8 +86,7 @@ function matchesIdentity(result, identity, mediaType) {
     : [result.name, result.original_name];
   if (!names.some(name => normalizedTitle(name) === normalizedTitle(identity.name))) return false;
   const date = mediaType === 'movie' ? result.release_date : result.first_air_date;
-  const resultYear = yearFrom(date);
-  return resultYear === identity.year;
+  return yearFrom(date) === identity.year;
 }
 
 async function tmdbJson(path, params, auth, fetchImpl) {
@@ -139,7 +138,7 @@ async function searchTmdbByVerifiedTitle(identity, auth, fetchImpl) {
  */
 export async function getTmdbPosterCandidate(imdbId, options = {}) {
   const id = String(imdbId || '');
-  if (!/^tt\\d{7,10}$/.test(id)) return null;
+  if (!/^tt\d{7,10}$/.test(id)) return null;
   const now = options.now ?? Date.now();
   const cached = positiveCache.get(id);
   if (cached && cached.expiresAt > now) return cached.candidate;
