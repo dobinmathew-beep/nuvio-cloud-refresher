@@ -89,8 +89,8 @@ TYPE_OVERRIDES={
  'hindi|panchayat':'series','tamil|octopus':'series'
 }
 TITLE_OVERRIDES={'malayalam|kireedam':'Kireedam: Vilkappetta Swapnangal',
- 'malayalam|movie|lawandorder':'L&O: Law and Order',
- 'malayalam|movie|landolawandorder':'L&O: Law and Order'}
+ 'malayalam|lawandorder':'L&O: Law and Order',
+ 'malayalam|landolawandorder':'L&O: Law and Order'}
 LANGUAGE_OVERRIDES={}  # Regional source labels are authoritative; no title-level language exclusions.
 VERIFIED_TMDB_OVERRIDES={
  'malayalam|series|patriotlegendshangout':{'id':320606,'name':'Patriot Legends Hangout'},
