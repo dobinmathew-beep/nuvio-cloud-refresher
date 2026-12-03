@@ -122,10 +122,10 @@ def main():
             if kind=='addon':
                 issue=addon_health_issue(state,target)
                 if issue:
-                    row['state']='public-verification-failed';row['error']=issue
+                    row['verification_error']=issue
                     errors.append('addon: '+issue)
-                    results.append(row)
-                    continue
+                    # Preserve the error but continue into the ordinary freshness
+                    # and retry path so stale public health can trigger catch-up.
             if kind=='media':
                 issue=media_public_verification_issue(state)
                 if issue:
