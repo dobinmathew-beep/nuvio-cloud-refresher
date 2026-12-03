@@ -161,17 +161,30 @@ for lang in ('ml', 'ta', 'te', 'hi'):
                 'endpointPageSize': 50, 'missingIds': missing_ids[:20], 'extraIds': extra_ids[:20],
                 'endpointLatestEntry': latest_entry(all_metas, typ), 'localLatestEntry': latest_entry(local_rows, typ)
             })
-            # Mirror the publisher's ordering key across every public page.
-            # Series: latest verified episode, then source release date, then OTT date.
-            # Movies: digital premiere when present, otherwise releaseDate.
-            ordered_dates = []
-            for item in all_metas:
-                day = catalog_sort_date(item, typ)
-                ordered_dates.append(day)
-            valid_dates = [day for day in ordered_dates if re.fullmatch(r'\d{4}-\d{2}-\d{2}', day)]
-            sort_order_ok = len(valid_dates) == len(ordered_dates) and valid_dates == sorted(valid_dates, reverse=True)
+            # The public catalog endpoint may normalize/omit private source-date
+            # fields while serializing Stremio metas. Validate its complete ordering
+            # against the authoritative local catalog, using the exact publisher
+            # sort key, rather than recomputing dates from the reduced public meta.
+            # This still verifies every public page: IDs must appear in the exact
+            # newest-to-oldest sequence derived from the published snapshot.
+            expected_rows = sorted(
+                local_rows,
+                key=lambda item: catalog_sort_date(item, typ),
+                reverse=True
+            )
+            expected_order = [str(item.get('id') or '') for item in expected_rows]
+            endpoint_order = [str(item.get('id') or '') for item in all_metas]
+            local_dates = [catalog_sort_date(item, typ) for item in local_rows]
+            valid_dates = [day for day in local_dates if re.fullmatch(r'\d{4}-\d{2}-\d{2}', day)]
+            local_sort_ok = (
+                len(valid_dates) == len(local_dates)
+                and valid_dates == sorted(valid_dates, reverse=True)
+            )
+            endpoint_order_ok = endpoint_order == expected_order
+            sort_order_ok = local_sort_ok and endpoint_order_ok
             result['sortedNewestToOldest'] = sort_order_ok
-            result['missingReleaseDates'] = len(ordered_dates) - len(valid_dates)
+            result['endpointOrderMatchesLocal'] = endpoint_order_ok
+            result['missingReleaseDates'] = len(local_dates) - len(valid_dates)
             endpoint_latest = result['endpointLatestEntry']
             local_latest = result['localLatestEntry']
             latest_id_present = bool(local_latest and local_latest.get('id') in seen_ids)
