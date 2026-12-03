@@ -106,7 +106,7 @@ test('rejects ambiguous exact title/year TMDB matches instead of guessing', asyn
 });
 
 test('returns null without TMDB credentials', async () => {
-  const candidate = await getTmdbPosterCandidate('tt32729408', {
+  const candidate = await getTmdbPosterCandidate('tt98765432', {
     credentials: { apiKey: '', readToken: '' },
     fetch: async () => { throw new Error('Should not make a request'); }
   });
