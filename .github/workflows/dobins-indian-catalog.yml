@@ -14,6 +14,10 @@ on:
       - 'dobins-indian-catalog/check_site.py'
       - 'dobins-indian-catalog/tests/**'
       - 'dobins-indian-catalog/requirements.txt'
+      - 'dobins-indian-catalog/site/worker/server.mjs'
+      - 'dobins-indian-catalog/site/worker/streaming.mjs'
+      - 'dobins-indian-catalog/site/worker/page.html'
+      - 'dobins-indian-catalog/site/scripts/assemble.py'
       - '.github/workflows/dobins-indian-catalog.yml'
   pull_request:
     types: [closed]
@@ -29,6 +33,10 @@ on:
       - 'dobins-indian-catalog/check_site.py'
       - 'dobins-indian-catalog/tests/**'
       - 'dobins-indian-catalog/requirements.txt'
+      - 'dobins-indian-catalog/site/worker/server.mjs'
+      - 'dobins-indian-catalog/site/worker/streaming.mjs'
+      - 'dobins-indian-catalog/site/worker/page.html'
+      - 'dobins-indian-catalog/site/scripts/assemble.py'
       - '.github/workflows/dobins-indian-catalog.yml'
   schedule:
     - cron: '0,30 * * * *'
@@ -61,6 +69,11 @@ jobs:
       - name: Test catalog matching and schedule
         if: steps.plan.outputs.pending == 'true' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         run: python -m unittest discover -s dobins-indian-catalog/tests -v
+      - name: Validate add-on Worker source
+        if: steps.plan.outputs.pending == 'true' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        run: |
+          node --check dobins-indian-catalog/site/worker/server.mjs
+          node --check dobins-indian-catalog/site/worker/streaming.mjs
       - name: Update digital releases and IMDb metadata
         if: steps.plan.outputs.pending == 'true' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         id: update
