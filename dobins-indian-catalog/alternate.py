@@ -7,7 +7,7 @@ from bs4 import BeautifulSoup
 from rapidfuzz.fuzz import ratio
 
 POLICY='tmdb-tvmaze-v3'
-RESOLVER_POLICY='tmdb-tvmaze-wikidata-v8-provider-id-poster-ready-fallback'
+RESOLVER_POLICY='tmdb-imdb-tvmaze-wikidata-v9-multi-provider-title-and-source-url'
 def key(typ,mid):return mid if mid.startswith('tt') else typ+'|'+mid
 def artid(typ,mid):return mid if mid.startswith('tt') else typ+'~'+mid
 def plain(name):
@@ -18,18 +18,26 @@ def plain(name):
 
 def source_ids(e):
  """Extract provider IDs already present in source records and detail URLs."""
- row=e.get('sourceRecord') or {};detail=str(e.get('detail') or '');external=row.get('externalIds') or {}
+ row=e.get('sourceRecord') or {};external=row.get('externalIds') or {}
+ details=[str(e.get('detail') or ''),str(row.get('detail') or ''),str(row.get('url') or ''),str(row.get('source') or '')]
+ details.extend(str(x) for x in (e.get('sources') or []) if x)
+ details.extend(str(x) for x in (row.get('sources') or []) if x)
+ detail=' '.join(dict.fromkeys(x for x in details if x))
  ids={'tmdb':None,'imdb':None,'tvmaze':None}
  for value in (row.get('tmdbId'),(row.get('tmdbDetails') or {}).get('tmdbId'),row.get('tmdb_id'),external.get('tmdbId'),external.get('tmdb_id'),external.get('tmdb')):
   if str(value or '').isdigit() and int(value)>0:ids['tmdb']=int(value);break
  for value in (e.get('_verifiedImdbId'),row.get('imdbId'),row.get('imdb_id'),row.get('imdb'),external.get('imdb'),external.get('imdbId'),external.get('imdb_id')):
   if re.fullmatch(r'tt\d{7,}',str(value or '')):ids['imdb']=str(value);break
- match=re.search(r'themoviedb\.org/(?:movie|tv)/(\d+)',detail,re.I) or re.search(r'/title/(?:movie|tv)/(\d+)',detail,re.I)
+ match=re.search(r'themoviedb\\.org/(?:movie|tv)/(\\d+)',detail,re.I) or re.search(r'/title/(?:movie|tv)/(\\d+)',detail,re.I)
  if match and not ids['tmdb']:ids['tmdb']=int(match.group(1))
- match=re.search(r'imdb\.com/title/(tt\d{7,})',detail,re.I)
+ match=re.search(r'imdb\\.com/title/(tt\\d{7,})',detail,re.I)
  if match and not ids['imdb']:ids['imdb']=match.group(1)
- match=re.search(r'tvmaze\.com/shows/(\d+)',detail,re.I)
- if match:ids['tvmaze']=int(match.group(1))
+ match=re.search(r'tvmaze\\.com/shows/(\\d+)',detail,re.I)
+ if match and not ids['tvmaze']:ids['tvmaze']=int(match.group(1))
+ for provider,pattern in [('tmdb',r'(?:tmdb:|tmdb/)(\\d+)'),('imdb',r'(tt\\d{7,})'),('tvmaze',r'(?:tvmaze:|tvmaze/)(\\d+)')]:
+  if ids[provider]:continue
+  found=re.search(pattern,detail,re.I)
+  if found:ids[provider]=int(found.group(1)) if provider!='imdb' else found.group(1)
  tvmaze_value=row.get('tvmazeId') or external.get('tvmazeId') or external.get('tvmaze_id') or external.get('tvmaze')
  if not ids['tvmaze'] and str(tvmaze_value or '').isdigit():ids['tvmaze']=int(tvmaze_value)
  return ids
@@ -148,6 +156,53 @@ def tmdb_search(e,get,norm):
  if not result or not result.get('poster'):return None
  result['metadataSource']='TMDB multi-query title search + verified detail page'
  return result
+
+
+def imdb_search(e,get,norm):
+ """Discover an IMDb identity by title, then verify it through TMDB or Cinemeta."""
+ name=plain(str(e.get('name') or '').strip())
+ if not name:return None
+ endpoint='https://v3.sg.media-imdb.com/suggestion/x/'+quote(name,safe='')+'.json'
+ payload=get(endpoint) or {}
+ expected='movie' if e.get('type')=='movie' else 'series'
+ accepted={'movie':{'feature','tv movie','short'},'series':{'tvseries','tvminiseries','tv special'}}
+ candidates=[]
+ for row in payload.get('d',[]) if isinstance(payload,dict) else []:
+  imdb_id=str(row.get('id') or '')
+  if not re.fullmatch(r'tt\\d{7,}',imdb_id):continue
+  q=str(row.get('q') or '').replace(' ','').lower()
+  if q and q not in {x.replace(' ','') for x in accepted[expected]}:continue
+  title=str(row.get('l') or '').strip()
+  score=ratio(norm(name),norm(plain(title)))
+  if score<92:continue
+  year=row.get('y');expected_year=str(e.get('year') or '')[:4]
+  if expected_year and year and str(year)[:4]!=expected_year:continue
+  candidates.append((score,imdb_id,row,title))
+ if not candidates:return None
+ candidates.sort(key=lambda x:x[0],reverse=True)
+ if len(candidates)>1 and candidates[0][0]-candidates[1][0]<6:
+  e['_resolverAmbiguous']={'provider':'IMDb title suggestion','candidateIds':[x[1] for x in candidates[:5]]}
+  return None
+ score,imdb_id,row,title=candidates[0]
+ event=dict(e);event['_verifiedImdbId']=imdb_id
+ mapped=tmdb_find_imdb(event,get,norm)
+ if mapped and mapped.get('poster'):
+  mapped['imdb_id']=imdb_id
+  mapped['metadataSource']='IMDb title suggestion + TMDB external-ID verification'
+  return mapped
+ try:
+  response=get('https://v3-cinemeta.strem.io/meta/'+expected+'/'+imdb_id+'.json') or {}
+  meta=response.get('meta') if isinstance(response,dict) else None
+ except Exception:meta=None
+ if not isinstance(meta,dict) or meta.get('id')!=imdb_id or meta.get('type')!=expected:return None
+ if ratio(norm(name),norm(plain(str(meta.get('name') or ''))))<90:return None
+ poster=meta.get('poster') or ((row.get('i') or {}).get('imageUrl') if isinstance(row.get('i'),dict) else None)
+ if not poster:return None
+ return {'id':imdb_id,'type':expected,'name':meta.get('name') or title,'poster':poster,
+         'background':meta.get('background'),'description':meta.get('description') or '',
+         'genres':meta.get('genres') or [],'releaseInfo':meta.get('year') or row.get('y') or '',
+         'imdb_id':imdb_id,'metadataSource':'IMDb title suggestion + verified Cinemeta IMDb record',
+         'videos':meta.get('videos') or []}
 
 def _claim_values(entity, property_id):
  claims=(entity.get('claims') or {}).get(property_id) or []
@@ -282,7 +337,7 @@ def resolve(e,get,norm):
    e['_resolverAttempts']=attempts
    return found
  candidates=[]
- for label,fn in (('TMDB title search',tmdb_search),('TVmaze title search',tvmaze)):
+ for label,fn in (('TMDB title search',tmdb_search),('TVmaze title search',tvmaze),('IMDb title suggestion search',imdb_search)):
   found=attempt(label,fn)
   if found and found.get('poster'):candidates.append(found)
  e['_resolverAttempts']=attempts
