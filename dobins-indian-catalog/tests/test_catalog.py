@@ -385,6 +385,15 @@ class CatalogTests(unittest.TestCase):
   self.assertEqual(update.select_candidate(event,[candidate])['id'],'tt32729408')
 
 
+ def test_verified_kurukshetra_uses_correct_imdb_identity(self):
+  event={'name':'Kurukshetra: The Great War of Mahabharata','language':'hindi','type':'series','ottDate':'2025-10-10'}
+  original=alternate.tmdb
+  alternate.tmdb=lambda e,get,norm:{'id':'tt38235589','type':'series','name':'Kurukshetra','poster':'p','description':'An epic Hindi animated series with verified details.','releaseInfo':'2025','genres':['Animation'],'tmdb_id':300894}
+  try:update.apply_verified_overrides([event])
+  finally:alternate.tmdb=original
+  self.assertEqual(event['_verifiedImdbId'],'tt38235589')
+  self.assertEqual(event['sourceRecord']['tmdbId'],300894)
+  self.assertEqual(event['sourceRecord']['imdbId'],'tt38235589')
  def test_verified_kurukshetra_seed_restores_missing_hindi_series_once(self):
   rows=update.ensure_verified_seed_events([])
   self.assertEqual(len(rows),1)
