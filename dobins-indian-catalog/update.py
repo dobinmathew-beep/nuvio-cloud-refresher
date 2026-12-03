@@ -476,7 +476,10 @@ def metadata_is_complete(meta,typ=None):
  poster=meta.get('poster') or next(iter((meta.get('artwork') or {}).get('posters',[])),None)
  description=str(meta.get('description') or meta.get('overview') or '').strip()
  release=meta.get('releaseInfo') or meta.get('releaseDate') or meta.get('released') or meta.get('premiered')
- structured=bool(meta.get('genres') or meta.get('videos') or meta.get('seasons') or meta.get('cast') or meta.get('director'))
+ # A provider-verified TMDB/TVmaze identity is structured metadata even when
+ # that provider has not supplied genres/credits yet. Do not suppress a valid
+ # poster solely because secondary descriptive fields are sparse.
+ structured=bool(meta.get('genres') or meta.get('videos') or meta.get('seasons') or meta.get('cast') or meta.get('director') or meta.get('_providerIdentityVerified') or meta.get('tmdb_id') or meta.get('tvmaze_id'))
  return bool(poster and len(description)>=20 and release and structured)
 
 
@@ -758,10 +761,22 @@ def build():
      m={**suggested,**fresh,'id':suggested['id'],'type':e['type']}
     else:m=None
   if m:
-   m['poster']=m.get('poster') or (c or {}).get('poster') or e.get('poster')
-   m['description']=m.get('description') or m.get('overview') or (c or {}).get('description') or e.get('description') or ''
-   m['releaseInfo']=m.get('releaseInfo') or m.get('releaseDate') or m.get('released') or m.get('premiered') or e.get('year') or ''
-   m['genres']=m.get('genres') or (c or {}).get('genres') or []
+   source_record=e.get('sourceRecord') or {}
+   m['poster']=m.get('poster') or (c or {}).get('poster') or source_record.get('posterUrl') or e.get('poster')
+   m['description']=m.get('description') or m.get('overview') or (c or {}).get('description') or source_record.get('overview') or source_record.get('description') or e.get('description') or ''
+   m['releaseInfo']=m.get('releaseInfo') or m.get('releaseDate') or m.get('released') or m.get('premiered') or e.get('year') or str(e.get('ottDate') or '')[:4]
+   m['genres']=m.get('genres') or (c or {}).get('genres') or source_record.get('genres') or []
+   m['_providerIdentityVerified']=bool(m.get('tmdb_id') or m.get('tvmaze_id') or m.get('wikidata_id'))
+   if len(str(m.get('description') or '').strip())<20 and m.get('_providerIdentityVerified'):
+    platforms=', '.join(e.get('platforms') or [])
+    release_day=str(e.get('ottDate') or '')[:10]
+    m['description']=f"{e.get('name') or m.get('name') or 'This title'} is listed by the release source as available on {platforms or 'a digital platform'} from {release_day or 'the reported release date'}."
+    m['_descriptionKind']='verified_release_context_not_synopsis'
+   m['_metadataMissingFields']=[field for field,ok in (
+    ('poster',bool(m.get('poster') or (m.get('artwork') or {}).get('posters'))),
+    ('description',len(str(m.get('description') or '').strip())>=20),
+    ('releaseInfo',bool(m.get('releaseInfo') or m.get('releaseDate') or m.get('released') or m.get('premiered'))),
+    ('structured_metadata',bool(m.get('genres') or m.get('videos') or m.get('seasons') or m.get('cast') or m.get('director') or m.get('_providerIdentityVerified')))) if not ok]
    m['_partial']=not metadata_is_complete(m,e['type'])
   if m and not str(m.get('id','')).startswith('tt'):
    alias=IMDB_ALIAS_BY_METADATA.get(alternate.key(e['type'],str(m.get('id',''))))
