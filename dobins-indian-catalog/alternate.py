@@ -7,7 +7,7 @@ from bs4 import BeautifulSoup
 from rapidfuzz.fuzz import ratio
 
 POLICY='tmdb-tvmaze-v3'
-RESOLVER_POLICY='tmdb-tvmaze-wikidata-v7-year-variant-no-ott-date-rejection'
+RESOLVER_POLICY='tmdb-tvmaze-wikidata-v8-provider-id-poster-ready-fallback'
 def key(typ,mid):return mid if mid.startswith('tt') else typ+'|'+mid
 def artid(typ,mid):return mid if mid.startswith('tt') else typ+'~'+mid
 def plain(name):
@@ -88,7 +88,11 @@ def tmdb(e,get,norm):
   except Exception:details={}
  images=[a.get('content','').replace('media.themoviedb.org','image.tmdb.org') for a in soup.select('meta[property="og:image"]')]
  poster=(obj.get('image') or row.get('posterUrl') or e.get('poster') or (images[0] if images else '')).replace('/w500/','/w780/')
- return {'id':mid,'type':typ,'name':obj['name'],'poster':poster,'background':images[1] if len(images)>1 else None,'description':obj.get('description') or details.get('overview',''),'genres':obj.get('genre',details.get('genres',[])),'releaseInfo':date[:4] or str(details.get('releaseDate') or '')[:4],'cast':[x['name'] for x in details.get('cast',[]) if x.get('name')],'director':[details['director']] if details.get('director') else [],'runtime':str(details.get('runtime',''))+' min' if details.get('runtime') else None,'tmdb_id':int(tid),'imdb_id':imdb,'original_language':original_language,'metadataSource':url}
+ meta_description=next((str(x.get('content') or '').strip() for x in soup.select('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]') if len(str(x.get('content') or '').strip())>=20),'')
+ description=obj.get('description') or meta_description or details.get('overview') or row.get('overview') or e.get('description') or ''
+ genres=obj.get('genre',details.get('genres',[])) or [x.get_text(' ',strip=True) for x in soup.select('a[href^="/genre/"]') if x.get_text(' ',strip=True)]
+ release_info=date[:4] or str(details.get('releaseDate') or '')[:4] or str(e.get('year') or '')[:4] or str(e.get('ottDate') or '')[:4]
+ return {'id':mid,'type':typ,'name':obj['name'],'poster':poster,'background':images[1] if len(images)>1 else None,'description':description,'genres':genres,'releaseInfo':release_info,'cast':[x['name'] for x in details.get('cast',[]) if x.get('name')],'director':[details['director']] if details.get('director') else [],'runtime':str(details.get('runtime',''))+' min' if details.get('runtime') else None,'tmdb_id':int(tid),'imdb_id':imdb,'original_language':original_language,'metadataSource':url}
 def tmdb_find_imdb(e, get, norm):
  """Resolve a source-supplied IMDb ID to a verified TMDB movie/TV record."""
  imdb_id=source_ids(e).get('imdb')
