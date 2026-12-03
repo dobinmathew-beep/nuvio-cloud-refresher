@@ -185,7 +185,8 @@ def imdb_search(e,get,norm):
   return None
  score,imdb_id,row,title=candidates[0]
  event=dict(e);event['_verifiedImdbId']=imdb_id
- mapped=tmdb_find_imdb(event,get,norm)
+ try:mapped=tmdb_find_imdb(event,get,norm)
+ except Exception:mapped=None
  if mapped and mapped.get('poster'):
   mapped['imdb_id']=imdb_id
   mapped['metadataSource']='IMDb title suggestion + TMDB external-ID verification'
