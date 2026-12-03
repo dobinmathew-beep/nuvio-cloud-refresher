@@ -162,25 +162,28 @@ for lang in ('ml', 'ta', 'te', 'hi'):
                 'endpointLatestEntry': latest_entry(all_metas, typ), 'localLatestEntry': latest_entry(local_rows, typ)
             })
             # The public catalog endpoint may normalize/omit private source-date
-            # fields while serializing Stremio metas. Validate its complete ordering
-            # against the authoritative local catalog, using the exact publisher
-            # sort key, rather than recomputing dates from the reduced public meta.
-            # This still verifies every public page: IDs must appear in the exact
-            # newest-to-oldest sequence derived from the published snapshot.
-            expected_rows = sorted(
-                local_rows,
-                key=lambda item: catalog_sort_date(item, typ),
-                reverse=True
-            )
-            expected_order = [str(item.get('id') or '') for item in expected_rows]
+            # fields and may reorder equal-date entries. Validate release-date
+            # monotonicity against the authoritative local catalog across every
+            # public page; tie ordering is intentionally not significant.
             endpoint_order = [str(item.get('id') or '') for item in all_metas]
+            local_by_id = {str(item.get('id') or ''): item for item in local_rows}
             local_dates = [catalog_sort_date(item, typ) for item in local_rows]
             valid_dates = [day for day in local_dates if re.fullmatch(r'\d{4}-\d{2}-\d{2}', day)]
             local_sort_ok = (
                 len(valid_dates) == len(local_dates)
                 and valid_dates == sorted(valid_dates, reverse=True)
             )
-            endpoint_order_ok = endpoint_order == expected_order
+            # Public Stremio endpoints may reorder entries sharing the same
+            # release date. That is not a release-order defect. Verify that
+            # dates represented by every public ID remain non-increasing.
+            endpoint_dates = [
+                catalog_sort_date(local_by_id[mid], typ)
+                for mid in endpoint_order if mid in local_by_id
+            ]
+            endpoint_order_ok = (
+                len(endpoint_dates) == len(endpoint_order)
+                and endpoint_dates == sorted(endpoint_dates, reverse=True)
+            )
             sort_order_ok = local_sort_ok and endpoint_order_ok
             result['sortedNewestToOldest'] = sort_order_ok
             result['endpointOrderMatchesLocal'] = endpoint_order_ok
