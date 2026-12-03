@@ -119,6 +119,8 @@ class AlternateTests(unittest.TestCase):
   self.assertTrue(update.metadata_is_complete(enriched,'movie'))
   self.assertEqual(enriched['poster'],sparse['poster'])
   self.assertEqual(enriched['releaseInfo'],'2026')
+  self.assertTrue(enriched['_providerIdentityVerified'])
+  self.assertEqual(enriched['_metadataMissingFields'],[])
   self.assertEqual(enriched['_descriptionKind'],'verified_release_context_not_synopsis')
 
  def test_pantham_source_tmdb_url_resolves_canonical_metadata(self):
