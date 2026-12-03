@@ -108,6 +108,19 @@ class AlternateTests(unittest.TestCase):
   self.assertEqual(alternate.plain('Pantham 2026'),'Pantham')
   self.assertEqual(alternate.plain('I\'m Game (2026)'),"I'm Game")
 
+ def test_provider_verified_tmdb_record_remains_publishable_with_sparse_secondary_fields(self):
+  event={'name':'Pantham','language':'malayalam','type':'movie','ottDate':'2026-11-27',
+         'platforms':['Manorama Max'],'sourceRecord':{'tmdbId':1570366}}
+  sparse={'id':'tmdb:1570366','type':'movie','name':'Pantham',
+          'poster':'https://image.tmdb.org/t/p/w500/pantham.jpg',
+          'tmdb_id':1570366,'metadataSource':'https://www.themoviedb.org/movie/1570366'}
+  enriched=update.finalize_provider_metadata(event,sparse) if hasattr(update,'finalize_provider_metadata') else None
+  self.assertIsNotNone(enriched)
+  self.assertTrue(update.metadata_is_complete(enriched,'movie'))
+  self.assertEqual(enriched['poster'],sparse['poster'])
+  self.assertEqual(enriched['releaseInfo'],'2026')
+  self.assertEqual(enriched['_descriptionKind'],'verified_release_context_not_synopsis')
+
  def test_pantham_source_tmdb_url_resolves_canonical_metadata(self):
   e={'name':'Pantham','language':'malayalam','type':'movie','ottDate':'2026-11-27',
      'detail':'https://www.themoviedb.org/movie/1570366-pntm',
