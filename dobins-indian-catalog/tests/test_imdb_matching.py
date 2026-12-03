@@ -157,9 +157,39 @@ class ImdbMatchingTests(unittest.TestCase):
                           "poster": "poster.jpg", "description": "A complete verified synopsis with enough metadata detail.",
                           "releaseInfo":"2026", "genres":["Drama"], "original_language": "hi", "_partial": False}}
         summary, errors = update.validate_malayalam_catalogs(catalogs, metadata)
-        self.assertEqual(errors, [])
-        self.assertEqual(summary["failed"], 0)
+        self.assertEqual(len(errors), 1)
+        self.assertEqual(summary["failed"], 1)
         self.assertEqual(summary["languageConflicts"], 1)
+        self.assertIn("Explicit original-language conflict", errors[0]["reason"])
+
+    def test_explicit_language_conflicts_are_rejected_in_all_eight_catalogs(self):
+        catalogs = {}
+        metadata = {}
+        for language, code in update.LANGS.items():
+            for typ in ("movie", "series"):
+                mid = f"tt{len(metadata) + 1234567}"
+                cid = f"dobins_{code}_{typ}"
+                catalogs[cid] = [{"id": mid, "name": "Wrong-language collision"}]
+                metadata[mid] = {
+                    "id": mid, "type": typ, "name": "Wrong-language collision",
+                    "poster": "poster.jpg",
+                    "description": "A complete verified synopsis for the regression case.",
+                    "releaseInfo": "2026", "genres": ["Drama"],
+                    "original_language": "en", "_partial": False
+                }
+        summary, errors = update.validate_malayalam_catalogs(catalogs, metadata)
+        self.assertEqual(summary["checked"], 8)
+        self.assertEqual(summary["languageConflicts"], 8)
+        self.assertEqual(summary["failed"], 8)
+        self.assertEqual(len(errors), 8)
+
+    def test_law_and_order_uses_the_verified_malayalam_ids_not_the_1953_western(self):
+        event = {"name": "Law and Order", "language": "malayalam",
+                 "type": "movie", "ottDate": "2026-12-11"}
+        update.apply_verified_overrides([event])
+        self.assertEqual(event["name"], "L&O: Law and Order")
+        self.assertEqual(event["_verifiedImdbId"], "tt43625955")
+        self.assertEqual(event["sourceRecord"]["tmdbId"], 1588472)
 
 if __name__ == "__main__":
     unittest.main()
