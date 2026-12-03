@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-03T15:39:19.926823+00:00",
+  "checkedAt": "2026-12-03T22:07:31.318075+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
-  "state": "ok",
+  "state": "degraded",
   "checks": [
     {
       "path": "/data-health.json",
@@ -14,24 +14,24 @@
       "statusTimestampMatches": true,
       "catalogCountsMatch": true,
       "catalogIdsMatch": true,
-      "metadataRecords": 1731,
+      "metadataRecords": 1746,
       "warning": null,
       "error": null
     },
     {
       "path": "/meta/* (all regional catalog audits)",
-      "state": "ok",
+      "state": "failed",
       "checked": 1206,
-      "passed": 1206,
-      "failed": 0,
-      "missingOriginalLanguageField": 461
+      "passed": 1205,
+      "failed": 1,
+      "missingOriginalLanguageField": 451
     },
     {
       "path": "/art/poster/Pantham",
       "state": "ok",
       "id": "tt32729408",
       "contentType": "image/webp",
-      "bytes": 234426
+      "bytes": 49314
     },
     {
       "path": "/manifest.json",
@@ -366,13 +366,21 @@
     }
   ],
   "regionalMetadataAudit": {
-    "state": "ok",
+    "state": "failed",
     "checked": 1206,
-    "passed": 1206,
-    "failed": 0,
-    "missingOriginalLanguageField": 461,
-    "languageMetadataConflicts": 49,
-    "failures": [],
+    "passed": 1205,
+    "failed": 1,
+    "missingOriginalLanguageField": 451,
+    "languageMetadataConflicts": 50,
+    "failures": [
+      {
+        "language": "hi",
+        "type": "movie",
+        "id": "tt26445716",
+        "name": "Delhi 2021",
+        "error": "Metadata title mismatch (0.19)"
+      }
+    ],
     "languagesChecked": [
       "ml",
       "ta",
@@ -385,13 +393,21 @@
     ]
   },
   "malayalamMetadataAudit": {
-    "state": "ok",
+    "state": "failed",
     "checked": 1206,
-    "passed": 1206,
-    "failed": 0,
-    "missingOriginalLanguageField": 461,
-    "languageMetadataConflicts": 49,
-    "failures": [],
+    "passed": 1205,
+    "failed": 1,
+    "missingOriginalLanguageField": 451,
+    "languageMetadataConflicts": 50,
+    "failures": [
+      {
+        "language": "hi",
+        "type": "movie",
+        "id": "tt26445716",
+        "name": "Delhi 2021",
+        "error": "Metadata title mismatch (0.19)"
+      }
+    ],
     "languagesChecked": [
       "ml",
       "ta",
