@@ -711,8 +711,26 @@ def title_logo(name):
  crop=im.getbbox();im=im.crop((max(0,crop[0]-10),max(0,crop[1]-10),min(1200,crop[2]+10),min(300,crop[3]+10))) if crop else im
  b=io.BytesIO();im.save(b,format='PNG',optimize=True);return base64.b64encode(b.getvalue()).decode()
 
+
+def ensure_verified_seed_events(events):
+ # Restore this verified Hindi series if every upstream release feed temporarily
+ # omits it. Its identity is cross-checked by both TMDB and IMDb.
+ name='Kurukshetra: The Great War of Mahabharata'
+ if any(e.get('language')=='hindi' and e.get('type')=='series' and norm(e.get('name'))==norm(name) for e in events):
+  return events
+ detail='https://www.themoviedb.org/tv/300894'
+ events.append({'name':name,'language':'hindi','type':'series','ottDate':'2025-10-10',
+  'year':'2025','releaseKind':'digital','releaseDateBasis':'verified Netflix series premiere',
+  'platforms':['Netflix'],'sources':[detail],'detail':detail,'confirmed':True,
+  'availability':[{'kind':'digital','date':'2025-10-10','platforms':['Netflix'],'sources':[detail]}],
+  'sourceRecord':{'title':name,'releaseDate':'2025-10-10','tmdbId':300894,
+   'imdbId':'tt28036189','source':detail,'idVerificationSource':'cross-verified TMDB and IMDb IDs'}})
+ return events
+
+
 def build():
  events,health=collect();series_events,series_health=series_sources.collect(get,load,save,LANGS,TODAY,NOW,norm);events.extend(series_events);health.extend(series_health);disc_events,disc_health=physical.collect(get,load,save,LANGS,TODAY,NOW,norm);events=physical.merge_events(events+disc_events,norm,TODAY);health.extend(disc_health)
+ events=ensure_verified_seed_events(events)
  events=apply_verified_overrides(events)
  pool=candidate_index();matches=load('matches.json',{});metas=load('metadata.json',{});old_catalogs=load('catalogs.json',{});unmatched=[]
  for m in metas.values():
