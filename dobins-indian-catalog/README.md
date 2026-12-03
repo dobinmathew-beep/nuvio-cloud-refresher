@@ -109,3 +109,8 @@ Nuvio's current native Connected Services documentation lists **TorBox and Premi
 **Real-Debrid and AllDebrid are not listed as native Nuvio Connected Services providers.** They require a separate compatible stream addon configured with the respective provider's own supported integration. This repository does not collect, store, or proxy debrid API keys. Do not add provider credentials to GitHub files, public URLs, or client-side source code.
 
 This is an initial, deliberately rights-checked stream implementation—not a claim that all four debrid providers or every language/series scraper is already integrated. Existing catalogs remain unchanged.
+
+
+### Provider identity and poster resolution (v9)
+
+Unmatched source titles are checked against TMDB title/detail pages, IMDb title suggestions and verified IMDb records, and TVmaze series records. Provider IDs embedded in source detail URLs and source URL lists are extracted before title search. A match is accepted only after media type and title identity checks; ambiguous matches remain pending. The artwork worker serves verified poster URLs directly as a fallback if its image proxy cannot fetch the image.
