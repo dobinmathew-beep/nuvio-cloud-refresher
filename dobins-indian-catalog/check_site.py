@@ -267,6 +267,39 @@ if os.environ.get('REGIONAL_METADATA_AUDIT') == 'true' or os.environ.get('MALAYA
                    'failed': regional_audit['failed'],
                    'missingOriginalLanguageField': missing_language})
 
+# Verify the actual public poster route for Pantham, not merely a non-empty metadata URL.
+pantham = next((item for item in (local.get('dobins_ml_movie', []) or [])
+                if isinstance(item, dict) and title_key(item.get('name')) == 'pantham'), None)
+if pantham:
+    try:
+        media_type = str(pantham.get('type') or 'movie')
+        media_id = str(pantham.get('id') or '')
+        payload = fetch_json(base + f'/meta/{media_type}/{media_id}.json?poster_probe={int(datetime.now(timezone.utc).timestamp())}')
+        public_meta = payload.get('meta') if isinstance(payload, dict) else None
+        poster_url = public_meta.get('poster') if isinstance(public_meta, dict) else None
+        if not isinstance(poster_url, str) or not poster_url.startswith('https://'):
+            raise ValueError('Public metadata did not return a HTTPS poster URL')
+        probe = subprocess.run([
+            'curl', '-fsSL', '--retry', '1', '--connect-timeout', '10',
+            '--max-time', '45', '-o', '/dev/null',
+            '-w', '%{http_code}|%{content_type}|%{size_download}', poster_url
+        ], capture_output=True, text=True, timeout=55)
+        if probe.returncode:
+            raise ValueError('Public poster proxy request failed: ' + (probe.stderr or probe.stdout).strip()[:220])
+        parts = probe.stdout.strip().split('|')
+        if len(parts) != 3:
+            raise ValueError('Public poster proxy returned an unreadable response summary')
+        status_code, content_type, byte_count = parts
+        if status_code != '200' or not content_type.lower().startswith('image/') or int(byte_count) < 500:
+            raise ValueError(f'Poster proxy returned HTTP {status_code}, {content_type}, {byte_count} bytes')
+        checks.append({'path': '/art/poster/Pantham', 'state': 'ok',
+                       'id': media_id, 'contentType': content_type, 'bytes': int(byte_count)})
+    except Exception as error:
+        checks.append({'path': '/art/poster/Pantham', 'state': 'failed', 'error': str(error)[:240]})
+else:
+    checks.append({'path': '/art/poster/Pantham', 'state': 'failed',
+                   'error': 'Pantham is missing from the Malayalam movie catalogue'})
+
 for route in ['/manifest.json', '/support', '/health.json']:
     try:
         body = subprocess.check_output([

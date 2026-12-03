@@ -146,6 +146,17 @@ class AlternateTests(unittest.TestCase):
   self.assertFalse(any('/search?' in url for url in calls))
 
 
+
+ def test_finalize_promotes_verified_artwork_poster_to_primary_poster(self):
+  event={'name':'Pantham','language':'malayalam','type':'movie','ottDate':'2026-11-27','sourceRecord':{}}
+  poster='https://images.metahub.space/poster/medium/tt32729408/img'
+  meta={'id':'tt32729408','type':'movie','name':'Pantham','poster':None,
+        'artwork':{'posters':[poster]},'description':'A verified synopsis for Pantham with sufficient detail.',
+        'releaseInfo':'2026','genres':['Drama'],'tmdb_id':1570366}
+  result=update.finalize_provider_metadata(event,meta)
+  self.assertEqual(result['poster'],poster)
+  self.assertFalse(result['_partial'])
+
  def test_pantham_override_supplies_cross_verified_imdb_id(self):
   event={'name':'Pantham 2026','language':'malayalam','type':'movie','ottDate':'2026-11-27'}
   original=alternate.tmdb

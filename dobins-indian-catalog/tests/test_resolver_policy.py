@@ -9,7 +9,7 @@ import alternate
 class ResolverPolicyTests(unittest.TestCase):
     def test_provider_matching_change_invalidates_legacy_match_cache(self):
         self.assertEqual(alternate.POLICY, "tmdb-tvmaze-v3")
-        self.assertEqual(alternate.RESOLVER_POLICY, "tmdb-imdb-tvmaze-wikidata-v9-multi-provider-title-and-source-url")
+        self.assertEqual(alternate.RESOLVER_POLICY, "tmdb-imdb-tvmaze-wikidata-v10-poster-recovery")
 
 
 if __name__ == "__main__":

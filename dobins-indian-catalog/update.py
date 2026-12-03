@@ -479,7 +479,7 @@ def finalize_provider_metadata(event, meta, fallback=None):
  if not isinstance(meta,dict):return meta
  result=dict(meta);fallback=fallback if isinstance(fallback,dict) else {}
  source=event.get('sourceRecord') or {}
- result['poster']=result.get('poster') or fallback.get('poster') or source.get('posterUrl') or event.get('poster')
+ result['poster']=result.get('poster') or fallback.get('poster') or source.get('posterUrl') or event.get('poster') or next((x for x in ((result.get('artwork') or {}).get('posters') or []) if isinstance(x,str) and x.startswith('https://')),None)
  result['description']=result.get('description') or result.get('overview') or fallback.get('description') or source.get('overview') or source.get('description') or event.get('description') or ''
  result['releaseInfo']=result.get('releaseInfo') or result.get('releaseDate') or result.get('released') or result.get('premiered') or event.get('year') or str(event.get('ottDate') or '')[:4]
  result['genres']=result.get('genres') or fallback.get('genres') or source.get('genres') or []
