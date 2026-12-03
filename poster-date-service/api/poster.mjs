@@ -9,6 +9,7 @@ import { createBackgroundBuildGate } from '../lib/background-build-gate.mjs';
 import { imageKitUploadQuotaCircuit } from '../lib/imagekit-quota-circuit.mjs';
 import { createBoundedTaskQueue } from '../lib/bounded-task-queue.mjs';
 import { publishImageKitVersionedPoster, resolveImageKitPoster } from '../lib/imagekit-versioned-storage.mjs';
+import { getTmdbPosterCandidate } from '../lib/tmdb-poster-lookup.mjs';
 
 const BETTERPOSTERS = 'https://btttr.cc/poster/imdb/poster-default/';
 const BETTERPOSTERS_RATING_SOURCE = 'IM';
@@ -19,50 +20,7 @@ const MAX_BYTES = 15 * 1024 * 1024;
 const RESULT_CACHE_MS = 2 * 60 * 1000;
 // A failed or quota-blocked ImageKit upload must not cause every client hit to
 // download and rebuild the same source poster again. Keep one per-title cooldown.
-const allowBackgroundBuild = createBackgroundBuildGate({ ttlMs: 30 * 60 * 1000, maxEntries: 8192 });
-const resultCache = new Map();
-const pendingResults = new Map();
-const tmdbPosterLookupCache = new Map();
-const TMDB_POSTER_CACHE_MS = 30 * 60 * 1000;
-
-function tmdbPosterImageUrl(posterPath) {
-  if (typeof posterPath !== 'string' || !/^\/[^/][^?#]*\.(?:jpe?g|png|webp)$/i.test(posterPath)) return null;
-  return 'https://image.tmdb.org/t/p/w500' + posterPath;
-}
-
-async function getTmdbPosterCandidate(imdbId) {
-  const cached = tmdbPosterLookupCache.get(imdbId);
-  if (cached && cached.expiresAt > Date.now()) return cached.candidate;
-  const readToken = process.env.TMDB_API_READ_ACCESS_TOKEN || '';
-  const apiKey = process.env.TMDB_API_KEY || '';
-  if (!readToken && !apiKey) return null;
-  const url = new URL('https://api.themoviedb.org/3/find/' + encodeURIComponent(imdbId));
-  url.searchParams.set('external_source', 'imdb_id');
-  const headers = { accept: 'application/json' };
-  if (readToken) headers.authorization = 'Bearer ' + readToken;
-  else url.searchParams.set('api_key', apiKey);
-  try {
-    const response = await fetch(url, { headers, signal: AbortSignal.timeout(4500) });
-    if (!response.ok) throw new Error('TMDB poster lookup failed: ' + response.status);
-    const found = await response.json();
-    const item = found.movie_results?.[0] || found.tv_results?.[0];
-    const imageUrl = tmdbPosterImageUrl(item?.poster_path);
-    const candidate = imageUrl ? { source: 'TMDB', url: imageUrl, timeout: 5000 } : null;
-    tmdbPosterLookupCache.set(imdbId, { candidate, expiresAt: Date.now() + TMDB_POSTER_CACHE_MS });
-    while (tmdbPosterLookupCache.size > 512) tmdbPosterLookupCache.delete(tmdbPosterLookupCache.keys().next().value);
-    return candidate;
-  } catch (error) {
-    console.warn('[tmdb-poster-fallback-lookup-failed]', JSON.stringify({ imdbId, error: error?.message || 'unknown error' }));
-    tmdbPosterLookupCache.set(imdbId, { candidate: null, expiresAt: Date.now() + 60 * 1000 });
-    return null;
-  }
-}
-
-export function sourceUrl(imdbId) {
-  return BETTERPOSTERS + encodeURIComponent(imdbId) + '.jpg?rs=' + BETTERPOSTERS_RATING_SOURCE;
-}
-
-const IMAGEKIT_REFRESH_MS = 6 * 60 * 60 * 1000;
+const allowBackgroundBuild = createBackgroundBuildGate({ ttlMs: 30 * 60 * 1000, maxEntries: 81const IMAGEKIT_REFRESH_MS = 6 * 60 * 60 * 1000;
 const pendingImageKitUploads = new Map();
 const backgroundPosterQueue = createBoundedTaskQueue({
   concurrency: 2,
