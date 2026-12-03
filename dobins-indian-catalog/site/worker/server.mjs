@@ -1,4 +1,4 @@
-const ORIGIN='https://dobins-indian-catalog.quickfield138.chatgpt.site';
+const ORIGIN='https://the-great-indian-addon.vercel.app';
 const RAW='https://raw.githubusercontent.com/dobinmathew-beep/nuvio-cloud-refresher/dobins-catalog/dobins-indian-catalog/data/';
 const LANGS={ml:'Malayalam',ta:'Tamil',te:'Telugu',hi:'Hindi'};
 function artId(type,id){return id.startsWith('tt')?id:type+'~'+id;}
