@@ -119,7 +119,7 @@ VERIFIED_IMDB_OVERRIDES={
  'malayalam|movie|hailmary':{'id':'tt44090225','name':'Hail Mary','source':'IMDb'},
  'hindi|series|panchayat':{'id':'tt12004706','name':'Panchayat','source':'IMDb'},
  'malayalam|movie|imgame':{'id':'tt34284946','name':"I'm Game",'source':'IMDb'},
- 'hindi|series|kurukshetragreatwarofmahabharata':{'id':'tt28036189','name':'Kurukshetra: The Great War of Mahabharata','source':'IMDb'}
+ 'hindi|series|kurukshetragreatwarofmahabharata':{'id':'tt38235589','name':'Kurukshetra: The Great War of Mahabharata','source':'IMDb'}
 }
 def apply_verified_overrides(events):
  for event in events:
