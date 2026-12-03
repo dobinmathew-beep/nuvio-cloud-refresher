@@ -28,7 +28,7 @@ def catalog_sort_date(item, kind):
     if kind == 'series':
         return series_catalog_sort_date(item)
     def valid(values):
-        return sorted({str(value)[:10] for value in values if re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}', str(value or '')[:10])})
+        return sorted({str(value)[:10] for value in values if re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(value or '')[:10])})
     availability = item.get('availability') or []
     digital = [x.get('date') for x in availability if isinstance(x, dict) and x.get('kind') == 'digital' and x.get('date')]
     if item.get('releaseKind') == 'digital':
