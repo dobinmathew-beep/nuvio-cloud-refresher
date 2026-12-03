@@ -23,7 +23,7 @@ class AlternateTests(unittest.TestCase):
   obj['name']='Other Movie';self.assertIsNone(alternate.tmdb(e,get,update.norm))
   obj['name']='Example';obj['releasedEvent'][0]['startDate']='2027-01-01';self.assertEqual(alternate.tmdb(e,get,update.norm)['id'],'tmdb:12')
   e['year']='2025';self.assertEqual(alternate.tmdb(e,get,update.norm)['id'],'tmdb:12')
- def test_tmdb_search_fallback_uses_verified_title_type_without_language_gate(self):
+ def test_tmdb_search_fallback_rejects_explicit_wrong_original_language(self):
   e={'name':'Example','language':'malayalam','type':'movie','ottDate':'2026-10-30'}
   obj={'@type':'Movie','name':'Example','url':'https://www.themoviedb.org/movie/12-example','image':'https://image.tmdb.org/t/p/w500/a.jpg','releasedEvent':[{'startDate':'2026-10-01'}]}
   def get(url,*args):
@@ -39,7 +39,7 @@ class AlternateTests(unittest.TestCase):
   def wrong_language(url,*args):
    if '/search?' in url:return '<a href="/movie/12-example"><h2>Example</h2></a>'
    return '<p>Original Language: Tamil</p><script type="application/ld+json">'+json.dumps(obj)+'</script>'
-  self.assertEqual(alternate.tmdb_search(e,wrong_language,update.norm)['id'],'tmdb:12')
+  self.assertIsNone(alternate.tmdb_search(e,wrong_language,update.norm))
  def test_source_detail_urls_yield_provider_ids(self):
   e={'name':'Aaram','language':'malayalam','type':'movie','ottDate':'2026-12-11',
      'detail':'https://ottasia.com/title/movie/1624274/aaram',

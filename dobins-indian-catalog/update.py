@@ -88,7 +88,9 @@ TYPE_OVERRIDES={
  'malayalam|kireedam':'series','hindi|callmebae':'series',
  'hindi|panchayat':'series','tamil|octopus':'series'
 }
-TITLE_OVERRIDES={'malayalam|kireedam':'Kireedam: Vilkappetta Swapnangal'}
+TITLE_OVERRIDES={'malayalam|kireedam':'Kireedam: Vilkappetta Swapnangal',
+ 'malayalam|lawandorder':'L&O: Law and Order',
+ 'malayalam|landolawandorder':'L&O: Law and Order'}
 LANGUAGE_OVERRIDES={}  # Regional source labels are authoritative; no title-level language exclusions.
 VERIFIED_TMDB_OVERRIDES={
  'malayalam|series|patriotlegendshangout':{'id':320606,'name':'Patriot Legends Hangout'},
@@ -97,6 +99,8 @@ VERIFIED_TMDB_OVERRIDES={
  'malayalam|movie|tonyxavier':{'id':1819380,'name':'Tony Xavier','source':'TMDB'},
  'hindi|series|callmebae':{'id':238108,'name':'Call Me Bae','source':'TMDB'},
  'malayalam|movie|pantham':{'id':1570366,'name':'Pantham','source':'TMDB'},
+ 'malayalam|movie|lawandorder':{'id':1588472,'name':'L&O: Law and Order','source':'TMDB'},
+ 'malayalam|movie|landolawandorder':{'id':1588472,'name':'L&O: Law and Order','source':'TMDB'},
  'malayalam|movie|imgame':{'id':1250502,'name':"I'm Game",'source':'TMDB'},
  'hindi|series|kurukshetrathegreatwarofmahabharata':{'id':300894,'name':'Kurukshetra: The Great War of Mahabharata','source':'TMDB'}
 }
@@ -106,6 +110,8 @@ VERIFIED_IMDB_OVERRIDES={
  'malayalam|series|kasaragodembassy':{'id':'tt40431801','name':'Kasargod Embassy'},
  'malayalam|movie|dna':{'id':'tt27470699','name':'DNA'},
  'malayalam|movie|pantham':{'id':'tt32729408','name':'Pantham','source':'IMDb'},
+ 'malayalam|movie|lawandorder':{'id':'tt43625955','name':'L&O: Law and Order','source':'IMDb'},
+ 'malayalam|movie|landolawandorder':{'id':'tt43625955','name':'L&O: Law and Order','source':'IMDb'},
  'telugu|movie|subinspectoryugandhar':{'id':'tt47421307','name':'Sub-Inspector Yugandhar'},
  'telugu|movie|bloodroses':{'id':'tt39440956','name':'Blood Roses'},
  'telugu|movie|vidrohi':{'id':'tt37937823','name':'Vidhrohi'},
@@ -198,6 +204,9 @@ def validate_malayalam_catalogs(catalogs,metadata):
    if not original:missing_language+=1
    elif not original_language_matches({'language':expected_language},meta):
     conflicts.append({'catalog':cid,'name':name,'id':mid,'originalLanguage':original})
+    errors.append({'catalog':cid,'name':name,'id':mid,
+                   'reason':f'Explicit original-language conflict: expected {expected_language}, provider reports {original}'})
+    continue
    if not (is_imdb_id(mid) or re.fullmatch(r'tmdb:\d+',mid) or re.fullmatch(r'tvmaze:\d+',mid)):
     errors.append({'catalog':cid,'name':name,'id':mid,'reason':'Regional catalog entries require an IMDb, TMDB or TVmaze ID'});continue
    if not metadata_is_complete(meta,typ):
@@ -214,7 +223,7 @@ def validate_malayalam_catalogs(catalogs,metadata):
  return {'checked':checked,'passed':checked-len(errors),'failed':len(errors),
          'missingOriginalLanguageField':missing_language,'languageConflicts':len(conflicts),
          'languageConflictsSample':conflicts[:60],
-         'policy':'source-assigned regional catalog; original-language metadata is diagnostic only'},errors
+         'policy':'source-assigned regional catalog; explicit original-language conflicts are rejected; missing language remains diagnostic'},errors
 
 def cycle(now=NOW):
  # Use the same two-hour cycle as the lightweight schedule gate.
