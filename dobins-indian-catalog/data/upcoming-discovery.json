@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T14:49:39.542929+04:00",
+  "generatedAt": "2026-12-03T15:55:54.827524+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
     "total": 33,
@@ -14,8 +14,8 @@
       "series": 15
     },
     "byMatchState": {
-      "published": 26,
-      "unmatched": 7
+      "published": 27,
+      "unmatched": 6
     },
     "bySource": {
       "https://ottasia.com/ott-releases-this-week?country=IN": 16,
@@ -62,13 +62,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1789518"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -120,28 +114,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB IMDb external-ID lookup",
-            "status": "provider_error",
-            "error": "RuntimeError"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "matched",
-            "id": "tt12004706"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "matched",
-            "id": "tt12004706"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "provider_error",
-            "error": "RuntimeError"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -192,13 +165,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:339001"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -249,13 +216,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1645554"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -307,13 +268,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1608666"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -364,22 +319,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "matched",
-            "id": "tmdb:1761740"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "provider_error",
-            "error": "RuntimeError"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -428,13 +368,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1436192"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -486,13 +420,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1771556"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -616,13 +544,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:328925"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -658,13 +580,13 @@
       "confirmed": true,
       "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
       "detail": "https://ottasia.com/title/tv/343304/dalimp?country=IN",
-      "matchId": null,
-      "matchState": "unmatched",
-      "matchReason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-      "metadataComplete": false,
-      "metadataSource": null,
+      "matchId": "tmdb:343304",
+      "matchState": "published",
+      "matchReason": "https://www.themoviedb.org/tv/343304",
+      "metadataComplete": true,
+      "metadataSource": "https://www.themoviedb.org/tv/343304",
       "resolverDiagnostics": {
-        "stage": "source_id_found_provider_verification_failed",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -676,27 +598,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB direct source ID",
-            "status": "matched_missing_poster",
+            "status": "matched",
             "id": "tmdb:343304"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "no_verified_candidate",
-            "queries": [
-              "Dalimp"
-            ]
           }
         ],
         "ambiguousProviderCandidates": null,
@@ -710,15 +613,15 @@
           "TVmaze series title search"
         ],
         "sourceDetail": "https://ottasia.com/title/tv/343304/dalimp?country=IN",
-        "nextAction": "retry_provider_metadata"
+        "nextAction": "none"
       },
       "metadataFields": {
-        "poster": false,
-        "description": false,
+        "poster": true,
+        "description": true,
         "genres": false,
-        "releaseInfo": false
+        "releaseInfo": true
       },
-      "catalog": null
+      "catalog": "dobins_hi_series"
     },
     {
       "title": "O Saathi Re",
@@ -749,13 +652,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:281722"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -862,13 +759,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1327835"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -921,13 +812,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1402181"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1050,22 +935,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "matched",
-            "id": "tmdb:1849432"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "provider_error",
-            "error": "RuntimeError"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1116,13 +986,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1737773"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1297,26 +1161,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched_missing_poster",
-            "id": "tmdb:342604"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "provider_error",
-            "error": "RuntimeError"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1440,13 +1285,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1759126"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1497,22 +1336,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "matched",
-            "id": "tmdb:1654581"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "provider_error",
-            "error": "RuntimeError"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1565,13 +1389,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tt51408055"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1658,12 +1476,12 @@
       "type": "movie",
       "releaseDate": "2026-12-11",
       "platforms": [
-        "ManoramaMAX",
-        "Manorama Max"
+        "Manorama Max",
+        "ManoramaMAX"
       ],
       "sources": [
-        "https://www.dailyott.in/",
-        "https://cinebuds.com/ott-releases-this-week/"
+        "https://cinebuds.com/ott-releases-this-week/",
+        "https://www.dailyott.in/"
       ],
       "confirmed": true,
       "releaseDateBasis": "confirmed announcement",
@@ -1979,13 +1797,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1417487"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -2090,22 +1902,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "matched",
-            "id": "tmdb:1852796"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "provider_error",
-            "error": "RuntimeError"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -2608,10 +2405,10 @@
   "malayalamReview": {
     "policy": "Unmatched Malayalam source detections are held out until an unambiguous IMDb or TMDB identity and complete metadata are verified.",
     "counts": {
-      "total": 23,
+      "total": 17,
       "byType": {
-        "movie": 14,
-        "series": 9
+        "movie": 9,
+        "series": 8
       }
     },
     "items": [
@@ -2622,12 +2419,12 @@
         "ottDate": "2026-12-11",
         "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
         "sources": [
-          "https://www.dailyott.in/",
-          "https://cinebuds.com/ott-releases-this-week/"
+          "https://cinebuds.com/ott-releases-this-week/",
+          "https://www.dailyott.in/"
         ],
         "platforms": [
-          "ManoramaMAX",
-          "Manorama Max"
+          "Manorama Max",
+          "ManoramaMAX"
         ],
         "detail": "https://cinebuds.com/malayalam-movies-ott-release-dates/",
         "sourceRecord": {
@@ -2769,94 +2566,6 @@
         }
       },
       {
-        "name": "Pavithram (Season 2)",
-        "language": "malayalam",
-        "type": "series",
-        "ottDate": "2026-07-13",
-        "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-        "sources": [
-          "https://www.dailyott.in/"
-        ],
-        "platforms": [
-          "JioHotStar"
-        ],
-        "detail": null,
-        "sourceRecord": {
-          "_id": "6a547c90cf19d56322acc4d1",
-          "platform": "JioHotStar",
-          "title": "Pavithram (Season 2)",
-          "createdAt": "2026-07-13T05:50:08.589Z",
-          "genre": "Drama, Romance, Thriller",
-          "imdbRating": null,
-          "languages": [
-            "Malayalam"
-          ],
-          "original_language": "Malayalam",
-          "releaseDate": "2026-07-13",
-          "source_verified": true,
-          "type": "Series",
-          "updatedAt": "2026-07-13T05:50:08.589Z",
-          "verified": true
-        },
-        "resolverDiagnostics": {
-          "stage": "ambiguous_candidate_match",
-          "sourceDetection": "detected",
-          "dateState": "confirmed_date",
-          "sourceIds": {
-            "tmdb": null,
-            "imdb": null,
-            "tvmaze": null
-          },
-          "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "provider_error",
-              "error": "RuntimeError"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "Pavithram (Season 2)"
-              ]
-            }
-          ],
-          "ambiguousProviderCandidates": {
-            "provider": "TMDB title search",
-            "candidates": [
-              {
-                "id": "335882",
-                "score": 100.0
-              },
-              {
-                "id": "335896",
-                "score": 100.0
-              }
-            ]
-          },
-          "ambiguousCandidateMatch": true,
-          "providersAttempted": [
-            "IMDb suggestion index",
-            "TMDB source ID/detail lookup",
-            "TMDB IMDb external-ID lookup",
-            "TMDB multi-query title search",
-            "TVmaze direct IMDb/TVmaze-ID lookup",
-            "TVmaze series title search"
-          ],
-          "sourceDetail": null,
-          "nextAction": "retry_provider_metadata"
-        }
-      },
-      {
         "name": "ICU",
         "language": "malayalam",
         "type": "movie",
@@ -2891,8 +2600,7 @@
           "providerAttempts": [
             {
               "provider": "TMDB title search",
-              "status": "provider_error",
-              "error": "RuntimeError"
+              "status": "no_verified_candidate"
             },
             {
               "provider": "TVmaze title search",
@@ -2900,8 +2608,8 @@
             },
             {
               "provider": "IMDb title suggestion search",
-              "status": "provider_error",
-              "error": "RuntimeError"
+              "status": "matched",
+              "id": "tt40868717"
             }
           ],
           "ambiguousProviderCandidates": {
@@ -3141,8 +2849,7 @@
             },
             {
               "provider": "IMDb title suggestion search",
-              "status": "provider_error",
-              "error": "RuntimeError"
+              "status": "no_verified_candidate"
             }
           ],
           "ambiguousProviderCandidates": null,
@@ -3210,8 +2917,7 @@
             },
             {
               "provider": "IMDb title suggestion search",
-              "status": "provider_error",
-              "error": "RuntimeError"
+              "status": "no_verified_candidate"
             }
           ],
           "ambiguousProviderCandidates": null,
@@ -3352,8 +3058,7 @@
             },
             {
               "provider": "IMDb title suggestion search",
-              "status": "provider_error",
-              "error": "RuntimeError"
+              "status": "no_verified_candidate"
             }
           ],
           "ambiguousProviderCandidates": null,
@@ -3504,8 +3209,7 @@
           "providerAttempts": [
             {
               "provider": "TMDB title search",
-              "status": "provider_error",
-              "error": "RuntimeError"
+              "status": "no_verified_candidate"
             },
             {
               "provider": "TVmaze title search",
@@ -4134,236 +3838,6 @@
             ]
           },
           "ambiguousCandidateMatch": true,
-          "providersAttempted": [
-            "IMDb suggestion index",
-            "TMDB source ID/detail lookup",
-            "TMDB IMDb external-ID lookup",
-            "TMDB multi-query title search",
-            "TVmaze direct IMDb/TVmaze-ID lookup",
-            "TVmaze series title search"
-          ],
-          "sourceDetail": null,
-          "nextAction": "retry_provider_metadata"
-        }
-      },
-      {
-        "name": "Pinnale",
-        "language": "malayalam",
-        "type": "movie",
-        "ottDate": "2026-03-12",
-        "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-        "sources": [
-          "https://www.themoviedb.org/movie/1822049/releases"
-        ],
-        "platforms": [
-          "Theatrical · India"
-        ],
-        "detail": null,
-        "sourceRecord": {
-          "tmdbId": 1822049
-        },
-        "resolverDiagnostics": {
-          "stage": "source_id_found_provider_verification_failed",
-          "sourceDetection": "detected",
-          "dateState": "confirmed_date",
-          "sourceIds": {
-            "tmdb": 1822049,
-            "imdb": null,
-            "tvmaze": null
-          },
-          "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched_missing_poster",
-              "id": "tmdb:1822049"
-            },
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "Pinnale"
-              ]
-            }
-          ],
-          "ambiguousProviderCandidates": null,
-          "ambiguousCandidateMatch": false,
-          "providersAttempted": [
-            "IMDb suggestion index",
-            "TMDB source ID/detail lookup",
-            "TMDB IMDb external-ID lookup",
-            "TMDB multi-query title search",
-            "TVmaze direct IMDb/TVmaze-ID lookup",
-            "TVmaze series title search"
-          ],
-          "sourceDetail": null,
-          "nextAction": "retry_provider_metadata"
-        }
-      },
-      {
-        "name": "Saivar Thirumeni",
-        "language": "malayalam",
-        "type": "movie",
-        "ottDate": "2001-01-01",
-        "reason": "Provider identity found but metadata is incomplete: ",
-        "sources": [
-          "https://www.themoviedb.org/movie/318779/releases"
-        ],
-        "platforms": [
-          "Theatrical · United States"
-        ],
-        "detail": null,
-        "sourceRecord": {
-          "tmdbId": 318779
-        },
-        "resolverDiagnostics": {
-          "stage": "source_id_found_provider_verification_failed",
-          "sourceDetection": "detected",
-          "dateState": "confirmed_date",
-          "sourceIds": {
-            "tmdb": 318779,
-            "imdb": null,
-            "tvmaze": null
-          },
-          "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [],
-          "ambiguousProviderCandidates": null,
-          "ambiguousCandidateMatch": false,
-          "providersAttempted": [
-            "IMDb suggestion index",
-            "TMDB source ID/detail lookup",
-            "TMDB IMDb external-ID lookup",
-            "TMDB multi-query title search",
-            "TVmaze direct IMDb/TVmaze-ID lookup",
-            "TVmaze series title search"
-          ],
-          "sourceDetail": null,
-          "nextAction": "retry_provider_metadata"
-        }
-      },
-      {
-        "name": "Thattakam",
-        "language": "malayalam",
-        "type": "movie",
-        "ottDate": "1998-01-01",
-        "reason": "Provider identity found but metadata is incomplete: ",
-        "sources": [
-          "https://www.themoviedb.org/movie/318786/releases"
-        ],
-        "platforms": [
-          "Theatrical · United States"
-        ],
-        "detail": null,
-        "sourceRecord": {
-          "tmdbId": 318786
-        },
-        "resolverDiagnostics": {
-          "stage": "source_id_found_provider_verification_failed",
-          "sourceDetection": "detected",
-          "dateState": "confirmed_date",
-          "sourceIds": {
-            "tmdb": 318786,
-            "imdb": null,
-            "tvmaze": null
-          },
-          "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [],
-          "ambiguousProviderCandidates": null,
-          "ambiguousCandidateMatch": false,
-          "providersAttempted": [
-            "IMDb suggestion index",
-            "TMDB source ID/detail lookup",
-            "TMDB IMDb external-ID lookup",
-            "TMDB multi-query title search",
-            "TVmaze direct IMDb/TVmaze-ID lookup",
-            "TVmaze series title search"
-          ],
-          "sourceDetail": null,
-          "nextAction": "retry_provider_metadata"
-        }
-      },
-      {
-        "name": "Mahathma",
-        "language": "malayalam",
-        "type": "movie",
-        "ottDate": "1996-01-01",
-        "reason": "Provider identity found but metadata is incomplete: ",
-        "sources": [
-          "https://www.themoviedb.org/movie/23771/releases"
-        ],
-        "platforms": [
-          "Theatrical · United States"
-        ],
-        "detail": null,
-        "sourceRecord": {
-          "tmdbId": 23771
-        },
-        "resolverDiagnostics": {
-          "stage": "source_id_found_provider_verification_failed",
-          "sourceDetection": "detected",
-          "dateState": "confirmed_date",
-          "sourceIds": {
-            "tmdb": 23771,
-            "imdb": null,
-            "tvmaze": null
-          },
-          "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [],
-          "ambiguousProviderCandidates": null,
-          "ambiguousCandidateMatch": false,
-          "providersAttempted": [
-            "IMDb suggestion index",
-            "TMDB source ID/detail lookup",
-            "TMDB IMDb external-ID lookup",
-            "TMDB multi-query title search",
-            "TVmaze direct IMDb/TVmaze-ID lookup",
-            "TVmaze series title search"
-          ],
-          "sourceDetail": null,
-          "nextAction": "retry_provider_metadata"
-        }
-      },
-      {
-        "name": "Naadodikal",
-        "language": "malayalam",
-        "type": "movie",
-        "ottDate": "1959-01-01",
-        "reason": "Provider identity found but metadata is incomplete: ",
-        "sources": [
-          "https://www.themoviedb.org/movie/32841/releases"
-        ],
-        "platforms": [
-          "Theatrical · United States"
-        ],
-        "detail": null,
-        "sourceRecord": {
-          "tmdbId": 32841
-        },
-        "resolverDiagnostics": {
-          "stage": "source_id_found_provider_verification_failed",
-          "sourceDetection": "detected",
-          "dateState": "confirmed_date",
-          "sourceIds": {
-            "tmdb": 32841,
-            "imdb": null,
-            "tvmaze": null
-          },
-          "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [],
-          "ambiguousProviderCandidates": null,
-          "ambiguousCandidateMatch": false,
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
@@ -5200,12 +4674,12 @@
     {
       "source": "Verified multi-source series backfill",
       "policy": "multi-source-series-v2-complete-metadata",
-      "records": 611,
+      "records": 619,
       "counts": {
-        "malayalam": 52,
-        "tamil": 116,
-        "telugu": 113,
-        "hindi": 330
+        "malayalam": 54,
+        "tamil": 118,
+        "telugu": 115,
+        "hindi": 332
       },
       "state": "live"
     },
