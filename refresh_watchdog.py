@@ -63,6 +63,14 @@ def fresh(state, kind, target):
     except (TypeError,ValueError): return False
     return checked>=target and (not state.get('errors') if kind=='addon' else bool(state.get('matched_ids')))
 
+def media_public_verification_issue(state):
+    public=state.get('public_verification',{})
+    failed=[(name,public.get(name,{})) for name in ('backdrops','reels')
+        if public.get(name,{}).get('status')=='fail']
+    if not failed: return None
+    detail='; '.join(name+': '+str(item.get('error') or 'independent public verification failed')[:350] for name,item in failed)
+    return 'independent public verification failed: '+detail
+
 def may_dispatch(runs, now, target=None):
     if any(r['status'] in ('queued','in_progress','waiting','pending','requested') for r in runs): return False
     # A successful run created before this cycle's boundary could only have
@@ -119,15 +127,15 @@ def main():
                     results.append(row)
                     continue
             if kind=='media':
-                public=state.get('public_verification',{})
-                failed=[(name,public.get(name,{})) for name in ('backdrops','reels')
-                    if public.get(name,{}).get('status')=='fail']
-                if failed:
-                    detail='; '.join(name+': '+str(item.get('error') or 'independent public verification failed')[:350] for name,item in failed)
-                    row['state']='public-verification-failed';row['error']=detail
-                    errors.append('media: independent public verification failed: '+detail)
-                    results.append(row)
-                    continue
+                issue=media_public_verification_issue(state)
+                if issue:
+                    row['verification_error']=issue
+                    errors.append('media: '+issue)
+                # Do not short-circuit here. A failed public check makes fresh()
+                # return False, but the normal run lookup/dispatch path must still
+                # launch a safe catch-up refresh when no run is active and retry
+                # cooldown has elapsed. Keep the error visible until verification
+                # proves the newly published output is healthy.
             if fresh(state,kind,target): row['state']='fresh'
             else:
                 runs=request(API+'/actions/workflows/'+workflow+'/runs?per_page=1000')['workflow_runs'];run_cache[kind]=runs
