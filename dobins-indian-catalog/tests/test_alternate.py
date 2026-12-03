@@ -182,4 +182,30 @@ class AlternateTests(unittest.TestCase):
                 'https://www.imdb.com/title/tt12345678/']}
   self.assertEqual(alternate.source_ids(e),{'tmdb':1570366,'imdb':'tt12345678','tvmaze':None})
 
+
+ def test_tmdb_poster_is_extracted_from_lazy_loaded_poster_images(self):
+  e={'name':'Pantham','language':'malayalam','type':'movie','ottDate':'2026-11-27',
+     'sourceRecord':{'tmdbId':1570366}}
+  obj={'@type':'Movie','name':'Pantham','url':'https://www.themoviedb.org/movie/1570366-pntm',
+       'description':'A verified synopsis for the Pantham feature film.','datePublished':'2026-11-27'}
+  html='<script type="application/ld+json">'+json.dumps(obj)+'</script><img data-src="https://image.tmdb.org/t/p/w500/pantham-poster.jpg">'
+  found=alternate.tmdb(e,lambda *args:html,update.norm)
+  self.assertEqual(found['poster'],'https://image.tmdb.org/t/p/w780/pantham-poster.jpg')
+  self.assertEqual(found['tmdb_id'],1570366)
+
+ def test_tmdb_uses_verified_imdb_primary_poster_when_tmdb_page_has_no_art(self):
+  e={'name':'Pantham','language':'malayalam','type':'movie','ottDate':'2026-11-27',
+     'sourceRecord':{'tmdbId':1570366}}
+  obj={'@type':'Movie','name':'Pantham','url':'https://www.themoviedb.org/movie/1570366-pntm',
+       'description':'A verified synopsis for the Pantham feature film.','datePublished':'2026-11-27'}
+  def get(url,*args):
+   if 'themoviedb.org/movie/1570366' in url:
+    return '<a href="https://www.imdb.com/title/tt32729408/">IMDb</a><script type="application/ld+json">'+json.dumps(obj)+'</script>'
+   if 'imdb.com/title/tt32729408' in url:
+    return '<link rel="canonical" href="https://www.imdb.com/title/tt32729408/"><h1>Pantham</h1><meta property="og:image" content="https://m.media-amazon.com/images/M/pantham.jpg">'
+   return ''
+  found=alternate.tmdb(e,get,update.norm)
+  self.assertEqual(found['imdb_id'],'tt32729408')
+  self.assertEqual(found['poster'],'https://m.media-amazon.com/images/M/pantham.jpg')
+
 if __name__=='__main__':unittest.main()
