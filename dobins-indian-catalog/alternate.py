@@ -7,7 +7,7 @@ from bs4 import BeautifulSoup
 from rapidfuzz.fuzz import ratio
 
 POLICY='tmdb-tvmaze-v3'
-RESOLVER_POLICY='tmdb-imdb-tvmaze-wikidata-v10-poster-recovery'
+RESOLVER_POLICY='tmdb-imdb-tvmaze-wikidata-v11-identity-language-guard'
 def key(typ,mid):return mid if mid.startswith('tt') else typ+'|'+mid
 def artid(typ,mid):return mid if mid.startswith('tt') else typ+'~'+mid
 def plain(name):
@@ -140,8 +140,11 @@ def tmdb(e,get,norm):
  original_language=next((x.get_text(' ',strip=True).replace('Original Language','').strip().lower().lstrip(': -') for x in soup.select('p') if x.get_text(' ',strip=True).startswith('Original Language')),None)
  if original_language:
   original_language=language_codes.get(original_language,original_language)
-  # Original language is retained as descriptive metadata only. The source's
-  # regional label determines catalogue membership.
+  # A title-only or stale provider match must never cross an explicit
+  # original-language boundary. Missing language remains eligible for the
+  # independent evidence/enrichment path; a known conflict fails closed.
+  expected_language=language_codes.get(e.get('language'))
+  if expected_language and original_language!=expected_language:return None
  canonical=urlparse(obj.get('url',''));category='movie' if typ=='movie' else 'tv'
  if canonical.hostname not in ('www.themoviedb.org','themoviedb.org') or not re.fullmatch('/'+category+'/'+str(tid)+r'(?:-[^/]*)?/?',canonical.path):return None
  date=next((x.get('startDate','') for x in obj.get('releasedEvent',[]) if isinstance(x,dict)),obj.get('startDate') or obj.get('datePublished',''))
