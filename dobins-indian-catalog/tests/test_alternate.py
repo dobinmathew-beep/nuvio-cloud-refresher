@@ -145,6 +145,17 @@ class AlternateTests(unittest.TestCase):
   self.assertTrue(found['poster'])
   self.assertFalse(any('/search?' in url for url in calls))
 
+
+ def test_pantham_override_supplies_cross_verified_imdb_id(self):
+  event={'name':'Pantham 2026','language':'malayalam','type':'movie','ottDate':'2026-11-27'}
+  original=alternate.tmdb
+  alternate.tmdb=lambda e,get,norm:{'id':'tt32729408','type':'movie','name':'Pantham','poster':'p','description':'A verified synopsis longer than twenty chars.','releaseInfo':'2026','genres':['Drama'],'tmdb_id':1570366}
+  try:update.apply_verified_overrides([event])
+  finally:alternate.tmdb=original
+  self.assertEqual(event['_verifiedImdbId'],'tt32729408')
+  self.assertEqual(event['sourceRecord']['tmdbId'],1570366)
+  self.assertEqual(event['sourceRecord']['imdbId'],'tt32729408')
+
  def test_verified_tmdb_override_matches_source_title_with_year_suffix(self):
   event={'name':'Pantham 2026','language':'malayalam','type':'movie','ottDate':'2026-11-27'}
   original=alternate.tmdb
