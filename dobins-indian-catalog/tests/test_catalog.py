@@ -387,10 +387,10 @@ class CatalogTests(unittest.TestCase):
 
  def test_verified_kurukshetra_uses_correct_imdb_identity(self):
   event={'name':'Kurukshetra: The Great War of Mahabharata','language':'hindi','type':'series','ottDate':'2025-10-10'}
-  original=alternate.tmdb
-  alternate.tmdb=lambda e,get,norm:{'id':'tt38235589','type':'series','name':'Kurukshetra','poster':'p','description':'An epic Hindi animated series with verified details.','releaseInfo':'2025','genres':['Animation'],'tmdb_id':300894}
+  original=update.alternate.tmdb
+  update.alternate.tmdb=lambda e,get,norm:{'id':'tt38235589','type':'series','name':'Kurukshetra','poster':'p','description':'An epic Hindi animated series with verified details.','releaseInfo':'2025','genres':['Animation'],'tmdb_id':300894}
   try:update.apply_verified_overrides([event])
-  finally:alternate.tmdb=original
+  finally:update.alternate.tmdb=original
   self.assertEqual(event['_verifiedImdbId'],'tt38235589')
   self.assertEqual(event['sourceRecord']['tmdbId'],300894)
   self.assertEqual(event['sourceRecord']['imdbId'],'tt38235589')
@@ -399,7 +399,7 @@ class CatalogTests(unittest.TestCase):
   self.assertEqual(len(rows),1)
   self.assertEqual(rows[0]['name'],'Kurukshetra: The Great War of Mahabharata')
   self.assertEqual(rows[0]['sourceRecord']['tmdbId'],300894)
-  self.assertEqual(rows[0]['sourceRecord']['imdbId'],'tt28036189')
+  self.assertEqual(rows[0]['sourceRecord']['imdbId'],'tt38235589')
   self.assertEqual(rows[0]['language'],'hindi')
   self.assertEqual(rows[0]['type'],'series')
   self.assertEqual(rows[0]['ottDate'],'2025-10-10')
