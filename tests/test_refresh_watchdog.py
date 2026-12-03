@@ -1,6 +1,6 @@
 import unittest
 from datetime import datetime,timedelta
-from refresh_watchdog import addon_health_issue,due,fresh,may_dispatch,ZONE
+from refresh_watchdog import addon_health_issue,due,fresh,media_public_verification_issue,may_dispatch,ZONE
 
 class WatchdogTests(unittest.TestCase):
     def test_late_start_catches_up_todays_missed_cycle(self):
@@ -122,6 +122,18 @@ class WatchdogTests(unittest.TestCase):
             **health,'checkedAt':(target-timedelta(minutes=1)).isoformat()}}
         self.assertIn('stale',addon_health_issue(stale,target))
         self.assertFalse(fresh(stale,'addon',target))
+
+    def test_failed_public_media_verification_still_allows_catchup_dispatch(self):
+        target=datetime(2026,11,2,14,tzinfo=ZONE)
+        now=datetime(2026,11,2,14,31,tzinfo=ZONE)
+        state={'public_verification':{
+            'backdrops':{'status':'fail','error':'Tamil centre mismatch'},
+            'reels':{'status':'pass','checked_at':target.isoformat()}}}
+        self.assertIn('backdrops',media_public_verification_issue(state))
+        self.assertFalse(fresh(state,'media',target))
+        last={'status':'completed','conclusion':'failure',
+              'created_at':(now-timedelta(minutes=31)).isoformat()}
+        self.assertTrue(may_dispatch([last],now,target))
 
     def test_no_duplicate_or_runaway_dispatch(self):
         now=datetime(2026,11,2,11,30,tzinfo=ZONE)
