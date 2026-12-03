@@ -135,6 +135,18 @@ class WatchdogTests(unittest.TestCase):
               'created_at':(now-timedelta(minutes=31)).isoformat()}
         self.assertTrue(may_dispatch([last],now,target))
 
+    def test_stale_addon_health_still_allows_catchup_dispatch(self):
+        target=datetime(2026,11,2,14,tzinfo=ZONE)
+        now=datetime(2026,11,2,14,31,tzinfo=ZONE)
+        health={'checkedAt':(target-timedelta(minutes=1)).isoformat(),'state':'ok','catalogs':[
+            {'catalogId':f'dobins_{i}','state':'ok','check':'ok','sortedNewestToOldest':True} for i in range(8)]}
+        state={'lastSuccessCycle':target.isoformat(),'errors':[],'catalog_health':health}
+        self.assertIn('stale',addon_health_issue(state,target))
+        self.assertFalse(fresh(state,'addon',target))
+        last={'status':'completed','conclusion':'failure',
+              'created_at':(now-timedelta(minutes=31)).isoformat()}
+        self.assertTrue(may_dispatch([last],now,target))
+
     def test_no_duplicate_or_runaway_dispatch(self):
         now=datetime(2026,11,2,11,30,tzinfo=ZONE)
         self.assertFalse(may_dispatch([{'status':'in_progress','created_at':(now-timedelta(hours=2)).isoformat()}],now))
