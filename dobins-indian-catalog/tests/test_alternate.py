@@ -153,4 +153,31 @@ class AlternateTests(unittest.TestCase):
   self.assertEqual(event['sourceRecord']['tmdbId'],1570366)
   self.assertEqual(event['_verifiedMetadata']['id'],'tmdb:1570366')
 
+
+ def test_imdb_title_discovery_resolves_verified_movie_without_source_id(self):
+  e={'name':'Unlisted Feature','language':'malayalam','type':'movie','ottDate':'2026-12-03'}
+  obj={'@type':'Movie','name':'Unlisted Feature','url':'https://www.themoviedb.org/movie/42-unlisted-feature',
+       'image':'https://image.tmdb.org/t/p/w500/unlisted.jpg','description':'A verified feature synopsis.'}
+  calls=[]
+  def get(url,*args):
+   calls.append(url)
+   if 'themoviedb.org/search?' in url:return '<html></html>'
+   if 'api.tvmaze.com/search/shows' in url:return []
+   if 'sg.media-imdb.com/suggestion/' in url:return {'d':[{'id':'tt12345678','l':'Unlisted Feature','q':'feature','y':2026,'i':{'imageUrl':'https://m.media-amazon.com/images/a.jpg'}}]}
+   if 'themoviedb.org/find/tt12345678' in url:return '<a href="/movie/42-unlisted-feature">Unlisted Feature</a>'
+   if 'themoviedb.org/movie/42' in url:return '<script type="application/ld+json">'+json.dumps(obj)+'</script>'
+   return {}
+  found=alternate.resolve(e,get,update.norm)
+  self.assertEqual(found['id'],'tmdb:42')
+  self.assertEqual(found['imdb_id'],'tt12345678')
+  self.assertIn('IMDb title suggestion',found['metadataSource'])
+  self.assertTrue(found['poster'])
+  self.assertTrue(any('sg.media-imdb.com/suggestion/' in x for x in calls))
+
+ def test_provider_ids_are_extracted_from_source_url_lists(self):
+  e={'name':'Example','language':'tamil','type':'movie','ottDate':'2026-12-03',
+     'sources':['https://www.themoviedb.org/movie/1570366-pntm/releases',
+                'https://www.imdb.com/title/tt12345678/']}
+  self.assertEqual(alternate.source_ids(e),{'tmdb':1570366,'imdb':'tt12345678','tvmaze':None})
+
 if __name__=='__main__':unittest.main()
