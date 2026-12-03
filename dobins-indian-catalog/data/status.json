@@ -4,8 +4,8 @@
   "releasePolicy": "theatrical-first-multipage-v3",
   "metadataPolicy": "tmdb-tvmaze-v3",
   "seriesPolicy": "multi-source-series-v2-complete-metadata",
-  "updatedAt": "2026-12-03T17:21:57.441904+04:00",
-  "lastMatchRetryAt": "2026-12-03T17:21:57.441904+04:00",
+  "updatedAt": "2026-12-03T17:44:45.116698+04:00",
+  "lastMatchRetryAt": "2026-12-03T17:44:45.116698+04:00",
   "lastSuccessCycle": "2026-12-03T16:00:00+04:00",
   "timezone": "Asia/Muscat",
   "schedule": "Every two hours daily, including 00:00 (Asia/Muscat); checked every 30 minutes with retries",
@@ -126,14 +126,14 @@
       "source": "TVmaze upcoming web schedule",
       "url": "https://api.tvmaze.com/schedule/web",
       "state": "live",
-      "records": 2,
+      "records": 3,
       "errors": 0
     },
     {
       "source": "Per-language source coverage",
       "url": "internal://source-coverage",
       "state": "live",
-      "records": 123,
+      "records": 125,
       "languageCoverage": {
         "malayalam": {
           "checkedFeeds": 14,
@@ -651,7 +651,7 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 55,
+          "detectedRecords": 57,
           "coverageStatus": "ok",
           "sources": [
             {
@@ -758,9 +758,9 @@
               "url": "https://api.tvmaze.com/schedule/web",
               "state": "live",
               "languageState": "records_found",
-              "records": 2,
+              "records": 4,
               "movieRecords": 0,
-              "seriesRecords": 2
+              "seriesRecords": 4
             }
           ]
         }
@@ -875,7 +875,7 @@
   ],
   "counts": {
     "dobins_ml_movie": 112,
-    "dobins_ml_series": 68,
+    "dobins_ml_series": 67,
     "dobins_ta_movie": 118,
     "dobins_ta_series": 122,
     "dobins_te_movie": 142,
@@ -886,7 +886,7 @@
   "catalogFreshness": {
     "dobins_ml_movie": {
       "count": 112,
-      "generatedAt": "2026-12-03T17:21:57.441904+04:00",
+      "generatedAt": "2026-12-03T17:44:45.116698+04:00",
       "latestEntry": {
         "id": "tmdb:1624274",
         "name": "Aaram",
@@ -895,8 +895,8 @@
       }
     },
     "dobins_ml_series": {
-      "count": 68,
-      "generatedAt": "2026-12-03T17:21:57.441904+04:00",
+      "count": 67,
+      "generatedAt": "2026-12-03T17:44:45.116698+04:00",
       "latestEntry": {
         "id": "tmdb:341964",
         "name": "Kireedam: Vilkkappetta Swapnangal",
@@ -906,7 +906,7 @@
     },
     "dobins_ta_movie": {
       "count": 118,
-      "generatedAt": "2026-12-03T17:21:57.441904+04:00",
+      "generatedAt": "2026-12-03T17:44:45.116698+04:00",
       "latestEntry": {
         "id": "tmdb:1402181",
         "name": "Scene",
@@ -916,7 +916,7 @@
     },
     "dobins_ta_series": {
       "count": 122,
-      "generatedAt": "2026-12-03T17:21:57.441904+04:00",
+      "generatedAt": "2026-12-03T17:44:45.116698+04:00",
       "latestEntry": {
         "id": "tt31862809",
         "name": "Heart Beat",
@@ -926,7 +926,7 @@
     },
     "dobins_te_movie": {
       "count": 142,
-      "generatedAt": "2026-12-03T17:21:57.441904+04:00",
+      "generatedAt": "2026-12-03T17:44:45.116698+04:00",
       "latestEntry": {
         "id": "tmdb:1737773",
         "name": "Srimathi",
@@ -936,7 +936,7 @@
     },
     "dobins_te_series": {
       "count": 123,
-      "generatedAt": "2026-12-03T17:21:57.441904+04:00",
+      "generatedAt": "2026-12-03T17:44:45.116698+04:00",
       "latestEntry": {
         "id": "tmdb:344186",
         "name": "Melbourne Mates",
@@ -946,7 +946,7 @@
     },
     "dobins_hi_movie": {
       "count": 160,
-      "generatedAt": "2026-12-03T17:21:57.441904+04:00",
+      "generatedAt": "2026-12-03T17:44:45.116698+04:00",
       "latestEntry": {
         "id": "tmdb:1852796",
         "name": "Love Scam Aur Dhokha: The Sukesh Chandrashekhar Story",
@@ -956,7 +956,7 @@
     },
     "dobins_hi_series": {
       "count": 362,
-      "generatedAt": "2026-12-03T17:21:57.441904+04:00",
+      "generatedAt": "2026-12-03T17:44:45.116698+04:00",
       "latestEntry": {
         "id": "tt51408055",
         "name": "Dr. Hassan",
@@ -1000,13 +1000,13 @@
       }
     },
     "dobins_ml_series": {
-      "count": 68,
+      "count": 67,
       "sortedNewestToOldest": true,
       "newestDate": "2026-12-14",
       "oldestDate": "2011-01-31",
       "missingReleaseDates": 0,
       "releaseKinds": {
-        "digital": 68
+        "digital": 67
       }
     },
     "dobins_ta_movie": {
@@ -1078,10 +1078,10 @@
   "pendingMatches": 70,
   "checkedCandidates": 1269,
   "malayalamMetadataAudit": {
-    "checked": 1207,
-    "passed": 1207,
+    "checked": 1206,
+    "passed": 1206,
     "failed": 0,
-    "missingOriginalLanguageField": 446,
+    "missingOriginalLanguageField": 447,
     "languageConflicts": 52,
     "languageConflictsSample": [
       {
@@ -1413,18 +1413,18 @@
           "tmdb:341964"
         ]
       },
-      "https://api.tvmaze.com/schedule/web": {
-        "matchedTitles": 1,
-        "imdbIds": [
-          "tt30003786"
-        ]
-      },
       "https://www.dailyott.in/": {
         "matchedTitles": 3,
         "imdbIds": [
           "tt30003786",
           "tt38195069",
           "tt0445883"
+        ]
+      },
+      "https://api.tvmaze.com/schedule/web": {
+        "matchedTitles": 1,
+        "imdbIds": [
+          "tt30003786"
         ]
       },
       "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json": {
@@ -1460,8 +1460,8 @@
     },
     "bySource": {
       "https://ottasia.com/ott-releases-this-week?country=IN": 18,
-      "https://newindianmovies.com/": 1,
       "https://www.dailyott.in/": 4,
+      "https://newindianmovies.com/": 1,
       "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/ta_series.json": 1,
       "https://v3-cinemeta.strem.io/": 3,
       "https://www.themoviedb.org/tv/248064": 1,
@@ -1480,7 +1480,7 @@
     "malayalamReviewCount": 17
   },
   "recentReleaseAudit": {
-    "generatedAt": "2026-12-03T17:21:57.441904+04:00",
+    "generatedAt": "2026-12-03T17:44:45.116698+04:00",
     "badgePolicy": "first-verified-digital-arrival-v1",
     "windowDays": 35,
     "source": "all active discovery sources (rolling 35-day window)",
@@ -1503,8 +1503,8 @@
           "Prime Video"
         ],
         "sources": [
-          "https://newindianmovies.com/",
-          "https://www.dailyott.in/"
+          "https://www.dailyott.in/",
+          "https://newindianmovies.com/"
         ],
         "detail": "https://newindianmovies.com/movie/panchayat-season-5",
         "resolverDiagnostics": {
@@ -1547,9 +1547,9 @@
           "Theatrical · United States"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/hindi",
-          "https://cinebuds.com/ott-release-dates/",
           "https://www.dailyott.in/",
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.ottchecker.com/ott-releases/hindi",
           "https://www.themoviedb.org/movie/1709391/releases"
         ],
         "detail": "https://cinebuds.com/movies/hanuman-ansh/",
@@ -1588,12 +1588,12 @@
         "matchState": "published",
         "matchReason": "IMDb title suggestion + verified Cinemeta IMDb record",
         "platforms": [
-          "Prime Video",
-          "Amazon Prime Video"
+          "Amazon Prime Video",
+          "Prime Video"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/telugu",
-          "https://www.dailyott.in/"
+          "https://www.dailyott.in/",
+          "https://www.ottchecker.com/ott-releases/telugu"
         ],
         "detail": "https://www.ottchecker.com/movie/garividi-lakshmi-2026",
         "resolverDiagnostics": {
@@ -1864,8 +1864,8 @@
           "ZEE5"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/hindi",
-          "https://www.dailyott.in/"
+          "https://www.dailyott.in/",
+          "https://www.ottchecker.com/ott-releases/hindi"
         ],
         "detail": "https://www.ottchecker.com/movie/delhi-2021-2026",
         "resolverDiagnostics": {
@@ -1990,9 +1990,9 @@
           "Theatrical · United States"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/tamil",
-          "https://cinebuds.com/ott-release-dates/",
           "https://www.dailyott.in/",
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.ottchecker.com/ott-releases/tamil",
           "https://www.themoviedb.org/movie/1431738/releases"
         ],
         "detail": "https://cinebuds.com/movies/anbil-avan/",
@@ -2157,9 +2157,9 @@
           "Netflix"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/tamil",
+          "https://www.dailyott.in/",
           "https://cinebuds.com/ott-release-dates/",
-          "https://www.dailyott.in/"
+          "https://www.ottchecker.com/ott-releases/tamil"
         ],
         "detail": "https://cinebuds.com/movies/haiku/",
         "resolverDiagnostics": {
@@ -2241,9 +2241,9 @@
           "Aha"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/telugu",
+          "https://www.dailyott.in/",
           "https://cinebuds.com/ott-release-dates/",
-          "https://www.dailyott.in/"
+          "https://www.ottchecker.com/ott-releases/telugu"
         ],
         "detail": "https://cinebuds.com/movies/crazy-kalyanam/",
         "resolverDiagnostics": {
@@ -2407,12 +2407,12 @@
         "matchState": "published",
         "matchReason": "https://v3-cinemeta.strem.io/",
         "platforms": [
-          "JioHotStar",
-          "JioHotstar"
+          "JioHotstar",
+          "JioHotStar"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/hindi",
           "https://www.dailyott.in/",
+          "https://www.ottchecker.com/ott-releases/hindi",
           "https://www.themoviedb.org/tv/334412",
           "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json",
           "https://v3-cinemeta.strem.io/"
@@ -2456,8 +2456,8 @@
           "SonyLIV"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/hindi",
-          "https://www.dailyott.in/"
+          "https://www.dailyott.in/",
+          "https://www.ottchecker.com/ott-releases/hindi"
         ],
         "detail": "https://www.ottchecker.com/movie/parivarik-manuranjan-2026",
         "resolverDiagnostics": {
@@ -2495,15 +2495,15 @@
         "matchState": "published",
         "matchReason": "https://www.themoviedb.org/movie/922673",
         "platforms": [
-          "ManoramaMAX",
           "SimplySouth",
+          "ManoramaMAX",
           "Manorama Max",
           "Theatrical · India"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/malayalam",
-          "https://cinebuds.com/ott-release-dates/",
           "https://www.dailyott.in/",
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.ottchecker.com/ott-releases/malayalam",
           "https://www.themoviedb.org/movie/922673/releases"
         ],
         "detail": "https://cinebuds.com/movies/the-third-murder/",
@@ -2551,9 +2551,9 @@
           "ZEE5"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/malayalam",
+          "https://www.dailyott.in/",
           "https://cinebuds.com/ott-release-dates/",
-          "https://www.dailyott.in/"
+          "https://www.ottchecker.com/ott-releases/malayalam"
         ],
         "detail": "https://cinebuds.com/malayalam-movies-ott-release-dates/",
         "resolverDiagnostics": {
@@ -2594,9 +2594,9 @@
           "Netflix"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/telugu",
+          "https://www.dailyott.in/",
           "https://cinebuds.com/ott-release-dates/",
-          "https://www.dailyott.in/"
+          "https://www.ottchecker.com/ott-releases/telugu"
         ],
         "detail": "https://cinebuds.com/movies/ranabaali/",
         "resolverDiagnostics": {
@@ -2634,13 +2634,13 @@
         "matchState": "published",
         "matchReason": "IMDb title suggestion + verified Cinemeta IMDb record",
         "platforms": [
-          "Prime Video",
-          "Amazon Prime Video"
+          "Amazon Prime Video",
+          "Prime Video"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/tamil",
+          "https://www.dailyott.in/",
           "https://cinebuds.com/ott-release-dates/",
-          "https://www.dailyott.in/"
+          "https://www.ottchecker.com/ott-releases/tamil"
         ],
         "detail": "https://cinebuds.com/movies/jailer-2/",
         "resolverDiagnostics": {
@@ -2681,8 +2681,8 @@
           "ZEE5"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/hindi",
-          "https://www.dailyott.in/"
+          "https://www.dailyott.in/",
+          "https://www.ottchecker.com/ott-releases/hindi"
         ],
         "detail": "https://www.ottchecker.com/movie/blind-game-2026",
         "resolverDiagnostics": {
@@ -2763,14 +2763,14 @@
         "matchState": "published",
         "matchReason": "https://www.themoviedb.org/movie/1250502",
         "platforms": [
-          "JioHotStar",
           "JioHotstar",
+          "JioHotStar",
           "Theatrical · United States"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/malayalam",
-          "https://cinebuds.com/ott-release-dates/",
           "https://www.dailyott.in/",
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.ottchecker.com/ott-releases/malayalam",
           "https://www.themoviedb.org/movie/1250502/releases"
         ],
         "detail": "https://cinebuds.com/movies/im-game/",
@@ -2818,9 +2818,9 @@
           "SonyLIV"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/tamil",
+          "https://www.dailyott.in/",
           "https://cinebuds.com/ott-release-dates/",
-          "https://www.dailyott.in/"
+          "https://www.ottchecker.com/ott-releases/tamil"
         ],
         "detail": "https://cinebuds.com/movies/meesaya-murukku-2/",
         "resolverDiagnostics": {
@@ -2858,8 +2858,8 @@
         "matchState": "published",
         "matchReason": "https://www.themoviedb.org/movie/1555215",
         "platforms": [
-          "SunNXT",
           "Prime Video",
+          "SunNXT",
           "Theatrical · India"
         ],
         "sources": [
@@ -2905,9 +2905,9 @@
           "Netflix"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/hindi",
+          "https://www.dailyott.in/",
           "https://cinebuds.com/ott-release-dates/",
-          "https://www.dailyott.in/"
+          "https://www.ottchecker.com/ott-releases/hindi"
         ],
         "detail": "https://cinebuds.com/movies/dilwali-diwali/",
         "resolverDiagnostics": {
@@ -3341,8 +3341,8 @@
           "YouTube"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/hindi",
           "https://www.dailyott.in/",
+          "https://www.ottchecker.com/ott-releases/hindi",
           "https://www.tvmaze.com/shows/70529/dhindora"
         ],
         "detail": "https://www.ottchecker.com/movie/dhindora-2021",
@@ -3894,8 +3894,8 @@
           "Netflix"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/telugu",
-          "https://cinebuds.com/ott-release-dates/"
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.ottchecker.com/ott-releases/telugu"
         ],
         "detail": "https://cinebuds.com/movies/aadarsha-kutumbam-house-no-47-ak47/",
         "resolverDiagnostics": {
@@ -3933,12 +3933,12 @@
         "matchState": "published",
         "matchReason": "IMDb title suggestion + verified Cinemeta IMDb record",
         "platforms": [
-          "Sun NXT",
-          "ZEE5"
+          "ZEE5",
+          "Sun NXT"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/tamil",
-          "https://cinebuds.com/ott-release-dates/"
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.ottchecker.com/ott-releases/tamil"
         ],
         "detail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
         "resolverDiagnostics": {
@@ -3979,8 +3979,8 @@
           "ZEE5"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/tamil",
-          "https://cinebuds.com/ott-release-dates/"
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.ottchecker.com/ott-releases/tamil"
         ],
         "detail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
         "resolverDiagnostics": {
@@ -4018,13 +4018,13 @@
         "matchState": "published",
         "matchReason": "https://www.themoviedb.org/movie/1640396",
         "platforms": [
-          "Prime Video",
           "Amazon Prime Video",
+          "Prime Video",
           "Theatrical · India"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/hindi",
           "https://cinebuds.com/ott-release-dates/",
+          "https://www.ottchecker.com/ott-releases/hindi",
           "https://www.themoviedb.org/movie/1640396/releases"
         ],
         "detail": "https://cinebuds.com/bollywood-movies-digital-release-dates/",
@@ -4066,8 +4066,8 @@
           "Aha"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/tamil",
-          "https://cinebuds.com/ott-release-dates/"
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.ottchecker.com/ott-releases/tamil"
         ],
         "detail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
         "resolverDiagnostics": {
@@ -4140,7 +4140,8 @@
             },
             {
               "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
+              "status": "matched",
+              "id": "tt50508547"
             }
           ],
           "ambiguousProviderCandidates": null,
@@ -4171,8 +4172,8 @@
           "Theatrical · India"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/malayalam",
           "https://cinebuds.com/ott-release-dates/",
+          "https://www.ottchecker.com/ott-releases/malayalam",
           "https://www.themoviedb.org/movie/1778302/releases"
         ],
         "detail": "https://cinebuds.com/malayalam-movies-ott-release-dates/",
@@ -4261,8 +4262,8 @@
           "Netflix"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/hindi",
-          "https://cinebuds.com/ott-release-dates/"
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.ottchecker.com/ott-releases/hindi"
         ],
         "detail": "https://cinebuds.com/movies/daayra/",
         "resolverDiagnostics": {
@@ -4303,8 +4304,8 @@
           "Aha"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/tamil",
-          "https://cinebuds.com/ott-release-dates/"
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.ottchecker.com/ott-releases/tamil"
         ],
         "detail": "https://cinebuds.com/movies/saayavanam/",
         "resolverDiagnostics": {
@@ -4431,8 +4432,8 @@
           "ZEE5"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/tamil",
-          "https://cinebuds.com/ott-release-dates/"
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.ottchecker.com/ott-releases/tamil"
         ],
         "detail": "https://cinebuds.com/movies/nooru-kodi-vaanavil/",
         "resolverDiagnostics": {
@@ -4473,8 +4474,8 @@
           "Sun NXT"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/tamil",
-          "https://cinebuds.com/ott-release-dates/"
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.ottchecker.com/ott-releases/tamil"
         ],
         "detail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
         "resolverDiagnostics": {
@@ -4512,12 +4513,12 @@
         "matchState": "published",
         "matchReason": "TMDB multi-query title search + verified detail page",
         "platforms": [
-          "Prime Video",
-          "Amazon Prime Video"
+          "Amazon Prime Video",
+          "Prime Video"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/hindi",
-          "https://cinebuds.com/ott-release-dates/"
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.ottchecker.com/ott-releases/hindi"
         ],
         "detail": "https://cinebuds.com/movies/the-vvaan/",
         "resolverDiagnostics": {
@@ -4825,9 +4826,9 @@
         "type": "series",
         "releaseDate": "2026-11-26",
         "releaseDateBasis": "series-release-event",
-        "id": "tmdb:342403",
+        "id": "tt50508547",
         "matchState": "published",
-        "matchReason": "TMDB multi-query title search + verified detail page",
+        "matchReason": "IMDb title suggestion + verified Cinemeta IMDb record",
         "platforms": [
           "ZEE5"
         ],
@@ -4857,7 +4858,8 @@
             },
             {
               "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
+              "status": "matched",
+              "id": "tt50508547"
             }
           ],
           "ambiguousProviderCandidates": null,
@@ -7073,7 +7075,7 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 55,
+      "detectedRecords": 57,
       "coverageStatus": "ok",
       "sources": [
         {
@@ -7180,9 +7182,9 @@
           "url": "https://api.tvmaze.com/schedule/web",
           "state": "live",
           "languageState": "records_found",
-          "records": 2,
+          "records": 4,
           "movieRecords": 0,
-          "seriesRecords": 2
+          "seriesRecords": 4
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T17:21:57.441904+04:00",
+  "generatedAt": "2026-12-03T17:44:45.116698+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
     "total": 36,
@@ -19,8 +19,8 @@
     },
     "bySource": {
       "https://ottasia.com/ott-releases-this-week?country=IN": 18,
-      "https://newindianmovies.com/": 1,
       "https://www.dailyott.in/": 4,
+      "https://newindianmovies.com/": 1,
       "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/ta_series.json": 1,
       "https://v3-cinemeta.strem.io/": 3,
       "https://www.themoviedb.org/tv/248064": 1,
@@ -145,8 +145,8 @@
         "Prime Video"
       ],
       "sources": [
-        "https://newindianmovies.com/",
-        "https://www.dailyott.in/"
+        "https://www.dailyott.in/",
+        "https://newindianmovies.com/"
       ],
       "confirmed": true,
       "releaseDateBasis": null,
@@ -1240,8 +1240,8 @@
         "Netflix"
       ],
       "sources": [
-        "https://api.tvmaze.com/schedule/web",
         "https://www.dailyott.in/",
+        "https://api.tvmaze.com/schedule/web",
         "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json",
         "https://v3-cinemeta.strem.io/"
       ],
@@ -1631,8 +1631,8 @@
         "Manorama Max"
       ],
       "sources": [
-        "https://cinebuds.com/ott-releases-this-week/",
-        "https://www.dailyott.in/"
+        "https://www.dailyott.in/",
+        "https://cinebuds.com/ott-releases-this-week/"
       ],
       "confirmed": true,
       "releaseDateBasis": "confirmed announcement",
@@ -2570,8 +2570,8 @@
         "ottDate": "2026-12-11",
         "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
         "sources": [
-          "https://cinebuds.com/ott-releases-this-week/",
-          "https://www.dailyott.in/"
+          "https://www.dailyott.in/",
+          "https://cinebuds.com/ott-releases-this-week/"
         ],
         "platforms": [
           "ManoramaMAX",
@@ -3599,7 +3599,8 @@
             },
             {
               "provider": "TMDB title search",
-              "status": "no_verified_candidate"
+              "status": "provider_error",
+              "error": "RuntimeError"
             },
             {
               "provider": "TVmaze title search",
@@ -3776,7 +3777,8 @@
           "providerAttempts": [
             {
               "provider": "TMDB title search",
-              "status": "no_verified_candidate"
+              "status": "provider_error",
+              "error": "RuntimeError"
             },
             {
               "provider": "TVmaze title search",
@@ -4120,14 +4122,14 @@
       "source": "TVmaze upcoming web schedule",
       "url": "https://api.tvmaze.com/schedule/web",
       "state": "live",
-      "records": 2,
+      "records": 3,
       "errors": 0
     },
     {
       "source": "Per-language source coverage",
       "url": "internal://source-coverage",
       "state": "live",
-      "records": 123,
+      "records": 125,
       "languageCoverage": {
         "malayalam": {
           "checkedFeeds": 14,
@@ -4645,7 +4647,7 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 55,
+          "detectedRecords": 57,
           "coverageStatus": "ok",
           "sources": [
             {
@@ -4752,9 +4754,9 @@
               "url": "https://api.tvmaze.com/schedule/web",
               "state": "live",
               "languageState": "records_found",
-              "records": 2,
+              "records": 4,
               "movieRecords": 0,
-              "seriesRecords": 2
+              "seriesRecords": 4
             }
           ]
         }
@@ -5384,7 +5386,7 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 55,
+      "detectedRecords": 57,
       "coverageStatus": "ok",
       "sources": [
         {
@@ -5491,9 +5493,9 @@
           "url": "https://api.tvmaze.com/schedule/web",
           "state": "live",
           "languageState": "records_found",
-          "records": 2,
+          "records": 4,
           "movieRecords": 0,
-          "seriesRecords": 2
+          "seriesRecords": 4
         }
       ]
     }
