@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T10:49:18.280057+00:00",
+  "checkedAt": "2026-12-03T10:58:04.524106+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
   "state": "degraded",
   "checks": [
@@ -14,17 +14,17 @@
       "statusTimestampMatches": true,
       "catalogCountsMatch": true,
       "catalogIdsMatch": true,
-      "metadataRecords": 1698,
+      "metadataRecords": 1700,
       "warning": null,
       "error": null
     },
     {
       "path": "/meta/* (all regional catalog audits)",
       "state": "ok",
-      "checked": 1172,
-      "passed": 1172,
+      "checked": 1174,
+      "passed": 1174,
       "failed": 0,
-      "missingOriginalLanguageField": 427
+      "missingOriginalLanguageField": 417
     },
     {
       "path": "/manifest.json",
@@ -83,18 +83,18 @@
       "language": "ml",
       "type": "series",
       "path": "/install/ff/catalog/series/dobins_ml_series.json",
-      "localPublishedCount": 64,
-      "localUniqueIdCount": 64,
+      "localPublishedCount": 63,
+      "localUniqueIdCount": 63,
       "localDuplicateIdCount": 0,
       "localInvalidIdCount": 0,
       "localDuplicateIds": [],
-      "endpointRawCount": 64,
-      "endpointUniqueIdCount": 64,
+      "endpointRawCount": 63,
+      "endpointUniqueIdCount": 63,
       "endpointDuplicateIdCount": 0,
       "endpointInvalidIdCount": 0,
       "endpointPageCounts": [
         50,
-        14
+        13
       ],
       "endpointPageSize": 50,
       "missingIds": [],
@@ -300,10 +300,10 @@
         "name": "Love Scam Aur Dhokha: The Sukesh Chandrashekhar Story",
         "releaseDate": "2026-12-18"
       },
-      "sortedNewestToOldest": true,
+      "sortedNewestToOldest": false,
       "missingReleaseDates": 0,
       "latestEntryMatches": true,
-      "state": "ok",
+      "state": "catalog_release_order_mismatch",
       "check": "ok"
     },
     {
@@ -311,13 +311,13 @@
       "language": "hi",
       "type": "series",
       "path": "/install/ff/catalog/series/dobins_hi_series.json",
-      "localPublishedCount": 357,
-      "localUniqueIdCount": 357,
+      "localPublishedCount": 360,
+      "localUniqueIdCount": 360,
       "localDuplicateIdCount": 0,
       "localInvalidIdCount": 0,
       "localDuplicateIds": [],
-      "endpointRawCount": 357,
-      "endpointUniqueIdCount": 357,
+      "endpointRawCount": 360,
+      "endpointUniqueIdCount": 360,
       "endpointDuplicateIdCount": 0,
       "endpointInvalidIdCount": 0,
       "endpointPageCounts": [
@@ -328,7 +328,7 @@
         50,
         50,
         50,
-        7
+        10
       ],
       "endpointPageSize": 50,
       "missingIds": [],
@@ -352,11 +352,11 @@
   ],
   "regionalMetadataAudit": {
     "state": "ok",
-    "checked": 1172,
-    "passed": 1172,
+    "checked": 1174,
+    "passed": 1174,
     "failed": 0,
-    "missingOriginalLanguageField": 427,
-    "languageMetadataConflicts": 54,
+    "missingOriginalLanguageField": 417,
+    "languageMetadataConflicts": 55,
     "failures": [],
     "languagesChecked": [
       "ml",
@@ -371,11 +371,11 @@
   },
   "malayalamMetadataAudit": {
     "state": "ok",
-    "checked": 1172,
-    "passed": 1172,
+    "checked": 1174,
+    "passed": 1174,
     "failed": 0,
-    "missingOriginalLanguageField": 427,
-    "languageMetadataConflicts": 54,
+    "missingOriginalLanguageField": 417,
+    "languageMetadataConflicts": 55,
     "failures": [],
     "languagesChecked": [
       "ml",
@@ -392,7 +392,7 @@
     "checked": 8,
     "failed": 0,
     "possibleTruncationOrLag": 0,
-    "countMismatches": 4,
+    "countMismatches": 5,
     "firstPageSize50": [
       "dobins_ml_movie",
       "dobins_ml_series",
