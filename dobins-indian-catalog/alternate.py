@@ -7,7 +7,7 @@ from bs4 import BeautifulSoup
 from rapidfuzz.fuzz import ratio
 
 POLICY='tmdb-tvmaze-v3'
-RESOLVER_POLICY='tmdb-imdb-tvmaze-wikidata-v9-multi-provider-title-and-source-url'
+RESOLVER_POLICY='tmdb-imdb-tvmaze-wikidata-v10-poster-recovery'
 def key(typ,mid):return mid if mid.startswith('tt') else typ+'|'+mid
 def artid(typ,mid):return mid if mid.startswith('tt') else typ+'~'+mid
 def plain(name):
