@@ -20,7 +20,11 @@ const MAX_BYTES = 15 * 1024 * 1024;
 const RESULT_CACHE_MS = 2 * 60 * 1000;
 // A failed or quota-blocked ImageKit upload must not cause every client hit to
 // download and rebuild the same source poster again. Keep one per-title cooldown.
-const allowBackgroundBuild = createBackgroundBuildGate({ ttlMs: 30 * 60 * 1000, maxEntries: 81const IMAGEKIT_REFRESH_MS = 6 * 60 * 60 * 1000;
+const allowBackgroundBuild = createBackgroundBuildGate({ ttlMs: 30 * 60 * 1000, maxEntries: 8192 });
+const resultCache = new Map();
+const pendingResults = new Map();
+
+const IMAGEKIT_REFRESH_MS = 6 * 60 * 60 * 1000;
 const pendingImageKitUploads = new Map();
 const backgroundPosterQueue = createBoundedTaskQueue({
   concurrency: 2,
