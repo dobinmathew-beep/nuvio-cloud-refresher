@@ -729,7 +729,7 @@ def ensure_verified_seed_events(events):
   'platforms':['Netflix'],'sources':[detail],'detail':detail,'confirmed':True,
   'availability':[{'kind':'digital','date':'2025-10-10','platforms':['Netflix'],'sources':[detail]}],
   'sourceRecord':{'title':name,'releaseDate':'2025-10-10','tmdbId':300894,
-   'imdbId':'tt28036189','source':detail,'idVerificationSource':'cross-verified TMDB and IMDb IDs'}})
+   'imdbId':'tt38235589','source':detail,'idVerificationSource':'cross-verified TMDB and IMDb IDs'}})
  return events
 
 
