@@ -54,8 +54,9 @@ class CatalogTests(unittest.TestCase):
   metadata={'tt1111111':{'id':'tt1111111','type':'movie','name':'Hanuman Ansh',
                          'poster':'p','description':'A complete verified metadata synopsis for this title.','releaseInfo':'2026','genres':['Drama'],'original_language':'hi'}}
   summary,errors=update.validate_malayalam_catalogs(catalogs,metadata)
-  self.assertEqual(errors,[])
-  self.assertEqual(summary['passed'],1)
+  self.assertEqual(len(errors),1)
+  self.assertEqual(summary['passed'],0)
+  self.assertEqual(summary['failed'],1)
   self.assertEqual(summary['languageConflicts'],1)
 
  def test_original_language_gate_rejects_dubs_and_missing_evidence_for_all_catalogs(self):
@@ -71,7 +72,7 @@ class CatalogTests(unittest.TestCase):
   for event,meta,expected in cases:
    self.assertEqual(update.original_language_matches(event,meta),expected,(event,meta))
 
- def test_original_language_conflicts_are_diagnostic_not_catalog_rejections(self):
+ def test_original_language_conflicts_are_rejected_before_catalog_publication(self):
   catalogs={
    'dobins_ml_movie':[{'id':'tt1111111','type':'movie','name':'Hindi Original Dubbed in Malayalam'},
                       {'id':'tt2222222','type':'movie','name':'Unknown Language'}],
@@ -84,11 +85,11 @@ class CatalogTests(unittest.TestCase):
   }
   summary,errors=update.validate_malayalam_catalogs(catalogs,metadata)
   self.assertEqual(summary['checked'],3)
-  self.assertEqual(summary['passed'],3)
-  self.assertEqual(summary['failed'],0)
+  self.assertEqual(summary['passed'],2)
+  self.assertEqual(summary['failed'],1)
   self.assertEqual(summary['missingOriginalLanguageField'],1)
   self.assertEqual(summary['languageConflicts'],1)
-  self.assertEqual(errors,[])
+  self.assertEqual(len(errors),1)
 
  def test_verified_title_overrides_correct_type_and_imdb_identity(self):
   events=[
