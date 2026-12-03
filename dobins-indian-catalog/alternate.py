@@ -89,7 +89,7 @@ def tmdb(e,get,norm):
  # Dates are not identity constraints when a source supplies a provider ID.
  # Keep type, canonical ID, title and year checks; do not reject on OTT-date order.
  if e.get('year') and date and date[:4]!=str(e['year']) and not any(source_ids(e).values()):return None
- imdb=next((re.search(r'tt\d+',a['href']).group() for a in soup.select('a[href]') if re.search(r'imdb\.com/title/tt\d+',a['href'])),None)
+ imdb=next((re.search(r'tt\d+',a['href']).group() for a in soup.select('a[href]') if re.search(r'imdb\.com/title/tt\d+',a['href'])),None) or source_ids(e).get('imdb')
  mid=imdb or 'tmdb:'+str(tid)
  if not details and row.get('_id'):
   try:details=get('https://www.dailyott.in/api/movies/'+row['_id']+'/details').get('details') or {}
