@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths:
       - .github/workflows/refresh-watchdog.yml
+      - refresh_watchdog.py
+      - tests/test_refresh_watchdog.py
   schedule:
     - cron: '3,33 * * * *'
   workflow_run:
