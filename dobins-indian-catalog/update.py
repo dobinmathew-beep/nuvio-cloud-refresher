@@ -105,6 +105,7 @@ VERIFIED_IMDB_OVERRIDES={
  'malayalam|series|oruchiriiruchiribumperchiri3':{'id':'tt43511363','name':'Oru Chiri Iru Chiri Bumper Chiri 3'},
  'malayalam|series|kasaragodembassy':{'id':'tt40431801','name':'Kasargod Embassy'},
  'malayalam|movie|dna':{'id':'tt27470699','name':'DNA'},
+ 'malayalam|movie|pantham':{'id':'tt32729408','name':'Pantham','source':'IMDb'},
  'telugu|movie|subinspectoryugandhar':{'id':'tt47421307','name':'Sub-Inspector Yugandhar'},
  'telugu|movie|bloodroses':{'id':'tt39440956','name':'Blood Roses'},
  'telugu|movie|vidrohi':{'id':'tt37937823','name':'Vidhrohi'},
