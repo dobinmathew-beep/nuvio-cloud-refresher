@@ -28,13 +28,13 @@ def source_ids(e):
   if str(value or '').isdigit() and int(value)>0:ids['tmdb']=int(value);break
  for value in (e.get('_verifiedImdbId'),row.get('imdbId'),row.get('imdb_id'),row.get('imdb'),external.get('imdb'),external.get('imdbId'),external.get('imdb_id')):
   if re.fullmatch(r'tt\d{7,}',str(value or '')):ids['imdb']=str(value);break
- match=re.search(r'themoviedb\\.org/(?:movie|tv)/(\\d+)',detail,re.I) or re.search(r'/title/(?:movie|tv)/(\\d+)',detail,re.I)
+ match=re.search(r'themoviedb\.org/(?:movie|tv)/(\d+)',detail,re.I) or re.search(r'/title/(?:movie|tv)/(\d+)',detail,re.I)
  if match and not ids['tmdb']:ids['tmdb']=int(match.group(1))
- match=re.search(r'imdb\\.com/title/(tt\\d{7,})',detail,re.I)
+ match=re.search(r'imdb\.com/title/(tt\d{7,})',detail,re.I)
  if match and not ids['imdb']:ids['imdb']=match.group(1)
- match=re.search(r'tvmaze\\.com/shows/(\\d+)',detail,re.I)
+ match=re.search(r'tvmaze\.com/shows/(\d+)',detail,re.I)
  if match and not ids['tvmaze']:ids['tvmaze']=int(match.group(1))
- for provider,pattern in [('tmdb',r'(?:tmdb:|tmdb/)(\\d+)'),('imdb',r'(tt\\d{7,})'),('tvmaze',r'(?:tvmaze:|tvmaze/)(\\d+)')]:
+ for provider,pattern in [('tmdb',r'(?:tmdb:|tmdb/)(\d+)'),('imdb',r'(tt\d{7,})'),('tvmaze',r'(?:tvmaze:|tvmaze/)(\d+)')]:
   if ids[provider]:continue
   found=re.search(pattern,detail,re.I)
   if found:ids[provider]=int(found.group(1)) if provider!='imdb' else found.group(1)
@@ -169,7 +169,7 @@ def imdb_search(e,get,norm):
  candidates=[]
  for row in payload.get('d',[]) if isinstance(payload,dict) else []:
   imdb_id=str(row.get('id') or '')
-  if not re.fullmatch(r'tt\\d{7,}',imdb_id):continue
+  if not re.fullmatch(r'tt\d{7,}',imdb_id):continue
   q=str(row.get('q') or '').replace(' ','').lower()
   if q and q not in {x.replace(' ','') for x in accepted[expected]}:continue
   title=str(row.get('l') or '').strip()
