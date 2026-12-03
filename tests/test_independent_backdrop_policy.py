@@ -15,16 +15,17 @@ class IndependentAddonOrderingTests(unittest.TestCase):
         ]
         result = validate_catalog_order(rows, rows, "series", "dobins_ta_series")
         self.assertEqual(result["entries"], 3)
-        self.assertEqual(result["order"], "matches-canonical-snapshot")
+        self.assertEqual(result["order"], "release-dates-match")
 
-    def test_public_series_reordering_is_rejected_even_when_ids_are_complete(self):
+    def test_same_day_public_reordering_is_allowed_but_dates_must_descend(self):
         source = [
-            {"id": "newer", "releaseDate": "2026-12-03"},
+            {"id": "madam", "releaseDate": "2026-12-03"},
+            {"id": "heart", "releaseDate": "2026-12-03"},
             {"id": "older", "releaseDate": "2026-11-30"},
         ]
-        public = list(reversed(source))
-        with self.assertRaisesRegex(AssertionError, "public ID order differs"):
-            validate_catalog_order(public, source, "series", "dobins_ta_series")
+        public = [source[1], source[0], source[2]]
+        result = validate_catalog_order(public, source, "series", "dobins_ta_series")
+        self.assertEqual(result["order"], "release-dates-match")
 
     def test_unsorted_canonical_snapshot_fails_closed(self):
         rows = [
@@ -52,15 +53,17 @@ class IndependentAddonOrderingTests(unittest.TestCase):
         ]
         result = validate_catalog_order(rows, rows, "series", "dobins_ta_series")
         self.assertEqual(result["entries"], 3)
-        self.assertEqual(result["order"], "matches-canonical-snapshot")
+        self.assertEqual(result["order"], "release-dates-match")
 
-    def test_public_series_reordering_is_rejected_even_when_ids_are_complete(self):
+    def test_same_day_public_reordering_is_allowed_but_dates_must_descend(self):
         source = [
-            {"id": "newer", "releaseDate": "2026-12-03"},
+            {"id": "madam", "releaseDate": "2026-12-03"},
+            {"id": "heart", "releaseDate": "2026-12-03"},
             {"id": "older", "releaseDate": "2026-11-30"},
         ]
-        with self.assertRaisesRegex(AssertionError, "public ID order differs"):
-            validate_catalog_order(list(reversed(source)), source, "series", "dobins_ta_series")
+        public = [source[1], source[0], source[2]]
+        result = validate_catalog_order(public, source, "series", "dobins_ta_series")
+        self.assertEqual(result["order"], "release-dates-match")
 
     def test_unsorted_canonical_snapshot_fails_closed(self):
         rows = [
