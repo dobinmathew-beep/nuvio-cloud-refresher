@@ -6,8 +6,8 @@
     "ottDate": "2026-12-11",
     "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
     "sources": [
-      "https://cinebuds.com/ott-releases-this-week/",
-      "https://www.dailyott.in/"
+      "https://www.dailyott.in/",
+      "https://cinebuds.com/ott-releases-this-week/"
     ],
     "platforms": [
       "ManoramaMAX",
@@ -36,6 +36,10 @@
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -122,6 +126,10 @@
           "status": "no_verified_candidate"
         },
         {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
           "provider": "IMDb suggestion index",
           "status": "ambiguous",
           "candidateIds": [
@@ -196,6 +204,10 @@
           "status": "no_verified_candidate"
         },
         {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
           "provider": "IMDb suggestion index",
           "status": "no_verified_candidate",
           "queries": [
@@ -254,6 +266,10 @@
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -318,6 +334,10 @@
           "status": "no_verified_candidate"
         },
         {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
           "provider": "IMDb suggestion index",
           "status": "no_verified_candidate",
           "queries": [
@@ -374,11 +394,14 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -448,6 +471,10 @@
           "status": "no_verified_candidate"
         },
         {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
           "provider": "IMDb suggestion index",
           "status": "no_verified_candidate",
           "queries": [
@@ -466,68 +493,6 @@
         "TVmaze series title search"
       ],
       "sourceDetail": "https://ottasia.com/title/tv/343304/dalimp?country=IN",
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
-    "name": "O Saathi Re",
-    "language": "hindi",
-    "type": "movie",
-    "ottDate": "2026-12-04",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.myvi.in/blog/ott-releases-this-week"
-    ],
-    "platforms": [
-      "Netflix"
-    ],
-    "detail": "https://www.myvi.in/blog/ott-releases-this-week",
-    "sourceRecord": {
-      "title": "O Saathi Re",
-      "releaseDate": "2026-12-04",
-      "source": "https://www.myvi.in/blog/ott-releases-this-month",
-      "languageText": "Hindi",
-      "dateText": "Dec 4, 2026"
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "O Saathi Re"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": "https://www.myvi.in/blog/ott-releases-this-week",
       "nextAction": "retry_provider_metadata"
     }
   },
@@ -563,11 +528,14 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -643,6 +611,11 @@
           "status": "no_verified_candidate"
         },
         {
+          "provider": "IMDb title suggestion search",
+          "status": "provider_error",
+          "error": "RuntimeError"
+        },
+        {
           "provider": "IMDb suggestion index",
           "status": "no_verified_candidate",
           "queries": [
@@ -673,148 +646,6 @@
         "TVmaze series title search"
       ],
       "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
-    "name": "Dil Ki Bewafaiyaan",
-    "language": "hindi",
-    "type": "series",
-    "ottDate": "2026-11-24",
-    "reason": "Provider identity found but metadata is incomplete: description",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "JioHotStar"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6b04f409699a8884e160193e",
-      "platform": "JioHotStar",
-      "title": "Dil Ki Bewafaiyaan",
-      "createdAt": "2026-11-24T02:18:49.876Z",
-      "genre": "Drama",
-      "imdbRating": null,
-      "languages": [
-        "Hindi"
-      ],
-      "original_language": "Hindi",
-      "releaseDate": "2026-11-24",
-      "source_verified": true,
-      "type": "Series",
-      "updatedAt": "2026-11-24T02:18:49.876Z",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
-    "name": "Mahabharat: Ek Dharmayudh Season 2",
-    "language": "hindi",
-    "type": "series",
-    "ottDate": "2026-11-24",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.ottchecker.com/ott-releases/hindi"
-    ],
-    "platforms": [
-      "JioHotstar"
-    ],
-    "detail": "https://www.ottchecker.com/movie/mahabharat-ek-dharmayudh-season-2-2026",
-    "sourceRecord": {
-      "title": "Mahabharat: Ek Dharmayudh Season 2",
-      "releaseDate": "2026-11-24",
-      "language": "hindi",
-      "platforms": [
-        "JioHotstar"
-      ],
-      "source": "https://www.ottchecker.com/ott-releases/hindi"
-    },
-    "resolverDiagnostics": {
-      "stage": "ambiguous_candidate_match",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "ambiguous",
-          "candidateIds": [
-            "tt38781492",
-            "tt3212600",
-            "tt0158417"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": {
-        "provider": "IMDb suggestion index",
-        "candidateIds": [
-          "tt38781492",
-          "tt3212600",
-          "tt0158417"
-        ],
-        "scores": [
-          100.0,
-          100.0,
-          100.0
-        ]
-      },
-      "ambiguousCandidateMatch": true,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": "https://www.ottchecker.com/movie/mahabharat-ek-dharmayudh-season-2-2026",
       "nextAction": "retry_provider_metadata"
     }
   },
@@ -853,11 +684,17 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "provider_error",
+          "error": "RuntimeError"
         }
       ],
       "ambiguousProviderCandidates": {
@@ -948,6 +785,10 @@
           "status": "no_verified_candidate"
         },
         {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
           "provider": "IMDb suggestion index",
           "status": "no_verified_candidate",
           "queries": [
@@ -1015,6 +856,10 @@
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -1086,6 +931,11 @@
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "provider_error",
+          "error": "RuntimeError"
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -1150,6 +1000,11 @@
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "provider_error",
+          "error": "RuntimeError"
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -1212,6 +1067,10 @@
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -1279,11 +1138,14 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -1292,78 +1154,6 @@
           "queries": [
             "Marpu - Not For You, But For The Future",
             "Marpu"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
-    "name": "Bal Barbarik",
-    "language": "hindi",
-    "type": "series",
-    "ottDate": "2026-11-14",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "ZEE5"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6af7c50adea24088f2622fb9",
-      "platform": "ZEE5",
-      "title": "Bal Barbarik",
-      "createdAt": "2026-11-14T02:18:50.337Z",
-      "genre": "Animation",
-      "imdbRating": null,
-      "languages": [
-        "Hindi"
-      ],
-      "original_language": "Hindi",
-      "releaseDate": "2026-11-14",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-11-14T02:18:50.337Z",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Bal Barbarik"
           ]
         }
       ],
@@ -1428,6 +1218,11 @@
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "provider_error",
+          "error": "RuntimeError"
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -1491,6 +1286,10 @@
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         }
       ],
@@ -1561,6 +1360,10 @@
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -1647,6 +1450,10 @@
           "status": "no_verified_candidate"
         },
         {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
           "provider": "IMDb suggestion index",
           "status": "no_verified_candidate",
           "queries": [
@@ -1711,11 +1518,14 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -1782,10 +1592,15 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -1860,6 +1675,11 @@
           "status": "no_verified_candidate"
         },
         {
+          "provider": "IMDb title suggestion search",
+          "status": "provider_error",
+          "error": "RuntimeError"
+        },
+        {
           "provider": "IMDb suggestion index",
           "status": "no_verified_candidate",
           "queries": [
@@ -1929,6 +1749,10 @@
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -1991,6 +1815,10 @@
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -2058,10 +1886,15 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -2134,6 +1967,11 @@
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "provider_error",
+          "error": "RuntimeError"
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -2197,6 +2035,10 @@
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -2296,11 +2138,14 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -2367,11 +2212,14 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -2443,6 +2291,10 @@
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -2502,10 +2354,15 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -2579,6 +2436,10 @@
           "status": "no_verified_candidate"
         },
         {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
           "provider": "IMDb suggestion index",
           "status": "no_verified_candidate",
           "queries": [
@@ -2643,11 +2504,14 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -2719,6 +2583,10 @@
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -2868,6 +2736,10 @@
           "status": "no_verified_candidate"
         },
         {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
           "provider": "IMDb suggestion index",
           "status": "no_verified_candidate",
           "queries": [
@@ -2956,11 +2828,14 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -3033,6 +2908,11 @@
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "provider_error",
+          "error": "RuntimeError"
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -3096,6 +2976,10 @@
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -3163,11 +3047,14 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -3243,6 +3130,10 @@
           "status": "no_verified_candidate"
         },
         {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
           "provider": "IMDb suggestion index",
           "status": "no_verified_candidate",
           "queries": [
@@ -3311,6 +3202,10 @@
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -3443,6 +3338,10 @@
           "status": "no_verified_candidate"
         },
         {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
           "provider": "IMDb suggestion index",
           "status": "no_verified_candidate",
           "queries": [
@@ -3557,11 +3456,14 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -3707,6 +3609,10 @@
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -3864,6 +3770,10 @@
           "status": "no_verified_candidate"
         },
         {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
           "provider": "IMDb suggestion index",
           "status": "no_verified_candidate",
           "queries": [
@@ -3934,6 +3844,10 @@
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -4066,6 +3980,10 @@
           "status": "no_verified_candidate"
         },
         {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
           "provider": "IMDb suggestion index",
           "status": "no_verified_candidate",
           "queries": [
@@ -4155,6 +4073,10 @@
           "status": "no_verified_candidate"
         },
         {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
           "provider": "IMDb suggestion index",
           "status": "no_verified_candidate",
           "queries": [
@@ -4218,11 +4140,14 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -4294,6 +4219,10 @@
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -4378,6 +4307,10 @@
           "status": "no_verified_candidate"
         },
         {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
           "provider": "IMDb suggestion index",
           "status": "no_verified_candidate",
           "queries": [
@@ -4448,6 +4381,10 @@
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -4523,6 +4460,10 @@
           "status": "no_verified_candidate"
         },
         {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
           "provider": "IMDb suggestion index",
           "status": "no_verified_candidate",
           "queries": [
@@ -4587,11 +4528,14 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -4676,6 +4620,10 @@
           "status": "no_verified_candidate"
         },
         {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
           "provider": "IMDb suggestion index",
           "status": "no_verified_candidate",
           "queries": [
@@ -4747,6 +4695,10 @@
           "status": "no_verified_candidate"
         },
         {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
           "provider": "IMDb suggestion index",
           "status": "no_verified_candidate",
           "queries": [
@@ -4811,12 +4763,16 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "IMDb suggestion index",
@@ -4922,6 +4878,10 @@
           "status": "no_verified_candidate"
         },
         {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
           "provider": "IMDb suggestion index",
           "status": "no_verified_candidate",
           "queries": [
@@ -4991,6 +4951,10 @@
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -5072,12 +5036,16 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "IMDb suggestion index",
@@ -5175,6 +5143,10 @@
           "status": "no_verified_candidate"
         },
         {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
           "provider": "IMDb suggestion index",
           "status": "ambiguous",
           "candidateIds": [
@@ -5254,6 +5226,11 @@
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "provider_error",
+          "error": "RuntimeError"
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -5317,6 +5294,10 @@
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -5394,11 +5375,17 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "provider_error",
+          "error": "RuntimeError"
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -5449,11 +5436,14 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -5526,6 +5516,10 @@
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -5603,11 +5597,14 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
@@ -5681,6 +5678,10 @@
           "status": "no_verified_candidate"
         },
         {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
           "provider": "IMDb suggestion index",
           "status": "no_verified_candidate",
           "queries": [
@@ -5745,12 +5746,16 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "IMDb suggestion index",
@@ -5834,6 +5839,10 @@
           "status": "no_verified_candidate"
         },
         {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
           "provider": "IMDb suggestion index",
           "status": "no_verified_candidate",
           "queries": [
@@ -5894,6 +5903,11 @@
         {
           "provider": "TVmaze title search",
           "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "IMDb suggestion index",
@@ -5961,6 +5975,10 @@
         },
         {
           "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
         },
         {
