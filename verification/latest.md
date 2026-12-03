@@ -1,6 +1,6 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-03T16:12:46.763570+04:00 (Oman time)
+**Checked:** 2026-12-03T16:56:40.605714+04:00 (Oman time)
 **Overall stored outputs:** 2/4 passed
 **This run's scope:** addon — 0/1 passed
 
@@ -13,7 +13,7 @@
 
 ## Addon — FAIL
 - **PASS** public manifest: {"name": "The Great Indian Addon", "catalogs": 8}
-- **FAIL** all eight public catalog endpoints: "catalog release-order verification failed: [{\"catalog\": \"dobins_ml_series\", \"error\": \"dobins_ml_series public ID order differs from canonical snapshot at index 0: expected tmdb:341964, got tt8537520\"}, {\"catalog\": \"dobins_ta_series\", \"error\": \"dobins_ta_series public ID order differs from canonical snapshot at index 0: expected tmdb:339001, got tt7084920\"}, {\"catalog\": \"dobins_te_series\", \"error\": \"dobins_te_series public ID order differs from canonical snapshot at index 0: expected tmdb:344186, got tt44841089\"}, {\"catalog\": \"dobins_hi_series\", \"error\": \"dobins_hi_series public ID order differs from canonical snapshot at index 0: expected tmdb:238108, got tt30
+- **FAIL** all eight public catalog endpoints: "catalog release-order verification failed: [{\"catalog\": \"dobins_ml_series\", \"error\": \"dobins_ml_series public ID order differs from canonical snapshot at index 0: expected tmdb:341964, got tt8537520\"}, {\"catalog\": \"dobins_ta_series\", \"error\": \"dobins_ta_series public ID order differs from canonical snapshot at index 0: expected tmdb:339001, got tt31862809\"}, {\"catalog\": \"dobins_te_series\", \"error\": \"dobins_te_series public ID order differs from canonical snapshot at index 0: expected tmdb:344186, got tt44841089\"}, {\"catalog\": \"dobins_hi_series\", \"error\": \"dobins_hi_series public ID order differs from canonical snapshot at index 0: expected tmdb:238108, got tt3
 - **PASS** public health endpoint: {"checkout": {"ready": false, "configured": false, "provider": "Bank Muscat", "amountMode": "provider-entered"}}
 
 ## Epg — PASS
