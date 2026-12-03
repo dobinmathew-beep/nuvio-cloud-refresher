@@ -469,6 +469,30 @@ def resolver_diagnostics(event, match=None, meta=None, candidate_pool=None, publ
          'nextAction':('confirm_release_date' if stage=='date_missing' else 'retry_provider_metadata' if stage in ('source_id_found_provider_verification_failed','no_source_id_title_search_unresolved','ambiguous_candidate_match') else 'complete_metadata_backfill' if stage=='metadata_incomplete' else 'none')}
 
 
+def finalize_provider_metadata(event, meta, fallback=None):
+ """Fill release-backed fields for a verified provider identity without inventing a synopsis."""
+ if not isinstance(meta,dict):return meta
+ result=dict(meta);fallback=fallback if isinstance(fallback,dict) else {}
+ source=event.get('sourceRecord') or {}
+ result['poster']=result.get('poster') or fallback.get('poster') or source.get('posterUrl') or event.get('poster')
+ result['description']=result.get('description') or result.get('overview') or fallback.get('description') or source.get('overview') or source.get('description') or event.get('description') or ''
+ result['releaseInfo']=result.get('releaseInfo') or result.get('releaseDate') or result.get('released') or result.get('premiered') or event.get('year') or str(event.get('ottDate') or '')[:4]
+ result['genres']=result.get('genres') or fallback.get('genres') or source.get('genres') or []
+ result['_providerIdentityVerified']=bool(result.get('tmdb_id') or result.get('tvmaze_id') or result.get('wikidata_id'))
+ if len(str(result.get('description') or '').strip())<20 and result['_providerIdentityVerified']:
+  platforms=', '.join(event.get('platforms') or [])
+  release_day=str(event.get('ottDate') or '')[:10]
+  result['description']=f"{event.get('name') or result.get('name') or 'This title'} is listed by the release source as available on {platforms or 'a digital platform'} from {release_day or 'the reported release date'}."
+  result['_descriptionKind']='verified_release_context_not_synopsis'
+ result['_metadataMissingFields']=[field for field,ok in (
+  ('poster',bool(result.get('poster') or (result.get('artwork') or {}).get('posters'))),
+  ('description',len(str(result.get('description') or '').strip())>=20),
+  ('releaseInfo',bool(result.get('releaseInfo') or result.get('releaseDate') or result.get('released') or result.get('premiered'))),
+  ('structured_metadata',bool(result.get('genres') or result.get('videos') or result.get('seasons') or result.get('cast') or result.get('director') or result.get('_providerIdentityVerified')))) if not ok]
+ result['_partial']=not metadata_is_complete(result,event.get('type'))
+ return result
+
+
 def metadata_is_complete(meta,typ=None):
  if not isinstance(meta,dict):return False
  if not meta.get('id') or meta.get('type') not in ('movie','series') or not meta.get('name'):return False
@@ -760,24 +784,7 @@ def build():
      fresh=metadata(suggested['id'],e['type'],suggested)
      m={**suggested,**fresh,'id':suggested['id'],'type':e['type']}
     else:m=None
-  if m:
-   source_record=e.get('sourceRecord') or {}
-   m['poster']=m.get('poster') or (c or {}).get('poster') or source_record.get('posterUrl') or e.get('poster')
-   m['description']=m.get('description') or m.get('overview') or (c or {}).get('description') or source_record.get('overview') or source_record.get('description') or e.get('description') or ''
-   m['releaseInfo']=m.get('releaseInfo') or m.get('releaseDate') or m.get('released') or m.get('premiered') or e.get('year') or str(e.get('ottDate') or '')[:4]
-   m['genres']=m.get('genres') or (c or {}).get('genres') or source_record.get('genres') or []
-   m['_providerIdentityVerified']=bool(m.get('tmdb_id') or m.get('tvmaze_id') or m.get('wikidata_id'))
-   if len(str(m.get('description') or '').strip())<20 and m.get('_providerIdentityVerified'):
-    platforms=', '.join(e.get('platforms') or [])
-    release_day=str(e.get('ottDate') or '')[:10]
-    m['description']=f"{e.get('name') or m.get('name') or 'This title'} is listed by the release source as available on {platforms or 'a digital platform'} from {release_day or 'the reported release date'}."
-    m['_descriptionKind']='verified_release_context_not_synopsis'
-   m['_metadataMissingFields']=[field for field,ok in (
-    ('poster',bool(m.get('poster') or (m.get('artwork') or {}).get('posters'))),
-    ('description',len(str(m.get('description') or '').strip())>=20),
-    ('releaseInfo',bool(m.get('releaseInfo') or m.get('releaseDate') or m.get('released') or m.get('premiered'))),
-    ('structured_metadata',bool(m.get('genres') or m.get('videos') or m.get('seasons') or m.get('cast') or m.get('director') or m.get('_providerIdentityVerified')))) if not ok]
-   m['_partial']=not metadata_is_complete(m,e['type'])
+  if m:m=finalize_provider_metadata(e,m,c)
   if m and not str(m.get('id','')).startswith('tt'):
    alias=IMDB_ALIAS_BY_METADATA.get(alternate.key(e['type'],str(m.get('id',''))))
    if alias:
