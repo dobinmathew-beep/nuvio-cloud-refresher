@@ -78,7 +78,8 @@ class AlternateTests(unittest.TestCase):
     return '<script type="application/ld+json">'+json.dumps(obj)+'</script>'
    return ''
   found=alternate.resolve(e,get,update.norm)
-  self.assertEqual(found['id'],'tmdb:1624274')
+  self.assertEqual(found['id'],'tt39460608')
+  self.assertEqual(found['tmdb_id'],1624274)
   self.assertTrue(any('/find/tt39460608' in url for url in calls))
 
  def test_tvmaze_only_id_is_accepted_when_no_imdb_cross_id_exists(self):
@@ -168,7 +169,8 @@ class AlternateTests(unittest.TestCase):
    if 'themoviedb.org/movie/42' in url:return '<script type="application/ld+json">'+json.dumps(obj)+'</script>'
    return {}
   found=alternate.resolve(e,get,update.norm)
-  self.assertEqual(found['id'],'tmdb:42')
+  self.assertEqual(found['id'],'tt12345678')
+  self.assertEqual(found['tmdb_id'],42)
   self.assertEqual(found['imdb_id'],'tt12345678')
   self.assertIn('IMDb title suggestion',found['metadataSource'])
   self.assertTrue(found['poster'])
