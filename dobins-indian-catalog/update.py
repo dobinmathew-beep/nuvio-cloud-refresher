@@ -27,7 +27,11 @@ def load(n,default):
  try:return json.loads((DATA/n).read_text())
  except (FileNotFoundError,ValueError):return default
 def save(n,obj):
- p=DATA/n;t=p.with_suffix('.tmp');t.write_text(json.dumps(obj,ensure_ascii=False,indent=2));t.replace(p)
+ p=DATA/n;t=p.with_suffix('.tmp')
+ # metadata.json is a large machine-consumed index; compact JSON keeps it below
+ # GitHub's recommended 50 MB warning threshold without changing its contents.
+ payload=json.dumps(obj,ensure_ascii=False,separators=(',',':')) if n=='metadata.json' else json.dumps(obj,ensure_ascii=False,indent=2)
+ t.write_text(payload);t.replace(p)
 def get(url,json_data=True):
  p=subprocess.run(['curl','-fsSL','--retry','1','--connect-timeout','10','--max-time','30','-A','DobinsIndianCatalog/1.0 (public release metadata)',url],capture_output=True)
  if p.returncode:raise RuntimeError('Source unavailable: '+url)
