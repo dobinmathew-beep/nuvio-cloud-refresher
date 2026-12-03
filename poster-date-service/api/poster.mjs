@@ -24,6 +24,10 @@ const allowBackgroundBuild = createBackgroundBuildGate({ ttlMs: 30 * 60 * 1000, 
 const resultCache = new Map();
 const pendingResults = new Map();
 
+export function sourceUrl(imdbId) {
+  return BETTERPOSTERS + encodeURIComponent(imdbId) + '.jpg?rs=' + BETTERPOSTERS_RATING_SOURCE;
+}
+
 const IMAGEKIT_REFRESH_MS = 6 * 60 * 60 * 1000;
 const pendingImageKitUploads = new Map();
 const backgroundPosterQueue = createBoundedTaskQueue({
