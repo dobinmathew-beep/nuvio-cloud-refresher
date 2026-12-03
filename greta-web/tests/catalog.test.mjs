@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import worker from '../lib/core.mjs';import {buildManifest,replaceOrigin,buildConfiguredPosterUrl,buildSharedRendererUrl} from '../api/service.mjs';import {buildCatalogPosterUrl,buildJustAddedRendererUrl} from '../lib/core.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import worker from '../lib/core.mjs';import {buildManifest,replaceOrigin,buildConfiguredPosterUrl,buildSharedRendererUrl} from '../api/service.mjs';import {enrichCatalogItem,mergeEpisodeMetadata} from '../lib/core.mjs';import {buildCatalogPosterUrl,buildJustAddedRendererUrl} from '../lib/core.mjs';
 
 test('only Just Added-eligible catalog entries receive a badge poster request',()=>{
  assert.equal(buildCatalogPosterUrl('https://addon.example','movie','tt1234567',true),'https://addon.example/art/poster/tt1234567?badge=just-added&v=8');
@@ -114,6 +114,36 @@ test('catalog endpoints expose 50-item pages and continue with skip pagination',
 
 test('origins are rewritten throughout nested artwork and metadata',()=>{const x=replaceOrigin({a:['https://dobins-indian-catalog.quickfield138.chatgpt.site/art/poster/tt1']},'https://greta.example');assert.equal(x.a[0],'https://greta.example/art/poster/tt1')});
 import handler from '../api/service.mjs';import {readFileSync} from 'node:fs';
+
+test('catalog enrichment preserves authoritative source release dates and availability',()=>{
+ const source={id:'tt32729408',type:'movie',name:'Pantham',releaseDate:'2026-11-27',ottDate:'2026-11-27',releaseKind:'digital',availability:[{kind:'digital',date:'2026-11-27'}],videos:[]};
+ const metadata={releaseDate:'2018-07-05',ottDate:'2018-07-05',releaseKind:'theatrical',availability:[{kind:'theatrical',date:'2018-07-05'}],videos:[{id:'trailer'}],imdb_id:'tt32729408'};
+ const enriched=enrichCatalogItem(source,metadata);
+ assert.equal(enriched.releaseDate,'2026-11-27');
+ assert.equal(enriched.ottDate,'2026-11-27');
+ assert.equal(enriched.releaseKind,'digital');
+ assert.deepEqual(enriched.availability,source.availability);
+ assert.deepEqual(enriched.videos,[{id:'trailer'}]);
+ assert.equal(enriched.imdb_id,'tt32729408');
+ const missing=enrichCatalogItem({id:'tt2',type:'series',releaseDate:null,videos:[]},{releaseDate:'2025-10-10',videos:[{id:'episode'}]});
+ assert.equal(missing.releaseDate,'2025-10-10');
+ assert.deepEqual(missing.videos,[{id:'episode'}]);
+});
+
+test('episode enrichment cannot overwrite verified series identity or title metadata',()=>{
+ const verified={id:'tt28036189',type:'series',name:'Kurukshetra: The Great War of Mahabharata',poster:'https://image.tmdb.org/p/verified.jpg',description:'Verified series synopsis',releaseInfo:'2025',genres:['Drama']};
+ const wrongProvider={id:'tt28036189',type:'series',name:'Unrelated provider title',poster:'https://image.tmdb.org/p/wrong.jpg',description:'Wrong synopsis',releaseInfo:'2010',genres:['Comedy'],videos:[{id:'tt28036189:1:1'}],seasons:[{number:1}]};
+ const merged=mergeEpisodeMetadata(verified,wrongProvider);
+ assert.equal(merged.name,verified.name);
+ assert.equal(merged.poster,verified.poster);
+ assert.equal(merged.description,verified.description);
+ assert.equal(merged.releaseInfo,verified.releaseInfo);
+ assert.deepEqual(merged.genres,verified.genres);
+ assert.deepEqual(merged.videos,wrongProvider.videos);
+ assert.deepEqual(merged.seasons,wrongProvider.seasons);
+ assert.equal(mergeEpisodeMetadata(verified,{...wrongProvider,id:'tt0000000'}),verified);
+});
+
 test('public series catalogs preserve canonical release-date order across all pages',async()=>{
  const originalFetch=globalThis.fetch;
  globalThis.fetch=async()=>{throw Error('offline fixture')};
