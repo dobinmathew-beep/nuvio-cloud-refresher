@@ -39,7 +39,7 @@ test('recovers Pantham when TMDB has no IMDb cross-reference by verifying title 
       if (value.hostname === 'v3-cinemeta.strem.io' && value.pathname.endsWith('/meta/movie/tt32729408.json')) {
         return jsonResponse({ meta: { id: 'tt32729408', type: 'movie', name: 'Pantham', releaseInfo: '2026' } });
       }
-      if (value.pathname === '/search/movie') {
+      if (value.pathname.endsWith('/search/movie')) {
         assert.equal(value.searchParams.get('query'), 'Pantham');
         assert.equal(value.searchParams.get('year'), '2026');
         return jsonResponse({ results: [{
@@ -47,7 +47,7 @@ test('recovers Pantham when TMDB has no IMDb cross-reference by verifying title 
           release_date: '2026-11-27', poster_path: '/pantham-search.jpg'
         }] });
       }
-      if (value.pathname === '/movie/1570366') {
+      if (value.pathname.endsWith('/movie/1570366')) {
         return jsonResponse({
           id: 1570366, title: 'Pantham', original_title: 'പന്തം',
           release_date: '2026-11-27', poster_path: '/pantham.jpg'
@@ -76,7 +76,7 @@ test('rejects a title match with the wrong year', async () => {
       if (value.hostname === 'v3-cinemeta.strem.io' && value.pathname.endsWith('/meta/movie/tt32729409.json')) {
         return jsonResponse({ meta: { id: 'tt32729409', type: 'movie', name: 'Pantham', releaseInfo: '2026' } });
       }
-      if (value.pathname === '/search/movie') return jsonResponse({ results: [{
+      if (value.pathname.endsWith('/search/movie')) return jsonResponse({ results: [{
         id: 1570366, title: 'Pantham', release_date: '2025-11-27', poster_path: '/wrong-year.jpg'
       }] });
       throw new Error('Unexpected URL: ' + value.href);
@@ -95,7 +95,7 @@ test('rejects ambiguous exact title/year TMDB matches instead of guessing', asyn
       if (value.hostname === 'v3-cinemeta.strem.io' && value.pathname.endsWith('/meta/movie/tt32729410.json')) {
         return jsonResponse({ meta: { id: 'tt32729410', type: 'movie', name: 'Pantham', releaseInfo: '2026' } });
       }
-      if (value.pathname === '/search/movie') return jsonResponse({ results: [
+      if (value.pathname.endsWith('/search/movie')) return jsonResponse({ results: [
         { id: 1, title: 'Pantham', release_date: '2026-01-01', poster_path: '/one.jpg' },
         { id: 2, title: 'Pantham', release_date: '2026-02-01', poster_path: '/two.jpg' }
       ] });
