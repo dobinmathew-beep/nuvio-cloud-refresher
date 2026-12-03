@@ -64,6 +64,66 @@ def tvmaze(e,get,norm):
  episodes=get('https://api.tvmaze.com/shows/'+str(s['id'])+'/episodes')
  videos=[{'id':mid+':'+str(x['season'])+':'+str(x['number']),'title':x['name'],'season':x['season'],'episode':x['number'],**({'released':x['airdate']+'T00:00:00.000Z'} if x.get('airdate') else {}),**({'thumbnail':x['image']['original']} if x.get('image') else {})} for x in episodes if isinstance(x.get('season'),int) and isinstance(x.get('number'),int)]
  return {'id':mid,'type':'series','name':s['name'],'poster':(s.get('image') or {}).get('original') or e.get('poster') or (e.get('sourceRecord') or {}).get('posterUrl'),'description':BeautifulSoup(s.get('summary') or '', 'html.parser').get_text(' ',strip=True),'genres':s.get('genres',[]),'releaseInfo':str(s.get('premiered') or '')[:4],'videos':videos,'tvmaze_id':s['id'],'imdb_id':imdb,'original_language':str(s.get('language') or '').strip().lower(),'languageEvidenceSource':'TVmaze show language (exact title/type/year match)','metadataSource':s['url']}
+def _image_value(value):
+ if isinstance(value,dict):return value.get('url') or value.get('contentUrl') or value.get('content_url')
+ if isinstance(value,list):
+  for item in value:
+   found=_image_value(item)
+   if found:return found
+ if isinstance(value,str):return value
+ return None
+
+def tmdb_page_images(soup,obj=None):
+ """Collect poster/backdrop image URLs from TMDB JSON-LD, meta and lazy-loaded image tags."""
+ values=[]
+ def add(value):
+  value=_image_value(value)
+  if not value:return
+  value=str(value).strip().replace('media.themoviedb.org','image.tmdb.org')
+  parsed=urlparse(value)
+  if parsed.hostname!='image.tmdb.org' or '/t/p/' not in parsed.path:return
+  value=re.sub(r'/w(?:\d+|original)/','/w780/',value)
+  if value not in values:values.append(value)
+ if isinstance(obj,dict):add(obj.get('image'))
+ for node in soup.select('meta[property="og:image"],meta[property="og:image:secure_url"],meta[name="twitter:image"],meta[name="twitter:image:src"]'):
+  add(node.get('content'))
+ for node in soup.select('img[src],img[data-src],img[data-srcset],source[srcset]'):
+  for attr in ('data-src','src','data-srcset','srcset'):
+   raw=node.get(attr)
+   if raw:
+    for part in str(raw).split(','):
+     add(part.strip().split(' ')[0])
+ return values
+
+def imdb_page_poster(imdb_id,get,norm,expected_name):
+ """Use IMDb's own primary image only after validating its canonical ID and title."""
+ if not re.fullmatch(r'tt\d{7,}',str(imdb_id or '')):return None
+ soup=BeautifulSoup(get('https://www.imdb.com/title/'+imdb_id+'/',False),'html.parser')
+ canonical=soup.select_one('link[rel="canonical"]')
+ if canonical and imdb_id not in str(canonical.get('href') or ''):return None
+ names=[]
+ for node in soup.select('script[type="application/ld+json"]'):
+  try:payload=json.loads(node.get_text())
+  except ValueError:continue
+  for item in payload if isinstance(payload,list) else [payload]:
+   if isinstance(item,dict) and item.get('@type') in ('Movie','TVSeries','TVEpisode'):
+    names.append(str(item.get('name') or ''))
+    image=_image_value(item.get('image'))
+    if image and ratio(norm(expected_name),norm(item.get('name') or ''))>=85:
+     return image
+ title=soup.select_one('h1')
+ if title:names.append(title.get_text(' ',strip=True))
+ if not any(ratio(norm(expected_name),norm(name))>=85 for name in names if name):return None
+ for node in soup.select('meta[property="og:image"],meta[property="og:image:secure_url"],meta[name="twitter:image"]'):
+  value=str(node.get('content') or '').strip()
+  if urlparse(value).hostname in ('m.media-amazon.com','images-na.ssl-images-amazon.com','ia.media-imdb.com'):
+   return value
+ for node in soup.select('img[src],img[data-src]'):
+  value=str(node.get('data-src') or node.get('src') or '').strip()
+  if urlparse(value).hostname in ('m.media-amazon.com','images-na.ssl-images-amazon.com','ia.media-imdb.com'):
+   return value
+ return None
+
 def tmdb(e,get,norm):
  row=e.get('sourceRecord') or {};details=row.get('tmdbDetails') or {};tid=row.get('tmdbId') or details.get('tmdbId') or source_ids(e).get('tmdb')
  if not str(tid).isdigit() or int(tid)<=0:return None
@@ -94,8 +154,12 @@ def tmdb(e,get,norm):
  if not details and row.get('_id'):
   try:details=get('https://www.dailyott.in/api/movies/'+row['_id']+'/details').get('details') or {}
   except Exception:details={}
- images=[a.get('content','').replace('media.themoviedb.org','image.tmdb.org') for a in soup.select('meta[property="og:image"]')]
- poster=(obj.get('image') or row.get('posterUrl') or e.get('poster') or (images[0] if images else '')).replace('/w500/','/w780/')
+ images=tmdb_page_images(soup,obj)
+ poster=(images[0] if images else '') or row.get('posterUrl') or e.get('poster') or ''
+ if not poster and imdb:
+  try:poster=imdb_page_poster(imdb,get,norm,obj.get('name') or e.get('name'))
+  except Exception:poster=''
+ poster=poster.replace('/w500/','/w780/')
  meta_description=next((str(x.get('content') or '').strip() for x in soup.select('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]') if len(str(x.get('content') or '').strip())>=20),'')
  description=obj.get('description') or meta_description or details.get('overview') or row.get('overview') or e.get('description') or ''
  genres=obj.get('genre',details.get('genres',[])) or [x.get_text(' ',strip=True) for x in soup.select('a[href^="/genre/"]') if x.get_text(' ',strip=True)]
