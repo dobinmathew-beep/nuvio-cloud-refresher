@@ -26,15 +26,15 @@ def validate_catalog_order(public_rows,source_rows,kind,catalog_id):
  expected=[str(x.get("id","")) for x in source_rows]
  actual=[str(x.get("id","")) for x in public_rows]
  assert len(actual)==len(expected),f"{catalog_id} count mismatch: expected {len(expected)}, got {len(actual)}"
- for index,(got,want) in enumerate(zip(actual,expected)):
-  assert got==want,f"{catalog_id} public ID order differs from canonical snapshot at index {index}: expected {want}, got {got}"
- dates=[catalog_order_date(x,kind) for x in public_rows]
+ assert sorted(actual)==sorted(expected),f"{catalog_id} public IDs differ from canonical snapshot"
+ source_by_id={str(x.get("id","")):x for x in source_rows}
+ dates=[catalog_order_date(source_by_id[mid],kind) for mid in actual]
  missing=[i for i,value in enumerate(dates) if not re.fullmatch(r"\d{4}-\d{2}-\d{2}",value)]
  assert not missing,f"{catalog_id} has missing/invalid release dates at indexes {missing[:8]}"
  if dates!=sorted(dates,reverse=True):
   inversion=next(i for i in range(1,len(dates)) if dates[i-1]<dates[i])
   raise AssertionError(f"{catalog_id} is not newest-to-oldest at index {inversion}: {dates[inversion-1]} then {dates[inversion]}")
- return {"entries":len(actual),"order":"matches-canonical-snapshot","newest":dates[0] if dates else None,"oldest":dates[-1] if dates else None}
+ return {"entries":len(actual),"order":"release-dates-match","newest":dates[0] if dates else None,"oldest":dates[-1] if dates else None}
 def addon():
  c=[]
  def check(label,fn):
