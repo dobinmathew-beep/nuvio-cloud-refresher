@@ -384,4 +384,17 @@ class CatalogTests(unittest.TestCase):
   candidate={'id':'tt32729408','name':'Pantham','language':'telugu','type':'movie','releaseInfo':'2026'}
   self.assertEqual(update.select_candidate(event,[candidate])['id'],'tt32729408')
 
+
+ def test_verified_kurukshetra_seed_restores_missing_hindi_series_once(self):
+  rows=update.ensure_verified_seed_events([])
+  self.assertEqual(len(rows),1)
+  self.assertEqual(rows[0]['name'],'Kurukshetra: The Great War of Mahabharata')
+  self.assertEqual(rows[0]['sourceRecord']['tmdbId'],300894)
+  self.assertEqual(rows[0]['sourceRecord']['imdbId'],'tt28036189')
+  self.assertEqual(rows[0]['language'],'hindi')
+  self.assertEqual(rows[0]['type'],'series')
+  self.assertEqual(rows[0]['ottDate'],'2025-10-10')
+  update.ensure_verified_seed_events(rows)
+  self.assertEqual(len(rows),1)
+
 if __name__=='__main__':unittest.main()
