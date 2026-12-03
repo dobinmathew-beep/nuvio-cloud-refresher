@@ -24,16 +24,38 @@ def fetch_json(url):
     ])
     return json.loads(raw)
 
+def catalog_sort_date(item, kind):
+    if kind == 'series':
+        return series_catalog_sort_date(item)
+    def valid(values):
+        return sorted({str(value)[:10] for value in values if re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}', str(value or '')[:10])})
+    availability = item.get('availability') or []
+    digital = [x.get('date') for x in availability if isinstance(x, dict) and x.get('kind') == 'digital' and x.get('date')]
+    if item.get('releaseKind') == 'digital':
+        digital.append(item.get('ottDate') or item.get('releaseDate'))
+    dates = valid(digital)
+    if dates:
+        return dates[0]
+    theatrical = [x.get('date') for x in availability if isinstance(x, dict) and x.get('kind') == 'theatrical']
+    theatrical.extend(x.get('date') for x in item.get('theatricalReleases', []) if isinstance(x, dict))
+    theatrical.append(item.get('originalReleaseDate'))
+    dates = valid(theatrical)
+    if dates:
+        return dates[0]
+    physical = [x.get('date') for x in availability if isinstance(x, dict) and x.get('kind') == 'physical']
+    physical.extend(x.get('date') for x in item.get('physicalReleases', []) if isinstance(x, dict))
+    dates = valid(physical)
+    if dates:
+        return dates[0]
+    return str(item.get('releaseDate') or item.get('ottDate') or '')[:10]
+
+
 def latest_entry(rows, kind):
-    def sort_date(item):
-        if kind == 'series':
-            return series_catalog_sort_date(item)
-        return str(item.get('latestEpisodeReleasedAt') or item.get('ottDate') or item.get('releaseDate') or '')[:10]
-    dated = [x for x in rows if isinstance(x, dict) and sort_date(x)]
+    dated = [x for x in rows if isinstance(x, dict) and catalog_sort_date(x, kind)]
     if not dated:
         return None
-    item = max(dated, key=sort_date)
-    return {'id': item.get('id'), 'name': item.get('name'), 'releaseDate': sort_date(item)}
+    item = max(dated, key=lambda x: catalog_sort_date(x, kind))
+    return {'id': item.get('id'), 'name': item.get('name'), 'releaseDate': catalog_sort_date(item, kind)}
 
 def title_key(value):
     return re.sub(r'[^a-z0-9]+', '', str(value or '').lower().replace('&', 'and'))
@@ -144,8 +166,7 @@ for lang in ('ml', 'ta', 'te', 'hi'):
             # Movies: digital premiere when present, otherwise releaseDate.
             ordered_dates = []
             for item in all_metas:
-                day = (series_catalog_sort_date(item) if typ == 'series' else
-                       str(item.get('latestEpisodeReleasedAt') or item.get('ottDate') or item.get('releaseDate') or '')[:10])
+                day = catalog_sort_date(item, typ)
                 ordered_dates.append(day)
             valid_dates = [day for day in ordered_dates if re.fullmatch(r'\d{4}-\d{2}-\d{2}', day)]
             sort_order_ok = len(valid_dates) == len(ordered_dates) and valid_dates == sorted(valid_dates, reverse=True)
