@@ -135,3 +135,5 @@ def catalog_sort_key(item, today=None):
     day = catalog_sort_date(item)
     phase = catalog_sort_phase(item, today)
     return (phase, bool(day), day, str(item.get("name") or "").casefold())
+
+# Rebuild trigger: rerun all eight catalogs after the corrected OTT-date precedence merge.
