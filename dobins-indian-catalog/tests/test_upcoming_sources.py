@@ -401,7 +401,7 @@ class RegionalTheatricalDiscoveryTests(unittest.TestCase):
             BeautifulSoup(html, "html.parser"), "Filmibeat Malayalam theatrical calendar",
             "https://www.filmibeat.com/malayalam/movies.html", "2026-12-04",
             {"malayalam":"ml","tamil":"ta","telugu":"te","hindi":"hi"},
-            lambda value: re.sub(r"[^a-z0-9]", "", value.lower()))
+            lambda value: value.lower().replace(" ", ""))
         self.assertEqual({x["name"] for x in rows}, {"Mayan: Chapter 1", "Many Many Happy Returns"})
         self.assertTrue(all(x["language"] == "malayalam" and x["releaseKind"] == "theatrical" for x in rows))
         self.assertEqual({x["ottDate"] for x in rows}, {"2026-12-03", "2026-12-04"})
