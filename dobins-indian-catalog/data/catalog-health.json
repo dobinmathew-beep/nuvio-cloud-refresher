@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-04T23:02:56.023105+00:00",
+  "checkedAt": "2026-12-04T23:17:07.142702+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
   "workerUrl": "https://dobins-indian-catalog.quickfield138.chatgpt.site",
-  "state": "ok",
+  "state": "degraded",
   "checks": [
     {
       "path": "/data-health.json",
@@ -29,7 +29,7 @@
     {
       "path": "Worker /catalog/series/dobins_ml_series.json",
       "state": "ok",
-      "workerCount": 65,
+      "workerCount": 64,
       "error": null,
       "catalogState": "ok"
     },
@@ -78,17 +78,15 @@
     {
       "path": "/meta/* (all regional catalog audits)",
       "state": "ok",
-      "checked": 1476,
-      "passed": 1476,
+      "checked": 1475,
+      "passed": 1475,
       "failed": 0,
       "missingOriginalLanguageField": 576
     },
     {
       "path": "/art/poster/Pantham",
-      "state": "ok",
-      "id": "tt32729408",
-      "contentType": "image/webp",
-      "bytes": 66634
+      "state": "failed",
+      "error": "Command '['curl', '-fsSL', '--retry', '1', '--connect-timeout', '10', '--max-time', '45', '-o', '/dev/null', '-w', '%{http_code}|%{content_type}|%{size_download}', 'https://the-great-indian-addon.vercel.app/art/poster/tt32729408?v=8']' time"
     },
     {
       "path": "/manifest.json",
@@ -155,18 +153,18 @@
       "language": "ml",
       "type": "series",
       "path": "/install/ff/catalog/series/dobins_ml_series.json",
-      "localPublishedCount": 65,
-      "localUniqueIdCount": 65,
+      "localPublishedCount": 64,
+      "localUniqueIdCount": 64,
       "localDuplicateIdCount": 0,
       "localInvalidIdCount": 0,
       "localDuplicateIds": [],
-      "endpointRawCount": 65,
-      "endpointUniqueIdCount": 65,
+      "endpointRawCount": 64,
+      "endpointUniqueIdCount": 64,
       "endpointDuplicateIdCount": 0,
       "endpointInvalidIdCount": 0,
       "endpointPageCounts": [
         50,
-        15
+        14
       ],
       "endpointPageSize": 50,
       "missingIds": [],
@@ -499,9 +497,9 @@
     {
       "catalogId": "dobins_ml_series",
       "path": "/catalog/series/dobins_ml_series.json",
-      "localCount": 65,
+      "localCount": 64,
       "state": "ok",
-      "workerCount": 65,
+      "workerCount": 64,
       "missingIds": [],
       "extraIds": [],
       "sortedNewestToOldest": true,
@@ -587,8 +585,8 @@
   },
   "regionalMetadataAudit": {
     "state": "ok",
-    "checked": 1476,
-    "passed": 1476,
+    "checked": 1475,
+    "passed": 1475,
     "failed": 0,
     "missingOriginalLanguageField": 576,
     "languageMetadataConflicts": 0,
@@ -606,8 +604,8 @@
   },
   "malayalamMetadataAudit": {
     "state": "ok",
-    "checked": 1476,
-    "passed": 1476,
+    "checked": 1475,
+    "passed": 1475,
     "failed": 0,
     "missingOriginalLanguageField": 576,
     "languageMetadataConflicts": 0,
