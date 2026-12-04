@@ -125,14 +125,14 @@ def collect(get,load,save,langs,today,now,norm):
   return lang,result,'; '.join(errors) if errors else None
  with ThreadPoolExecutor(max_workers=4) as pool:
   for lang,rows,error in pool.map(listing,langs.items()):
-   if lang=='malayalam':
-    # User-confirmed canonical identity: keep Mayan in the verification queue
-    # even if TMDB's discover index temporarily omits a fresh release.
-    rows.setdefault('1654912',{'name':'Mayan - Chapter 1','kinds':{'theatrical'}})
    if rows:
     discovery[lang]={'checkedAt':now.isoformat(),'titles':{tid:value['name'] for tid,value in rows.items()},'kinds':{tid:sorted(value['kinds']) for tid,value in rows.items()}}
    cached=discovery.get(lang,{})
    use=rows or {tid:{'name':name,'kinds':set(cached.get('kinds',{}).get(tid,['physical']))} for tid,name in cached.get('titles',{}).items()}
+   if lang=='malayalam':
+    # User-confirmed canonical identity: queue Mayan even if the discover index
+    # temporarily omits it; do not replace cached discovery with this seed.
+    use.setdefault('1654912',{'name':'Mayan - Chapter 1','kinds':{'theatrical'}})
    for tid,value in use.items():candidates[lang+'|'+tid]=(lang,tid,value['name'])
    health.append({'source':'TMDB theatrical and physical releases','language':lang,'state':'live' if not error else 'cached' if use else 'failed','records':len(use),'theatricalCandidates':sum('theatrical' in value['kinds'] for value in use.values()),'physicalCandidates':sum('physical' in value['kinds'] for value in use.values()),**({'error':error} if error else {})})
  work=[]
@@ -142,6 +142,9 @@ def collect(get,load,save,langs,today,now,norm):
   retry_after=10800 if old.get('lastError') else 2592000
   if checked and (now-datetime.fromisoformat(checked)).total_seconds()<retry_after:continue
   buckets[lang].append((key,lang,tid,name))
+ # Pin the explicit user-supplied ID ahead of the normal fair-share batch.
+ for lang,rows in buckets.items():
+  rows.sort(key=lambda row: 0 if lang=='malayalam' and row[2]=='1654912' else 1)
  work=[rows[i] for i in range(max((len(rows) for rows in buckets.values()),default=0)) for rows in buckets.values() if i<len(rows)]
  def inspect(item):
   key,lang,tid,name=item;url='https://www.themoviedb.org/movie/'+tid+'/releases'
