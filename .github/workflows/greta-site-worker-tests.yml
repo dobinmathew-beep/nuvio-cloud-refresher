@@ -1,0 +1,22 @@
+name: Greta Site Worker regression tests
+on:
+  pull_request:
+    branches: [greta-site]
+    paths:
+      - 'dobins-indian-catalog/site/worker/server.mjs'
+      - 'dobins-indian-catalog/tests/test_catalog_worker_sort.mjs'
+      - '.github/workflows/greta-site-worker-tests.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Test Worker catalog ordering
+        working-directory: dobins-indian-catalog
+        run: node --test tests/test_catalog_worker_sort.mjs
+      - name: Validate Worker syntax
+        run: node --check dobins-indian-catalog/site/worker/server.mjs
