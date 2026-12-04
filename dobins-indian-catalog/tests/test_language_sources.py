@@ -119,7 +119,7 @@ class MultiSourceLanguageTests(unittest.TestCase):
 
     def test_expanded_source_policy_invalidates_old_match_cache(self):
         self.assertEqual(alternate.POLICY, "tmdb-tvmaze-v3")
-        self.assertEqual(alternate.RESOLVER_POLICY, "tmdb-imdb-tvmaze-wikidata-v11-identity-language-guard")
+        self.assertEqual(alternate.RESOLVER_POLICY, "tmdb-imdb-tvmaze-wikidata-v12-cross-source-language-consensus")
 
     def test_enrichment_accepts_verified_tmdb_cross_reference(self):
         original = update.alternate.language_evidence
@@ -212,6 +212,41 @@ class MultiSourceLanguageTests(unittest.TestCase):
         self.assertEqual(row["title"], "Former Catalog Title")
         self.assertEqual(row["reasonCategory"], "metadata_missing")
         self.assertEqual(row["origin"], "previous_catalog_snapshot")
+
+
+    def test_explicit_language_conflict_requires_two_independent_provider_families(self):
+        original = update.alternate.language_evidence
+        update.alternate.language_evidence = lambda *args: {
+            "id": "tt1234567", "original_language": "ml",
+            "languageEvidenceSources": ["TMDB"]
+        }
+        existing = {"id": "tt1234567", "type": "movie", "name": "Example",
+                    "original_language": "hi"}
+        try:
+            result = update.enrich_original_language(
+                {"language": "malayalam"}, existing)
+        finally:
+            update.alternate.language_evidence = original
+        self.assertEqual(result["original_language"], "hi")
+
+    def test_explicit_language_conflict_is_corrected_by_two_independent_sources(self):
+        original = update.alternate.language_evidence
+        update.alternate.language_evidence = lambda *args: {
+            "id": "tt1234567", "imdb_id": "tt1234567",
+            "original_language": "ml",
+            "languageEvidenceSources": ["TMDB", "Wikidata"],
+            "languageEvidenceSource": "TMDB and Wikidata consensus"
+        }
+        existing = {"id": "tt1234567", "type": "movie", "name": "Example",
+                    "original_language": "en"}
+        try:
+            result = update.enrich_original_language(
+                {"language": "malayalam"}, existing)
+        finally:
+            update.alternate.language_evidence = original
+        self.assertEqual(result["original_language"], "ml")
+        self.assertEqual(result["languageConflictResolution"]["corroboratingProviders"],
+                         ["TMDB", "Wikidata"])
 
 
 if __name__ == "__main__":
