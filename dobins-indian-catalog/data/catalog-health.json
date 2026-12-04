@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-03T22:13:29.526626+00:00",
+  "checkedAt": "2026-12-04T06:48:43.639573+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
-  "state": "degraded",
+  "state": "ok",
   "checks": [
     {
       "path": "/data-health.json",
@@ -14,17 +14,17 @@
       "statusTimestampMatches": true,
       "catalogCountsMatch": true,
       "catalogIdsMatch": true,
-      "metadataRecords": 1746,
+      "metadataRecords": 1749,
       "warning": null,
       "error": null
     },
     {
       "path": "/meta/* (all regional catalog audits)",
-      "state": "failed",
+      "state": "ok",
       "checked": 1206,
-      "passed": 1205,
-      "failed": 1,
-      "missingOriginalLanguageField": 451
+      "passed": 1206,
+      "failed": 0,
+      "missingOriginalLanguageField": 465
     },
     {
       "path": "/art/poster/Pantham",
@@ -366,21 +366,13 @@
     }
   ],
   "regionalMetadataAudit": {
-    "state": "failed",
+    "state": "ok",
     "checked": 1206,
-    "passed": 1205,
-    "failed": 1,
-    "missingOriginalLanguageField": 451,
-    "languageMetadataConflicts": 50,
-    "failures": [
-      {
-        "language": "hi",
-        "type": "movie",
-        "id": "tt26445716",
-        "name": "Delhi 2021",
-        "error": "Metadata title mismatch (0.19)"
-      }
-    ],
+    "passed": 1206,
+    "failed": 0,
+    "missingOriginalLanguageField": 465,
+    "languageMetadataConflicts": 46,
+    "failures": [],
     "languagesChecked": [
       "ml",
       "ta",
@@ -393,21 +385,13 @@
     ]
   },
   "malayalamMetadataAudit": {
-    "state": "failed",
+    "state": "ok",
     "checked": 1206,
-    "passed": 1205,
-    "failed": 1,
-    "missingOriginalLanguageField": 451,
-    "languageMetadataConflicts": 50,
-    "failures": [
-      {
-        "language": "hi",
-        "type": "movie",
-        "id": "tt26445716",
-        "name": "Delhi 2021",
-        "error": "Metadata title mismatch (0.19)"
-      }
-    ],
+    "passed": 1206,
+    "failed": 0,
+    "missingOriginalLanguageField": 465,
+    "languageMetadataConflicts": 46,
+    "failures": [],
     "languagesChecked": [
       "ml",
       "ta",
