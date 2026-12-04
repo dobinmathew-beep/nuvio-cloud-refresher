@@ -81,6 +81,11 @@ class PhysicalTests(unittest.TestCase):
   ]
   self.assertEqual(physical.preferred_theatrical_releases(rows),[rows[1]])
 
+ def test_all_indian_theatrical_dates_are_retained_for_a_title(self):
+  rows=[{'date':'2026-12-03','country':'India','region':'IN'},
+        {'date':'2026-12-04','country':'India','region':'IN'}]
+  self.assertEqual(physical.preferred_theatrical_releases(rows),rows)
+
  def test_worldwide_theatrical_date_is_fallback_when_india_is_missing(self):
   rows=[{'date':'2026-03-12','country':'Germany','region':'DE'},
         {'date':'2026-04-02','country':'United States','region':'US'}]
