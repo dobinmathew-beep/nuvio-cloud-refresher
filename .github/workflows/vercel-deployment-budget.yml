@@ -1,0 +1,33 @@
+name: Vercel deployment budget gate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deployment-budget:
+    name: Check team deployment quota before production release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check rolling 24-hour deployment count
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TEAM_ID: team_aRz8ukgLiEubeWau6AEYnKNh
+        run: |
+          set -euo pipefail
+          if [ -z "${VERCEL_TOKEN:-}" ]; then
+            echo "::error::Missing VERCEL_TOKEN repository secret. Configure it before attempting a production release."
+            exit 1
+          fi
+          SINCE_MS=$(( $(date +%s) * 1000 - 86400000 ))
+          RESPONSE=$(curl --fail --silent --show-error \
+            -H "Authorization: Bearer $VERCEL_TOKEN" \
+            "https://api.vercel.com/v6/deployments?teamId=$VERCEL_TEAM_ID&since=$SINCE_MS&limit=100")
+          COUNT=$(printf '%s' "$RESPONSE" | jq '.deployments | length')
+          if [ "$COUNT" -ge 90 ]; then
+            echo "::error::Deployment budget guard blocked release: $COUNT deployments found in the last 24 hours. Wait for the rolling window to clear."
+            exit 1
+          fi
+          echo "Deployment budget check passed: $COUNT of 100 deployments in the last 24 hours; 10-slot safety buffer remains."
