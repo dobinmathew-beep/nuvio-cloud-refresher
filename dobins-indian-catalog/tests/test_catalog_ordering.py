@@ -136,10 +136,16 @@ class CatalogOrderingTests(unittest.TestCase):
 
     def test_explicit_original_theatrical_date_keeps_movie_in_theatrical_phase(self):
         item = {"type": "movie", "releaseKind": "digital",
-                "originalReleaseDate": "2026-11-20",
+                "originalReleaseDate": "2026-11-20", "hasTheatricalRelease": True,
                 "availability": [{"kind": "digital", "date": "2026-12-03"}]}
         self.assertEqual(movie_catalog_sort_phase(item, TODAY), 3)
         self.assertEqual(catalog_sort_date(item), "2026-12-03")
+
+    def test_unverified_original_release_date_does_not_create_theatrical_phase(self):
+        item = {"type": "movie", "releaseKind": "digital",
+                "originalReleaseDate": "2026-11-20",
+                "availability": [{"kind": "digital", "date": "2026-12-03"}]}
+        self.assertEqual(movie_catalog_sort_phase(item, TODAY), 1)
 
     def test_missing_dates_sort_after_dated_titles(self):
         rows = [
