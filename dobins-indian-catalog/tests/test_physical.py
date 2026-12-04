@@ -228,8 +228,18 @@ class PhysicalTests(unittest.TestCase):
             'availability':[{'kind':'digital','date':'2026-12-03'}]}
   self.assertGreater(update.catalog_sort_key(upcoming),update.catalog_sort_key(released))
 
- def test_series_use_latest_available_digital_date(self):
-  series={'type':'series','name':'Series','latestEpisodeReleasedAt':'2026-12-03'}
-  self.assertEqual(update.catalog_sort_date(series),'2026-12-03')
+ def test_series_use_digital_premiere_date_not_latest_episode(self):
+  series={'type':'series','name':'Series','latestEpisodeReleasedAt':'2026-12-03',
+          'releaseDate':'2026-12-03','ottDate':'2026-09-06',
+          'availability':[{'kind':'digital','date':'2026-09-06'}]}
+  self.assertEqual(update.catalog_sort_date(series),'2026-09-06')
+  self.assertEqual(physical.catalog_release_date(series),'2026-09-06')
+
+ def test_theatrical_phase_precedes_future_ott_only_phase(self):
+  theatrical={'type':'movie','name':'Theatrical','theatricalReleases':[{'date':'2026-11-20'}],
+              'availability':[{'kind':'digital','date':'2026-12-10'}]}
+  upcoming={'type':'movie','name':'Upcoming OTT','availability':[{'kind':'digital','date':'2026-12-12'}]}
+  self.assertGreater(update.catalog_sort_key(theatrical,'2026-12-04'),
+                     update.catalog_sort_key(upcoming,'2026-12-04'))
 
 if __name__=='__main__':unittest.main()
