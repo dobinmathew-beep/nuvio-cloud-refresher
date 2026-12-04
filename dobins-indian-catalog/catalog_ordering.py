@@ -150,4 +150,4 @@ def catalog_sort_key(item, today=None):
     phase = catalog_sort_phase(item, today)
     return (phase, bool(day), day, str(item.get("name") or "").casefold())
 
-# Rebuild trigger: rerun all eight catalogs after the canonical movie and latest-series-release ordering policy changes.
+# Rebuild trigger: rerun all eight catalogs after the chronological-order regression tests and publication gates are corrected.
