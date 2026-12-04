@@ -55,7 +55,9 @@ def _digital_dates(item):
     """Verified digital dates; never mistake a theatrical/physical date for OTT."""
     dates = _valid_dates([
         *_availability_dates(item, "digital"),
-        item.get("ottDate") if item.get("releaseKind") in (None, "", "digital") else None,
+        # Catalog ottDate is explicitly the digital date, even when the
+        # preferred display releaseKind remains theatrical.
+        item.get("ottDate"),
         item.get("digitalReleaseDate"),
         item.get("ottReleaseDate"),
     ])
@@ -67,8 +69,15 @@ def _digital_dates(item):
 
 
 def _first_digital_date(item):
+    """Earliest verified digital date, used only to decide whether OTT is upcoming."""
     dates = _digital_dates(item)
     return min(dates) if dates else ""
+
+
+def _latest_digital_date(item):
+    """Latest verified digital arrival, used for chronological catalog ordering."""
+    dates = _digital_dates(item)
+    return max(dates) if dates else ""
 
 
 def series_catalog_sort_date(item):
@@ -95,9 +104,9 @@ def movie_catalog_sort_date(item):
     """Use later of first theatrical date and first digital arrival."""
     theatrical = _theatrical_dates(item)
     first_theatrical = min(theatrical) if theatrical else ""
-    first_digital = _first_digital_date(item)
-    if first_theatrical or first_digital:
-        return max(first_theatrical, first_digital)
+    latest_digital = _latest_digital_date(item)
+    if first_theatrical or latest_digital:
+        return max(first_theatrical, latest_digital)
     physical = _valid_dates([
         *_availability_dates(item, "physical"),
         *(entry.get("date") for entry in item.get("physicalReleases", [])
