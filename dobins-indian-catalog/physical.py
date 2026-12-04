@@ -5,6 +5,7 @@ from urllib.parse import urlencode
 from bs4 import BeautifulSoup
 import subprocess,re,os
 import alternate
+import catalog_ordering
 
 POLICY='india-priority-theatrical-multipage-v4'
 PRIORITY={'digital':0,'theatrical':1,'physical':2}
@@ -187,7 +188,9 @@ def collect(get,load,save,langs,today,now,norm):
 
 
 def catalog_release_date(item):
- """Legacy date helper aligned with the catalog premiere-date policy."""
+ """Shared catalog date: latest episode/digital date for series, theatrical/OTT for movies."""
+ if item.get("type") == "series":
+  return catalog_ordering.series_catalog_sort_date(item)
  def valid(values):
   return sorted({str(value)[:10] for value in values if re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(value or '')[:10])})
  availability=item.get('availability') or []
