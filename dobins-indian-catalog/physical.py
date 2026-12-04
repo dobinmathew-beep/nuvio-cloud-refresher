@@ -105,7 +105,7 @@ def preferred_theatrical_releases(rows):
  rows=list(rows or [])
  india=[row for row in rows if re.search(r'\bindia\b',str(row.get('country') or ''),re.I)
         or str(row.get('region') or '').upper() in ('IN','IND')]
- chosen=india or rows
+ chosen=india if india else rows[:1]
  return sorted(chosen,key=lambda row:str(row.get('date') or ''))
 
 def collect(get,load,save,langs,today,now,norm):
