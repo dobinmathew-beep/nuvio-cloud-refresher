@@ -2,7 +2,7 @@
 
 **Backdrops · Reels · Addon · India EPG**
 
-Last checked: **04 Dec 2026, 19:23 Oman time**. [This check’s logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/47364306413)
+Last checked: **04 Dec 2026, 19:24 Oman time**. [This check’s logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/47364386061)
 
 **Refresh checks:** every 30 minutes. Outputs refresh when their two-hour cycle is due. **Dashboard:** refreshed immediately when a media, addon, or EPG workflow completes, plus the 30-minute watchdog check.
 
@@ -28,7 +28,7 @@ A successful check can keep the same movies or listings when the source has not 
 ## Issues at this check
 
 - media: independent public verification failed: backdrops: independent public verification failed
-- addon: public catalog health report is stale for the current cycle
+- addon: public catalog health degraded: dobins_ml_movie=catalog_release_order_mismatch, dobins_ta_movie=catalog_release_order_mismatch, dobins_ta_series=catalog_release_order_mismatch, dobins_te_movie=catalog_release_order_mismatch, dobins_te_series=catalog_release_order_mismatch, dobins_hi_movie=catalog_release_order_mismatch, dobins_hi_series=catalog_release_order_mismatch
 
 ## Useful links
 
