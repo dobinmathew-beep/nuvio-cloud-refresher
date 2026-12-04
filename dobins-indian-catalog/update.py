@@ -1235,3 +1235,5 @@ if __name__=='__main__':
  try:build()
  except Exception as e:
   s=load('status.json',{});s.update(lastAttemptAt=NOW.isoformat(),errors=[str(e)]);save('status.json',s);print('FAILED; last-good catalogs retained:',str(e),flush=True);raise
+
+# Explicit post-merge full refresh trigger: 2026-12-04; no runtime behavior change.
