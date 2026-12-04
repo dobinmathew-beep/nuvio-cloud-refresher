@@ -201,5 +201,18 @@ class MultiSourceLanguageTests(unittest.TestCase):
         self.assertEqual(ledger["count"], 0)
 
 
+    def test_exclusion_ledger_reports_previous_catalog_entries_not_rediscovered(self):
+        old = {"id": "tt1000006", "type": "movie", "name": "Former Catalog Title",
+               "releaseDate": "2025-01-01", "sources": ["old-source.example"]}
+        ledger = update.build_exclusion_ledger(
+            [], {"dobins_te_movie": []}, {}, {}, [], [], "now",
+            {"dobins_te_movie": [old]})
+        self.assertEqual(ledger["count"], 1)
+        row = ledger["items"][0]
+        self.assertEqual(row["title"], "Former Catalog Title")
+        self.assertEqual(row["reasonCategory"], "metadata_missing")
+        self.assertEqual(row["origin"], "previous_catalog_snapshot")
+
+
 if __name__ == "__main__":
     unittest.main()
