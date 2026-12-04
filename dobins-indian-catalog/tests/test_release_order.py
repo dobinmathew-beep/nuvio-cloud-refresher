@@ -65,14 +65,14 @@ class ReleaseOrderTests(unittest.TestCase):
                  "ottDate": "2026-11-15", "releaseKind": "digital"}
         self.assertEqual(physical.catalog_release_date(movie), "2026-11-15")
 
-    def test_catalog_sort_date_uses_digital_even_when_theatrical_is_earlier(self):
+    def test_catalog_sort_date_uses_later_theatrical_when_digital_is_earlier(self):
         movie = {"type": "movie", "releaseDate": "2026-11-09",
                  "releaseKind": "theatrical", "ottDate": "2026-10-09",
                  "availability": [
                      {"kind": "digital", "date": "2026-10-09"},
                      {"kind": "theatrical", "date": "2026-11-09"}
                  ]}
-        self.assertEqual(update.catalog_sort_date(movie), "2026-10-09")
+        self.assertEqual(update.catalog_sort_date(movie), "2026-11-09")
 
     def test_catalog_sort_date_uses_theatrical_when_no_digital_date_exists(self):
         movie = {"type": "movie", "releaseDate": "2026-10-10",
