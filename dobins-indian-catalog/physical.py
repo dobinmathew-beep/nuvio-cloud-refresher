@@ -166,13 +166,14 @@ def collect(get,load,save,langs,today,now,norm):
   stored=value.get('events') or ([value['event']] if value.get('event') else [])
   editions=[x for x in value.get('editions',[]) if re.search(r'blu.?ray|\bdvd\b|uhd|4k',x.get('note',''),re.I) and x['date']<=today]
   theatrical=[x for x in value.get('theatrical',[]) if x.get('date') and x['date']<=today]
+  selected_theatrical=preferred_theatrical_releases(theatrical)
   for event in stored:
    if event.get('releaseKind')=='physical':
     if not editions:continue
     first=editions[0];event={**event,'ottDate':first['date'],'physicalReleases':editions,'platforms':[first['format']+' · '+first['country']]}
    elif event.get('releaseKind')=='theatrical':
-    if not theatrical:continue
-    first=theatrical[0];event={**event,'ottDate':first['date'],'theatricalReleases':theatrical,'platforms':['Theatrical · '+first['country']]}
+    if not selected_theatrical:continue
+    first=selected_theatrical[0];event={**event,'ottDate':first['date'],'theatricalReleases':selected_theatrical,'platforms':['Theatrical · '+first['country']]}
    events.append(event)
  return events,health
 
