@@ -194,9 +194,9 @@ def catalog_release_date(item):
  digital=[x.get('date') for x in availability if isinstance(x,dict) and x.get('kind')=='digital' and x.get('date')]
  if item.get('releaseKind') in (None,'','digital'):
   digital.append(item.get('ottDate'))
- if item.get('releaseKind')=='digital':
-  digital.append(item.get('releaseDate'))
  dates=valid(digital)
+ if not dates and item.get('releaseKind')=='digital':
+  dates=valid([item.get('releaseDate')])
  if item.get('type')=='series':
   if dates:return dates[0]
   return str(item.get('releaseDate') if item.get('releaseKind')=='digital' else '')[:10]
