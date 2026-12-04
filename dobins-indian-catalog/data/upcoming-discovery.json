@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-04T20:17:29.384021+04:00",
+  "generatedAt": "2026-12-04T20:52:03.272571+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
-    "total": 34,
+    "total": 33,
     "byLanguage": {
       "hindi": 19,
       "tamil": 3,
       "telugu": 6,
-      "malayalam": 6
+      "malayalam": 5
     },
     "byType": {
-      "movie": 20,
+      "movie": 19,
       "series": 14
     },
     "byMatchState": {
       "published": 25,
-      "unmatched": 9
+      "unmatched": 8
     },
     "bySource": {
       "https://www.dailyott.in/": 8,
@@ -27,7 +27,6 @@
       "https://www.tvmaze.com/shows/96168/o-saathi-re": 1,
       "https://api.tvmaze.com/schedule/web": 1,
       "https://www.myvi.in/blog/ott-releases-this-week": 2,
-      "https://www.myvi.in/blog/malayalam-ott-releases-this-week": 1,
       "https://cinebuds.com/ott-releases-this-week/": 4,
       "https://www.themoviedb.org/movie/1624274/releases": 1,
       "https://www.myvi.in/blog/ott-releases-this-month": 3
@@ -913,8 +912,8 @@
         "Netflix"
       ],
       "sources": [
-        "https://api.tvmaze.com/schedule/web",
         "https://www.dailyott.in/",
+        "https://api.tvmaze.com/schedule/web",
         "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json",
         "https://v3-cinemeta.strem.io/"
       ],
@@ -1021,79 +1020,6 @@
           "TVmaze series title search"
         ],
         "sourceDetail": "https://www.myvi.in/blog/ott-releases-this-week",
-        "nextAction": "retry_provider_metadata"
-      },
-      "metadataFields": {
-        "poster": false,
-        "description": false,
-        "genres": false,
-        "releaseInfo": false
-      },
-      "catalog": null
-    },
-    {
-      "title": "Chikoo Aur Bunty On Mission Duty-Free Papa",
-      "language": "malayalam",
-      "type": "movie",
-      "releaseDate": "2026-12-06",
-      "platforms": [
-        "JioHotstar",
-        "Hotstar"
-      ],
-      "sources": [
-        "https://www.myvi.in/blog/malayalam-ott-releases-this-week"
-      ],
-      "confirmed": true,
-      "releaseDateBasis": "Vi dated OTT release calendar",
-      "detail": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
-      "matchId": null,
-      "matchState": "unmatched",
-      "matchReason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-      "metadataComplete": false,
-      "metadataSource": null,
-      "resolverDiagnostics": {
-        "stage": "no_source_id_title_search_unresolved",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": null,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "no_verified_candidate",
-            "queries": [
-              "Chikoo Aur Bunty On Mission Duty-Free Papa",
-              "Chikoo Aur Bunty On Mission Duty"
-            ]
-          }
-        ],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
         "nextAction": "retry_provider_metadata"
       },
       "metadataFields": {
@@ -1999,7 +1925,7 @@
           "imdb": null,
           "tvmaze": null
         },
-        "candidateMatchesAtOrAbove85": 0,
+        "candidateMatchesAtOrAbove85": 1,
         "providerAttempts": [
           {
             "provider": "TMDB direct source ID",
@@ -2395,6 +2321,81 @@
       },
       "catalog": null,
       "previousReleaseDate": "2026-12-11",
+      "replacementReleaseDate": null
+    },
+    {
+      "title": "Chikoo Aur Bunty On Mission Duty-Free Papa",
+      "language": "malayalam",
+      "type": "movie",
+      "releaseDate": "2026-12-06",
+      "platforms": [
+        "JioHotstar",
+        "Hotstar"
+      ],
+      "sources": [
+        "https://www.myvi.in/blog/malayalam-ott-releases-this-week"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "Vi dated OTT release calendar",
+      "detail": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
+      "matchId": null,
+      "matchState": "source_no_longer_listed",
+      "matchReason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+      "metadataComplete": false,
+      "metadataSource": null,
+      "resolverDiagnostics": {
+        "stage": "source_no_longer_listed",
+        "sourceDetection": "previously_detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "no_verified_candidate",
+            "queries": [
+              "Chikoo Aur Bunty On Mission Duty-Free Papa",
+              "Chikoo Aur Bunty On Mission Duty"
+            ]
+          }
+        ],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
+        "nextAction": "retain_history_only"
+      },
+      "metadataFields": {
+        "poster": false,
+        "description": false,
+        "genres": false,
+        "releaseInfo": false
+      },
+      "catalog": null,
+      "previousReleaseDate": "2026-12-06",
       "replacementReleaseDate": null
     },
     {
@@ -3810,87 +3811,20 @@
     }
   ],
   "retiredCounts": {
-    "source_no_longer_listed": 20,
+    "source_no_longer_listed": 21,
     "release_date_elapsed": 9,
     "source_date_changed": 1
   },
   "malayalamReview": {
     "policy": "Unmatched Malayalam source detections are held out until an unambiguous IMDb or TMDB identity and complete metadata are verified.",
     "counts": {
-      "total": 19,
+      "total": 18,
       "byType": {
-        "movie": 9,
+        "movie": 8,
         "series": 10
       }
     },
     "items": [
-      {
-        "name": "Chikoo Aur Bunty On Mission Duty-Free Papa",
-        "language": "malayalam",
-        "type": "movie",
-        "ottDate": "2026-12-06",
-        "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-        "sources": [
-          "https://www.myvi.in/blog/malayalam-ott-releases-this-week"
-        ],
-        "platforms": [
-          "JioHotstar",
-          "Hotstar"
-        ],
-        "detail": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
-        "sourceRecord": {
-          "title": "Chikoo Aur Bunty On Mission Duty-Free Papa",
-          "releaseDate": "2026-12-06",
-          "source": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
-          "languageText": "Malayalam Dub",
-          "dateText": "Dec 6, 2026"
-        },
-        "resolverDiagnostics": {
-          "stage": "no_source_id_title_search_unresolved",
-          "sourceDetection": "detected",
-          "dateState": "confirmed_date",
-          "sourceIds": {
-            "tmdb": null,
-            "imdb": null,
-            "tvmaze": null
-          },
-          "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "Chikoo Aur Bunty On Mission Duty-Free Papa",
-                "Chikoo Aur Bunty On Mission Duty"
-              ]
-            }
-          ],
-          "ambiguousProviderCandidates": null,
-          "ambiguousCandidateMatch": false,
-          "providersAttempted": [
-            "IMDb suggestion index",
-            "TMDB source ID/detail lookup",
-            "TMDB IMDb external-ID lookup",
-            "TMDB multi-query title search",
-            "TVmaze direct IMDb/TVmaze-ID lookup",
-            "TVmaze series title search"
-          ],
-          "sourceDetail": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
-          "nextAction": "retry_provider_metadata"
-        }
-      },
       {
         "name": "Pozhi",
         "language": "malayalam",
@@ -4031,80 +3965,6 @@
         }
       },
       {
-        "name": "KrishnaGadha",
-        "language": "malayalam",
-        "type": "series",
-        "ottDate": "2026-04-28",
-        "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-        "sources": [
-          "https://www.dailyott.in/"
-        ],
-        "platforms": [
-          "ZEE5"
-        ],
-        "detail": null,
-        "sourceRecord": {
-          "_id": "69f02de630958fd1b959e7b8",
-          "title": "KrishnaGadha",
-          "platform": "ZEE5",
-          "createdAt": "2026-04-28T03:47:50.738Z",
-          "genre": "Drama",
-          "imdbRating": null,
-          "languages": [
-            "Malayalam"
-          ],
-          "releaseDate": "2026-04-28",
-          "source_verified": true,
-          "type": "Series",
-          "updatedAt": "2026-04-28T03:47:50.738Z",
-          "verified": true
-        },
-        "resolverDiagnostics": {
-          "stage": "no_source_id_title_search_unresolved",
-          "sourceDetection": "detected",
-          "dateState": "confirmed_date",
-          "sourceIds": {
-            "tmdb": null,
-            "imdb": null,
-            "tvmaze": null
-          },
-          "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "KrishnaGadha"
-              ]
-            }
-          ],
-          "ambiguousProviderCandidates": null,
-          "ambiguousCandidateMatch": false,
-          "providersAttempted": [
-            "IMDb suggestion index",
-            "TMDB source ID/detail lookup",
-            "TMDB IMDb external-ID lookup",
-            "TMDB multi-query title search",
-            "TVmaze direct IMDb/TVmaze-ID lookup",
-            "TVmaze series title search"
-          ],
-          "sourceDetail": null,
-          "nextAction": "retry_provider_metadata"
-        }
-      },
-      {
         "name": "ICU",
         "language": "malayalam",
         "type": "movie",
@@ -4186,6 +4046,80 @@
             "TVmaze series title search"
           ],
           "sourceDetail": "https://www.ottchecker.com/movie/icu-2026",
+          "nextAction": "retry_provider_metadata"
+        }
+      },
+      {
+        "name": "KrishnaGadha",
+        "language": "malayalam",
+        "type": "series",
+        "ottDate": "2026-04-28",
+        "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+        "sources": [
+          "https://www.dailyott.in/"
+        ],
+        "platforms": [
+          "ZEE5"
+        ],
+        "detail": null,
+        "sourceRecord": {
+          "_id": "69f02de630958fd1b959e7b8",
+          "title": "KrishnaGadha",
+          "platform": "ZEE5",
+          "createdAt": "2026-04-28T03:47:50.738Z",
+          "genre": "Drama",
+          "imdbRating": null,
+          "languages": [
+            "Malayalam"
+          ],
+          "releaseDate": "2026-04-28",
+          "source_verified": true,
+          "type": "Series",
+          "updatedAt": "2026-04-28T03:47:50.738Z",
+          "verified": true
+        },
+        "resolverDiagnostics": {
+          "stage": "no_source_id_title_search_unresolved",
+          "sourceDetection": "detected",
+          "dateState": "confirmed_date",
+          "sourceIds": {
+            "tmdb": null,
+            "imdb": null,
+            "tvmaze": null
+          },
+          "candidateMatchesAtOrAbove85": 0,
+          "providerAttempts": [
+            {
+              "provider": "TMDB title search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "TVmaze title search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "IMDb title suggestion search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "IMDb suggestion index",
+              "status": "no_verified_candidate",
+              "queries": [
+                "KrishnaGadha"
+              ]
+            }
+          ],
+          "ambiguousProviderCandidates": null,
+          "ambiguousCandidateMatch": false,
+          "providersAttempted": [
+            "IMDb suggestion index",
+            "TMDB source ID/detail lookup",
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
+          ],
+          "sourceDetail": null,
           "nextAction": "retry_provider_metadata"
         }
       },
@@ -5426,8 +5360,9 @@
     {
       "source": "Vi Malayalam weekly OTT calendar",
       "url": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
-      "state": "live",
-      "records": 1
+      "state": "failed",
+      "records": 0,
+      "error": "Expected upcoming calendar section not found or parser returned no confirmed rows"
     },
     {
       "source": "Vi monthly OTT calendar",
@@ -5557,7 +5492,7 @@
       "source": "Per-language source coverage",
       "url": "internal://source-coverage",
       "state": "partial",
-      "records": 124,
+      "records": 123,
       "languageCoverage": {
         "malayalam": {
           "checkedFeeds": 17,
@@ -5603,7 +5538,7 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 30,
+          "detectedRecords": 29,
           "coverageStatus": "partial",
           "sources": [
             {
@@ -5636,10 +5571,10 @@
             {
               "source": "Vi Malayalam weekly OTT calendar",
               "url": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
-              "state": "live",
-              "languageState": "records_found",
-              "records": 1,
-              "movieRecords": 1,
+              "state": "failed",
+              "languageState": "failed",
+              "records": 0,
+              "movieRecords": 0,
               "seriesRecords": 0
             },
             {
@@ -6468,7 +6403,7 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 30,
+      "detectedRecords": 29,
       "coverageStatus": "partial",
       "sources": [
         {
@@ -6501,10 +6436,10 @@
         {
           "source": "Vi Malayalam weekly OTT calendar",
           "url": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
-          "state": "live",
-          "languageState": "records_found",
-          "records": 1,
-          "movieRecords": 1,
+          "state": "failed",
+          "languageState": "failed",
+          "records": 0,
+          "movieRecords": 0,
           "seriesRecords": 0
         },
         {

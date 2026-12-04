@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-04T20:17:29.384021+04:00",
+  "generatedAt": "2026-12-04T20:52:03.272571+04:00",
   "policy": "Complete source-detected exclusion ledger; only explicitly conflicting original-language evidence is classified as a language conflict. Missing language remains recoverable/diagnostic.",
-  "count": 98,
+  "count": 97,
   "byLanguage": {
-    "malayalam": 20,
+    "malayalam": 19,
     "tamil": 17,
     "telugu": 29,
     "hindi": 32
   },
   "byReasonCategory": {
     "metadata_incomplete": 14,
-    "identity_unresolved": 67,
+    "identity_unresolved": 66,
     "explicit_language_conflict": 17
   },
   "items": [
@@ -2762,75 +2762,6 @@
           "TVmaze series title search"
         ],
         "sourceDetail": "https://www.keralatv.in/pozhi-movie-ott-release-date-manoramamax/",
-        "nextAction": "retry_provider_metadata"
-      }
-    },
-    {
-      "catalog": "dobins_ml_movie",
-      "language": "malayalam",
-      "type": "movie",
-      "title": "Chikoo Aur Bunty On Mission Duty-Free Papa",
-      "releaseDate": "2026-12-06",
-      "id": null,
-      "reasonCategory": "identity_unresolved",
-      "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-      "expectedOriginalLanguage": "ml",
-      "providerOriginalLanguage": null,
-      "metadataSource": null,
-      "languageVerificationSource": null,
-      "metadataMissingFields": [],
-      "matchState": "no_source_id_title_search_unresolved",
-      "sources": [
-        "https://www.myvi.in/blog/malayalam-ott-releases-this-week"
-      ],
-      "platforms": [
-        "JioHotstar",
-        "Hotstar"
-      ],
-      "detail": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
-      "resolverDiagnostics": {
-        "stage": "no_source_id_title_search_unresolved",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": null,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "no_verified_candidate",
-            "queries": [
-              "Chikoo Aur Bunty On Mission Duty-Free Papa",
-              "Chikoo Aur Bunty On Mission Duty"
-            ]
-          }
-        ],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
         "nextAction": "retry_provider_metadata"
       }
     },
