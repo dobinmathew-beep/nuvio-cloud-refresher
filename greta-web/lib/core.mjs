@@ -44,6 +44,63 @@ const CORS={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GE
 const catalogDefs=Object.entries(LANGS).flatMap(([code,label])=>['movie','series'].map(type=>({id:'dobins_'+code+'_'+type,type,name:label+' · Latest Home '+(type==='movie'?'Movies':'Series'),pageSize:CATALOG_PAGE_SIZE,extra:[{name:'skip',isRequired:false},{name:'search',isRequired:false}]})));
 const manifest={id:'com.dobin.indian.digital.catalog',version:'1.3.0',name:'Dobins Indian Catalog',description:'Eight verified Malayalam, Tamil, Telugu and Hindi movie and series catalogs. IMDb, TMDB and TVmaze metadata. Confirmed OTT and released DVD/Blu-ray movies, newest home releases first. Full source refresh every two hours in Asia/Muscat; all eight published catalog endpoints are checked every 30 minutes, with failed-source retries on the next check. Catalog companion for AIOMetadata. AIOMetadata supplies detail pages, trailers, recommendations and episodes; playback uses existing stream add-ons.',logo:ORIGIN+'/icon.png',resources:[{name:'catalog',types:['movie','series']}],types:['movie','series'],idPrefixes:['tt','tmdb:','tvmaze:'],catalogs:catalogDefs,behaviorHints:{configurable:false,configurationRequired:false}};
 const snapshots=new Map(),jobs=new Map(),snapshotHealth=new Map();
+const DATE_RE=/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;
+const validDays=values=>values.map(v=>String(v||'').slice(0,10)).filter(v=>DATE_RE.test(v));
+const availabilityDays=(item,kind)=>(Array.isArray(item.availability)?item.availability:[])
+  .filter(x=>x&&x.kind===kind&&x.date).map(x=>x.date);
+function theatricalDays(item){
+  const values=[...availabilityDays(item,'theatrical'),
+    ...(Array.isArray(item.theatricalReleases)?item.theatricalReleases.filter(x=>x&&x.date).map(x=>x.date):[]),
+    item.theatricalReleaseDate];
+  if(item.hasTheatricalRelease)values.push(item.originalReleaseDate);
+  if(item.releaseKind==='theatrical')values.push(item.releaseDate);
+  return validDays(values);
+}
+function digitalDays(item){
+  let values=validDays([...availabilityDays(item,'digital'),item.ottDate,item.digitalReleaseDate,item.ottReleaseDate]);
+  if(!values.length&&item.releaseKind==='digital')values=validDays([item.releaseDate]);
+  return values;
+}
+function physicalDays(item){
+  return validDays([...availabilityDays(item,'physical'),
+    ...(Array.isArray(item.physicalReleases)?item.physicalReleases.filter(x=>x&&x.date).map(x=>x.date):[])]);
+}
+function effectiveCatalogDate(item){
+  if(item.type==='series'){
+    const episodes=validDays([item.latestEpisodeReleasedAt,item.latestEpisodeReleaseDate,item.latestDigitalReleaseDate]);
+    const digital=digitalDays(item);
+    if(episodes.length||digital.length)return [...episodes,...digital].sort().at(-1)||'';
+    return validDays([item.releaseKind==='digital'?item.releaseDate:null,item.firstAired,item.premiereDate]).sort().at(-1)||'';
+  }
+  const theatrical=theatricalDays(item),digital=digitalDays(item);
+  if(theatrical.length||digital.length)return [...(theatrical.length?[theatrical.sort()[0]]:[]),...(digital.length?[digital.sort().at(-1)]:[])].sort().at(-1)||'';
+  const physical=physicalDays(item);
+  if(physical.length)return physical.sort()[0];
+  return item.releaseKind!=='theatrical'&&item.releaseKind!=='physical'?(validDays([item.releaseDate])[0]||''):'';
+}
+function moviePhase(item,today){
+  if(item.type!=='movie')return 1;
+  const theatrical=theatricalDays(item),digital=digitalDays(item);
+  if(theatrical.length)return 3;
+  const firstDigital=digital.sort()[0]||'';
+  if(firstDigital&&firstDigital>today)return 2;
+  if(firstDigital)return 1;
+  return physicalDays(item).length||effectiveCatalogDate(item)?0:-1;
+}
+export function sortCatalogMetas(items,now=new Date()){
+  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Muscat',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).reduce((o,p)=>(o[p.type]=p.value,o),{});
+  const today=parts.year+'-'+parts.month+'-'+parts.day;
+  return [...(Array.isArray(items)?items:[])].sort((a,b)=>{
+    const ap=moviePhase(a,today),bp=moviePhase(b,today);
+    if(ap!==bp)return bp-ap;
+    const ad=effectiveCatalogDate(a),bd=effectiveCatalogDate(b);
+    if(Boolean(ad)!==Boolean(bd))return ad?-1:1;
+    if(ad!==bd)return bd.localeCompare(ad);
+    return String(b.name||'').localeCompare(String(a.name||''),'en',{sensitivity:'base'});
+  });
+}
+
+
 let latestDataRef='',latestDataRefAt=0,latestDataRefJob=null;
 async function upstream(url,timeout=12000){
  const headers=url.startsWith(REF_API)?{'Accept':'application/vnd.github+json','User-Agent':'the-great-indian-addon','Cache-Control':'no-cache','Pragma':'no-cache'}:url.startsWith(RAW)?{'Cache-Control':'no-cache','Pragma':'no-cache'}:{};
@@ -208,7 +265,7 @@ export default {async fetch(request){const url=new URL(request.url);try{url.path
  else if(url.pathname==='/status.json')response=json(await data('status.json'));
  else if(url.pathname==='/upcoming-discovery.json')response=json(await data('upcoming-discovery.json'));
  else {const a=url.pathname.match(/^\/art\/(poster|background|logo)\/((?:tt\d+)|(?:(?:movie|series)~(?:tmdb|tvmaze):\d+))$/),m=url.pathname.match(/^\/meta\/(movie|series)\/((?:tt\d+)|(?:(?:tmdb|tvmaze):\d+))\.json$/),c=url.pathname.match(/^\/catalog\/(movie|series)\/(dobins_(?:ml|ta|te|hi)_(?:movie|series))(?:\/(.*))?\.json$/);
-  if(a)response=await art(a[1],a[2],request);else if(m)response=json({meta:await meta(m[1],m[2])});else if(c){const def=catalogDefs.find(d=>d.id===c[2]&&d.type===c[1]);if(!def)response=json({metas:[]});else {let p;try{p=new URLSearchParams(c[3]?decodeURIComponent(c[3]):url.search);}catch{p=new URLSearchParams();}const skip=Math.max(0,parseInt(p.get('skip')||'0',10)||0),search=(p.get('search')||'').toLowerCase();let all=(await data('catalogs.json'))[c[2]]||[];const details=await data('metadata.json');response=json({metas:all.filter(x=>!search||x.name.toLowerCase().includes(search)).slice(skip,skip+CATALOG_PAGE_SIZE).map(m=>{const d=details[metaKey(c[1],m.id)]||{};const enriched=enrichCatalogItem(m,d);const aliasImdb=IMDB_BY_META[metaKey(c[1],m.id)];if(!enriched.imdb_id&&aliasImdb)enriched.imdb_id=aliasImdb;return {...enriched,poster:buildCatalogPosterUrl(ORIGIN,m.type,m.id,m.justAdded===true),background:ORIGIN+'/art/background/'+artId(m.type,m.id),logo:ORIGIN+'/art/logo/'+artId(m.type,m.id)}})});}}else response=json({error:'Not found'},404);
+  if(a)response=await art(a[1],a[2],request);else if(m)response=json({meta:await meta(m[1],m[2])});else if(c){const def=catalogDefs.find(d=>d.id===c[2]&&d.type===c[1]);if(!def)response=json({metas:[]});else {let p;try{p=new URLSearchParams(c[3]?decodeURIComponent(c[3]):url.search);}catch{p=new URLSearchParams();}const skip=Math.max(0,parseInt(p.get('skip')||'0',10)||0),search=(p.get('search')||'').toLowerCase();let all=sortCatalogMetas((await data('catalogs.json'))[c[2]]||[]);const details=await data('metadata.json');response=json({metas:all.filter(x=>!search||x.name.toLowerCase().includes(search)).slice(skip,skip+CATALOG_PAGE_SIZE).map(m=>{const d=details[metaKey(c[1],m.id)]||{};const enriched=enrichCatalogItem(m,d);const aliasImdb=IMDB_BY_META[metaKey(c[1],m.id)];if(!enriched.imdb_id&&aliasImdb)enriched.imdb_id=aliasImdb;return {...enriched,poster:buildCatalogPosterUrl(ORIGIN,m.type,m.id,m.justAdded===true),background:ORIGIN+'/art/background/'+artId(m.type,m.id),logo:ORIGIN+'/art/logo/'+artId(m.type,m.id)}})});}}else response=json({error:'Not found'},404);
  }
  return request.method==='HEAD'?new Response(null,{status:response.status,headers:response.headers}):response;
 }};
