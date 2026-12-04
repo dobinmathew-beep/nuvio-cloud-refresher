@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-04T12:50:50.511935+04:00",
+  "generatedAt": "2026-12-04T13:26:28.340625+04:00",
   "policy": "exclude only when provider metadata explicitly confirms a conflicting original language; retain missing-language titles for diagnostic review",
-  "count": 16,
+  "count": 17,
   "byCatalog": {
     "dobins_ml_movie": 0,
     "dobins_ml_series": 1,
@@ -10,7 +10,7 @@
     "dobins_te_movie": 0,
     "dobins_te_series": 3,
     "dobins_hi_movie": 0,
-    "dobins_hi_series": 9
+    "dobins_hi_series": 10
   },
   "items": [
     {
@@ -113,6 +113,14 @@
       "catalog": "dobins_hi_series",
       "name": "Rise and Fall",
       "id": "tt21867362",
+      "expectedLanguage": "hindi",
+      "providerOriginalLanguage": "english",
+      "reason": "Excluded from publication: provider metadata explicitly identifies a different original language"
+    },
+    {
+      "catalog": "dobins_hi_series",
+      "name": "The Society",
+      "id": "tt8778064",
       "expectedLanguage": "hindi",
       "providerOriginalLanguage": "english",
       "reason": "Excluded from publication: provider metadata explicitly identifies a different original language"
