@@ -107,12 +107,16 @@ def movie_catalog_sort_phase(item, today=None):
         item.get("theatricalReleaseDate"),
     ])
     first_digital = _first_digital_date(item)
-    if first_digital and first_digital <= today:
-        return 1
+    # Any verified theatrical release keeps the movie in the theatrical group,
+    # even when its OTT release has already happened. The later of the first
+    # theatrical and first digital dates still determines its position within
+    # that group via movie_catalog_sort_date().
     if theatrical:
         return 3
-    if first_digital:
+    if first_digital and first_digital > today:
         return 2
+    if first_digital:
+        return 1
     physical = _valid_dates([
         *_availability_dates(item, "physical"),
         *(entry.get("date") for entry in item.get("physicalReleases", [])
