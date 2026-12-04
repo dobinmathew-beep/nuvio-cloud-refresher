@@ -150,7 +150,7 @@ class CatalogOrderingTests(unittest.TestCase):
     def test_missing_dates_sort_after_dated_titles(self):
         rows = [
             {"type": "movie", "name": "Missing"},
-            {"type": "movie", "name": "Dated", "originalReleaseDate": "2026-01-01"},
+            {"type": "movie", "name": "Dated", "releaseDate": "2026-01-01"},
         ]
         ordered = sorted(rows, key=lambda row: catalog_sort_key(row, TODAY), reverse=True)
         self.assertEqual([row["name"] for row in ordered], ["Dated", "Missing"])
