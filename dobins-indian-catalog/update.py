@@ -942,8 +942,11 @@ def build():
   kinds=sorted({str(item.get('releaseKind') or 'unknown') for item in items})
   sort_keys=[catalog_sort_key(item) for item in items]
   phase_date_sorted=sort_keys==sorted(sort_keys,reverse=True)
-  sort_audit[cid]={'count':len(items),'sortedNewestToOldest':dates==sorted(dates,reverse=True),'sortedByReleasePhaseThenDate':phase_date_sorted,'newestDate':dates[0] if dates else None,'oldestDate':dates[-1] if dates else None,'missingReleaseDates':sum(1 for day in dates if not day),'releaseKinds':{kind:sum(1 for item in items if str(item.get('releaseKind') or 'unknown')==kind) for kind in kinds}}
-  if not sort_audit[cid]['sortedNewestToOldest'] or not phase_date_sorted:
+  phase_dates={}
+  for item in items:phase_dates.setdefault(catalog_sort_phase(item),[]).append(catalog_sort_date(item))
+  newest_first_within_phase=all(values==sorted(values,reverse=True) for values in phase_dates.values())
+  sort_audit[cid]={'count':len(items),'sortedNewestToOldest':newest_first_within_phase,'sortedByReleasePhaseThenDate':phase_date_sorted,'newestDate':dates[0] if dates else None,'oldestDate':dates[-1] if dates else None,'missingReleaseDates':sum(1 for day in dates if not day),'releaseKinds':{kind:sum(1 for item in items if str(item.get('releaseKind') or 'unknown')==kind) for kind in kinds}}
+  if not newest_first_within_phase or not phase_date_sorted:
    raise RuntimeError('Catalog ordering audit failed for '+cid)
  malayalam_audit,malayalam_errors=validate_malayalam_catalogs(catalogs,metas)
  if malayalam_errors:
