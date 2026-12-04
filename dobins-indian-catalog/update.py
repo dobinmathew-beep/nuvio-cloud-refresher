@@ -216,7 +216,7 @@ def exclude_explicit_language_conflicts(catalogs,metadata):
  return quarantined
 
 
-def build_exclusion_ledger(events,catalogs,matches,metadata,unmatched,language_conflicts,generated_at=None):
+def build_exclusion_ledger(events,catalogs,matches,metadata,unmatched,language_conflicts,generated_at=None,previous_catalogs=None):
  # One auditable row for every source-detected title that is not in its target
  # catalog. Merge duplicate feed detections while retaining every source.
  published={cid:{str(x.get('id') or '') for x in items} for cid,items in catalogs.items()}
@@ -279,6 +279,49 @@ def build_exclusion_ledger(events,catalogs,matches,metadata,unmatched,language_c
   else:
    rows[row_key]['sources']=list(dict.fromkeys(rows[row_key]['sources']+sources))
    rows[row_key]['platforms']=list(dict.fromkeys(rows[row_key]['platforms']+platforms))
+ # Also account for previously published entries that disappeared from the
+ # refreshed source set. Do not silently lose historical catalog members.
+ for catalog,old_items in (previous_catalogs or {}).items():
+  match=re.fullmatch(r'dobins_(ml|ta|te|hi)_(movie|series)',catalog)
+  if not match:continue
+  language=next((name for name,code in LANGS.items() if code==match.group(1)),None)
+  typ=match.group(2)
+  if not language:continue
+  current_items=catalogs.get(catalog,[])
+  current_ids={str(x.get('id') or '') for x in current_items}
+  current_names={norm(x.get('name') or '') for x in current_items}
+  for old in old_items:
+   old_id=str(old.get('id') or '')
+   old_name=str(old.get('name') or '').strip()
+   if old_id and old_id in current_ids:continue
+   if old_name and norm(old_name) in current_names:continue
+   row_key=(catalog,norm(old_name),old_id,str(old.get('releaseDate') or '')[:10])
+   if row_key in rows:continue
+   meta=metadata.get(alternate.key(typ,old_id),{}) if old_id else {}
+   conflict=conflict_by_identity.get((catalog,old_id))
+   if conflict:
+    category='explicit_language_conflict';reason=conflict.get('reason') or 'Provider metadata explicitly confirms a different original language.'
+   elif not old_id or not (is_imdb_id(old_id) or re.fullmatch(r'tmdb:\\d+',old_id) or re.fullmatch(r'tvmaze:\\d+',old_id)):
+    category='identity_unresolved';reason='Previously published entry has no supported verified IMDb, TMDB or TVmaze identity.'
+   elif not meta:
+    category='metadata_missing';reason='Previously published title was not retained because its metadata record is missing from the current metadata cache.'
+   elif meta.get('id')!=old_id or meta.get('type')!=typ:
+    category='metadata_identity_mismatch';reason='Previously published title was not retained because cached metadata ID/type does not match.'
+   elif not metadata_is_complete(meta,typ):
+    category='metadata_incomplete';reason='Previously published title was not retained because required metadata is incomplete: '+', '.join(meta.get('_metadataMissingFields',[]))
+   else:
+    category='source_not_rediscovered';reason='Previously published title was not detected by the current active source feeds; it was not carried forward automatically.'
+   rows[row_key]={
+    'catalog':catalog,'language':language,'type':typ,'title':old_name or old_id,
+    'releaseDate':str(old.get('releaseDate') or '')[:10] or None,'id':old_id or None,
+    'reasonCategory':category,'reason':reason,'expectedOriginalLanguage':LANGS[language],
+    'providerOriginalLanguage':(conflict or {}).get('providerOriginalLanguage') or meta.get('original_language') or meta.get('originalLanguage'),
+    'metadataSource':meta.get('metadataSource'),'languageVerificationSource':meta.get('languageVerificationSource'),
+    'metadataMissingFields':meta.get('_metadataMissingFields') or [],
+    'matchState':'previously_published_not_retained','origin':'previous_catalog_snapshot',
+    'sources':old.get('sources') or [],'platforms':old.get('platforms') or [],
+    'detail':None,'resolverDiagnostics':{'stage':'previously_published_not_retained','nextAction':'review_source_coverage_and_metadata'}
+   }
  items=sorted(rows.values(),key=lambda x:(x['language'],x['type'],x.get('releaseDate') or '',x['title'].casefold()))
  by_language={language:sum(1 for row in items if row['language']==language) for language in LANGS}
  by_category={}
@@ -1037,7 +1080,7 @@ def build():
       'policy':'exclude only when provider metadata explicitly confirms a conflicting original language; retain missing-language titles for diagnostic review',
       'count':len(language_conflicts),'byCatalog':{cid:sum(1 for row in language_conflicts if row['catalog']==cid) for cid in catalogs},
       'items':language_conflicts})
- exclusion_ledger=build_exclusion_ledger(events,catalogs,matches,metas,unmatched,language_conflicts,NOW.isoformat())
+ exclusion_ledger=build_exclusion_ledger(events,catalogs,matches,metas,unmatched,language_conflicts,NOW.isoformat(),old_catalogs)
  save('excluded-titles.json',exclusion_ledger)
  for items in catalogs.values():items.sort(key=catalog_sort_key,reverse=True)
  sort_audit={}
