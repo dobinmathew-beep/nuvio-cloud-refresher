@@ -71,7 +71,9 @@ class CatalogOrderingTests(unittest.TestCase):
             {"kind": "theatrical", "date": "2026-11-01"},
         ]}
         self.assertEqual(catalog_sort_date(item), "2026-11-20")
-        self.assertEqual(movie_catalog_sort_phase(item, TODAY), 1)
+        # A verified theatrical release keeps the title in the theatrical
+        # group even after its first digital arrival.
+        self.assertEqual(movie_catalog_sort_phase(item, TODAY), 3)
 
     def test_movie_order_is_theatrical_then_upcoming_ott_then_released_ott(self):
         rows = [
