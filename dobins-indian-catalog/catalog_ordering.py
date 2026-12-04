@@ -101,7 +101,7 @@ def series_catalog_sort_date(item):
 
 
 def movie_catalog_sort_date(item):
-    """Use later of first theatrical date and first digital arrival."""
+    """Use later of first theatrical date and latest verified digital arrival."""
     theatrical = _theatrical_dates(item)
     first_theatrical = min(theatrical) if theatrical else ""
     latest_digital = _latest_digital_date(item)
@@ -171,7 +171,13 @@ def normalize_catalog_sort_date(item):
         original = item.get("releaseDate")
         if original and str(original)[:10] != day:
             item.setdefault("sourceReleaseDate", original)
+        original_info = item.get("releaseInfo")
+        if original_info and str(original_info)[:10] != day:
+            item.setdefault("sourceReleaseInfo", original_info)
+        # Stremio-compatible clients commonly sort by releaseInfo rather than
+        # private releaseDate/catalogSortDate fields. Publish the same date.
         item["releaseDate"] = day
+        item["releaseInfo"] = day
         item["catalogSortDate"] = day
     return day
 
