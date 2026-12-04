@@ -1072,6 +1072,10 @@ def build():
     item['nextEpisodeReleaseAt']=episode_badges.upcoming(metas.get(alternate.key('series',item['id']),{}).get('videos',[]),NOW,metas.get(alternate.key('series',item['id']),{}).get('seasons',[]))
     item['latestEpisodeReleasedAt'],item['hasNewEpisodes']=episode_badges.latest(metas.get(alternate.key('series',item['id']),{}).get('videos',[]),NOW)
     # Keep premiere metadata intact; catalog ordering separately uses latestEpisodeReleasedAt.
+  # Make the visible date identical to the effective date used for ordering.
+  # Preserve the source/premiere date separately when the effective date differs.
+  for item in ms:
+   catalog_ordering.normalize_catalog_sort_date(item)
   ms.sort(key=catalog_sort_key,reverse=True)
   if not ms and old_catalogs.get(cid):
    catalogs[cid]=old_catalogs[cid]
