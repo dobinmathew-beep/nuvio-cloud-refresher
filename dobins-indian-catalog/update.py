@@ -10,7 +10,7 @@ from bs4 import BeautifulSoup
 from rapidfuzz.fuzz import ratio
 import ast,json,re,subprocess,os,unicodedata,threading,base64,io,textwrap
 from PIL import Image,ImageDraw,ImageFont
-import alternate,physical,series_sources,episode_badges,upcoming_sources
+import alternate,physical,series_sources,episode_badges,upcoming_sources,catalog_ordering
 from catalog_ordering import series_catalog_sort_date, movie_catalog_sort_phase
 ROOT=Path(__file__).resolve().parent;DATA=ROOT/'data';DATA.mkdir(exist_ok=True)
 LANGS={'malayalam':'ml','tamil':'ta','telugu':'te','hindi':'hi'};ZONE=ZoneInfo('Asia/Muscat');NOW=datetime.now(ZONE);TODAY=NOW.date().isoformat()
@@ -796,38 +796,13 @@ def release_description_label(event, release_label=None, today=TODAY):
 
 
 def catalog_sort_date(item):
- # Explicit catalog-level rule: series use latest verified episode;
- # movies use the earliest verified digital date whenever one exists, even if
- # an earlier theatrical date is also recorded. Theatrical is the fallback,
- # followed by physical, then provider premiere/release metadata.
- def valid(values):
-  return sorted({str(value)[:10] for value in values if re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(value or '')[:10])})
- if item.get('type')=='series':
-  return series_catalog_sort_date(item)
- availability=item.get('availability') or []
- digital=[x.get('date') for x in availability if isinstance(x,dict) and x.get('kind')=='digital' and x.get('date')]
- if item.get('releaseKind')=='digital':digital.append(item.get('ottDate') or item.get('releaseDate'))
- dates=valid(digital)
- if dates:return dates[0]
- theatrical=[x.get('date') for x in availability if isinstance(x,dict) and x.get('kind')=='theatrical' and x.get('date')]
- theatrical.extend(x.get('date') for x in item.get('theatricalReleases',[]) if isinstance(x,dict))
- theatrical.append(item.get('originalReleaseDate'))
- dates=valid(theatrical)
- if dates:return dates[0]
- physical_dates=[x.get('date') for x in availability if isinstance(x,dict) and x.get('kind')=='physical' and x.get('date')]
- physical_dates.extend(x.get('date') for x in item.get('physicalReleases',[]) if isinstance(x,dict))
- dates=valid(physical_dates)
- if dates:return dates[0]
- return str(item.get('releaseDate') or item.get('ottDate') or '')[:10]
-
-def catalog_sort_phase(item,today=TODAY):
- # Shared with the public audit to prevent policy/verifier drift.
- return movie_catalog_sort_phase(item,today)
+ return catalog_ordering.catalog_sort_date(item)
 
 
 def catalog_sort_key(item,today=TODAY):
- # Shared key for all eight catalogs: phase first, then canonical newest date.
- return (catalog_sort_phase(item,today),catalog_sort_date(item),str(item.get('name') or ''))
+ # One global newest-to-oldest order across movies and series; no release phases.
+ return catalog_ordering.catalog_sort_key(item)
+
 
 
 def catalog_upcoming_index(catalogs, today=TODAY):
@@ -1106,13 +1081,13 @@ def build():
   dates=[catalog_sort_date(item) for item in items]
   kinds=sorted({str(item.get('releaseKind') or 'unknown') for item in items})
   sort_keys=[catalog_sort_key(item) for item in items]
-  phase_date_sorted=sort_keys==sorted(sort_keys,reverse=True)
-  phase_dates={}
-  for item in items:phase_dates.setdefault(catalog_sort_phase(item),[]).append(catalog_sort_date(item))
-  newest_first_within_phase=all(values==sorted(values,reverse=True) for values in phase_dates.values())
-  sort_audit[cid]={'count':len(items),'sortedNewestToOldest':newest_first_within_phase,'sortedByReleasePhaseThenDate':phase_date_sorted,'newestDate':max(dates) if dates else None,'oldestDate':min(dates) if dates else None,'missingReleaseDates':sum(1 for day in dates if not day),'releaseKinds':{kind:sum(1 for item in items if str(item.get('releaseKind') or 'unknown')==kind) for kind in kinds}}
-  if not newest_first_within_phase or not phase_date_sorted:
-   raise RuntimeError('Catalog ordering audit failed for '+cid)
+  newest_first=sort_keys==sorted(sort_keys,reverse=True)
+  sort_audit[cid]={'count':len(items),'sortedNewestToOldest':newest_first,
+   'newestDate':max(dates) if dates else None,'oldestDate':min((day for day in dates if day),default=None),
+   'missingReleaseDates':sum(1 for day in dates if not day),
+   'releaseKinds':{kind:sum(1 for item in items if str(item.get('releaseKind') or 'unknown')==kind) for kind in kinds}}
+  if not newest_first:
+   raise RuntimeError('Catalog newest-to-oldest ordering audit failed for '+cid)
  malayalam_audit,malayalam_errors=validate_malayalam_catalogs(catalogs,metas)
  if malayalam_errors:
   save('metadata.json',metas);save('unmatched.json',unmatched)
