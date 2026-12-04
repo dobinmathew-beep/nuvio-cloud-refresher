@@ -57,6 +57,13 @@ class CatalogOrderingTests(unittest.TestCase):
             {"kind": "digital", "date": "2026-12-03"}]}
         self.assertEqual(movie_catalog_sort_phase(item, TODAY), 1)
 
+    def test_theatrical_movie_stays_ahead_even_after_ott_release(self):
+        item = {"type": "movie", "availability": [
+            {"kind": "theatrical", "date": "2026-11-20"},
+            {"kind": "digital", "date": "2026-12-03"}]}
+        self.assertEqual(movie_catalog_sort_phase(item, TODAY), 3)
+        self.assertEqual(catalog_sort_date(item), "2026-12-03")
+
     def test_first_digital_arrival_not_later_platform_addition_drives_phase_and_date(self):
         item = {"type": "movie", "availability": [
             {"kind": "digital", "date": "2026-11-20"},
