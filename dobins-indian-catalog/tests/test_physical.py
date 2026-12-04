@@ -31,6 +31,22 @@ class LanguageConflictQuarantineTests(unittest.TestCase):
   self.assertEqual(len(catalogs['dobins_hi_movie']),1)
 
 
+class CatalogRegressionTests(unittest.TestCase):
+ def test_shared_phase_sorting_matches_publisher_policy(self):
+  from catalog_ordering import movie_catalog_sort_phase
+  upcoming={'type':'movie','ottDate':'2026-12-11','availability':[{'kind':'digital','date':'2026-12-11'}]}
+  theatrical={'type':'movie','releaseKind':'theatrical','theatricalReleases':[{'date':'2026-12-03'}]}
+  released={'type':'movie','ottDate':'2026-12-03','availability':[{'kind':'digital','date':'2026-12-03'}]}
+  self.assertEqual(movie_catalog_sort_phase(upcoming,'2026-12-04'),1)
+  self.assertEqual(movie_catalog_sort_phase(theatrical,'2026-12-04'),1)
+  self.assertEqual(movie_catalog_sort_phase(released,'2026-12-04'),0)
+
+ def test_law_imdb_and_tmdb_overrides_use_the_correct_title(self):
+  self.assertEqual(update.DISPLAY_NAME_OVERRIDES['tt43625955'],'Law')
+  self.assertEqual(update.VERIFIED_IMDB_OVERRIDES['malayalam|movie|lawandorder']['name'],'Law')
+  self.assertEqual(update.VERIFIED_TMDB_OVERRIDES['malayalam|movie|lawandorder']['name'],'Law')
+
+
 class UpcomingIndexTests(unittest.TestCase):
  def test_upcoming_index_includes_movie_series_and_imdb_aliases(self):
   catalogs={'dobins_ml_movie':[
