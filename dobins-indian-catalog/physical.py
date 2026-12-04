@@ -125,6 +125,10 @@ def collect(get,load,save,langs,today,now,norm):
   return lang,result,'; '.join(errors) if errors else None
  with ThreadPoolExecutor(max_workers=4) as pool:
   for lang,rows,error in pool.map(listing,langs.items()):
+   if lang=='malayalam':
+    # User-confirmed canonical identity: keep Mayan in the verification queue
+    # even if TMDB's discover index temporarily omits a fresh release.
+    rows.setdefault('1654912',{'name':'Mayan - Chapter 1','kinds':{'theatrical'}})
    if rows:
     discovery[lang]={'checkedAt':now.isoformat(),'titles':{tid:value['name'] for tid,value in rows.items()},'kinds':{tid:sorted(value['kinds']) for tid,value in rows.items()}}
    cached=discovery.get(lang,{})
@@ -143,14 +147,15 @@ def collect(get,load,save,langs,today,now,norm):
   key,lang,tid,name=item;url='https://www.themoviedb.org/movie/'+tid+'/releases'
   try:
    html=get(url,False);editions=releases(html,today);theatrical=theatrical_releases(html,today)
-   if not editions and not theatrical:return key,{'checkedAt':now.isoformat(),'editions':[],'theatrical':[],'events':[]}
-   first=theatrical[0] if theatrical else editions[0]
+   selected_theatrical=preferred_theatrical_releases(theatrical)
+   if not editions and not selected_theatrical:return key,{'checkedAt':now.isoformat(),'editions':[],'theatrical':[],'events':[]}
+   first=selected_theatrical[0] if selected_theatrical else editions[0]
    event={'name':name,'type':'movie','language':lang,'ottDate':first['date'],'sourceRecord':{'tmdbId':int(tid)}}
    meta=alternate.tmdb(event,get,norm)
    if not meta:raise ValueError('Theatrical/physical title identity could not be verified')
    events=[]
-   if theatrical:
-    first=theatrical[0]
+   if selected_theatrical:
+    first=selected_theatrical[0]
     events.append({**event,'name':meta['name'],'poster':meta.get('poster'),'year':meta.get('releaseInfo') or None,'ottDate':first['date'],'platforms':['Theatrical · '+first['country']],'source':url,'sources':[url],'confirmed':True,'releaseKind':'theatrical','releaseDateBasis':'TMDB India theatrical release date' if any(re.search(r'\bindia\b',str(x.get('country') or ''),re.I) or str(x.get('region') or '').upper() in ('IN','IND') for x in theatrical) else 'TMDB earliest worldwide theatrical release date','theatricalReleases':selected_theatrical,'theatricalReleaseEvidence':theatrical,'_verifiedMetadata':meta})
    if editions:
     first=editions[0]
