@@ -893,8 +893,8 @@ def _regional_theatrical_calendar(soup, source_name, source_url, today, langs, n
         return []
     out, seen = [], set()
     date_re = re.compile(
-        r"\\b(?:0?[1-9]|[12]\\d|3[01])\\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?),?\\s+20\\d{2}\\b"
-        r"|\\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\s+0?[1-9]|[12]\\d|3[01],?\\s+20\\d{2}\\b",
+        r"\b(?:0?[1-9]|[12]\d|3[01])\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?),?\s+20\d{2}\b"
+        r"|\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(?:0?[1-9]|[12]\d|3[01]),?\s+20\d{2}\b",
         re.I,
     )
     selectors = ("article", "li", "tr", "[class*=movie]", "[class*=film]", "[class*=release]", "[class*=card]")
@@ -907,13 +907,13 @@ def _regional_theatrical_calendar(soup, source_name, source_url, today, langs, n
                 markers.add(marker); nodes.append(node)
     for node in nodes:
         text = node.get_text(" ", strip=True)
-        if re.search(r"\\b(?:OTT|streaming|digital premiere)\\b", text, re.I):
+        if re.search(r"\b(?:OTT|streaming|digital premiere)\b", text, re.I):
             continue
         title_node = _title_link(node)
         if not title_node:
             continue
-        title = re.sub(r"\\s*\\(20\\d{2}\\)\\s*$", "", title_node.get_text(" ", strip=True)).strip()
-        if not title or len(title) > 140 or re.search(r"\\b(?:trailer|teaser|review|box office|songs?)\\b", title, re.I):
+        title = re.sub(r"\s*\(20\d{2}\)\s*$", "", title_node.get_text(" ", strip=True)).strip()
+        if not title or len(title) > 140 or re.search(r"\b(?:trailer|teaser|review|box office|songs?)\b", title, re.I):
             continue
         match = date_re.search(text)
         if not match:
