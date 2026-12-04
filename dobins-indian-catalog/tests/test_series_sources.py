@@ -29,6 +29,18 @@ class SeriesTests(unittest.TestCase):
   self.assertEqual({x['name'] for x in rows},{'Eyes','Prince of Mollywood'})
   self.assertTrue(all(x['language']=='malayalam' and x['type']=='series' for x in rows))
 
+ def test_upcoming_tmdb_first_air_dates_are_retained_as_future_premieres(self):
+  html = '''<div data-object-id="321"><a href="/tv/321"><h2>Future Malayalam Series</h2></a><span class="release_date">10 December 2026</span></div>'''
+  rows=s.tmdb_rows(html,'2026-12-31')
+  self.assertEqual(rows['321']['date'],'2026-12-10')
+  meta={'id':'tmdb:321','type':'series','name':'Future Malayalam Series','poster':'poster',
+        'description':'A sufficiently detailed series synopsis for metadata validation.',
+        'releaseInfo':'2026','genres':['Drama']}
+  event={'ottDate':'2026-12-10','_futurePremiere':True,'_verifiedMetadata':meta}
+  cached=s.verified_cached_events({'future':{'event':event}},'2026-12-04')
+  self.assertEqual(len(cached),1)
+  self.assertEqual(cached[0]['ottDate'],'2026-12-10')
+
  def test_tvmaze_uses_published_imdb_id_and_episode_identifiers(self):
   m=s.tvmaze_meta({'id':89299,'name':'Pharma','externals':{'imdb':'tt29540636'},'url':'https://tvmaze.com/shows/89299','premiered':'2025-12-19','image':{'original':'poster'}},[{'season':1,'number':1,'name':'Start','airdate':'2025-12-19'}])
   self.assertEqual(m['id'],'tt29540636');self.assertEqual(m['videos'][0]['id'],'tt29540636:1:1')
