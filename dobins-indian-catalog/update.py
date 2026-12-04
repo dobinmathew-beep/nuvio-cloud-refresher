@@ -1003,8 +1003,9 @@ def build():
   expected=LANGS[e['language']]
   complete=bool(mid and meta.get('id')==mid and metadata_is_complete(meta,e['type']))
   published=bool(mid and mid in catalog_ids.get(f"dobins_{expected}_{e['type']}",set()))
-  state='published' if published else 'matched_not_published' if complete else 'metadata_incomplete' if mid else 'unmatched'
-  reason=match.get('reason') or match.get('method') or ('Title identity is not yet resolved' if not mid else 'Matched identity is not yet metadata-complete' if not complete else 'Matched metadata is not yet present in the target catalog')
+  language_conflict=bool(original and not original_language_matches({'language':e['language']},meta))
+  state='published' if published else 'language_conflict_quarantined' if language_conflict else 'matched_not_published' if complete else 'metadata_incomplete' if mid else 'unmatched'
+  reason=('Provider confirms a different original language; excluded from this regional catalog' if language_conflict else match.get('reason') or match.get('method') or ('Title identity is not yet resolved' if not mid else 'Matched identity is not yet metadata-complete' if not complete else 'Matched metadata is not yet present in the target catalog'))
   recent_release_items.append({'title':e['name'],'language':e['language'],'type':e['type'],'releaseDate':day,'releaseDateBasis':'first-verified-digital-arrival' if e.get('type')=='movie' else 'series-release-event','id':mid or None,'matchState':state,'matchReason':reason,'platforms':e.get('platforms') or [],'sources':list(dict.fromkeys(sources)),'detail':e.get('detail'),'resolverDiagnostics':resolver_diagnostics(e,match,meta,pool,published=published)})
  recent_counts={}
  for row in recent_release_items:recent_counts[row['matchState']]=recent_counts.get(row['matchState'],0)+1
