@@ -67,6 +67,19 @@ class UpcomingIndexTests(unittest.TestCase):
   self.assertEqual(series['kind'],'episode')
 
 class PhysicalTests(unittest.TestCase):
+ def test_indian_theatrical_date_takes_precedence_over_earlier_foreign_release(self):
+  rows=[
+   {'date':'2026-03-12','country':'Germany','region':'DE'},
+   {'date':'2026-12-03','country':'India','region':'IN'},
+   {'date':'2026-12-05','country':'United States','region':'US'},
+  ]
+  self.assertEqual(physical.preferred_theatrical_releases(rows),[rows[1]])
+
+ def test_worldwide_theatrical_date_is_fallback_when_india_is_missing(self):
+  rows=[{'date':'2026-03-12','country':'Germany','region':'DE'},
+        {'date':'2026-04-02','country':'United States','region':'US'}]
+  self.assertEqual(physical.preferred_theatrical_releases(rows),[rows[0]])
+
  def test_only_released_physical_rows_qualify(self):
   html='<table class="releases"><h2 class="release" id="GB">United Kingdom</h2><tbody>'
   for day,kind,note in [('01/10/2026','Theatrical',''),('20/10/2026','Physical','Blu-ray'),('01/11/2026','Physical','DVD'),('02/10/2026','Physical',''),('03/10/2026','Physical','VHS')]:html+='<tr>'+''.join('<td>'+x+'</td>' for x in [day,'',kind,'',note])+'</tr>'
