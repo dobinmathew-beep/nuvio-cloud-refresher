@@ -1,6 +1,11 @@
 name: Greta site checks
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [greta-site]
+    paths:
+      - 'greta-web/**'
+      - '.github/workflows/greta-site-checks.yml'
   push:
     branches: [greta-site]
     paths:
