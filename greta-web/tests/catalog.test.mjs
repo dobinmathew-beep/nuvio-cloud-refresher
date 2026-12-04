@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import worker from '../lib/core.mjs';import {buildManifest,replaceOrigin,buildConfiguredPosterUrl,buildSharedRendererUrl} from '../api/service.mjs';import {enrichCatalogItem,mergeEpisodeMetadata} from '../lib/core.mjs';import {buildCatalogPosterUrl,buildJustAddedRendererUrl} from '../lib/core.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import worker from '../lib/core.mjs';import {buildManifest,replaceOrigin,buildConfiguredPosterUrl,buildSharedRendererUrl} from '../api/service.mjs';import {enrichCatalogItem,mergeEpisodeMetadata,sortCatalogMetas} from '../lib/core.mjs';import {buildCatalogPosterUrl,buildJustAddedRendererUrl} from '../lib/core.mjs';
 
 test('only Just Added-eligible catalog entries receive a badge poster request',()=>{
  assert.equal(buildCatalogPosterUrl('https://addon.example','movie','tt1234567',true),'https://addon.example/art/poster/tt1234567?badge=just-added&v=8');
@@ -214,4 +214,42 @@ test('public data-health route exposes GitHub snapshot provenance and catalog co
  const oldFetch=globalThis.fetch;globalThis.fetch=async()=>{throw Error('offline fixture')};
  try{const req={url:'/data-health.json',method:'GET',headers:{host:'addon.example'},query:{path:'/data-health.json'}};const res={headers:{},setHeader(k,v){this.headers[k]=v;this.headers[k.replace(/(^|-)([a-z])/g,(_,p,ch)=>p+ch.toUpperCase())]=v},end(body){this.body=JSON.parse(body)}};await handler(req,res);assert.equal(res.statusCode,200);assert(res.body.snapshots['catalogs.json']);assert(res.body.snapshots['status.json']);assert(res.body.snapshots['metadata.json']);assert.equal(typeof res.body.catalogCounts.dobins_ml_movie,'number');assert(Array.isArray(res.body.catalogIdSets.dobins_ml_movie));assert.equal(typeof res.body.metadataRecords,'number');}
  finally{globalThis.fetch=oldFetch}
+});
+
+
+test('production API movie sorting enforces theatrical, upcoming OTT-only, released OTT-only phases',()=>{
+ const now=new Date('2026-12-04T12:00:00+04:00');
+ const rows=[
+  {type:'movie',name:'Released OTT',availability:[{kind:'digital',date:'2026-12-03'}]},
+  {type:'movie',name:'Upcoming OTT',availability:[{kind:'digital',date:'2026-12-10'}]},
+  {type:'movie',name:'Theatrical',availability:[{kind:'theatrical',date:'2026-11-20'}]},
+  {type:'movie',name:'Theatrical with later OTT',availability:[{kind:'theatrical',date:'2026-11-25'},{kind:'digital',date:'2026-12-15'}]},
+ ];
+ assert.deepEqual(sortCatalogMetas(rows,now).map(x=>x.name),[
+  'Theatrical with later OTT','Theatrical','Upcoming OTT','Released OTT'
+ ]);
+});
+test('production API movie sorting uses the later theatrical or digital date inside theatrical group',()=>{
+ const now=new Date('2026-12-04T12:00:00+04:00');
+ const rows=[
+  {type:'movie',name:'Digital later',availability:[{kind:'theatrical',date:'2026-11-20'},{kind:'digital',date:'2026-12-10'}]},
+  {type:'movie',name:'Theatrical later',availability:[{kind:'theatrical',date:'2026-12-12'},{kind:'digital',date:'2026-11-20'}]},
+ ];
+ assert.deepEqual(sortCatalogMetas(rows,now).map(x=>x.name),['Theatrical later','Digital later']);
+});
+test('production API series sorting uses the latest verified digital or episode date',()=>{
+ const now=new Date('2026-12-04T12:00:00+04:00');
+ const rows=[
+  {type:'series',name:'Older',releaseDate:'2026-12-01',availability:[{kind:'digital',date:'2026-12-01'}]},
+  {type:'series',name:'New episode',releaseDate:'2026-09-01',latestEpisodeReleasedAt:'2026-12-03T20:00:00Z',availability:[{kind:'digital',date:'2026-09-01'}]},
+ ];
+ assert.deepEqual(sortCatalogMetas(rows,now).map(x=>x.name),['New episode','Older']);
+});
+test('production API sorts the complete catalog before pagination',()=>{
+ const now=new Date('2026-12-04T12:00:00+04:00');
+ const rows=Array.from({length:60},(_,i)=>({type:'series',name:'Series '+i,availability:[{kind:'digital',date:'2026-01-01'}]}));
+ rows[59].availability=[{kind:'digital',date:'2026-12-01'}];
+ const ordered=sortCatalogMetas(rows,now);
+ assert.equal(ordered.slice(0,50)[0].name,'Series 59');
+ assert.equal(ordered.slice(50).length,10);
 });
