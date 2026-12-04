@@ -40,7 +40,7 @@ class CatalogRegressionTests(unittest.TestCase):
   self.assertEqual(update.catalog_sort_date(theatrical),'2026-12-03')
   self.assertEqual(update.catalog_sort_date(released),'2026-12-04')
   self.assertGreater(update.catalog_sort_key(upcoming),update.catalog_sort_key(released))
-  self.assertGreater(update.catalog_sort_key(released),update.catalog_sort_key(theatrical))
+  self.assertGreater(update.catalog_sort_key(theatrical,'2026-12-04'),update.catalog_sort_key(released,'2026-12-04'))
 
  def test_law_imdb_and_tmdb_overrides_use_the_correct_title(self):
   self.assertEqual(update.DISPLAY_NAME_OVERRIDES['tt43625955'],'Law')
@@ -218,10 +218,10 @@ class PhysicalTests(unittest.TestCase):
   self.assertEqual(update.catalog_sort_date(theatrical),'2026-12-03')
   self.assertEqual(update.catalog_sort_date(digital),'2026-12-04')
   self.assertEqual(update.catalog_sort_date(later_ott),'2026-12-10')
-  self.assertGreater(update.catalog_sort_key(digital),update.catalog_sort_key(theatrical))
-  self.assertGreater(update.catalog_sort_key(later_ott),update.catalog_sort_key(digital))
+  self.assertGreater(update.catalog_sort_key(theatrical,'2026-12-04'),update.catalog_sort_key(digital,'2026-12-04'))
+  self.assertGreater(update.catalog_sort_key(later_ott,'2026-12-04'),update.catalog_sort_key(digital,'2026-12-04'))
 
- def test_future_ott_date_sorts_after_older_releases_by_date_not_phase(self):
+ def test_future_ott_date_stays_in_pre_digital_phase_ahead_of_released(self):
   upcoming={'type':'movie','name':'Upcoming OTT','ottDate':'2026-12-10',
             'availability':[{'kind':'digital','date':'2026-12-10'}]}
   released={'type':'movie','name':'Already released','ottDate':'2026-12-03',
