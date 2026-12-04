@@ -54,14 +54,13 @@ def original_language_matches(event,meta):
  return bool(original) and original==LANGS[event['language']]
 
 def enrich_original_language(event, meta):
- # A missing Cinemeta field is enriched from independent original-language
- # registries. Accept only a verified matching identity, not a loose title hit.
+ # Fill a missing language field from independent registries. If one provider
+ # explicitly disagrees, require at least two distinct provider families to
+ # corroborate the regional language before correcting that provider value.
  if not isinstance(meta, dict) or original_language_matches(event, meta):
   return meta
- # An explicit conflicting original-language value is a source disagreement,
- # not a missing field; never overwrite it with a weaker fallback source.
- if str(meta.get('original_language') or meta.get('originalLanguage') or '').strip():
-  return meta
+ existing=str(meta.get('original_language') or meta.get('originalLanguage') or '').strip()
+ explicit_conflict=bool(existing)
  try:
   verified=alternate.language_evidence(event, meta, get, norm)
  except Exception:
@@ -75,9 +74,19 @@ def enrich_original_language(event, meta):
                 (event.get('sourceRecord',{}).get('tmdbId') and
                  str(event['sourceRecord']['tmdbId'])==str(verified.get('tmdb_id') or '')))
  if not same_identity:return meta
+ verified_language=str(verified.get('original_language') or verified.get('originalLanguage') or '').strip().lower()
+ verified_language={'malayalam':'ml','tamil':'ta','telugu':'te','hindi':'hi'}.get(verified_language,verified_language)
+ if verified_language!=LANGS.get(event.get('language')):return meta
+ evidence_sources=verified.get('languageEvidenceSources') or []
+ if explicit_conflict and len(set(evidence_sources))<2:
+  return meta
  result=dict(meta)
- result['original_language']=verified.get('original_language') or verified.get('originalLanguage')
+ result['original_language']=verified_language
  result['languageVerificationSource']=verified.get('languageEvidenceSource') or verified.get('metadataSource','verified alternate metadata')
+ result['languageEvidenceSources']=sorted(set(evidence_sources))
+ if explicit_conflict:
+  result['languageConflictResolution']={'previousProviderValue':existing,
+    'resolvedValue':verified_language,'corroboratingProviders':sorted(set(evidence_sources))}
  if verified.get('tmdb_id'):result['tmdb_id']=verified['tmdb_id']
  if verified.get('wikidata_id'):result['wikidata_id']=verified['wikidata_id']
  return result
@@ -972,7 +981,7 @@ def build():
   # Cinemeta often omits original_language. Enrich only from independent
   # provider evidence tied to this exact IMDb/TMDB/TVmaze identity; never infer
   # from the regional feed label, dubbing, subtitles or OTT platform.
-  if m and not str(m.get('original_language') or m.get('originalLanguage') or '').strip():
+  if m and not original_language_matches(e,m):
    m=enrich_original_language(e,m)
   if m and not str(m.get('id','')).startswith('tt'):
    alias=IMDB_ALIAS_BY_METADATA.get(alternate.key(e['type'],str(m.get('id',''))))
