@@ -61,9 +61,10 @@ def movie_catalog_sort_date(item):
         item.get("ottReleaseDate"),
         item.get("releaseDate") if item.get("releaseKind") == "digital" else None,
     ])
-    known = theatrical + digital
-    if known:
-        return max(known)
+    first_theatrical = min(theatrical) if theatrical else ""
+    latest_digital = max(digital) if digital else ""
+    if first_theatrical or latest_digital:
+        return max(first_theatrical, latest_digital)
     physical = _valid_dates([
         *_availability_dates(item, "physical"),
         *(entry.get("date") for entry in item.get("physicalReleases", [])
