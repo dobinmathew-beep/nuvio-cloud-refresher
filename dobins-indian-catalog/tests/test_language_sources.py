@@ -150,5 +150,56 @@ class MultiSourceLanguageTests(unittest.TestCase):
         self.assertNotIn("original_language", result)
 
 
+    def test_exclusion_ledger_lists_unpublished_titles_and_reasons_for_all_languages(self):
+        languages = {
+            "malayalam": ("ml", "Malayalam Example", "tt1000001"),
+            "tamil": ("ta", "Tamil Example", "tt1000002"),
+            "telugu": ("te", "Telugu Example", "tt1000003"),
+            "hindi": ("hi", "Hindi Example", "tt1000004"),
+        }
+        events = []
+        matches = {}
+        unmatched = []
+        metadata = {}
+        catalogs = {}
+        for language, (code, title, imdb_id) in languages.items():
+            events.append({"name": title, "language": language, "type": "movie",
+                           "ottDate": "2026-12-01", "platforms": ["OTT"],
+                           "sources": ["source.example"]})
+            matches[language + "|movie|" + update.norm(title)] = {
+                "id": imdb_id, "reason": "Provider identity found but metadata is incomplete",
+                "diagnostics": {"stage": "metadata_incomplete"}}
+            metadata[imdb_id] = {"id": imdb_id, "type": "movie", "name": title,
+                                 "_metadataMissingFields": ["poster"]}
+            unmatched.append({"name": title, "language": language, "type": "movie",
+                              "reason": "Provider ID resolved, but required metadata is incomplete.",
+                              "metadataMissingFields": ["poster"],
+                              "resolverDiagnostics": {"stage": "metadata_incomplete"}})
+            catalogs["dobins_" + code + "_movie"] = []
+        conflicts = [{
+            "catalog": "dobins_ml_movie", "name": "Malayalam Example",
+            "id": "tt1000001", "expectedLanguage": "malayalam",
+            "providerOriginalLanguage": "hi",
+            "reason": "Provider metadata explicitly identifies a different original language"
+        }]
+        ledger = update.build_exclusion_ledger(
+            events, catalogs, matches, metadata, unmatched, conflicts,
+            "2026-12-04T00:00:00+04:00")
+        self.assertEqual(ledger["count"], 4)
+        self.assertEqual(ledger["byLanguage"],
+                         {"malayalam": 1, "tamil": 1, "telugu": 1, "hindi": 1})
+        self.assertEqual(ledger["items"][0]["reasonCategory"], "explicit_language_conflict")
+        self.assertTrue(all(row["reason"] and row["title"] for row in ledger["items"]))
+
+    def test_exclusion_ledger_omits_titles_already_published(self):
+        event = {"name": "Published Example", "language": "tamil", "type": "movie",
+                 "ottDate": "2026-12-01"}
+        match_key = "tamil|movie|" + update.norm("Published Example")
+        ledger = update.build_exclusion_ledger(
+            [event], {"dobins_ta_movie": [{"id": "tt1000005"}]},
+            {match_key: {"id": "tt1000005"}}, {}, [], [], "now")
+        self.assertEqual(ledger["count"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()
