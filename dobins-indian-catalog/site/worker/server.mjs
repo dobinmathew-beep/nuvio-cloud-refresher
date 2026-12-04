@@ -53,7 +53,8 @@ function moviePhase(item,today){
   return physicalDays(item).length||effectiveCatalogDate(item)?0:-1;
 }
 export function sortCatalogMetas(items,now=new Date()){
-  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Muscat',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).reduce((o,p)=>(o[p.type]=p.value,o),{});\n  const today=parts.year+'-'+parts.month+'-'+parts.day;
+  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Muscat',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).reduce((o,p)=>(o[p.type]=p.value,o),{});
+  const today=parts.year+'-'+parts.month+'-'+parts.day;
   return [...(Array.isArray(items)?items:[])].sort((a,b)=>{
     const ap=moviePhase(a,today),bp=moviePhase(b,today);
     if(ap!==bp)return bp-ap;
