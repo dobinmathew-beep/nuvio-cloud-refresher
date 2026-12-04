@@ -413,7 +413,7 @@ class RegionalTheatricalDiscoveryTests(unittest.TestCase):
             BeautifulSoup(html, "html.parser"), "Filmibeat Tamil theatrical calendar",
             "https://www.filmibeat.com/tamil/movies.html", "2026-11-19",
             {"malayalam":"ml","tamil":"ta","telugu":"te","hindi":"hi"},
-            lambda value: re.sub(r"[^a-z0-9]", "", value.lower()))
+            lambda value: value.lower().replace(" ", ""))
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["language"], "tamil")
 
