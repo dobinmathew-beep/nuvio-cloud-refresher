@@ -187,16 +187,25 @@ def collect(get,load,save,langs,today,now,norm):
 
 
 def catalog_release_date(item):
- """Canonical newest-first date: series episode; movie digital, then theatrical."""
+ """Legacy date helper aligned with the catalog premiere-date policy."""
  def valid(values):
   return sorted({str(value)[:10] for value in values if re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(value or '')[:10])})
- if item.get('type')=='series':
-  return str(item.get('latestEpisodeReleasedAt') or item.get('releaseDate') or item.get('ottDate') or '')[:10]
  availability=item.get('availability') or []
  digital=[x.get('date') for x in availability if isinstance(x,dict) and x.get('kind')=='digital' and x.get('date')]
- if item.get('releaseKind')=='digital':digital.append(item.get('ottDate') or item.get('releaseDate'))
+ if item.get('releaseKind') in (None,'','digital'):
+  digital.append(item.get('ottDate'))
+ if item.get('releaseKind')=='digital':
+  digital.append(item.get('releaseDate'))
  dates=valid(digital)
- if dates:return dates[0]
+ if item.get('type')=='series':
+  if dates:return dates[0]
+  return str(item.get('releaseDate') if item.get('releaseKind')=='digital' else '')[:10]
+ if dates:
+  theatrical=[x.get('date') for x in availability if isinstance(x,dict) and x.get('kind')=='theatrical' and x.get('date')]
+  theatrical.extend(x.get('date') for x in item.get('theatricalReleases',[]) if isinstance(x,dict))
+  theatrical.append(item.get('originalReleaseDate'))
+  tdates=valid(theatrical)
+  return max([dates[0],tdates[0] if tdates else ''])
  theatrical=[x.get('date') for x in availability if isinstance(x,dict) and x.get('kind')=='theatrical' and x.get('date')]
  theatrical.extend(x.get('date') for x in item.get('theatricalReleases',[]) if isinstance(x,dict))
  theatrical.append(item.get('originalReleaseDate'))
@@ -206,4 +215,4 @@ def catalog_release_date(item):
  physical.extend(x.get('date') for x in item.get('physicalReleases',[]) if isinstance(x,dict))
  dates=valid(physical)
  if dates:return dates[0]
- return str(item.get('releaseDate') or item.get('ottDate') or '')[:10]
+ return str(item.get('releaseDate') or '')[:10]
