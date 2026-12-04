@@ -9,7 +9,7 @@ const catalogDefs=Object.entries(LANGS).flatMap(([code,label])=>['movie','series
 const manifest={id:'com.dobin.indian.digital.catalog',version:'1.4.0',name:'Dobins Indian Catalog',description:'Eight Malayalam, Tamil, Telugu and Hindi movie and series catalogs, plus a stream endpoint for explicitly licensed public-domain and Creative Commons films. AIOMetadata companion.',logo:ORIGIN+'/icon.png',resources:[{name:'catalog',types:['movie','series']},{name:'stream',types:['movie','series'],idPrefixes:['tt','tmdb:','tvmaze:']}],types:['movie','series'],idPrefixes:['tt','tmdb:','tvmaze:'],catalogs:catalogDefs,behaviorHints:{configurable:false,configurationRequired:false}};
 const snapshots=new Map(),jobs=new Map();
 
-const DATE_RE=/^\\d{4}-\\d{2}-\\d{2}$/;
+const DATE_RE=/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;
 const validDays=values=>values.map(v=>String(v||'').slice(0,10)).filter(v=>DATE_RE.test(v));
 const availabilityDays=(item,kind)=>(Array.isArray(item.availability)?item.availability:[])
   .filter(x=>x&&x.kind===kind&&x.date).map(x=>x.date);
