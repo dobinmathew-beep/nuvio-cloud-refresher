@@ -106,7 +106,7 @@ class CatalogOrderingTests(unittest.TestCase):
         self.assertEqual([row["name"] for row in ordered],
                          ["Newer theatrical", "Older theatrical", "Released OTT"])
 
-    def test_series_uses_original_digital_premiere_not_latest_episode_date(self):
+    def test_series_uses_latest_verified_episode_date_over_original_premiere(self):
         item = {
             "type": "series",
             "latestEpisodeReleasedAt": "2026-12-03T21:30:00+00:00",
@@ -114,15 +114,15 @@ class CatalogOrderingTests(unittest.TestCase):
             "availability": [{"kind": "digital", "date": "2026-09-06"}],
             "ottDate": "2026-09-06",
         }
-        self.assertEqual(series_catalog_sort_date(item), "2026-09-06")
-        self.assertEqual(catalog_sort_date(item), "2026-09-06")
+        self.assertEqual(series_catalog_sort_date(item), "2026-12-03")
+        self.assertEqual(catalog_sort_date(item), "2026-12-03")
 
-    def test_series_uses_earliest_verified_digital_date_when_no_ott_date(self):
+    def test_series_uses_latest_verified_digital_date_when_multiple_platform_dates_exist(self):
         item = {"type": "series", "availability": [
             {"kind": "digital", "date": "2026-12-03"},
             {"kind": "digital", "date": "2026-09-06"},
         ]}
-        self.assertEqual(series_catalog_sort_date(item), "2026-09-06")
+        self.assertEqual(series_catalog_sort_date(item), "2026-12-03")
 
     def test_upcoming_series_uses_future_digital_premiere(self):
         item = {"type": "series", "releaseKind": "digital",
