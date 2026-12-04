@@ -1,37 +1,87 @@
-"""Shared release-date ordering rules for Indian regional catalogs."""
+"""Canonical newest-to-oldest release-date ordering for all eight regional catalogs."""
 import re
+
+_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _valid_dates(values):
+    """Normalize date or ISO datetime values and discard invalid/missing dates."""
+    result = []
+    for value in values:
+        day = str(value or "")[:10]
+        if _DATE.fullmatch(day):
+            result.append(day)
+    return result
+
+
+def _availability_dates(item, kind):
+    availability = item.get("availability") or []
+    return [
+        entry.get("date")
+        for entry in availability
+        if isinstance(entry, dict)
+        and entry.get("kind") == kind
+        and entry.get("date")
+    ]
 
 
 def series_catalog_sort_date(item):
-    """Return the publisher's series ordering date.
+    """Use the newest verified digital date for a series.
 
-    A verified latest episode takes precedence, followed by the source's
-    current release event, then the original OTT date as a last fallback.
+    Latest released episode is the best signal for a currently running series.
+    Provider digital/release dates and the original OTT date are fallbacks.
     """
-    return str(
-        item.get("latestEpisodeReleasedAt")
-        or item.get("releaseDate")
-        or item.get("ottDate")
-        or ""
-    )[:10]
+    dates = _valid_dates([
+        item.get("latestEpisodeReleasedAt"),
+        item.get("latestEpisodeReleaseDate"),
+        item.get("releaseDate"),
+        item.get("ottDate"),
+        *_availability_dates(item, "digital"),
+    ])
+    return max(dates) if dates else ""
 
-def movie_catalog_sort_phase(item, today):
-    """0 = already digitally released; 1 = upcoming/theatrical/pre-digital."""
-    if item.get("type") != "movie":
-        return 1
-    availability = item.get("availability") or []
-    digital = [
-        entry.get("date")
-        for entry in availability
-        if isinstance(entry, dict) and entry.get("kind") == "digital" and entry.get("date")
-    ]
-    if item.get("ottDate"):
-        digital.append(item.get("ottDate"))
-    elif item.get("releaseKind") == "digital":
-        digital.append(item.get("releaseDate"))
-    dates = sorted({
-        str(value)[:10]
-        for value in digital
-        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(value or "")[:10])
-    })
-    return 0 if dates and dates[0] <= today else 1
+
+def movie_catalog_sort_date(item):
+    """Use the later of theatrical and digital release dates for a movie.
+
+    This makes a later OTT premiere supersede the theatrical date, while
+    retaining theatrical dates for titles without a verified digital date.
+    """
+    theatrical = _valid_dates([
+        *_availability_dates(item, "theatrical"),
+        *(entry.get("date") for entry in item.get("theatricalReleases", [])
+          if isinstance(entry, dict)),
+        item.get("originalReleaseDate"),
+        item.get("theatricalReleaseDate"),
+    ])
+    digital = _valid_dates([
+        *_availability_dates(item, "digital"),
+        item.get("ottDate") if item.get("releaseKind") == "digital" else None,
+        item.get("digitalReleaseDate"),
+        item.get("ottReleaseDate"),
+        item.get("releaseDate") if item.get("releaseKind") == "digital" else None,
+    ])
+    known = theatrical + digital
+    if known:
+        return max(known)
+    physical = _valid_dates([
+        *_availability_dates(item, "physical"),
+        *(entry.get("date") for entry in item.get("physicalReleases", [])
+          if isinstance(entry, dict)),
+    ])
+    if physical:
+        return max(physical)
+    return max(_valid_dates([item.get("releaseDate"), item.get("ottDate")]), default="")
+
+
+def catalog_sort_date(item):
+    """Canonical date used by both the publisher and its ordering audit."""
+    if item.get("type") == "series":
+        return series_catalog_sort_date(item)
+    return movie_catalog_sort_date(item)
+
+
+def catalog_sort_key(item):
+    """Newest dated title first; undated entries last, stable by display name."""
+    day = catalog_sort_date(item)
+    return (bool(day), day, str(item.get("name") or "").casefold())
