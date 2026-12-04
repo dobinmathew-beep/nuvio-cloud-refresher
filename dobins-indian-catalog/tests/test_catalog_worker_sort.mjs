@@ -38,4 +38,4 @@ test('normalization is applied before pagination by returning the entire sorted 
   assert.equal(sortCatalogMetas(rows,now)[0].name,'Series 59');
 });
 
-// Serving-layer regressions run on pull requests as well as catalog refreshes.
+// Serving-layer regressions are required before publication.
