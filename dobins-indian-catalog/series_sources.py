@@ -163,7 +163,7 @@ def collect(get,load,save,langs,today,now,norm):
  buckets={l:sorted([x for x in work if x[1]['language']==l],key=lambda x:x[1].get('releaseDate') or '',reverse=True) for l in langs}
  work=[rows[i] for i in range(max(map(len,buckets.values()),default=0)) for rows in buckets.values() if i<len(rows)]
  def inspect(pair):
-  key,item=pair;lang=item['language'];mid=item['id'];typ=item['discoveryKind'];e={'name':item['name'],'language':lang,'type':'series','ottDate':item.get('releaseDate') or today,'platforms':[],'sourceRecord':{'tmdbId':mid.split(':')[1]} if mid.startswith('tmdb:') else {}}
+  key,item=pair;lang=item['language'];mid=item['id'];typ=item['discoveryKind'];future_premiere=False;e={'name':item['name'],'language':lang,'type':'series','ottDate':item.get('releaseDate') or today,'platforms':[],'sourceRecord':{'tmdbId':mid.split(':')[1]} if mid.startswith('tmdb:') else {}}
   try:
    if typ=='tvmaze':
     show=item['show'];episodes=get('https://api.tvmaze.com/shows/'+str(show['id'])+'/episodes');m=tvmaze_meta(show,episodes);released,basis=latest_release(m,today,item.get('releaseDate'));platforms=[show['webChannel']['name']]
@@ -178,7 +178,7 @@ def collect(get,load,save,langs,today,now,norm):
      rows=get('https://api.tvmaze.com/lookup/shows?imdb='+mid)
      if rows.get('webChannel'):
       eps=get('https://api.tvmaze.com/shows/'+str(rows['id'])+'/episodes');vm=tvmaze_meta(rows,eps);r,b=latest_release(vm,today)
-      if r:released,basis=r,b
+      if r and (not released or r>released):released,basis=r,b
       if vm.get('videos'):m['videos']=vm['videos']
       platforms=[rows['webChannel']['name']]
     except Exception:pass
