@@ -67,6 +67,12 @@ class UpcomingIndexTests(unittest.TestCase):
   self.assertEqual(series['kind'],'episode')
 
 class PhysicalTests(unittest.TestCase):
+ def test_theatrical_release_description_uses_theatrical_label(self):
+  upcoming={'releaseKind':'theatrical','ottDate':'2026-12-10'}
+  released={'releaseKind':'theatrical','ottDate':'2026-12-03'}
+  self.assertEqual(update.release_description_label(upcoming,None,'2026-12-04'),'Upcoming theatrical release')
+  self.assertEqual(update.release_description_label(released,None,'2026-12-04'),'Theatrical release')
+
  def test_indian_theatrical_date_takes_precedence_over_earlier_foreign_release(self):
   rows=[
    {'date':'2026-03-12','country':'Germany','region':'DE'},
