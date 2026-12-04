@@ -37,3 +37,5 @@ test('normalization is applied before pagination by returning the entire sorted 
   rows[59].availability=[{kind:'digital',date:'2026-12-01'}];
   assert.equal(sortCatalogMetas(rows,now)[0].name,'Series 59');
 });
+
+// Serving-layer regressions run on pull requests as well as catalog refreshes.
