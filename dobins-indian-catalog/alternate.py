@@ -377,7 +377,7 @@ def language_evidence(e, meta, get, norm):
         (value.get('tmdb_id') is not None and
          str(value.get('tmdb_id')).removeprefix('tmdb:') in known_tmdb_ids) or
         (value.get('tvmaze_id') is not None and
-         str(value.get('tvmaze_id'))==str(meta.get('tvmaze_id') or meta.get('tvmazeId') or source_record.get('tvmazeId') or ''))
+         str(value.get('tvmaze_id'))==str(meta.get('tvmaze_id') or meta.get('tvmazeId') or source_record.get('tvmazeId') or '')))
   if same:matching.append(value)
  if not matching:return None
  def language_code(value):
