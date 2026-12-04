@@ -65,7 +65,7 @@ function physicalDays(item){
   return validDays([...availabilityDays(item,'physical'),
     ...(Array.isArray(item.physicalReleases)?item.physicalReleases.filter(x=>x&&x.date).map(x=>x.date):[])]);
 }
-function effectiveCatalogDate(item){
+export function effectiveCatalogDate(item){
   if(item.type==='series'){
     const episodes=validDays([item.latestEpisodeReleasedAt,item.latestEpisodeReleaseDate,item.latestDigitalReleaseDate]);
     const digital=digitalDays(item);
@@ -78,7 +78,7 @@ function effectiveCatalogDate(item){
   if(physical.length)return physical.sort()[0];
   return item.releaseKind!=='theatrical'&&item.releaseKind!=='physical'?(validDays([item.releaseDate])[0]||''):'';
 }
-function moviePhase(item,today){
+export function moviePhase(item,today){
   if(item.type!=='movie')return 1;
   const theatrical=theatricalDays(item),digital=digitalDays(item);
   if(theatrical.length)return 3;

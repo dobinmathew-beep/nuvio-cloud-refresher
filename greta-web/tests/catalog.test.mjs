@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import worker from '../lib/core.mjs';import {buildManifest,replaceOrigin,buildConfiguredPosterUrl,buildSharedRendererUrl} from '../api/service.mjs';import {enrichCatalogItem,mergeEpisodeMetadata,sortCatalogMetas} from '../lib/core.mjs';import {buildCatalogPosterUrl,buildJustAddedRendererUrl} from '../lib/core.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import worker from '../lib/core.mjs';import {buildManifest,replaceOrigin,buildConfiguredPosterUrl,buildSharedRendererUrl} from '../api/service.mjs';import {enrichCatalogItem,mergeEpisodeMetadata,sortCatalogMetas,effectiveCatalogDate,moviePhase} from '../lib/core.mjs';import {buildCatalogPosterUrl,buildJustAddedRendererUrl} from '../lib/core.mjs';
 
 test('only Just Added-eligible catalog entries receive a badge poster request',()=>{
  assert.equal(buildCatalogPosterUrl('https://addon.example','movie','tt1234567',true),'https://addon.example/art/poster/tt1234567?badge=just-added&v=8');
@@ -152,9 +152,10 @@ test('public series catalogs preserve canonical release-date order across all pa
   for(const code of ['ml','ta','te','hi']){
    const rows=source['dobins_'+code+'_series'];
    assert(Array.isArray(rows)&&rows.length>0,code+' series seed is missing');
-   const expected=rows.map(x=>x.id);
-   const dates=rows.map(x=>String(x.latestEpisodeReleasedAt||x.releaseDate||x.ottDate||'').slice(0,10));
-   assert.deepEqual(dates,[...dates].sort().reverse(),code+' source series are not newest-to-oldest');
+   const sortedRows=sortCatalogMetas(rows);
+   const expected=sortedRows.map(x=>x.id);
+   const dates=sortedRows.map(x=>effectiveCatalogDate(x));
+   assert.deepEqual(dates,[...dates].sort().reverse(),code+' served series are not newest-to-oldest');
    const actual=[];
    for(let skip=0;skip<expected.length;skip+=50){
     const route='/catalog/series/dobins_'+code+'_series'+(skip?'/skip='+skip:'')+'.json';
@@ -252,4 +253,36 @@ test('production API sorts the complete catalog before pagination',()=>{
  const ordered=sortCatalogMetas(rows,now);
  assert.equal(ordered.slice(0,50)[0].name,'Series 59');
  assert.equal(ordered.slice(50).length,10);
+});
+
+
+test('public movie catalogs serve theatrical-first phases and canonical dates across all pages',async()=>{
+ const originalFetch=globalThis.fetch;
+ globalThis.fetch=async()=>{throw Error('offline fixture')};
+ try{
+  const source=JSON.parse(readFileSync(new URL('../seed/catalogs.json',import.meta.url),'utf8'));
+  for(const code of ['ml','ta','te','hi']){
+   const rows=source['dobins_'+code+'_movie'];
+   assert(Array.isArray(rows)&&rows.length>0,code+' movie seed is missing');
+   const sortedRows=sortCatalogMetas(rows,new Date('2026-12-04T12:00:00+04:00'));
+   const expected=sortedRows.map(x=>x.id);
+   const phases=sortedRows.map(x=>moviePhase(x,'2026-12-04'));
+   assert.deepEqual(phases,[...phases].sort((a,b)=>b-a),code+' movie release phases are not theatrical-first');
+   for(const phase of [...new Set(phases)]){
+    const dates=sortedRows.filter(x=>moviePhase(x,'2026-12-04')===phase).map(x=>effectiveCatalogDate(x));
+    assert.deepEqual(dates,[...dates].sort().reverse(),code+' movie phase '+phase+' is not newest-to-oldest');
+   }
+   const actual=[];
+   for(let skip=0;skip<expected.length;skip+=50){
+    const route='/catalog/movie/dobins_'+code+'_movie'+(skip?'/skip='+skip:'')+'.json';
+    const response=await worker.fetch(new Request('https://addon.example'+route));
+    assert.equal(response.status,200);
+    const payload=await response.json();
+    assert(Array.isArray(payload.metas),code+' returned no movie metas array');
+    actual.push(...payload.metas.map(x=>x.id));
+    if(payload.metas.length<50)break;
+   }
+   assert.deepEqual(actual,expected,code+' public movie order differs from sorted fallback snapshot');
+  }
+ }finally{globalThis.fetch=originalFetch}
 });
