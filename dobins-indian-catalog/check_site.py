@@ -152,10 +152,21 @@ for lang in ('ml', 'ta', 'te', 'hi'):
             local_dates = [catalog_sort_date(item, typ) for item in local_rows]
             valid_dates = [day for day in local_dates if re.fullmatch(r'\d{4}-\d{2}-\d{2}', day)]
             local_sort_keys = [catalog_sort_key(item) for item in local_rows]
+            display_date_mismatches = [
+                {'id': item.get('id'), 'name': item.get('name'),
+                 'displayReleaseDate': item.get('releaseDate'),
+                 'effectiveSortDate': catalog_sort_date(item, typ)}
+                for item in local_rows
+                if str(item.get('releaseDate') or '')[:10] != catalog_sort_date(item, typ)
+            ]
             local_sort_ok = (
                 len(valid_dates) == len(local_dates)
                 and local_sort_keys == sorted(local_sort_keys, reverse=True)
+                and not display_date_mismatches
             )
+            result['displayDatesMatchSortDates'] = not display_date_mismatches
+            result['displayDateMismatchCount'] = len(display_date_mismatches)
+            result['displayDateMismatchSample'] = display_date_mismatches[:10]
             # Public Stremio endpoints may reorder entries sharing the same
             # release date. Validate canonical date order for every public ID;
             # tie ordering is intentionally not significant.
