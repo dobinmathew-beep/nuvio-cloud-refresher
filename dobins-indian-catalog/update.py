@@ -189,8 +189,32 @@ def append_legacy_series(current,legacy,today,metadata_cache=None,require_metada
   current.append(old);known_ids.add(oid)
   if name:known_names.add(name)
  return current
+def exclude_explicit_language_conflicts(catalogs,metadata):
+ # Provider-confirmed original-language conflicts must never be published in
+ # a regional catalog. Quarantine them for review/retry rather than blocking
+ # every otherwise-safe catalog or silently accepting the conflicting title.
+ reverse={code:language for language,code in LANGS.items()}
+ quarantined=[]
+ for cid,items in catalogs.items():
+  match=re.fullmatch(r'dobins_(ml|ta|te|hi)_(movie|series)',cid)
+  if not match:continue
+  expected=reverse[match.group(1)];typ=match.group(2);kept=[]
+  for item in items:
+   mid=str(item.get('id',''))
+   meta=metadata.get(alternate.key(typ,mid))
+   original=str(meta.get('original_language') or meta.get('originalLanguage') or '').strip().lower() if isinstance(meta,dict) else ''
+   if original and not original_language_matches({'language':expected},meta):
+    quarantined.append({'catalog':cid,'name':str(item.get('name','')),'id':mid,
+                        'expectedLanguage':expected,'providerOriginalLanguage':original,
+                        'reason':'Excluded from publication: provider metadata explicitly identifies a different original language'})
+    continue
+   kept.append(item)
+  catalogs[cid]=kept
+ return quarantined
+
+
 def validate_malayalam_catalogs(catalogs,metadata):
- # Preserve identity and metadata integrity checks; original language is diagnostic only.
+ # Verify identity and metadata integrity after explicit language conflicts are quarantined.
  checked=0;errors=[];missing_language=0;conflicts=[]
  reverse={code:language for language,code in LANGS.items()}
  for cid,items in catalogs.items():
@@ -223,7 +247,7 @@ def validate_malayalam_catalogs(catalogs,metadata):
  return {'checked':checked,'passed':checked-len(errors),'failed':len(errors),
          'missingOriginalLanguageField':missing_language,'languageConflicts':len(conflicts),
          'languageConflictsSample':conflicts[:60],
-         'policy':'source-assigned regional catalog; explicit original-language conflicts are rejected; missing language remains diagnostic'},errors
+         'policy':'explicit original-language conflicts are quarantined before publication; missing language remains diagnostic'},errors
 
 def cycle(now=NOW):
  # Use the same two-hour cycle as the lightweight schedule gate.
@@ -936,6 +960,12 @@ def build():
    catalogs[cid]=old_catalogs[cid]
    catalogs[cid].sort(key=catalog_sort_key,reverse=True)
  save('catalog-added.json',added_at)
+ language_conflicts=exclude_explicit_language_conflicts(catalogs,metas)
+ save('language-conflicts.json',{'generatedAt':NOW.isoformat(),
+      'policy':'exclude only when provider metadata explicitly confirms a conflicting original language; retain missing-language titles for diagnostic review',
+      'count':len(language_conflicts),'byCatalog':{cid:sum(1 for row in language_conflicts if row['catalog']==cid) for cid in catalogs},
+      'items':language_conflicts})
+ for items in catalogs.values():items.sort(key=catalog_sort_key,reverse=True)
  sort_audit={}
  for cid,items in catalogs.items():
   dates=[catalog_sort_date(item) for item in items]
