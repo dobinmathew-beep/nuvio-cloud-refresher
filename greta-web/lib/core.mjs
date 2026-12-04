@@ -65,7 +65,7 @@ function physicalDays(item){
   return validDays([...availabilityDays(item,'physical'),
     ...(Array.isArray(item.physicalReleases)?item.physicalReleases.filter(x=>x&&x.date).map(x=>x.date):[])]);
 }
-function effectiveCatalogDate(item){
+export function effectiveCatalogDate(item){
   if(item.type==='series'){
     const episodes=validDays([item.latestEpisodeReleasedAt,item.latestEpisodeReleaseDate,item.latestDigitalReleaseDate]);
     const digital=digitalDays(item);
