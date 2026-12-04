@@ -1,19 +1,19 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-04T10:49:17.296623+04:00 (Oman time)
-**Overall stored outputs:** 3/4 passed
-**This run's scope:** addon — 1/1 passed
+**Checked:** 2026-12-04T11:08:54.101208+04:00 (Oman time)
+**Overall stored outputs:** 2/4 passed
+**This run's scope:** addon — 0/1 passed
 
 | Output | Result |
 |---|---|
-| Addon | PASS |
+| Addon | FAIL |
 | Epg | PASS |
 | Backdrops | FAIL |
 | Reels | PASS |
 
-## Addon — PASS
+## Addon — FAIL
 - **PASS** public manifest: {"name": "The Great Indian Addon", "catalogs": 8}
-- **PASS** all eight public catalog endpoints: {"catalogs": 8, "entries": {"dobins_ml_movie": 112, "dobins_ml_series": 67, "dobins_ta_movie": 118, "dobins_ta_series": 122, "dobins_te_movie": 142, "dobins_te_series": 123, "dobins_hi_movie": 160, "dobins_hi_series": 362}, "source_commit": "0d1387d704a9bd4c543c935c20ad48a133392e8d", "order_checks": {"dobins_ml_movie": {"entries": 112, "order": "release-dates-match", "newest": "2026-12-11", "oldest": "1959-01-01"}, "dobins_ml_series": {"entries": 67, "order": "release-dates-match", "newest": "2026-12-14", "oldest": "2011-01-31"}, "dobins_ta_movie": {"entries": 118, "order": "release-dates-match", "newest": "2026-12-04", "oldest": "1965-01-01"}, "dobins_ta_series": {"entries": 122, "order": "
+- **FAIL** all eight public catalog endpoints: "catalog release-order verification failed: [{\"catalog\": \"dobins_ml_movie\", \"error\": \"dobins_ml_movie is not newest-to-oldest at index 37: 1959-01-01 then 2026-12-03\"}, {\"catalog\": \"dobins_ta_movie\", \"error\": \"dobins_ta_movie is not newest-to-oldest at index 47: 1965-01-01 then 2026-11-30\"}, {\"catalog\": \"dobins_te_movie\", \"error\": \"dobins_te_movie is not newest-to-oldest at index 56: 2004-07-05 then 2026-12-04\"}, {\"catalog\": \"dobins_hi_movie\", \"error\": \"dobins_hi_movie is not newest-to-oldest at index 73: 1962-05-03 then 2026-12-04\"}]"
 - **PASS** public health endpoint: {"checkout": {"ready": false, "configured": false, "provider": "Bank Muscat", "amountMode": "provider-entered"}}
 
 ## Epg — PASS
