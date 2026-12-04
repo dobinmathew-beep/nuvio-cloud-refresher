@@ -188,7 +188,7 @@ class MultiSourceLanguageTests(unittest.TestCase):
         self.assertEqual(ledger["count"], 4)
         self.assertEqual(ledger["byLanguage"],
                          {"malayalam": 1, "tamil": 1, "telugu": 1, "hindi": 1})
-        self.assertEqual(ledger["items"][0]["reasonCategory"], "explicit_language_conflict")
+        self.assertEqual(sum(row["reasonCategory"] == "explicit_language_conflict" for row in ledger["items"]), 1)
         self.assertTrue(all(row["reason"] and row["title"] for row in ledger["items"]))
 
     def test_exclusion_ledger_omits_titles_already_published(self):
