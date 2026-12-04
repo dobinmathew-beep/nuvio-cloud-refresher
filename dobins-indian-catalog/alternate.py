@@ -343,7 +343,7 @@ def language_evidence(e, meta, get, norm):
  evidence_event=dict(e)
  source_record=dict(e.get('sourceRecord') or {})
  imdb_id=meta.get('imdb_id') or meta.get('imdbId')
- if not imdb_id and is_imdb_id(meta.get('id')):imdb_id=meta.get('id')
+ if not imdb_id and re.fullmatch(r'tt\\d{7,}',str(meta.get('id') or '')):imdb_id=meta.get('id')
  tmdb_id=meta.get('tmdb_id') or meta.get('tmdbId')
  if not tmdb_id and str(meta.get('id') or '').startswith('tmdb:'):
   tmdb_id=str(meta.get('id')).split(':',1)[1]
