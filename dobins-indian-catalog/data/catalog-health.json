@@ -1,6 +1,7 @@
 {
-  "checkedAt": "2026-12-04T21:15:43.671064+00:00",
+  "checkedAt": "2026-12-04T23:02:56.023105+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
+  "workerUrl": "https://dobins-indian-catalog.quickfield138.chatgpt.site",
   "state": "ok",
   "checks": [
     {
@@ -11,12 +12,68 @@
         "status.json": "github_raw",
         "metadata.json": "github_raw"
       },
-      "statusTimestampMatches": false,
+      "statusTimestampMatches": true,
       "catalogCountsMatch": true,
       "catalogIdsMatch": true,
       "metadataRecords": 2033,
-      "warning": "Public status.json timestamp is behind the latest GitHub status; catalog data itself is current.",
+      "warning": null,
       "error": null
+    },
+    {
+      "path": "Worker /catalog/movie/dobins_ml_movie.json",
+      "state": "ok",
+      "workerCount": 132,
+      "error": null,
+      "catalogState": "ok"
+    },
+    {
+      "path": "Worker /catalog/series/dobins_ml_series.json",
+      "state": "ok",
+      "workerCount": 65,
+      "error": null,
+      "catalogState": "ok"
+    },
+    {
+      "path": "Worker /catalog/movie/dobins_ta_movie.json",
+      "state": "ok",
+      "workerCount": 121,
+      "error": null,
+      "catalogState": "ok"
+    },
+    {
+      "path": "Worker /catalog/series/dobins_ta_series.json",
+      "state": "ok",
+      "workerCount": 156,
+      "error": null,
+      "catalogState": "ok"
+    },
+    {
+      "path": "Worker /catalog/movie/dobins_te_movie.json",
+      "state": "ok",
+      "workerCount": 141,
+      "error": null,
+      "catalogState": "ok"
+    },
+    {
+      "path": "Worker /catalog/series/dobins_te_series.json",
+      "state": "ok",
+      "workerCount": 138,
+      "error": null,
+      "catalogState": "ok"
+    },
+    {
+      "path": "Worker /catalog/movie/dobins_hi_movie.json",
+      "state": "ok",
+      "workerCount": 164,
+      "error": null,
+      "catalogState": "ok"
+    },
+    {
+      "path": "Worker /catalog/series/dobins_hi_series.json",
+      "state": "ok",
+      "workerCount": 559,
+      "error": null,
+      "catalogState": "ok"
     },
     {
       "path": "/meta/* (all regional catalog audits)",
@@ -426,6 +483,108 @@
       "check": "ok"
     }
   ],
+  "workerCatalogs": [
+    {
+      "catalogId": "dobins_ml_movie",
+      "path": "/catalog/movie/dobins_ml_movie.json",
+      "localCount": 132,
+      "state": "ok",
+      "workerCount": 132,
+      "missingIds": [],
+      "extraIds": [],
+      "sortedNewestToOldest": true,
+      "dateMismatchCount": 0,
+      "dateMismatchSample": []
+    },
+    {
+      "catalogId": "dobins_ml_series",
+      "path": "/catalog/series/dobins_ml_series.json",
+      "localCount": 65,
+      "state": "ok",
+      "workerCount": 65,
+      "missingIds": [],
+      "extraIds": [],
+      "sortedNewestToOldest": true,
+      "dateMismatchCount": 0,
+      "dateMismatchSample": []
+    },
+    {
+      "catalogId": "dobins_ta_movie",
+      "path": "/catalog/movie/dobins_ta_movie.json",
+      "localCount": 121,
+      "state": "ok",
+      "workerCount": 121,
+      "missingIds": [],
+      "extraIds": [],
+      "sortedNewestToOldest": true,
+      "dateMismatchCount": 0,
+      "dateMismatchSample": []
+    },
+    {
+      "catalogId": "dobins_ta_series",
+      "path": "/catalog/series/dobins_ta_series.json",
+      "localCount": 156,
+      "state": "ok",
+      "workerCount": 156,
+      "missingIds": [],
+      "extraIds": [],
+      "sortedNewestToOldest": true,
+      "dateMismatchCount": 0,
+      "dateMismatchSample": []
+    },
+    {
+      "catalogId": "dobins_te_movie",
+      "path": "/catalog/movie/dobins_te_movie.json",
+      "localCount": 141,
+      "state": "ok",
+      "workerCount": 141,
+      "missingIds": [],
+      "extraIds": [],
+      "sortedNewestToOldest": true,
+      "dateMismatchCount": 0,
+      "dateMismatchSample": []
+    },
+    {
+      "catalogId": "dobins_te_series",
+      "path": "/catalog/series/dobins_te_series.json",
+      "localCount": 138,
+      "state": "ok",
+      "workerCount": 138,
+      "missingIds": [],
+      "extraIds": [],
+      "sortedNewestToOldest": true,
+      "dateMismatchCount": 0,
+      "dateMismatchSample": []
+    },
+    {
+      "catalogId": "dobins_hi_movie",
+      "path": "/catalog/movie/dobins_hi_movie.json",
+      "localCount": 164,
+      "state": "ok",
+      "workerCount": 164,
+      "missingIds": [],
+      "extraIds": [],
+      "sortedNewestToOldest": true,
+      "dateMismatchCount": 0,
+      "dateMismatchSample": []
+    },
+    {
+      "catalogId": "dobins_hi_series",
+      "path": "/catalog/series/dobins_hi_series.json",
+      "localCount": 559,
+      "state": "ok",
+      "workerCount": 559,
+      "missingIds": [],
+      "extraIds": [],
+      "sortedNewestToOldest": true,
+      "dateMismatchCount": 0,
+      "dateMismatchSample": []
+    }
+  ],
+  "workerCatalogSummary": {
+    "checked": 8,
+    "failed": 0
+  },
   "regionalMetadataAudit": {
     "state": "ok",
     "checked": 1476,
