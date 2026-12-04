@@ -798,9 +798,13 @@ def catalog_sort_date(item):
  return catalog_ordering.catalog_sort_date(item)
 
 
+def catalog_sort_phase(item,today=TODAY):
+ return catalog_ordering.catalog_sort_phase(item,today)
+
+
 def catalog_sort_key(item,today=TODAY):
- # One global newest-to-oldest order across movies and series; no release phases.
- return catalog_ordering.catalog_sort_key(item)
+ # Shared phase-first movie order and newest-first date order for all catalogs.
+ return catalog_ordering.catalog_sort_key(item,today)
 
 
 
