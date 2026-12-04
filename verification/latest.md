@@ -1,6 +1,6 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-04T10:48:19.605734+04:00 (Oman time)
+**Checked:** 2026-12-04T10:49:17.296623+04:00 (Oman time)
 **Overall stored outputs:** 3/4 passed
 **This run's scope:** addon — 1/1 passed
 
@@ -13,7 +13,7 @@
 
 ## Addon — PASS
 - **PASS** public manifest: {"name": "The Great Indian Addon", "catalogs": 8}
-- **PASS** all eight public catalog endpoints: {"catalogs": 8, "entries": {"dobins_ml_movie": 112, "dobins_ml_series": 67, "dobins_ta_movie": 118, "dobins_ta_series": 122, "dobins_te_movie": 142, "dobins_te_series": 123, "dobins_hi_movie": 160, "dobins_hi_series": 362}, "source_commit": "8ba7fcac613e1b791fdb86763f3133095143eb50", "order_checks": {"dobins_ml_movie": {"entries": 112, "order": "release-dates-match", "newest": "2026-12-11", "oldest": "1959-01-01"}, "dobins_ml_series": {"entries": 67, "order": "release-dates-match", "newest": "2026-12-14", "oldest": "2011-01-31"}, "dobins_ta_movie": {"entries": 118, "order": "release-dates-match", "newest": "2026-12-04", "oldest": "1965-01-01"}, "dobins_ta_series": {"entries": 122, "order": "
+- **PASS** all eight public catalog endpoints: {"catalogs": 8, "entries": {"dobins_ml_movie": 112, "dobins_ml_series": 67, "dobins_ta_movie": 118, "dobins_ta_series": 122, "dobins_te_movie": 142, "dobins_te_series": 123, "dobins_hi_movie": 160, "dobins_hi_series": 362}, "source_commit": "0d1387d704a9bd4c543c935c20ad48a133392e8d", "order_checks": {"dobins_ml_movie": {"entries": 112, "order": "release-dates-match", "newest": "2026-12-11", "oldest": "1959-01-01"}, "dobins_ml_series": {"entries": 67, "order": "release-dates-match", "newest": "2026-12-14", "oldest": "2011-01-31"}, "dobins_ta_movie": {"entries": 118, "order": "release-dates-match", "newest": "2026-12-04", "oldest": "1965-01-01"}, "dobins_ta_series": {"entries": 122, "order": "
 - **PASS** public health endpoint: {"checkout": {"ready": false, "configured": false, "provider": "Bank Muscat", "amountMode": "provider-entered"}}
 
 ## Epg — PASS
