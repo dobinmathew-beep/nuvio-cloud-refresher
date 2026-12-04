@@ -7,7 +7,7 @@ from bs4 import BeautifulSoup
 from rapidfuzz.fuzz import ratio
 
 POLICY='tmdb-tvmaze-v3'
-RESOLVER_POLICY='tmdb-imdb-tvmaze-wikidata-v11-identity-language-guard'
+RESOLVER_POLICY='tmdb-imdb-tvmaze-wikidata-v12-cross-source-language-consensus'
 def key(typ,mid):return mid if mid.startswith('tt') else typ+'|'+mid
 def artid(typ,mid):return mid if mid.startswith('tt') else typ+'~'+mid
 def plain(name):
@@ -366,10 +366,21 @@ def language_evidence(e, meta, get, norm):
   return {'malayalam':'ml','tamil':'ta','telugu':'te','hindi':'hi'}.get(value,value)
  languages={language_code(x.get('original_language') or x.get('originalLanguage')) for x in matching}
  if len(languages)!=1:return None
- # Prefer TMDB, then Wikidata, then TVmaze when all available sources agree.
+ # Count distinct independent provider families. TMDB title search and direct
+ # TMDB lookup are one provider, not two independent confirmations.
+ providers=set()
+ for value in matching:
+  source=str(value.get('metadataSource') or '').lower()
+  if 'wikidata' in source:providers.add('Wikidata')
+  elif 'tvmaze' in source:providers.add('TVmaze')
+  elif 'themoviedb.org' in source or 'tmdb' in source:providers.add('TMDB')
  matching.sort(key=lambda x:('Wikidata' not in str(x.get('metadataSource','')),
                               'TMDB' in str(x.get('metadataSource',''))),reverse=True)
- return matching[0]
+ result=dict(matching[0])
+ result['languageEvidenceSources']=sorted(providers)
+ result['languageEvidenceProviderCount']=len(providers)
+ result['languageEvidenceConsensus']='independent-provider-agreement'
+ return result
 
 def resolve(e,get,norm):
  """Resolve explicit provider IDs first; only then use title-based discovery."""
