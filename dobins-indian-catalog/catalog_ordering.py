@@ -36,6 +36,21 @@ def _availability_dates(item, kind):
     ]
 
 
+def _theatrical_dates(item):
+    """Only explicit theatrical evidence may classify a movie as theatrical."""
+    dates = [
+        *_availability_dates(item, "theatrical"),
+        *(entry.get("date") for entry in item.get("theatricalReleases", [])
+          if isinstance(entry, dict)),
+        item.get("theatricalReleaseDate"),
+    ]
+    if item.get("hasTheatricalRelease"):
+        dates.append(item.get("originalReleaseDate"))
+    if item.get("releaseKind") == "theatrical":
+        dates.append(item.get("releaseDate"))
+    return _valid_dates(dates)
+
+
 def _digital_dates(item):
     """Verified digital dates; never mistake a theatrical/physical date for OTT."""
     dates = _valid_dates([
@@ -71,13 +86,7 @@ def series_catalog_sort_date(item):
 
 def movie_catalog_sort_date(item):
     """Use later of first theatrical date and first digital arrival."""
-    theatrical = _valid_dates([
-        *_availability_dates(item, "theatrical"),
-        *(entry.get("date") for entry in item.get("theatricalReleases", [])
-          if isinstance(entry, dict)),
-        item.get("originalReleaseDate"),
-        item.get("theatricalReleaseDate"),
-    ])
+    theatrical = _theatrical_dates(item)
     first_theatrical = min(theatrical) if theatrical else ""
     first_digital = _first_digital_date(item)
     if first_theatrical or first_digital:
@@ -99,13 +108,7 @@ def movie_catalog_sort_phase(item, today=None):
     if item.get("type") != "movie":
         return 1
     today = today or _today_muscat()
-    theatrical = _valid_dates([
-        *_availability_dates(item, "theatrical"),
-        *(entry.get("date") for entry in item.get("theatricalReleases", [])
-          if isinstance(entry, dict)),
-        item.get("originalReleaseDate"),
-        item.get("theatricalReleaseDate"),
-    ])
+    theatrical = _theatrical_dates(item)
     first_digital = _first_digital_date(item)
     # Any verified theatrical release keeps the movie in the theatrical group,
     # even when its OTT release has already happened. The later of the first
