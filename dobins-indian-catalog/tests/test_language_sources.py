@@ -257,8 +257,9 @@ class MultiSourceLanguageTests(unittest.TestCase):
             seen["tvmaze"] = dict(event["sourceRecord"])
             return {"id": "tt1234567", "imdb_id": "tt1234567",
                     "original_language": "ml", "metadataSource": "TVmaze exact ID"}
-        def tmdb(event, get, normalize):
+        def tmdb(event, get, normalize, enforce_language=True):
             seen["tmdb"] = dict(event["sourceRecord"])
+            seen["tmdb_enforce_language"] = enforce_language
             return {"id": "tmdb:123", "tmdb_id": 123, "imdb_id": "tt1234567",
                     "original_language": "ml", "metadataSource": "TMDB detail"}
         def search(event, get, normalize):
@@ -280,6 +281,7 @@ class MultiSourceLanguageTests(unittest.TestCase):
             self.assertEqual(seen[provider]["tmdbId"], 123)
             self.assertEqual(seen[provider]["tvmazeId"], 77)
         self.assertEqual(result["languageEvidenceSources"], ["TMDB", "TVmaze"])
+        self.assertFalse(seen["tmdb_enforce_language"])
 
     def test_two_provider_consensus_overrides_one_conflicting_provider(self):
         originals = (alternate.tvmaze, alternate.tmdb, alternate.tmdb_search,
@@ -330,6 +332,32 @@ class MultiSourceLanguageTests(unittest.TestCase):
             (alternate.tvmaze, alternate.tmdb, alternate.tmdb_search,
              alternate.wikidata_language) = originals
         self.assertIsNone(result)
+
+
+    def test_two_provider_consensus_can_override_a_conflicting_tmdb_value(self):
+        originals = (alternate.tvmaze, alternate.tmdb, alternate.tmdb_search,
+                     alternate.wikidata_language)
+        alternate.tvmaze = lambda *args: {
+            "id": "tt1234567", "imdb_id": "tt1234567",
+            "original_language": "hi", "metadataSource": "TVmaze exact ID"}
+        alternate.tmdb = lambda *args: {
+            "id": "tmdb:123", "tmdb_id": 123, "imdb_id": "tt1234567",
+            "original_language": "en", "metadataSource": "TMDB detail"}
+        alternate.tmdb_search = lambda *args: None
+        alternate.wikidata_language = lambda *args: {
+            "id": "tt1234567", "imdb_id": "tt1234567",
+            "original_language": "hi", "metadataSource": "Wikidata P364"}
+        try:
+            result = alternate.language_evidence(
+                {"name": "Example", "language": "hindi", "type": "series",
+                 "ottDate": "2026-12-04", "sourceRecord": {}},
+                {"id": "tt1234567", "imdb_id": "tt1234567", "tmdb_id": 123},
+                lambda *args: {}, norm)
+        finally:
+            (alternate.tvmaze, alternate.tmdb, alternate.tmdb_search,
+             alternate.wikidata_language) = originals
+        self.assertEqual(result["original_language"], "hi")
+        self.assertEqual(result["languageEvidenceSources"], ["TVmaze", "Wikidata"])
 
 
 if __name__ == "__main__":
