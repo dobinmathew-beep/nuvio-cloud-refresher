@@ -43,8 +43,11 @@ def _digital_dates(item):
         item.get("ottDate") if item.get("releaseKind") in (None, "", "digital") else None,
         item.get("digitalReleaseDate"),
         item.get("ottReleaseDate"),
-        item.get("releaseDate") if item.get("releaseKind") == "digital" else None,
     ])
+    # releaseDate is a last-resort fallback only. It may be the original
+    # theatrical date even when releaseKind has since become digital.
+    if not dates and item.get("releaseKind") == "digital":
+        dates = _valid_dates([item.get("releaseDate")])
     return dates
 
 
