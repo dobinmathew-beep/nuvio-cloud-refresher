@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import worker from '../lib/core.mjs';import {buildManifest,replaceOrigin,buildConfiguredPosterUrl,buildSharedRendererUrl} from '../api/service.mjs';import {enrichCatalogItem,mergeEpisodeMetadata,sortCatalogMetas,effectiveCatalogDate} from '../lib/core.mjs';import {buildCatalogPosterUrl,buildJustAddedRendererUrl} from '../lib/core.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import worker from '../lib/core.mjs';import {buildManifest,replaceOrigin,buildConfiguredPosterUrl,buildSharedRendererUrl} from '../api/service.mjs';import {enrichCatalogItem,mergeEpisodeMetadata,sortCatalogMetas,effectiveCatalogDate,moviePhase} from '../lib/core.mjs';import {buildCatalogPosterUrl,buildJustAddedRendererUrl} from '../lib/core.mjs';
 
 test('only Just Added-eligible catalog entries receive a badge poster request',()=>{
  assert.equal(buildCatalogPosterUrl('https://addon.example','movie','tt1234567',true),'https://addon.example/art/poster/tt1234567?badge=just-added&v=8');
@@ -264,10 +264,14 @@ test('public movie catalogs serve theatrical-first phases and canonical dates ac
   for(const code of ['ml','ta','te','hi']){
    const rows=source['dobins_'+code+'_movie'];
    assert(Array.isArray(rows)&&rows.length>0,code+' movie seed is missing');
-   const sortedRows=sortCatalogMetas(rows);
+   const sortedRows=sortCatalogMetas(rows,new Date('2026-12-04T12:00:00+04:00'));
    const expected=sortedRows.map(x=>x.id);
-   const dates=sortedRows.map(x=>effectiveCatalogDate(x));
-   assert.deepEqual(dates,[...dates].sort().reverse(),code+' served movies are not newest-to-oldest within their phases');
+   const phases=sortedRows.map(x=>moviePhase(x,'2026-12-04'));
+   assert.deepEqual(phases,[...phases].sort((a,b)=>b-a),code+' movie release phases are not theatrical-first');
+   for(const phase of [...new Set(phases)]){
+    const dates=sortedRows.filter(x=>moviePhase(x,'2026-12-04')===phase).map(x=>effectiveCatalogDate(x));
+    assert.deepEqual(dates,[...dates].sort().reverse(),code+' movie phase '+phase+' is not newest-to-oldest');
+   }
    const actual=[];
    for(let skip=0;skip<expected.length;skip+=50){
     const route='/catalog/movie/dobins_'+code+'_movie'+(skip?'/skip='+skip:'')+'.json';
