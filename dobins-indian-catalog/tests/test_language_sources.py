@@ -119,7 +119,7 @@ class MultiSourceLanguageTests(unittest.TestCase):
 
     def test_expanded_source_policy_invalidates_old_match_cache(self):
         self.assertEqual(alternate.POLICY, "tmdb-tvmaze-v3")
-        self.assertEqual(alternate.RESOLVER_POLICY, "tmdb-imdb-tvmaze-wikidata-v11-identity-language-guard")
+        self.assertEqual(alternate.RESOLVER_POLICY, "tmdb-imdb-tvmaze-wikidata-v12-cross-source-language-consensus")
 
     def test_enrichment_accepts_verified_tmdb_cross_reference(self):
         original = update.alternate.language_evidence
@@ -148,6 +148,105 @@ class MultiSourceLanguageTests(unittest.TestCase):
         finally:
             update.alternate.language_evidence = original
         self.assertNotIn("original_language", result)
+
+
+    def test_exclusion_ledger_lists_unpublished_titles_and_reasons_for_all_languages(self):
+        languages = {
+            "malayalam": ("ml", "Malayalam Example", "tt1000001"),
+            "tamil": ("ta", "Tamil Example", "tt1000002"),
+            "telugu": ("te", "Telugu Example", "tt1000003"),
+            "hindi": ("hi", "Hindi Example", "tt1000004"),
+        }
+        events = []
+        matches = {}
+        unmatched = []
+        metadata = {}
+        catalogs = {}
+        for language, (code, title, imdb_id) in languages.items():
+            events.append({"name": title, "language": language, "type": "movie",
+                           "ottDate": "2026-12-01", "platforms": ["OTT"],
+                           "sources": ["source.example"]})
+            matches[language + "|movie|" + update.norm(title)] = {
+                "id": imdb_id, "reason": "Provider identity found but metadata is incomplete",
+                "diagnostics": {"stage": "metadata_incomplete"}}
+            metadata[imdb_id] = {"id": imdb_id, "type": "movie", "name": title,
+                                 "_metadataMissingFields": ["poster"]}
+            unmatched.append({"name": title, "language": language, "type": "movie",
+                              "reason": "Provider ID resolved, but required metadata is incomplete.",
+                              "metadataMissingFields": ["poster"],
+                              "resolverDiagnostics": {"stage": "metadata_incomplete"}})
+            catalogs["dobins_" + code + "_movie"] = []
+        conflicts = [{
+            "catalog": "dobins_ml_movie", "name": "Malayalam Example",
+            "id": "tt1000001", "expectedLanguage": "malayalam",
+            "providerOriginalLanguage": "hi",
+            "reason": "Provider metadata explicitly identifies a different original language"
+        }]
+        ledger = update.build_exclusion_ledger(
+            events, catalogs, matches, metadata, unmatched, conflicts,
+            "2026-12-04T00:00:00+04:00")
+        self.assertEqual(ledger["count"], 4)
+        self.assertEqual(ledger["byLanguage"],
+                         {"malayalam": 1, "tamil": 1, "telugu": 1, "hindi": 1})
+        self.assertEqual(sum(row["reasonCategory"] == "explicit_language_conflict" for row in ledger["items"]), 1)
+        self.assertTrue(all(row["reason"] and row["title"] for row in ledger["items"]))
+
+    def test_exclusion_ledger_omits_titles_already_published(self):
+        event = {"name": "Published Example", "language": "tamil", "type": "movie",
+                 "ottDate": "2026-12-01"}
+        match_key = "tamil|movie|" + update.norm("Published Example")
+        ledger = update.build_exclusion_ledger(
+            [event], {"dobins_ta_movie": [{"id": "tt1000005"}]},
+            {match_key: {"id": "tt1000005"}}, {}, [], [], "now")
+        self.assertEqual(ledger["count"], 0)
+
+
+    def test_exclusion_ledger_reports_previous_catalog_entries_not_rediscovered(self):
+        old = {"id": "tt1000006", "type": "movie", "name": "Former Catalog Title",
+               "releaseDate": "2025-01-01", "sources": ["old-source.example"]}
+        ledger = update.build_exclusion_ledger(
+            [], {"dobins_te_movie": []}, {}, {}, [], [], "now",
+            {"dobins_te_movie": [old]})
+        self.assertEqual(ledger["count"], 1)
+        row = ledger["items"][0]
+        self.assertEqual(row["title"], "Former Catalog Title")
+        self.assertEqual(row["reasonCategory"], "metadata_missing")
+        self.assertEqual(row["origin"], "previous_catalog_snapshot")
+
+
+    def test_explicit_language_conflict_requires_two_independent_provider_families(self):
+        original = update.alternate.language_evidence
+        update.alternate.language_evidence = lambda *args: {
+            "id": "tt1234567", "original_language": "ml",
+            "languageEvidenceSources": ["TMDB"]
+        }
+        existing = {"id": "tt1234567", "type": "movie", "name": "Example",
+                    "original_language": "hi"}
+        try:
+            result = update.enrich_original_language(
+                {"language": "malayalam"}, existing)
+        finally:
+            update.alternate.language_evidence = original
+        self.assertEqual(result["original_language"], "hi")
+
+    def test_explicit_language_conflict_is_corrected_by_two_independent_sources(self):
+        original = update.alternate.language_evidence
+        update.alternate.language_evidence = lambda *args: {
+            "id": "tt1234567", "imdb_id": "tt1234567",
+            "original_language": "ml",
+            "languageEvidenceSources": ["TMDB", "Wikidata"],
+            "languageEvidenceSource": "TMDB and Wikidata consensus"
+        }
+        existing = {"id": "tt1234567", "type": "movie", "name": "Example",
+                    "original_language": "en"}
+        try:
+            result = update.enrich_original_language(
+                {"language": "malayalam"}, existing)
+        finally:
+            update.alternate.language_evidence = original
+        self.assertEqual(result["original_language"], "ml")
+        self.assertEqual(result["languageConflictResolution"]["corroboratingProviders"],
+                         ["TMDB", "Wikidata"])
 
 
 if __name__ == "__main__":
