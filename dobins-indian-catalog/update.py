@@ -660,6 +660,24 @@ def catalog_sort_date(item):
  if dates:return dates[0]
  return str(item.get('releaseDate') or item.get('ottDate') or '')[:10]
 
+def catalog_sort_phase(item,today=TODAY):
+ # Keep movies that have not reached a confirmed digital release ahead of
+ # movies already available digitally. A future OTT date remains in the
+ # pre-digital group; a past confirmed OTT date moves the title behind it.
+ if item.get('type')!='movie':return 1
+ availability=item.get('availability') or []
+ digital=[x.get('date') for x in availability if isinstance(x,dict) and x.get('kind')=='digital' and x.get('date')]
+ if item.get('ottDate'):digital.append(item.get('ottDate'))
+ elif item.get('releaseKind')=='digital':digital.append(item.get('releaseDate'))
+ dates=sorted({str(value)[:10] for value in digital if re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(value or '')[:10])})
+ return 0 if dates and dates[0]<=today else 1
+
+
+def catalog_sort_key(item,today=TODAY):
+ # Shared key for all eight catalogs: phase first, then canonical newest date.
+ return (catalog_sort_phase(item,today),catalog_sort_date(item),str(item.get('name') or ''))
+
+
 def catalog_upcoming_index(catalogs, today=TODAY):
  upcoming_by_id={}
  for cid,items in catalogs.items():
@@ -913,17 +931,22 @@ def build():
     item['nextEpisodeReleaseAt']=episode_badges.upcoming(metas.get(alternate.key('series',item['id']),{}).get('videos',[]),NOW,metas.get(alternate.key('series',item['id']),{}).get('seasons',[]))
     item['latestEpisodeReleasedAt'],item['hasNewEpisodes']=episode_badges.latest(metas.get(alternate.key('series',item['id']),{}).get('videos',[]),NOW)
     if item['latestEpisodeReleasedAt'] and item['latestEpisodeReleasedAt'][:10]>(item.get('releaseDate') or ''):item['releaseDate']=item['latestEpisodeReleasedAt'][:10]
-  ms.sort(key=lambda m:(catalog_sort_date(m),m['name']),reverse=True)
+  ms.sort(key=catalog_sort_key,reverse=True)
   if not ms and old_catalogs.get(cid):
    catalogs[cid]=old_catalogs[cid]
-   catalogs[cid].sort(key=lambda m:(catalog_sort_date(m),m.get('name','')),reverse=True)
+   catalogs[cid].sort(key=catalog_sort_key,reverse=True)
  save('catalog-added.json',added_at)
  sort_audit={}
  for cid,items in catalogs.items():
   dates=[catalog_sort_date(item) for item in items]
   kinds=sorted({str(item.get('releaseKind') or 'unknown') for item in items})
-  sort_audit[cid]={'count':len(items),'sortedNewestToOldest':dates==sorted(dates,reverse=True),'newestDate':dates[0] if dates else None,'oldestDate':dates[-1] if dates else None,'missingReleaseDates':sum(1 for day in dates if not day),'releaseKinds':{kind:sum(1 for item in items if str(item.get('releaseKind') or 'unknown')==kind) for kind in kinds}}
-  if not sort_audit[cid]['sortedNewestToOldest']:
+  sort_keys=[catalog_sort_key(item) for item in items]
+  phase_date_sorted=sort_keys==sorted(sort_keys,reverse=True)
+  phase_dates={}
+  for item in items:phase_dates.setdefault(catalog_sort_phase(item),[]).append(catalog_sort_date(item))
+  newest_first_within_phase=all(values==sorted(values,reverse=True) for values in phase_dates.values())
+  sort_audit[cid]={'count':len(items),'sortedNewestToOldest':newest_first_within_phase,'sortedByReleasePhaseThenDate':phase_date_sorted,'newestDate':max(dates) if dates else None,'oldestDate':min(dates) if dates else None,'missingReleaseDates':sum(1 for day in dates if not day),'releaseKinds':{kind:sum(1 for item in items if str(item.get('releaseKind') or 'unknown')==kind) for kind in kinds}}
+  if not newest_first_within_phase or not phase_date_sorted:
    raise RuntimeError('Catalog ordering audit failed for '+cid)
  malayalam_audit,malayalam_errors=validate_malayalam_catalogs(catalogs,metas)
  if malayalam_errors:
