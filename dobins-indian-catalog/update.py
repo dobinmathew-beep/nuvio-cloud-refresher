@@ -791,8 +791,8 @@ def release_description_label(event, release_label=None, today=TODAY):
  if release_label:return release_label
  day=str(event.get('ottDate') or event.get('releaseDate') or '')[:10]
  if event.get('releaseKind')=='theatrical':
-  return 'Upcoming theatrical release' if day and day>TODAY else 'Theatrical release'
- return 'Upcoming OTT release' if day and day>TODAY else 'Home release'
+  return 'Upcoming theatrical release' if day and day>today else 'Theatrical release'
+ return 'Upcoming OTT release' if day and day>today else 'Home release'
 
 
 def catalog_sort_date(item):
