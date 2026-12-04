@@ -11,7 +11,7 @@ from rapidfuzz.fuzz import ratio
 import ast,json,re,subprocess,os,unicodedata,threading,base64,io,textwrap
 from PIL import Image,ImageDraw,ImageFont
 import alternate,physical,series_sources,episode_badges,upcoming_sources
-from catalog_ordering import series_catalog_sort_date
+from catalog_ordering import series_catalog_sort_date, movie_catalog_sort_phase
 ROOT=Path(__file__).resolve().parent;DATA=ROOT/'data';DATA.mkdir(exist_ok=True)
 LANGS={'malayalam':'ml','tamil':'ta','telugu':'te','hindi':'hi'};ZONE=ZoneInfo('Asia/Muscat');NOW=datetime.now(ZONE);TODAY=NOW.date().isoformat()
 BASE=os.environ.get('ADDON_ORIGIN','https://dobins-indian-catalog.quickfield138.chatgpt.site');POLICY='confirmed-digital-imdb-v3'
@@ -21,7 +21,7 @@ def load_verified_imdb_aliases():
   return {value:key for key,value in aliases.items()}
  except Exception:return {}
 IMDB_ALIAS_BY_METADATA=load_verified_imdb_aliases()
-DISPLAY_NAME_OVERRIDES={'tt37541677':'Bharathanatyam 2 Mohiniyattam','tt35051210':'Tyson'}
+DISPLAY_NAME_OVERRIDES={'tt37541677':'Bharathanatyam 2 Mohiniyattam','tt35051210':'Tyson','tt43625955':'Law'}
 IMDB_RATING_OVERRIDES={'tt22797990':'6.0','tt37541677':'7.6'}
 def load(n,default):
  try:return json.loads((DATA/n).read_text())
@@ -89,8 +89,8 @@ TYPE_OVERRIDES={
  'hindi|panchayat':'series','tamil|octopus':'series'
 }
 TITLE_OVERRIDES={'malayalam|kireedam':'Kireedam: Vilkappetta Swapnangal',
- 'malayalam|lawandorder':'L&O: Law and Order',
- 'malayalam|landolawandorder':'L&O: Law and Order'}
+ 'malayalam|lawandorder':'Law',
+ 'malayalam|landolawandorder':'Law'}
 LANGUAGE_OVERRIDES={}  # Regional source labels are authoritative; no title-level language exclusions.
 VERIFIED_TMDB_OVERRIDES={
  'malayalam|series|patriotlegendshangout':{'id':320606,'name':'Patriot Legends Hangout'},
@@ -99,8 +99,8 @@ VERIFIED_TMDB_OVERRIDES={
  'malayalam|movie|tonyxavier':{'id':1819380,'name':'Tony Xavier','source':'TMDB'},
  'hindi|series|callmebae':{'id':238108,'name':'Call Me Bae','source':'TMDB'},
  'malayalam|movie|pantham':{'id':1570366,'name':'Pantham','source':'TMDB'},
- 'malayalam|movie|lawandorder':{'id':1588472,'name':'L&O: Law and Order','source':'TMDB'},
- 'malayalam|movie|landolawandorder':{'id':1588472,'name':'L&O: Law and Order','source':'TMDB'},
+ 'malayalam|movie|lawandorder':{'id':1588472,'name':'Law','source':'TMDB'},
+ 'malayalam|movie|landolawandorder':{'id':1588472,'name':'Law','source':'TMDB'},
  'malayalam|movie|imgame':{'id':1250502,'name':"I'm Game",'source':'TMDB'},
  'hindi|series|kurukshetrathegreatwarofmahabharata':{'id':300894,'name':'Kurukshetra: The Great War of Mahabharata','source':'TMDB'}
 }
@@ -110,8 +110,8 @@ VERIFIED_IMDB_OVERRIDES={
  'malayalam|series|kasaragodembassy':{'id':'tt40431801','name':'Kasargod Embassy'},
  'malayalam|movie|dna':{'id':'tt27470699','name':'DNA'},
  'malayalam|movie|pantham':{'id':'tt32729408','name':'Pantham','source':'IMDb'},
- 'malayalam|movie|lawandorder':{'id':'tt43625955','name':'L&O: Law and Order','source':'IMDb'},
- 'malayalam|movie|landolawandorder':{'id':'tt43625955','name':'L&O: Law and Order','source':'IMDb'},
+ 'malayalam|movie|lawandorder':{'id':'tt43625955','name':'Law','source':'IMDb'},
+ 'malayalam|movie|landolawandorder':{'id':'tt43625955','name':'Law','source':'IMDb'},
  'telugu|movie|subinspectoryugandhar':{'id':'tt47421307','name':'Sub-Inspector Yugandhar'},
  'telugu|movie|bloodroses':{'id':'tt39440956','name':'Blood Roses'},
  'telugu|movie|vidrohi':{'id':'tt37937823','name':'Vidhrohi'},
@@ -685,16 +685,8 @@ def catalog_sort_date(item):
  return str(item.get('releaseDate') or item.get('ottDate') or '')[:10]
 
 def catalog_sort_phase(item,today=TODAY):
- # Keep movies that have not reached a confirmed digital release ahead of
- # movies already available digitally. A future OTT date remains in the
- # pre-digital group; a past confirmed OTT date moves the title behind it.
- if item.get('type')!='movie':return 1
- availability=item.get('availability') or []
- digital=[x.get('date') for x in availability if isinstance(x,dict) and x.get('kind')=='digital' and x.get('date')]
- if item.get('ottDate'):digital.append(item.get('ottDate'))
- elif item.get('releaseKind')=='digital':digital.append(item.get('releaseDate'))
- dates=sorted({str(value)[:10] for value in digital if re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(value or '')[:10])})
- return 0 if dates and dates[0]<=today else 1
+ # Shared with the public audit to prevent policy/verifier drift.
+ return movie_catalog_sort_phase(item,today)
 
 
 def catalog_sort_key(item,today=TODAY):
