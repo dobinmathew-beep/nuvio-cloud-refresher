@@ -779,11 +779,16 @@ def release_classification(event,meta):
  else:return None,None,None
  source=event.get('sourceRecord') or {}
  details=source.get('tmdbDetails') or {}
- theatrical=sorted(str(x.get('date') or '')[:10] for x in event.get('theatricalReleases',[]) if x.get('date'))
- original=theatrical[0] if theatrical else str(details.get('releaseDate') or meta.get('releaseDate') or '')[:10]
- if not re.fullmatch(r'\d{4}-\d{2}-\d{2}',original):
-  year=str(meta.get('releaseInfo') or source.get('year') or '')[:4]
-  original=year if re.fullmatch(r'\d{4}',year) else None
+ theatrical=sorted(
+  [str(x.get('date') or '')[:10] for x in event.get('theatricalReleases',[]) if x.get('date')]
+  +[str(x.get('date') or '')[:10] for x in availability if isinstance(x,dict) and x.get('kind')=='theatrical' and x.get('date')]
+  +[str(event.get('theatricalReleaseDate') or '')[:10],str(event.get('originalReleaseDate') or '')[:10]]
+ )
+ theatrical=[day for day in theatrical if re.fullmatch(r'\d{4}-\d{2}-\d{2}',day)]
+ # A generic TMDB/IMDb releaseDate or year is not proof of a theatrical run.
+ # It may describe a digital/streaming premiere, so only explicit theatrical
+ # evidence may place a movie in the theatrical-first phase.
+ original=theatrical[0] if theatrical else None
  return label,original,label_date
 
 def release_description_label(event, release_label=None, today=TODAY):
@@ -1036,7 +1041,8 @@ def build():
   if not m.get('name'):m['name']=e.get('name') or str(mid)
   if not m.get('_logoFallback'):m['_logoFallback']=title_logo(m['name'])
   episode_at,new_episodes=episode_badges.latest(m.get('videos',[]),NOW) if e['type']=='series' else (None,False)
-  if episode_at and episode_at[:10]>e['ottDate']:e['ottDate']=episode_at[:10]
+  # Keep the original series digital premiere date; episode activity is
+  # represented only by latestEpisodeReleasedAt/hasNewEpisodes.
   m['availability']=e.get('availability',[])
   release_label,original_release_date,label_date=release_classification(e,m)
   digital_date=event_digital_date(e)
@@ -1065,7 +1071,7 @@ def build():
    for item in ms:
     item['nextEpisodeReleaseAt']=episode_badges.upcoming(metas.get(alternate.key('series',item['id']),{}).get('videos',[]),NOW,metas.get(alternate.key('series',item['id']),{}).get('seasons',[]))
     item['latestEpisodeReleasedAt'],item['hasNewEpisodes']=episode_badges.latest(metas.get(alternate.key('series',item['id']),{}).get('videos',[]),NOW)
-    if item['latestEpisodeReleasedAt'] and item['latestEpisodeReleasedAt'][:10]>(item.get('releaseDate') or ''):item['releaseDate']=item['latestEpisodeReleasedAt'][:10]
+    # Never replace the series premiere date with a later episode date.
   ms.sort(key=catalog_sort_key,reverse=True)
   if not ms and old_catalogs.get(cid):
    catalogs[cid]=old_catalogs[cid]
