@@ -1071,7 +1071,7 @@ def build():
    for item in ms:
     item['nextEpisodeReleaseAt']=episode_badges.upcoming(metas.get(alternate.key('series',item['id']),{}).get('videos',[]),NOW,metas.get(alternate.key('series',item['id']),{}).get('seasons',[]))
     item['latestEpisodeReleasedAt'],item['hasNewEpisodes']=episode_badges.latest(metas.get(alternate.key('series',item['id']),{}).get('videos',[]),NOW)
-    # Never replace the series premiere date with a later episode date.
+    # Keep premiere metadata intact; catalog ordering separately uses latestEpisodeReleasedAt.
   ms.sort(key=catalog_sort_key,reverse=True)
   if not ms and old_catalogs.get(cid):
    catalogs[cid]=old_catalogs[cid]
