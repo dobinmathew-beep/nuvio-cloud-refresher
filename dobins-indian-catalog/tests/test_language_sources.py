@@ -262,7 +262,7 @@ class MultiSourceLanguageTests(unittest.TestCase):
             seen["tmdb_enforce_language"] = enforce_language
             return {"id": "tmdb:123", "tmdb_id": 123, "imdb_id": "tt1234567",
                     "original_language": "ml", "metadataSource": "TMDB detail"}
-        def search(event, get, normalize):
+        def search(event, get, normalize, enforce_language=True):
             seen["search"] = dict(event["sourceRecord"])
             return None
         alternate.tvmaze, alternate.tmdb, alternate.tmdb_search = tvmaze, tmdb, search
