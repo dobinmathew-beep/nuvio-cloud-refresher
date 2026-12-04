@@ -3,7 +3,7 @@ import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-_DATE = re.compile(r"^\\d{4}-\\d{2}-\\d{2}$")
+_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def _today_muscat():
@@ -94,16 +94,16 @@ def movie_catalog_sort_phase(item, today=None):
     return 0 if any(day <= today for day in digital) else 1
 
 
+def catalog_sort_phase(item, today=None):
+    """Shared catalog phase; all series remain in their episode-date group."""
+    return movie_catalog_sort_phase(item, today)
+
+
 def catalog_sort_date(item):
     """Canonical date used by both the publisher and its public ordering audit."""
     if item.get("type") == "series":
         return series_catalog_sort_date(item)
     return movie_catalog_sort_date(item)
-
-
-def catalog_sort_phase(item, today=None):
-    """Shared catalog phase; all series remain in their episode-date group."""
-    return movie_catalog_sort_phase(item, today)
 
 
 def catalog_sort_key(item, today=None):
