@@ -407,4 +407,13 @@ class CatalogTests(unittest.TestCase):
   update.ensure_verified_seed_events(rows)
   self.assertEqual(len(rows),1)
 
+
+ def test_expired_title_missing_from_source_is_classified_as_removed(self):
+  previous=[{'title':'Old Film','language':'tamil','type':'movie',
+             'releaseDate':'2020-01-01','matchState':'unmatched'}]
+  history=update.source_history(previous,[])
+  self.assertEqual(len(history),1)
+  self.assertEqual(history[0]['matchState'],'source_no_longer_listed')
+  self.assertEqual(history[0]['resolverDiagnostics']['stage'],'source_no_longer_listed')
+
 if __name__=='__main__':unittest.main()
