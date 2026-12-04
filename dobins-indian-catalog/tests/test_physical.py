@@ -145,8 +145,8 @@ class PhysicalTests(unittest.TestCase):
            'availability':[{'kind':'digital','date':'2026-12-03'}]}
   self.assertEqual(update.catalog_sort_phase(theatrical,'2026-12-04'),1)
   self.assertEqual(update.catalog_sort_phase(digital,'2026-12-04'),0)
-  self.assertGreater(update.catalog_sort_key(digital,'2026-12-04'),
-                     update.catalog_sort_key(theatrical,'2026-12-04'))
+  self.assertGreater(update.catalog_sort_key(theatrical,'2026-12-04'),
+                     update.catalog_sort_key(digital,'2026-12-04'))
 
  def test_future_ott_date_stays_in_pre_digital_priority_group(self):
   upcoming={'type':'movie','name':'Upcoming OTT','ottDate':'2026-12-10',
