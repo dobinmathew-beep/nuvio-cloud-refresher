@@ -129,6 +129,18 @@ class CatalogOrderingTests(unittest.TestCase):
                 "ottDate": "2026-12-18"}
         self.assertEqual(series_catalog_sort_date(item), "2026-12-18")
 
+    def test_digital_movie_is_not_misclassified_as_theatrical_by_generic_release_date(self):
+        item = {"type": "movie", "releaseKind": "digital",
+                "availability": [{"kind": "digital", "date": "2026-12-03"}]}
+        self.assertEqual(movie_catalog_sort_phase(item, TODAY), 1)
+
+    def test_explicit_original_theatrical_date_keeps_movie_in_theatrical_phase(self):
+        item = {"type": "movie", "releaseKind": "digital",
+                "originalReleaseDate": "2026-11-20",
+                "availability": [{"kind": "digital", "date": "2026-12-03"}]}
+        self.assertEqual(movie_catalog_sort_phase(item, TODAY), 3)
+        self.assertEqual(catalog_sort_date(item), "2026-12-03")
+
     def test_missing_dates_sort_after_dated_titles(self):
         rows = [
             {"type": "movie", "name": "Missing"},
