@@ -232,27 +232,4 @@ class PhysicalTests(unittest.TestCase):
   series={'type':'series','name':'Series','latestEpisodeReleasedAt':'2026-12-03'}
   self.assertEqual(update.catalog_sort_date(series),'2026-12-03')
 
-if __name__=='__main__':unittest.main()  def test_movies_are_sorted_by_latest_of_first_theatrical_and_digital_dates(self):
-   theatrical={'type':'movie','name':'Theatrical','releaseDate':'2026-12-03',
-               'theatricalReleases':[{'date':'2026-12-03'}]}
-   digital={'type':'movie','name':'Digital','ottDate':'2026-12-04',
-            'availability':[{'kind':'digital','date':'2026-12-04'}]}
-   later_ott={'type':'movie','name':'Later OTT','theatricalReleases':[{'date':'2026-11-20'}],
-              'availability':[{'kind':'digital','date':'2026-12-10'}]}
-   self.assertEqual(update.catalog_sort_date(theatrical),'2026-12-03')
-   self.assertEqual(update.catalog_sort_date(digital),'2026-12-04')
-   self.assertEqual(update.catalog_sort_date(later_ott),'2026-12-10')
-   self.assertGreater(update.catalog_sort_key(digital),update.catalog_sort_key(theatrical))
-   self.assertGreater(update.catalog_sort_key(later_ott),update.catalog_sort_key(digital))
-
-  def test_future_ott_date_sorts_after_older_releases_by_date_not_phase(self):
-   upcoming={'type':'movie','name':'Upcoming OTT','ottDate':'2026-12-10',
-             'availability':[{'kind':'digital','date':'2026-12-10'}]}
-   released={'type':'movie','name':'Already released','ottDate':'2026-12-03',
-             'availability':[{'kind':'digital','date':'2026-12-03'}]}
-   self.assertGreater(update.catalog_sort_key(upcoming),update.catalog_sort_key(released))
-
-  def test_series_use_latest_available_digital_date(self):
-   series={'type':'series','name':'Series','latestEpisodeReleasedAt':'2026-12-03'}
-   self.assertEqual(update.catalog_sort_date(series),'2026-12-03')
-
+if __name__=='__main__':unittest.main()
