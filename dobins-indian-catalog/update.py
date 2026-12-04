@@ -216,6 +216,78 @@ def exclude_explicit_language_conflicts(catalogs,metadata):
  return quarantined
 
 
+def build_exclusion_ledger(events,catalogs,matches,metadata,unmatched,language_conflicts,generated_at=None):
+ # One auditable row for every source-detected title that is not in its target
+ # catalog. Merge duplicate feed detections while retaining every source.
+ published={cid:{str(x.get('id') or '') for x in items} for cid,items in catalogs.items()}
+ conflict_by_identity={(row.get('catalog'),str(row.get('id') or '')):row for row in language_conflicts}
+ unmatched_by_title={}
+ for row in unmatched:
+  key=(row.get('language'),row.get('type'),norm(row.get('name') or ''))
+  unmatched_by_title.setdefault(key,row)
+ rows={}
+ for event in events:
+  language=event.get('language');typ=event.get('type');name=str(event.get('name') or '').strip()
+  if language not in LANGS or typ not in ('movie','series') or not name:continue
+  catalog=f"dobins_{LANGS[language]}_{typ}"
+  match_key=language+'|'+typ+'|'+norm(name)
+  match=matches.get(match_key,{})
+  mid=str(match.get('id') or event.get('_verifiedImdbId') or '')
+  if mid and mid in published.get(catalog,set()):continue
+  if not mid:mid=str(match.get('candidateId') or '')
+  meta=metadata.get(alternate.key(typ,mid),{}) if mid else {}
+  conflict=conflict_by_identity.get((catalog,mid))
+  pending=unmatched_by_title.get((language,typ,norm(name)),{})
+  if conflict:
+   category='explicit_language_conflict'
+   reason=conflict.get('reason') or 'Provider metadata explicitly confirms a different original language.'
+  elif pending:
+   reason=pending.get('reason') or match.get('reason') or 'No verified complete metadata record was available.'
+   category=('metadata_incomplete' if 'incomplete' in reason.lower() or pending.get('metadataMissingFields')
+             else 'identity_unresolved' if not mid or 'identity' in reason.lower() or 'candidate' in reason.lower()
+             else 'publication_blocked')
+  elif mid and not metadata_is_complete(meta,typ):
+   category='metadata_incomplete'
+   reason='Verified identity found, but required metadata fields are incomplete.'
+  elif mid:
+   category='publication_blocked'
+   reason='A metadata match exists, but this source event did not reach the published catalog.'
+  else:
+   category='identity_unresolved'
+   reason='No unique verified IMDb, TMDB or TVmaze identity was resolved.'
+  day=str(event.get('ottDate') or '')[:10]
+  row_key=(catalog,norm(name),mid,day)
+  sources=list(dict.fromkeys(event.get('sources') or ([event.get('source')] if event.get('source') else [])))
+  platforms=list(dict.fromkeys(event.get('platforms') or []))
+  if row_key not in rows:
+   rows[row_key]={
+    'catalog':catalog,'language':language,'type':typ,'title':name,'releaseDate':day or None,
+    'id':mid or None,'reasonCategory':category,'reason':reason,
+    'expectedOriginalLanguage':LANGS[language],
+    'providerOriginalLanguage':(conflict or {}).get('providerOriginalLanguage') or meta.get('original_language') or meta.get('originalLanguage'),
+    'metadataSource':meta.get('metadataSource') or match.get('method'),
+    'languageVerificationSource':meta.get('languageVerificationSource'),
+    'metadataMissingFields':pending.get('metadataMissingFields') or meta.get('_metadataMissingFields') or [],
+    'matchState':(pending.get('resolverDiagnostics') or {}).get('stage') or
+                 (match.get('diagnostics') or {}).get('stage') or
+                 ('matched_metadata_incomplete' if mid and not metadata_is_complete(meta,typ) else 'unresolved'),
+    'sources':sources,'platforms':platforms,
+    'detail':event.get('detail') or pending.get('detail'),
+    'resolverDiagnostics':pending.get('resolverDiagnostics') or match.get('diagnostics') or
+                          resolver_diagnostics(event,match,meta if meta else None)
+   }
+  else:
+   rows[row_key]['sources']=list(dict.fromkeys(rows[row_key]['sources']+sources))
+   rows[row_key]['platforms']=list(dict.fromkeys(rows[row_key]['platforms']+platforms))
+ items=sorted(rows.values(),key=lambda x:(x['language'],x['type'],x.get('releaseDate') or '',x['title'].casefold()))
+ by_language={language:sum(1 for row in items if row['language']==language) for language in LANGS}
+ by_category={}
+ for row in items:by_category[row['reasonCategory']]=by_category.get(row['reasonCategory'],0)+1
+ return {'generatedAt':generated_at or NOW.isoformat(),
+         'policy':'Complete source-detected exclusion ledger; only explicitly conflicting original-language evidence is classified as a language conflict. Missing language remains recoverable/diagnostic.',
+         'count':len(items),'byLanguage':by_language,'byReasonCategory':by_category,'items':items}
+
+
 def validate_malayalam_catalogs(catalogs,metadata):
  # Verify identity and metadata integrity after explicit language conflicts are quarantined.
  checked=0;errors=[];missing_language=0;conflicts=[]
@@ -854,6 +926,11 @@ def build():
      m={**suggested,**fresh,'id':suggested['id'],'type':e['type']}
     else:m=None
   if m:m=finalize_provider_metadata(e,m,c)
+  # Cinemeta often omits original_language. Enrich only from independent
+  # provider evidence tied to this exact IMDb/TMDB/TVmaze identity; never infer
+  # from the regional feed label, dubbing, subtitles or OTT platform.
+  if m and not str(m.get('original_language') or m.get('originalLanguage') or '').strip():
+   m=enrich_original_language(e,m)
   if m and not str(m.get('id','')).startswith('tt'):
    alias=IMDB_ALIAS_BY_METADATA.get(alternate.key(e['type'],str(m.get('id',''))))
    if alias:
@@ -960,6 +1037,8 @@ def build():
       'policy':'exclude only when provider metadata explicitly confirms a conflicting original language; retain missing-language titles for diagnostic review',
       'count':len(language_conflicts),'byCatalog':{cid:sum(1 for row in language_conflicts if row['catalog']==cid) for cid in catalogs},
       'items':language_conflicts})
+ exclusion_ledger=build_exclusion_ledger(events,catalogs,matches,metas,unmatched,language_conflicts,NOW.isoformat())
+ save('excluded-titles.json',exclusion_ledger)
  for items in catalogs.values():items.sort(key=catalog_sort_key,reverse=True)
  sort_audit={}
  for cid,items in catalogs.items():
