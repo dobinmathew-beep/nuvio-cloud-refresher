@@ -149,15 +149,27 @@ for lang in ('ml', 'ta', 'te', 'hi'):
             # public page; tie ordering is intentionally not significant.
             endpoint_order = [str(item.get('id') or '') for item in all_metas]
             local_by_id = {str(item.get('id') or ''): item for item in local_rows}
+            endpoint_release_info_mismatches = [
+                {'id': item.get('id'), 'name': item.get('name'),
+                 'releaseInfo': item.get('releaseInfo'),
+                 'effectiveSortDate': catalog_sort_date(local_by_id.get(str(item.get('id') or ''), {}), typ)}
+                for item in all_metas
+                if str(item.get('releaseInfo') or '')[:10] != catalog_sort_date(local_by_id.get(str(item.get('id') or ''), {}), typ)
+            ]
+            result['endpointReleaseInfoMatchesSortDates'] = not endpoint_release_info_mismatches
+            result['endpointReleaseInfoMismatchCount'] = len(endpoint_release_info_mismatches)
+            result['endpointReleaseInfoMismatchSample'] = endpoint_release_info_mismatches[:10]
             local_dates = [catalog_sort_date(item, typ) for item in local_rows]
             valid_dates = [day for day in local_dates if re.fullmatch(r'\d{4}-\d{2}-\d{2}', day)]
             local_sort_keys = [catalog_sort_key(item) for item in local_rows]
             display_date_mismatches = [
                 {'id': item.get('id'), 'name': item.get('name'),
                  'displayReleaseDate': item.get('releaseDate'),
+                 'displayReleaseInfo': item.get('releaseInfo'),
                  'effectiveSortDate': catalog_sort_date(item, typ)}
                 for item in local_rows
-                if str(item.get('releaseDate') or '')[:10] != catalog_sort_date(item, typ)
+                if (str(item.get('releaseDate') or '')[:10] != catalog_sort_date(item, typ)
+                    or str(item.get('releaseInfo') or '')[:10] != catalog_sort_date(item, typ))
             ]
             local_sort_ok = (
                 len(valid_dates) == len(local_dates)
@@ -165,6 +177,7 @@ for lang in ('ml', 'ta', 'te', 'hi'):
                 and not display_date_mismatches
             )
             result['displayDatesMatchSortDates'] = not display_date_mismatches
+            result['displayReleaseInfoMatchesSortDates'] = not display_date_mismatches
             result['displayDateMismatchCount'] = len(display_date_mismatches)
             result['displayDateMismatchSample'] = display_date_mismatches[:10]
             # Public Stremio endpoints may reorder entries sharing the same
@@ -175,6 +188,7 @@ for lang in ('ml', 'ta', 'te', 'hi'):
             endpoint_order_ok = (
                 len(endpoint_items) == len(endpoint_order)
                 and endpoint_sort_keys == sorted(endpoint_sort_keys, reverse=True)
+                and not endpoint_release_info_mismatches
             )
             sort_order_ok = local_sort_ok and endpoint_order_ok
             result['sortedNewestToOldest'] = sort_order_ok
