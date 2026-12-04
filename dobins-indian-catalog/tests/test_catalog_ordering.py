@@ -70,7 +70,7 @@ class CatalogOrderingTests(unittest.TestCase):
             {"kind": "digital", "date": "2026-12-10"},
             {"kind": "theatrical", "date": "2026-11-01"},
         ]}
-        self.assertEqual(catalog_sort_date(item), "2026-11-20")
+        self.assertEqual(catalog_sort_date(item), "2026-12-10")
         # A verified theatrical release keeps the title in the theatrical
         # group even after its first digital arrival.
         self.assertEqual(movie_catalog_sort_phase(item, TODAY), 3)
@@ -105,6 +105,16 @@ class CatalogOrderingTests(unittest.TestCase):
         ordered = sorted(rows, key=lambda row: catalog_sort_key(row, TODAY), reverse=True)
         self.assertEqual([row["name"] for row in ordered],
                          ["Newer theatrical", "Older theatrical", "Released OTT"])
+
+    def test_latest_digital_arrival_supersedes_earlier_digital_and_theatrical_dates(self):
+        item = {"type": "movie", "releaseKind": "theatrical",
+                "ottDate": "2026-12-10", "availability": [
+                    {"kind": "theatrical", "date": "2026-11-01"},
+                    {"kind": "digital", "date": "2026-11-20"},
+                    {"kind": "digital", "date": "2026-12-10"},
+                ]}
+        self.assertEqual(catalog_sort_date(item), "2026-12-10")
+        self.assertEqual(movie_catalog_sort_phase(item, TODAY), 3)
 
     def test_series_uses_latest_verified_episode_date_over_original_premiere(self):
         item = {
