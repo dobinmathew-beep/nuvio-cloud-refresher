@@ -360,5 +360,22 @@ class MultiSourceLanguageTests(unittest.TestCase):
         self.assertEqual(result["languageEvidenceSources"], ["TVmaze", "Wikidata"])
 
 
+    def test_language_enrichment_accepts_exact_tvmaze_identity_without_imdb_alias(self):
+        original = update.alternate.language_evidence
+        update.alternate.language_evidence = lambda *args: {
+            "id": "tvmaze:77", "tvmaze_id": 77,
+            "original_language": "ml",
+            "languageEvidenceSources": ["TMDB", "Wikidata"]
+        }
+        existing = {"id": "tt1234567", "type": "series", "name": "Example",
+                    "tvmaze_id": 77, "original_language": "en"}
+        try:
+            result = update.enrich_original_language(
+                {"language": "malayalam", "type": "series"}, existing)
+        finally:
+            update.alternate.language_evidence = original
+        self.assertEqual(result["original_language"], "ml")
+
+
 if __name__ == "__main__":
     unittest.main()
