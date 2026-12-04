@@ -118,8 +118,8 @@ class MultiSourceLanguageTests(unittest.TestCase):
         self.assertEqual(result["original_language"], "hi")
 
     def test_expanded_source_policy_invalidates_old_match_cache(self):
-        self.assertEqual(alternate.POLICY, "tmdb-tvmaze-v3")
-        self.assertEqual(alternate.RESOLVER_POLICY, "tmdb-imdb-tvmaze-wikidata-v12-cross-source-language-consensus")
+        self.assertEqual(alternate.POLICY, "tmdb-tvmaze-v4-identity-bound-language-evidence")
+        self.assertEqual(alternate.RESOLVER_POLICY, "tmdb-imdb-tvmaze-wikidata-v13-identity-bound-majority-consensus")
 
     def test_enrichment_accepts_verified_tmdb_cross_reference(self):
         original = update.alternate.language_evidence
