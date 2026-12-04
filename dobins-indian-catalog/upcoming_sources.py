@@ -24,6 +24,12 @@ SOURCES = [
     ("OTTChecker Telugu recent releases", "https://www.ottchecker.com/ott-releases/telugu"),
     ("OTTChecker Hindi recent releases", "https://www.ottchecker.com/ott-releases/hindi"),
     ("Kerala TV multi-language OTT releases", "https://www.keralatv.in/channel/ott/"),
+    ("Filmibeat Malayalam theatrical calendar", "https://www.filmibeat.com/malayalam/movies.html"),
+    ("Filmibeat Tamil theatrical calendar", "https://www.filmibeat.com/tamil/movies.html"),
+    ("Filmibeat Telugu theatrical calendar", "https://www.filmibeat.com/telugu/movies.html"),
+    ("Filmibeat Hindi theatrical calendar", "https://www.filmibeat.com/hindi/movies.html"),
+    ("Malayalam Movie Hub theatrical calendar", "https://malayalammoviehub.com/upcoming"),
+    ("Mollywood Movie Club theatrical calendar", "https://mollywoodmovieclub.com/theatre"),
 ]
 LANG_NAMES = {
     "malayalam": "malayalam",
@@ -873,6 +879,71 @@ def _ottchecker_recent(soup, source_url, today, langs):
     return out
 
 
+def _regional_theatrical_calendar(soup, source_name, source_url, today, langs, norm):
+    """Discover regional theatrical releases independently of TMDB release tables.
+
+    The source page supplies discovery/date evidence only. Provider identity and
+    original language are still verified later by the normal resolver.
+    """
+    path = urlsplit(source_url).path.lower()
+    language = next((name for name in langs if f"/{name}/" in path), None)
+    if not language and ("malayalammoviehub" in source_url or "mollywoodmovieclub" in source_url):
+        language = "malayalam"
+    if not language or language not in langs:
+        return []
+    out, seen = [], set()
+    date_re = re.compile(
+        r"\\b(?:0?[1-9]|[12]\\d|3[01])\\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?),?\\s+20\\d{2}\\b"
+        r"|\\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\s+0?[1-9]|[12]\\d|3[01],?\\s+20\\d{2}\\b",
+        re.I,
+    )
+    selectors = ("article", "li", "tr", "[class*=movie]", "[class*=film]", "[class*=release]", "[class*=card]")
+    nodes, markers = [], set()
+    for selector in selectors:
+        for node in soup.select(selector):
+            text = node.get_text(" ", strip=True)
+            marker = (node.name, node.get("id"), tuple(node.get("class") or []), text[:180])
+            if text and marker not in markers and len(text) < 1600:
+                markers.add(marker); nodes.append(node)
+    for node in nodes:
+        text = node.get_text(" ", strip=True)
+        if re.search(r"\\b(?:OTT|streaming|digital premiere)\\b", text, re.I):
+            continue
+        title_node = _title_link(node)
+        if not title_node:
+            continue
+        title = re.sub(r"\\s*\\(20\\d{2}\\)\\s*$", "", title_node.get_text(" ", strip=True)).strip()
+        if not title or len(title) > 140 or re.search(r"\\b(?:trailer|teaser|review|box office|songs?)\\b", title, re.I):
+            continue
+        match = date_re.search(text)
+        if not match:
+            continue
+        release_day = _date_with_current_year(match.group(0), today)
+        if not release_day:
+            continue
+        age = (date.fromisoformat(today) - date.fromisoformat(release_day)).days
+        if age > 45 or age < -180:
+            continue
+        key = (language, norm(title), release_day)
+        if key in seen:
+            continue
+        seen.add(key)
+        href = title_node.get("href") or ""
+        detail = urljoin(source_url, href) if href else None
+        tmdb_id = _tmdb_id_from_url(detail)
+        out.append({
+            "name": title, "language": language, "type": "movie",
+            "ottDate": release_day, "platforms": ["Theatrical"],
+            "poster": (node.select_one("img[src]") or {}).get("src") if node.select_one("img[src]") else None,
+            "year": release_day[:4], "source": source_url, "sources": [source_url],
+            "detail": detail, "confirmed": True, "releaseKind": "theatrical",
+            "releaseDateBasis": source_name + " regional theatrical calendar",
+            "sourceRecord": {"title": title, "releaseDate": release_day, "language": language,
+                             "source": source_url, **({"tmdbId": tmdb_id} if tmdb_id else {})},
+        })
+    return out
+
+
 def collect(get, today, langs, norm):
     events = []
     health = []
@@ -880,7 +951,9 @@ def collect(get, today, langs, norm):
         try:
             html = get(url, False)
             soup = BeautifulSoup(html, "html.parser")
-            if "cinebuds.com" in url:
+            if any(domain in url for domain in ("filmibeat.com", "malayalammoviehub.com", "mollywoodmovieclub.com")):
+                rows = _regional_theatrical_calendar(soup, name, url, today, langs, norm)
+            elif "cinebuds.com" in url:
                 rows = _cinebuds(soup, name, url, today, langs, norm)
             elif "ottasia.com" in url:
                 rows = _ottasia(soup, name, url, today, langs, norm)
