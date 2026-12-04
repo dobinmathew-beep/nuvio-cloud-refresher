@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-04T23:17:07.142702+00:00",
+  "checkedAt": "2026-12-04T23:22:37.443071+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
   "workerUrl": "https://dobins-indian-catalog.quickfield138.chatgpt.site",
-  "state": "degraded",
+  "state": "ok",
   "checks": [
     {
       "path": "/data-health.json",
@@ -85,8 +85,10 @@
     },
     {
       "path": "/art/poster/Pantham",
-      "state": "failed",
-      "error": "Command '['curl', '-fsSL', '--retry', '1', '--connect-timeout', '10', '--max-time', '45', '-o', '/dev/null', '-w', '%{http_code}|%{content_type}|%{size_download}', 'https://the-great-indian-addon.vercel.app/art/poster/tt32729408?v=8']' time"
+      "state": "ok",
+      "id": "tt32729408",
+      "contentType": "image/webp",
+      "bytes": 66634
     },
     {
       "path": "/manifest.json",
