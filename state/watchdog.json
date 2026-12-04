@@ -1,17 +1,16 @@
 {
-  "checked_at": "2026-12-05T03:17:59.362124+04:00",
+  "checked_at": "2026-12-05T03:22:56.042901+04:00",
   "results": [
     {
       "component": "media",
       "due": "2026-12-05T02:00:00+04:00",
       "verification_error": "independent public verification failed: backdrops: independent public verification failed",
-      "state": "refresh-in-progress"
+      "state": "stale-retry-cooldown"
     },
     {
       "component": "addon",
       "due": "2026-12-05T02:00:00+04:00",
-      "verification_error": "public catalog health degraded: catalog summary is not healthy",
-      "state": "refresh-in-progress"
+      "state": "fresh"
     },
     {
       "component": "epg",
@@ -20,8 +19,9 @@
     }
   ],
   "errors": [
-    "media: independent public verification failed: backdrops: independent public verification failed",
-    "addon: public catalog health degraded: catalog summary is not healthy"
+    "media: independent public verification failed: backdrops: independent public verification failed"
   ],
-  "warnings": []
+  "warnings": [
+    "media: overdue; recent attempt has not produced a valid current cycle"
+  ]
 }
