@@ -32,14 +32,15 @@ class LanguageConflictQuarantineTests(unittest.TestCase):
 
 
 class CatalogRegressionTests(unittest.TestCase):
- def test_shared_phase_sorting_matches_publisher_policy(self):
-  from catalog_ordering import movie_catalog_sort_phase
-  upcoming={'type':'movie','ottDate':'2026-12-11','availability':[{'kind':'digital','date':'2026-12-11'}]}
-  theatrical={'type':'movie','releaseKind':'theatrical','theatricalReleases':[{'date':'2026-12-03'}]}
-  released={'type':'movie','ottDate':'2026-12-03','availability':[{'kind':'digital','date':'2026-12-03'}]}
-  self.assertEqual(movie_catalog_sort_phase(upcoming,'2026-12-04'),1)
-  self.assertEqual(movie_catalog_sort_phase(theatrical,'2026-12-04'),1)
-  self.assertEqual(movie_catalog_sort_phase(released,'2026-12-04'),0)
+ def test_shared_newest_first_sorting_matches_publisher_policy(self):
+  upcoming={'type':'movie','name':'Upcoming','ottDate':'2026-12-11','availability':[{'kind':'digital','date':'2026-12-11'}]}
+  theatrical={'type':'movie','name':'Theatrical','releaseKind':'theatrical','theatricalReleases':[{'date':'2026-12-03'}]}
+  released={'type':'movie','name':'Released','ottDate':'2026-12-04','availability':[{'kind':'digital','date':'2026-12-04'}]}
+  self.assertEqual(update.catalog_sort_date(upcoming),'2026-12-11')
+  self.assertEqual(update.catalog_sort_date(theatrical),'2026-12-03')
+  self.assertEqual(update.catalog_sort_date(released),'2026-12-04')
+  self.assertGreater(update.catalog_sort_key(upcoming),update.catalog_sort_key(released))
+  self.assertGreater(update.catalog_sort_key(released),update.catalog_sort_key(theatrical))
 
  def test_law_imdb_and_tmdb_overrides_use_the_correct_title(self):
   self.assertEqual(update.DISPLAY_NAME_OVERRIDES['tt43625955'],'Law')
@@ -232,4 +233,27 @@ class PhysicalTests(unittest.TestCase):
   self.assertEqual(update.catalog_sort_phase(series,'2026-12-04'),1)
   self.assertEqual(update.catalog_sort_date(series),'2026-12-03')
 
-if __name__=='__main__':unittest.main()
+if __name__=='__main__':unittest.main()  def test_movies_are_sorted_by_latest_of_first_theatrical_and_digital_dates(self):
+   theatrical={'type':'movie','name':'Theatrical','releaseDate':'2026-12-03',
+               'theatricalReleases':[{'date':'2026-12-03'}]}
+   digital={'type':'movie','name':'Digital','ottDate':'2026-12-04',
+            'availability':[{'kind':'digital','date':'2026-12-04'}]}
+   later_ott={'type':'movie','name':'Later OTT','theatricalReleases':[{'date':'2026-11-20'}],
+              'availability':[{'kind':'digital','date':'2026-12-10'}]}
+   self.assertEqual(update.catalog_sort_date(theatrical),'2026-12-03')
+   self.assertEqual(update.catalog_sort_date(digital),'2026-12-04')
+   self.assertEqual(update.catalog_sort_date(later_ott),'2026-12-10')
+   self.assertGreater(update.catalog_sort_key(digital),update.catalog_sort_key(theatrical))
+   self.assertGreater(update.catalog_sort_key(later_ott),update.catalog_sort_key(digital))
+
+  def test_future_ott_date_sorts_after_older_releases_by_date_not_phase(self):
+   upcoming={'type':'movie','name':'Upcoming OTT','ottDate':'2026-12-10',
+             'availability':[{'kind':'digital','date':'2026-12-10'}]}
+   released={'type':'movie','name':'Already released','ottDate':'2026-12-03',
+             'availability':[{'kind':'digital','date':'2026-12-03'}]}
+   self.assertGreater(update.catalog_sort_key(upcoming),update.catalog_sort_key(released))
+
+  def test_series_use_latest_available_digital_date(self):
+   series={'type':'series','name':'Series','latestEpisodeReleasedAt':'2026-12-03'}
+   self.assertEqual(update.catalog_sort_date(series),'2026-12-03')
+
