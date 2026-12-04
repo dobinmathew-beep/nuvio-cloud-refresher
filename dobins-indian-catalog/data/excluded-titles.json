@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-04T14:19:06.730880+04:00",
+  "generatedAt": "2026-12-04T19:27:19.895699+04:00",
   "policy": "Complete source-detected exclusion ledger; only explicitly conflicting original-language evidence is classified as a language conflict. Missing language remains recoverable/diagnostic.",
-  "count": 100,
+  "count": 99,
   "byLanguage": {
-    "malayalam": 19,
+    "malayalam": 20,
     "tamil": 17,
     "telugu": 29,
-    "hindi": 35
+    "hindi": 33
   },
   "byReasonCategory": {
-    "metadata_incomplete": 13,
-    "identity_unresolved": 66,
-    "explicit_language_conflict": 21
+    "metadata_incomplete": 14,
+    "identity_unresolved": 67,
+    "explicit_language_conflict": 18
   },
   "items": [
     {
@@ -51,20 +51,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1037,6 +1024,75 @@
       "catalog": "dobins_hi_movie",
       "language": "hindi",
       "type": "movie",
+      "title": "Chikoo Aur Bunty On Mission Duty-Free Papa",
+      "releaseDate": "2026-12-06",
+      "id": null,
+      "reasonCategory": "identity_unresolved",
+      "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+      "expectedOriginalLanguage": "hi",
+      "providerOriginalLanguage": null,
+      "metadataSource": null,
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "no_source_id_title_search_unresolved",
+      "sources": [
+        "https://www.myvi.in/blog/ott-releases-this-week"
+      ],
+      "platforms": [
+        "JioHotstar",
+        "Hotstar"
+      ],
+      "detail": "https://www.myvi.in/blog/ott-releases-this-week",
+      "resolverDiagnostics": {
+        "stage": "no_source_id_title_search_unresolved",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "no_verified_candidate",
+            "queries": [
+              "Chikoo Aur Bunty On Mission Duty-Free Papa",
+              "Chikoo Aur Bunty On Mission Duty"
+            ]
+          }
+        ],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://www.myvi.in/blog/ott-releases-this-week",
+        "nextAction": "retry_provider_metadata"
+      }
+    },
+    {
+      "catalog": "dobins_hi_movie",
+      "language": "hindi",
+      "type": "movie",
       "title": "Narayan Pustika 2 - Endless",
       "releaseDate": "2026-12-08",
       "id": null,
@@ -1399,28 +1455,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "no_verified_candidate",
-            "queries": [
-              "Bridgerton Season 4 Part 2",
-              "Bridgerton Part"
-            ]
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1516,27 +1551,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "no_verified_candidate",
-            "queries": [
-              "World On My Plate With Shipra Khanna"
-            ]
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1583,29 +1598,9 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "matched",
-            "id": "tt2187319"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
-        "ambiguousProviderCandidates": {
-          "provider": "IMDb title suggestion",
-          "candidateIds": [
-            "tt36394918",
-            "tt2187319"
-          ]
-        },
-        "ambiguousCandidateMatch": true,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -1791,53 +1786,6 @@
       "catalog": "dobins_hi_series",
       "language": "hindi",
       "type": "series",
-      "title": "Neagley",
-      "releaseDate": "2026-09-16",
-      "id": "tt33539520",
-      "reasonCategory": "explicit_language_conflict",
-      "reason": "Excluded from publication: provider metadata explicitly identifies a different original language",
-      "expectedOriginalLanguage": "hi",
-      "providerOriginalLanguage": "english",
-      "metadataSource": "https://www.tvmaze.com/shows/82707/neagley",
-      "languageVerificationSource": null,
-      "metadataMissingFields": [],
-      "matchState": "unresolved",
-      "sources": [
-        "https://www.dailyott.in/"
-      ],
-      "platforms": [
-        "Prime Video"
-      ],
-      "detail": null,
-      "resolverDiagnostics": {
-        "stage": "metadata_complete",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": null,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": null,
-        "nextAction": "none"
-      }
-    },
-    {
-      "catalog": "dobins_hi_series",
-      "language": "hindi",
-      "type": "series",
       "title": "Chumbak Part 2",
       "releaseDate": "2026-10-02",
       "id": null,
@@ -1934,7 +1882,21 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "matched",
+            "id": "tt35051210"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -2067,100 +2029,6 @@
       "catalog": "dobins_hi_series",
       "language": "hindi",
       "type": "series",
-      "title": "The One About Matthew Perry",
-      "releaseDate": "2026-10-27",
-      "id": "tt44941753",
-      "reasonCategory": "explicit_language_conflict",
-      "reason": "Excluded from publication: provider metadata explicitly identifies a different original language",
-      "expectedOriginalLanguage": "hi",
-      "providerOriginalLanguage": "english",
-      "metadataSource": "https://www.tvmaze.com/shows/93941/the-one-about-matthew-perry",
-      "languageVerificationSource": null,
-      "metadataMissingFields": [],
-      "matchState": "unresolved",
-      "sources": [
-        "https://www.dailyott.in/"
-      ],
-      "platforms": [
-        "Netflix"
-      ],
-      "detail": null,
-      "resolverDiagnostics": {
-        "stage": "metadata_complete",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": null,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": null,
-        "nextAction": "none"
-      }
-    },
-    {
-      "catalog": "dobins_hi_series",
-      "language": "hindi",
-      "type": "series",
-      "title": "The Hunting Wives: Season 2",
-      "releaseDate": "2026-11-26",
-      "id": "tt31038430",
-      "reasonCategory": "explicit_language_conflict",
-      "reason": "Excluded from publication: provider metadata explicitly identifies a different original language",
-      "expectedOriginalLanguage": "hi",
-      "providerOriginalLanguage": "english",
-      "metadataSource": "https://www.tvmaze.com/shows/72427/the-hunting-wives",
-      "languageVerificationSource": null,
-      "metadataMissingFields": [],
-      "matchState": "unresolved",
-      "sources": [
-        "https://www.dailyott.in/"
-      ],
-      "platforms": [
-        "Netflix"
-      ],
-      "detail": null,
-      "resolverDiagnostics": {
-        "stage": "metadata_complete",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": null,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": null,
-        "nextAction": "none"
-      }
-    },
-    {
-      "catalog": "dobins_hi_series",
-      "language": "hindi",
-      "type": "series",
       "title": "Koffee with Karan 9",
       "releaseDate": "2026-12-02",
       "id": "tt0445883",
@@ -2189,7 +2057,27 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB IMDb external-ID lookup",
+            "status": "provider_error",
+            "error": "RuntimeError"
+          },
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "matched",
+            "id": "tt0445883"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "matched",
+            "id": "tt0445883"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -2901,6 +2789,75 @@
           "TVmaze series title search"
         ],
         "sourceDetail": "https://www.keralatv.in/pozhi-movie-ott-release-date-manoramamax/",
+        "nextAction": "retry_provider_metadata"
+      }
+    },
+    {
+      "catalog": "dobins_ml_movie",
+      "language": "malayalam",
+      "type": "movie",
+      "title": "Chikoo Aur Bunty On Mission Duty-Free Papa",
+      "releaseDate": "2026-12-06",
+      "id": null,
+      "reasonCategory": "identity_unresolved",
+      "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+      "expectedOriginalLanguage": "ml",
+      "providerOriginalLanguage": null,
+      "metadataSource": null,
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "no_source_id_title_search_unresolved",
+      "sources": [
+        "https://www.myvi.in/blog/malayalam-ott-releases-this-week"
+      ],
+      "platforms": [
+        "JioHotstar",
+        "Hotstar"
+      ],
+      "detail": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
+      "resolverDiagnostics": {
+        "stage": "no_source_id_title_search_unresolved",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "no_verified_candidate",
+            "queries": [
+              "Chikoo Aur Bunty On Mission Duty-Free Papa",
+              "Chikoo Aur Bunty On Mission Duty"
+            ]
+          }
+        ],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
         "nextAction": "retry_provider_metadata"
       }
     },
@@ -3865,9 +3822,9 @@
       "type": "movie",
       "title": "Black Gold",
       "releaseDate": "2026-12-04",
-      "id": null,
-      "reasonCategory": "identity_unresolved",
-      "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+      "id": "tt1683402",
+      "reasonCategory": "metadata_incomplete",
+      "reason": "Provider identity found but metadata is incomplete: structured_metadata",
       "expectedOriginalLanguage": "ta",
       "providerOriginalLanguage": null,
       "metadataSource": null,
@@ -3886,12 +3843,16 @@
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
-          "tmdb": null,
+          "tmdb": 77221,
           "imdb": null,
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
         "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "no_verified_candidate"
+          },
           {
             "provider": "TMDB title search",
             "status": "no_verified_candidate"
@@ -3902,32 +3863,33 @@
           },
           {
             "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "ambiguous",
-            "candidateIds": [
-              "tt38589436",
-              "tt1683402",
-              "tt0492447",
-              "tt0039191"
-            ]
+            "status": "matched",
+            "id": "tt1683402"
           }
         ],
         "ambiguousProviderCandidates": {
-          "provider": "IMDb suggestion index",
-          "candidateIds": [
-            "tt38589436",
-            "tt1683402",
-            "tt0492447",
-            "tt0039191"
-          ],
-          "scores": [
-            100.0,
-            100.0,
-            100.0,
-            100.0
+          "provider": "TMDB title search",
+          "candidates": [
+            {
+              "id": "77221",
+              "score": 100.0
+            },
+            {
+              "id": "1386238",
+              "score": 100.0
+            },
+            {
+              "id": "227202",
+              "score": 100.0
+            },
+            {
+              "id": "301261",
+              "score": 100.0
+            },
+            {
+              "id": "214274",
+              "score": 100.0
+            }
           ]
         },
         "ambiguousCandidateMatch": true,
@@ -6553,7 +6515,21 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "matched",
+            "id": "tvmaze:95269"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
