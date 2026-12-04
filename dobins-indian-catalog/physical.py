@@ -103,7 +103,7 @@ def preferred_theatrical_releases(rows):
  present; otherwise retain the earliest worldwide date as a documented fallback.
  """
  rows=list(rows or [])
- india=[row for row in rows if re.search(r'\\bindia\\b',str(row.get('country') or ''),re.I)
+ india=[row for row in rows if re.search(r'\bindia\b',str(row.get('country') or ''),re.I)
         or str(row.get('region') or '').upper() in ('IN','IND')]
  chosen=india or rows
  return sorted(chosen,key=lambda row:str(row.get('date') or ''))
@@ -151,7 +151,7 @@ def collect(get,load,save,langs,today,now,norm):
    events=[]
    if theatrical:
     first=theatrical[0]
-    events.append({**event,'name':meta['name'],'poster':meta.get('poster'),'year':meta.get('releaseInfo') or None,'ottDate':first['date'],'platforms':['Theatrical · '+first['country']],'source':url,'sources':[url],'confirmed':True,'releaseKind':'theatrical','releaseDateBasis':'TMDB India theatrical release date' if any(re.search(r'\\bindia\\b',str(x.get('country') or ''),re.I) or str(x.get('region') or '').upper() in ('IN','IND') for x in theatrical) else 'TMDB earliest worldwide theatrical release date','theatricalReleases':selected_theatrical,'theatricalReleaseEvidence':theatrical,'_verifiedMetadata':meta})
+    events.append({**event,'name':meta['name'],'poster':meta.get('poster'),'year':meta.get('releaseInfo') or None,'ottDate':first['date'],'platforms':['Theatrical · '+first['country']],'source':url,'sources':[url],'confirmed':True,'releaseKind':'theatrical','releaseDateBasis':'TMDB India theatrical release date' if any(re.search(r'\bindia\b',str(x.get('country') or ''),re.I) or str(x.get('region') or '').upper() in ('IN','IND') for x in theatrical) else 'TMDB earliest worldwide theatrical release date','theatricalReleases':selected_theatrical,'theatricalReleaseEvidence':theatrical,'_verifiedMetadata':meta})
    if editions:
     first=editions[0]
     events.append({**event,'name':meta['name'],'poster':meta.get('poster'),'year':meta.get('releaseInfo') or None,'ottDate':first['date'],'platforms':[first['format']+' · '+first['country']],'source':url,'sources':[url],'confirmed':True,'releaseKind':'physical','releaseDateBasis':'TMDB physical release date','physicalReleases':editions,'_verifiedMetadata':meta})
