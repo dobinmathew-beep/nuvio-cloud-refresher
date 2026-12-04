@@ -113,12 +113,12 @@ class PhysicalTests(unittest.TestCase):
   from datetime import datetime,timezone
   self.assertFalse(update.is_just_added_title(out,None,datetime(2026,11,20,tzinfo=timezone.utc)))
 
- def test_digital_arrival_is_labeled_even_when_the_theatrical_release_is_old(self):
+ def test_digital_arrival_does_not_infer_theatrical_date_from_generic_metadata(self):
   e={'type':'movie','releaseKind':'digital','ottDate':'2026-11-13','availability':[{'kind':'digital','date':'2026-11-13'}]}
   m={'releaseInfo':'2023','releaseDate':'2023-11-10'}
   label,original,digital=update.release_classification(e,m)
   self.assertEqual(label,'New OTT arrival')
-  self.assertEqual(original,'2023-11-10')
+  self.assertIsNone(original)
   self.assertEqual(digital,'2026-11-13')
  def test_physical_only_movie_is_not_mislabeled_as_ott_arrival(self):
   e={'type':'movie','releaseKind':'physical','ottDate':'2023-12-01','availability':[{'kind':'physical','date':'2023-12-01'}]}
@@ -228,12 +228,12 @@ class PhysicalTests(unittest.TestCase):
             'availability':[{'kind':'digital','date':'2026-12-03'}]}
   self.assertGreater(update.catalog_sort_key(upcoming),update.catalog_sort_key(released))
 
- def test_series_use_digital_premiere_date_not_latest_episode(self):
+ def test_series_use_latest_verified_episode_date_not_original_premiere(self):
   series={'type':'series','name':'Series','latestEpisodeReleasedAt':'2026-12-03',
           'releaseDate':'2026-12-03','ottDate':'2026-09-06',
           'availability':[{'kind':'digital','date':'2026-09-06'}]}
-  self.assertEqual(update.catalog_sort_date(series),'2026-09-06')
-  self.assertEqual(physical.catalog_release_date(series),'2026-09-06')
+  self.assertEqual(update.catalog_sort_date(series),'2026-12-03')
+  self.assertEqual(physical.catalog_release_date(series),'2026-12-03')
 
  def test_theatrical_phase_precedes_future_ott_only_phase(self):
   theatrical={'type':'movie','name':'Theatrical','theatricalReleases':[{'date':'2026-11-20'}],
