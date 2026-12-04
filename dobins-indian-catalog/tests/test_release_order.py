@@ -80,10 +80,12 @@ class ReleaseOrderTests(unittest.TestCase):
                  "theatricalReleases": [{"date": "2026-10-10"}]}
         self.assertEqual(update.catalog_sort_date(movie), "2026-10-10")
 
-    def test_series_sort_date_uses_latest_episode_release(self):
-        series = {"type": "series", "releaseDate": "2026-09-01",
-                  "latestEpisodeReleasedAt": "2026-11-18T21:30:00+00:00"}
-        self.assertEqual(physical.catalog_release_date(series), "2026-11-18")
+    def test_series_sort_date_uses_digital_premiere_not_latest_episode(self):
+        series = {"type": "series", "releaseDate": "2026-11-18",
+                  "latestEpisodeReleasedAt": "2026-11-18T21:30:00+00:00",
+                  "ottDate": "2026-09-01",
+                  "availability": [{"kind": "digital", "date": "2026-09-01"}]}
+        self.assertEqual(physical.catalog_release_date(series), "2026-09-01")
 
 if __name__ == "__main__":
     unittest.main()
