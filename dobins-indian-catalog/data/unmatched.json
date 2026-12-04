@@ -77,71 +77,6 @@
     }
   },
   {
-    "name": "Chaalchitra: The Sacred Frame",
-    "language": "tamil",
-    "type": "series",
-    "ottDate": "2026-12-04",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.keralatv.in/channel/ott/"
-    ],
-    "platforms": [
-      "Netflix"
-    ],
-    "detail": "https://www.keralatv.in/chaalchitra-the-sacred-frame-ott-release-date-netflix/",
-    "sourceRecord": {
-      "title": "Chaalchitra: The Sacred Frame",
-      "releaseDate": "2026-12-04",
-      "source": "https://www.keralatv.in/channel/ott/",
-      "headline": "Chaalchitra: The Sacred Frame OTT Release Date – Netflix to Stream the Series from 4 December in Hindi, Tamil and Telugu"
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Chaalchitra: The Sacred Frame",
-            "Chaalchitra"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": "https://www.keralatv.in/chaalchitra-the-sacred-frame-ott-release-date-netflix/",
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Black Gold",
     "language": "tamil",
     "type": "movie",
@@ -232,6 +167,71 @@
         "TVmaze series title search"
       ],
       "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
+    "name": "Chaalchitra: The Sacred Frame",
+    "language": "tamil",
+    "type": "series",
+    "ottDate": "2026-12-04",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.keralatv.in/channel/ott/"
+    ],
+    "platforms": [
+      "Netflix"
+    ],
+    "detail": "https://www.keralatv.in/chaalchitra-the-sacred-frame-ott-release-date-netflix/",
+    "sourceRecord": {
+      "title": "Chaalchitra: The Sacred Frame",
+      "releaseDate": "2026-12-04",
+      "source": "https://www.keralatv.in/channel/ott/",
+      "headline": "Chaalchitra: The Sacred Frame OTT Release Date – Netflix to Stream the Series from 4 December in Hindi, Tamil and Telugu"
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Chaalchitra: The Sacred Frame",
+            "Chaalchitra"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": "https://www.keralatv.in/chaalchitra-the-sacred-frame-ott-release-date-netflix/",
       "nextAction": "retry_provider_metadata"
     }
   },
@@ -451,7 +451,7 @@
       "posterUrl": "https://image.tmdb.org/t/p/w200/qrfExJQRVzZTvSHzWzpGTyQozjH.jpg"
     },
     "resolverDiagnostics": {
-      "stage": "source_id_found_provider_verification_failed",
+      "stage": "ambiguous_candidate_match",
       "sourceDetection": "detected",
       "dateState": "confirmed_date",
       "sourceIds": {
@@ -479,8 +479,24 @@
           "id": "tt44175143"
         }
       ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
+      "ambiguousProviderCandidates": {
+        "provider": "TMDB title search",
+        "candidates": [
+          {
+            "id": "1759126",
+            "score": 100.0
+          },
+          {
+            "id": "260017",
+            "score": 92.3076923076923
+          },
+          {
+            "id": "541225",
+            "score": 85.71428571428572
+          }
+        ]
+      },
+      "ambiguousCandidateMatch": true,
       "providersAttempted": [
         "IMDb suggestion index",
         "TMDB source ID/detail lookup",
@@ -3181,7 +3197,7 @@
       "verified": true
     },
     "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
+      "stage": "ambiguous_candidate_match",
       "sourceDetection": "detected",
       "dateState": "confirmed_date",
       "sourceIds": {
@@ -3204,8 +3220,20 @@
           "status": "no_verified_candidate"
         }
       ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
+      "ambiguousProviderCandidates": {
+        "provider": "TMDB title search",
+        "candidates": [
+          {
+            "id": "105264",
+            "score": 88.88888888888889
+          },
+          {
+            "id": "42198",
+            "score": 88.88888888888889
+          }
+        ]
+      },
+      "ambiguousCandidateMatch": true,
       "providersAttempted": [
         "IMDb suggestion index",
         "TMDB source ID/detail lookup",
@@ -5878,73 +5906,6 @@
     }
   },
   {
-    "name": "Maaricha",
-    "language": "telugu",
-    "type": "movie",
-    "ottDate": "2026-04-05",
-    "reason": "Provider identity found but metadata is incomplete: poster, description, structured_metadata",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "Prime Video"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "69d1d9b7274f38a6ea4c4c05",
-      "platform": "Prime Video",
-      "title": "Maaricha",
-      "createdAt": "2026-04-05T03:40:39.535Z",
-      "genre": "Drama",
-      "imdbRating": null,
-      "languages": [
-        "Telugu"
-      ],
-      "releaseDate": "2026-04-05",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-04-05T03:40:39.535Z",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Naya Saal",
     "language": "hindi",
     "type": "movie",
@@ -6006,6 +5967,93 @@
       ],
       "ambiguousProviderCandidates": null,
       "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
+    "name": "Maaricha",
+    "language": "telugu",
+    "type": "movie",
+    "ottDate": "2026-04-05",
+    "reason": "Provider identity found but metadata is incomplete: poster, description, structured_metadata",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "Prime Video"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "69d1d9b7274f38a6ea4c4c05",
+      "platform": "Prime Video",
+      "title": "Maaricha",
+      "createdAt": "2026-04-05T03:40:39.535Z",
+      "genre": "Drama",
+      "imdbRating": null,
+      "languages": [
+        "Telugu"
+      ],
+      "releaseDate": "2026-04-05",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-04-05T03:40:39.535Z",
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "ambiguous_candidate_match",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        }
+      ],
+      "ambiguousProviderCandidates": {
+        "provider": "TMDB title search",
+        "candidates": [
+          {
+            "id": "874181",
+            "score": 87.5
+          },
+          {
+            "id": "787538",
+            "score": 87.5
+          },
+          {
+            "id": "1814045",
+            "score": 85.71428571428572
+          },
+          {
+            "id": "1153894",
+            "score": 85.71428571428572
+          }
+        ]
+      },
+      "ambiguousCandidateMatch": true,
       "providersAttempted": [
         "IMDb suggestion index",
         "TMDB source ID/detail lookup",
@@ -6338,33 +6386,32 @@
     }
   },
   {
-    "name": "BAKI-DOU: The Invincible Samurai",
+    "name": "World On My Plate With Shipra Khanna",
     "language": "hindi",
-    "type": "movie",
-    "ottDate": "2026-02-26",
-    "reason": "Provider identity found but metadata is incomplete: description, structured_metadata",
+    "type": "series",
+    "ottDate": "2026-03-29",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
     "sources": [
       "https://www.dailyott.in/"
     ],
     "platforms": [
-      "Netflix"
+      "discovery+"
     ],
     "detail": null,
     "sourceRecord": {
-      "_id": "699fbc8c0265db7795223e90",
-      "platform": "Netflix",
-      "releaseDate": "2026-02-26",
-      "title": "BAKI-DOU: The Invincible Samurai",
-      "createdAt": "2026-02-26T03:22:52.158Z",
+      "_id": "69c89ef8207f0791f02c23d0",
+      "platform": "discovery+",
+      "title": "World On My Plate With Shipra Khanna",
+      "createdAt": "2026-03-29T03:39:36.799Z",
+      "genre": "Reality, Food, Travel",
+      "imdbRating": null,
       "languages": [
-        "Japanese",
-        "English",
         "Hindi"
       ],
+      "releaseDate": "2026-03-29",
       "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-03-19T03:40:30.946Z",
-      "posterUrl": "https://image.tmdb.org/t/p/w300/frtzbwANetYd0M4zdrZ5gx0E89q.jpg",
+      "type": "Series",
+      "updatedAt": "2026-03-29T03:39:36.799Z",
       "verified": true
     },
     "resolverDiagnostics": {
@@ -6393,32 +6440,33 @@
     }
   },
   {
-    "name": "World On My Plate With Shipra Khanna",
+    "name": "BAKI-DOU: The Invincible Samurai",
     "language": "hindi",
-    "type": "series",
-    "ottDate": "2026-03-29",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "type": "movie",
+    "ottDate": "2026-02-26",
+    "reason": "Provider identity found but metadata is incomplete: description, structured_metadata",
     "sources": [
       "https://www.dailyott.in/"
     ],
     "platforms": [
-      "discovery+"
+      "Netflix"
     ],
     "detail": null,
     "sourceRecord": {
-      "_id": "69c89ef8207f0791f02c23d0",
-      "platform": "discovery+",
-      "title": "World On My Plate With Shipra Khanna",
-      "createdAt": "2026-03-29T03:39:36.799Z",
-      "genre": "Reality, Food, Travel",
-      "imdbRating": null,
+      "_id": "699fbc8c0265db7795223e90",
+      "platform": "Netflix",
+      "releaseDate": "2026-02-26",
+      "title": "BAKI-DOU: The Invincible Samurai",
+      "createdAt": "2026-02-26T03:22:52.158Z",
       "languages": [
+        "Japanese",
+        "English",
         "Hindi"
       ],
-      "releaseDate": "2026-03-29",
       "source_verified": true,
-      "type": "Series",
-      "updatedAt": "2026-03-29T03:39:36.799Z",
+      "type": "Movie",
+      "updatedAt": "2026-03-19T03:40:30.946Z",
+      "posterUrl": "https://image.tmdb.org/t/p/w300/frtzbwANetYd0M4zdrZ5gx0E89q.jpg",
       "verified": true
     },
     "resolverDiagnostics": {

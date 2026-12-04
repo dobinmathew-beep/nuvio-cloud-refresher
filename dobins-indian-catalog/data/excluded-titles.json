@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-04T13:38:01.362637+04:00",
+  "generatedAt": "2026-12-04T14:00:59.292842+04:00",
   "policy": "Complete source-detected exclusion ledger; only explicitly conflicting original-language evidence is classified as a language conflict. Missing language remains recoverable/diagnostic.",
-  "count": 97,
+  "count": 98,
   "byLanguage": {
     "malayalam": 19,
     "tamil": 15,
     "telugu": 29,
-    "hindi": 34
+    "hindi": 35
   },
   "byReasonCategory": {
     "metadata_incomplete": 13,
     "identity_unresolved": 66,
-    "explicit_language_conflict": 18
+    "explicit_language_conflict": 19
   },
   "items": [
     {
@@ -1105,14 +1105,14 @@
       "metadataSource": null,
       "languageVerificationSource": null,
       "metadataMissingFields": [],
-      "matchState": "source_id_found_provider_verification_failed",
+      "matchState": "ambiguous_candidate_match",
       "sources": [
         "https://ottasia.com/ott-releases-this-week?country=IN"
       ],
       "platforms": [],
       "detail": "https://ottasia.com/title/movie/1759126/siddha?country=IN",
       "resolverDiagnostics": {
-        "stage": "source_id_found_provider_verification_failed",
+        "stage": "ambiguous_candidate_match",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1140,8 +1140,24 @@
             "id": "tt44175143"
           }
         ],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
+        "ambiguousProviderCandidates": {
+          "provider": "TMDB title search",
+          "candidates": [
+            {
+              "id": "1759126",
+              "score": 100.0
+            },
+            {
+              "id": "260017",
+              "score": 92.3076923076923
+            },
+            {
+              "id": "541225",
+              "score": 85.71428571428572
+            }
+          ]
+        },
+        "ambiguousCandidateMatch": true,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -1183,6 +1199,52 @@
           "tmdb": 233861,
           "imdb": null,
           "tvmaze": 34307
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": null,
+        "nextAction": "none"
+      }
+    },
+    {
+      "catalog": "dobins_hi_series",
+      "language": "hindi",
+      "type": "series",
+      "title": "Jackpot",
+      "releaseDate": "2025-07-25",
+      "id": "tt5569038",
+      "reasonCategory": "explicit_language_conflict",
+      "reason": "Excluded from publication: provider metadata explicitly identifies a different original language",
+      "expectedOriginalLanguage": "hi",
+      "providerOriginalLanguage": "korean",
+      "metadataSource": "https://www.tvmaze.com/shows/13727/jackpot",
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "unresolved",
+      "sources": [
+        "https://www.themoviedb.org/tv/309456",
+        "https://www.tvmaze.com/shows/13727/jackpot"
+      ],
+      "platforms": [],
+      "detail": null,
+      "resolverDiagnostics": {
+        "stage": "metadata_complete",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": 309456,
+          "imdb": null,
+          "tvmaze": 13727
         },
         "candidateMatchesAtOrAbove85": 0,
         "providerAttempts": [],
@@ -1355,7 +1417,9 @@
       "metadataMissingFields": [],
       "matchState": "unresolved",
       "sources": [
-        "https://www.dailyott.in/"
+        "https://www.dailyott.in/",
+        "https://www.themoviedb.org/tv/296534",
+        "https://www.tvmaze.com/shows/38533/the-society"
       ],
       "platforms": [
         "JioHotstar"
@@ -1366,9 +1430,9 @@
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
-          "tmdb": null,
+          "tmdb": 296534,
           "imdb": null,
-          "tvmaze": null
+          "tvmaze": 38533
         },
         "candidateMatchesAtOrAbove85": 0,
         "providerAttempts": [],
@@ -3995,7 +4059,7 @@
       "metadataMissingFields": [
         "poster"
       ],
-      "matchState": "no_source_id_title_search_unresolved",
+      "matchState": "ambiguous_candidate_match",
       "sources": [
         "https://www.dailyott.in/"
       ],
@@ -4004,7 +4068,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "no_source_id_title_search_unresolved",
+        "stage": "ambiguous_candidate_match",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -4027,8 +4091,20 @@
             "status": "no_verified_candidate"
           }
         ],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
+        "ambiguousProviderCandidates": {
+          "provider": "TMDB title search",
+          "candidates": [
+            {
+              "id": "105264",
+              "score": 88.88888888888889
+            },
+            {
+              "id": "42198",
+              "score": 88.88888888888889
+            }
+          ]
+        },
+        "ambiguousCandidateMatch": true,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -4741,7 +4817,7 @@
         "description",
         "structured_metadata"
       ],
-      "matchState": "no_source_id_title_search_unresolved",
+      "matchState": "ambiguous_candidate_match",
       "sources": [
         "https://www.dailyott.in/"
       ],
@@ -4750,7 +4826,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "no_source_id_title_search_unresolved",
+        "stage": "ambiguous_candidate_match",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -4773,8 +4849,28 @@
             "status": "no_verified_candidate"
           }
         ],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
+        "ambiguousProviderCandidates": {
+          "provider": "TMDB title search",
+          "candidates": [
+            {
+              "id": "874181",
+              "score": 87.5
+            },
+            {
+              "id": "787538",
+              "score": 87.5
+            },
+            {
+              "id": "1814045",
+              "score": 85.71428571428572
+            },
+            {
+              "id": "1153894",
+              "score": 85.71428571428572
+            }
+          ]
+        },
+        "ambiguousCandidateMatch": true,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
