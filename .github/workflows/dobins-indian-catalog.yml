@@ -76,6 +76,7 @@ jobs:
         run: |
           node --check dobins-indian-catalog/site/worker/server.mjs
           node --check dobins-indian-catalog/site/worker/streaming.mjs
+          node --test dobins-indian-catalog/tests/test_catalog_worker_sort.mjs
       - name: Update digital releases and IMDb metadata
         if: steps.plan.outputs.pending == 'true' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         id: update

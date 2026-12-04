@@ -220,6 +220,62 @@ for lang in ('ml', 'ta', 'te', 'hi'):
             result.update(state='failed', check='failed', error=str(error)[:240])
         catalogs.append(result)
 
+
+# The standalone Worker is a separate public serving path from the Vercel add-on.
+# Audit it directly: a green Vercel check must not mask a stale or unsorted Worker.
+worker_base = os.environ.get(
+    'CATALOG_WORKER_ORIGIN',
+    'https://dobins-indian-catalog.quickfield138.chatgpt.site'
+).rstrip('/')
+worker_catalogs = []
+for lang in ('ml', 'ta', 'te', 'hi'):
+    for typ in ('movie', 'series'):
+        cid = f'dobins_{lang}_{typ}'
+        route = f'/catalog/{typ}/{cid}.json'
+        rows = local.get(cid, []) if isinstance(local.get(cid, []), list) else []
+        item = {'catalogId': cid, 'path': route, 'localCount': len(rows)}
+        try:
+            metas, skip = [], 0
+            for page_number in range(20):
+                payload = fetch_json(worker_base + route + f'?skip={skip}&health_check={int(datetime.now(timezone.utc).timestamp())}-{page_number}')
+                page = payload.get('metas') if isinstance(payload, dict) else None
+                if not isinstance(page, list):
+                    raise ValueError('Worker response did not contain a metas array')
+                metas.extend(x for x in page if isinstance(x, dict))
+                if len(page) < 50:
+                    break
+                skip += len(page)
+            else:
+                raise ValueError('Worker pagination exceeded 20 pages')
+            local_ids = [str(x.get('id') or '') for x in rows]
+            worker_ids = [str(x.get('id') or '') for x in metas]
+            local_by_id = {str(x.get('id') or ''): x for x in rows}
+            worker_keys = [catalog_sort_key(local_by_id[mid]) for mid in worker_ids if mid in local_by_id]
+            missing = sorted(set(local_ids) - set(worker_ids))
+            extra = sorted(set(worker_ids) - set(local_ids))
+            date_mismatches = [
+                {'id': x.get('id'), 'releaseDate': x.get('releaseDate'),
+                 'releaseInfo': x.get('releaseInfo'),
+                 'expected': catalog_sort_date(local_by_id.get(str(x.get('id') or ''), {}), typ)}
+                for x in metas
+                if str(x.get('releaseDate') or '')[:10] != catalog_sort_date(local_by_id.get(str(x.get('id') or ''), {}), typ)
+                or str(x.get('releaseInfo') or '')[:10] != catalog_sort_date(local_by_id.get(str(x.get('id') or ''), {}), typ)
+            ]
+            ordered = len(worker_keys) == len(worker_ids) and worker_keys == sorted(worker_keys, reverse=True)
+            ok = (len(metas) == len(rows) and not missing and not extra and ordered and not date_mismatches)
+            item.update({
+                'state': 'ok' if ok else 'worker_catalog_order_mismatch',
+                'workerCount': len(metas), 'missingIds': missing[:20], 'extraIds': extra[:20],
+                'sortedNewestToOldest': ordered, 'dateMismatchCount': len(date_mismatches),
+                'dateMismatchSample': date_mismatches[:10]
+            })
+        except Exception as error:
+            item.update(state='failed', error=str(error)[:220])
+        worker_catalogs.append(item)
+        checks.append({'path': 'Worker ' + route, 'state': 'ok' if item.get('state') == 'ok' else 'failed',
+                       'workerCount': item.get('workerCount'), 'error': item.get('error'),
+                       'catalogState': item.get('state')})
+
 regional_audit = {'state': 'skipped', 'checked': 0, 'passed': 0, 'failed': 0,
                   'missingOriginalLanguageField': 0, 'failures': []}
 if os.environ.get('REGIONAL_METADATA_AUDIT') == 'true' or os.environ.get('MALAYALAM_METADATA_AUDIT') == 'true':
@@ -347,9 +403,9 @@ for route in ['/manifest.json', '/support', '/health.json']:
 catalog_failures = sum(1 for x in catalogs if x.get('check') != 'ok')
 count_mismatches = sum(1 for x in catalogs if x.get('state') != 'ok')
 result = {
-    'checkedAt': datetime.now(timezone.utc).isoformat(), 'url': base,
+    'checkedAt': datetime.now(timezone.utc).isoformat(), 'url': base, 'workerUrl': worker_base,
     'state': 'ok' if all(x['state'] == 'ok' for x in checks) and catalog_failures == 0 and count_mismatches == 0 else 'degraded',
-    'checks': checks, 'catalogs': catalogs, 'regionalMetadataAudit': regional_audit, 'malayalamMetadataAudit': regional_audit,
+    'checks': checks, 'catalogs': catalogs, 'workerCatalogs': worker_catalogs, 'workerCatalogSummary': {'checked': len(worker_catalogs), 'failed': sum(1 for x in worker_catalogs if x.get('state') != 'ok')}, 'regionalMetadataAudit': regional_audit, 'malayalamMetadataAudit': regional_audit,
     'catalogSummary': {
         'checked': len(catalogs), 'failed': catalog_failures,
         'possibleTruncationOrLag': sum(1 for x in catalogs if x.get('state') == 'public_snapshot_count_mismatch'),
