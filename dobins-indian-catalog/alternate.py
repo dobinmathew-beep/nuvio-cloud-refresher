@@ -124,7 +124,7 @@ def imdb_page_poster(imdb_id,get,norm,expected_name):
    return value
  return None
 
-def tmdb(e,get,norm):
+def tmdb(e,get,norm,enforce_language=True):
  row=e.get('sourceRecord') or {};details=row.get('tmdbDetails') or {};tid=row.get('tmdbId') or details.get('tmdbId') or source_ids(e).get('tmdb')
  if not str(tid).isdigit() or int(tid)<=0:return None
  typ=e['type'];url='https://www.themoviedb.org/'+('movie' if typ=='movie' else 'tv')+'/'+str(tid)
@@ -144,7 +144,7 @@ def tmdb(e,get,norm):
   # original-language boundary. Missing language remains eligible for the
   # independent evidence/enrichment path; a known conflict fails closed.
   expected_language=language_codes.get(e.get('language'))
-  if expected_language and original_language!=expected_language:return None
+  if enforce_language and expected_language and original_language!=expected_language:return None
  canonical=urlparse(obj.get('url',''));category='movie' if typ=='movie' else 'tv'
  if canonical.hostname not in ('www.themoviedb.org','themoviedb.org') or not re.fullmatch('/'+category+'/'+str(tid)+r'(?:-[^/]*)?/?',canonical.path):return None
  date=next((x.get('startDate','') for x in obj.get('releasedEvent',[]) if isinstance(x,dict)),obj.get('startDate') or obj.get('datePublished',''))
@@ -189,7 +189,7 @@ def tmdb_find_imdb(e, get, norm):
  if result:result['metadataSource']='TMDB external IMDb-ID lookup + verified detail page'
  return result
 
-def tmdb_search(e,get,norm):
+def tmdb_search(e,get,norm,enforce_language=True):
  """Search TMDB with title variants and verify the canonical detail page."""
  name=plain(str(e.get('name') or '').strip())
  if not name:return None
@@ -219,7 +219,7 @@ def tmdb_search(e,get,norm):
  tid=ranked[0][0]
  event=dict(e)
  event['sourceRecord']={**(e.get('sourceRecord') or {}),'tmdbId':int(tid)}
- result=tmdb(event,get,norm)
+ result=tmdb(event,get,norm,enforce_language)
  if not result or not result.get('poster'):return None
  result['metadataSource']='TMDB multi-query title search + verified detail page'
  return result
@@ -348,14 +348,16 @@ def language_evidence(e, meta, get, norm):
  if not tmdb_id and str(meta.get('id') or '').startswith('tmdb:'):
   tmdb_id=str(meta.get('id')).split(':',1)[1]
  tvmaze_id=meta.get('tvmaze_id') or meta.get('tvmazeId')
- if imdb_id:source_record.setdefault('imdbId',imdb_id)
- if tmdb_id:source_record.setdefault('tmdbId',tmdb_id)
- if tvmaze_id:source_record.setdefault('tvmazeId',tvmaze_id)
+ if imdb_id:source_record['imdbId']=imdb_id
+ if tmdb_id:source_record['tmdbId']=tmdb_id
+ if tvmaze_id:source_record['tvmazeId']=tvmaze_id
  evidence_event['sourceRecord']=source_record
  candidates=[]
- for fn in (tvmaze,tmdb,tmdb_search):
+ for fn,args in ((tvmaze,(evidence_event,get,norm)),
+                  (tmdb,(evidence_event,get,norm,False)),
+                  (tmdb_search,(evidence_event,get,norm,False))):
   try:
-   value=fn(evidence_event,get,norm)
+   value=fn(*args)
    if value and value.get('original_language'):candidates.append(value)
   except Exception:continue
  try:
