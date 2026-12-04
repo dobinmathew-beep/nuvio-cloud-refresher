@@ -90,6 +90,7 @@ TYPE_OVERRIDES={
 }
 TITLE_OVERRIDES={'malayalam|kireedam':'Kireedam: Vilkappetta Swapnangal',
  'malayalam|lawandorder':'Law',
+  'malayalam|law':'Law',
  'malayalam|landolawandorder':'Law'}
 LANGUAGE_OVERRIDES={}  # Regional source labels are authoritative; no title-level language exclusions.
 VERIFIED_TMDB_OVERRIDES={
@@ -100,6 +101,7 @@ VERIFIED_TMDB_OVERRIDES={
  'hindi|series|callmebae':{'id':238108,'name':'Call Me Bae','source':'TMDB'},
  'malayalam|movie|pantham':{'id':1570366,'name':'Pantham','source':'TMDB'},
  'malayalam|movie|lawandorder':{'id':1588472,'name':'Law','source':'TMDB'},
+ 'malayalam|movie|law':{'id':1588472,'name':'Law','source':'TMDB'},
  'malayalam|movie|landolawandorder':{'id':1588472,'name':'Law','source':'TMDB'},
  'malayalam|movie|imgame':{'id':1250502,'name':"I'm Game",'source':'TMDB'},
  'hindi|series|kurukshetrathegreatwarofmahabharata':{'id':300894,'name':'Kurukshetra: The Great War of Mahabharata','source':'TMDB'}
@@ -111,6 +113,7 @@ VERIFIED_IMDB_OVERRIDES={
  'malayalam|movie|dna':{'id':'tt27470699','name':'DNA'},
  'malayalam|movie|pantham':{'id':'tt32729408','name':'Pantham','source':'IMDb'},
  'malayalam|movie|lawandorder':{'id':'tt43625955','name':'Law','source':'IMDb'},
+ 'malayalam|movie|law':{'id':'tt43625955','name':'Law','source':'IMDb'},
  'malayalam|movie|landolawandorder':{'id':'tt43625955','name':'Law','source':'IMDb'},
  'telugu|movie|subinspectoryugandhar':{'id':'tt47421307','name':'Sub-Inspector Yugandhar'},
  'telugu|movie|bloodroses':{'id':'tt39440956','name':'Blood Roses'},
