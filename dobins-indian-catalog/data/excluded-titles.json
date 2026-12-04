@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-04T20:52:03.272571+04:00",
+  "generatedAt": "2026-12-04T21:40:24.460422+04:00",
   "policy": "Complete source-detected exclusion ledger; only explicitly conflicting original-language evidence is classified as a language conflict. Missing language remains recoverable/diagnostic.",
-  "count": 97,
+  "count": 101,
   "byLanguage": {
-    "malayalam": 19,
+    "malayalam": 23,
     "tamil": 17,
     "telugu": 29,
     "hindi": 32
   },
   "byReasonCategory": {
-    "metadata_incomplete": 14,
-    "identity_unresolved": 66,
+    "metadata_incomplete": 16,
+    "identity_unresolved": 68,
     "explicit_language_conflict": 17
   },
   "items": [
@@ -1001,7 +1001,8 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -2766,6 +2767,324 @@
       }
     },
     {
+      "catalog": "dobins_ml_movie",
+      "language": "malayalam",
+      "type": "movie",
+      "title": "Chikoo Aur Bunty On Mission Duty-Free Papa",
+      "releaseDate": "2026-12-06",
+      "id": null,
+      "reasonCategory": "identity_unresolved",
+      "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+      "expectedOriginalLanguage": "ml",
+      "providerOriginalLanguage": null,
+      "metadataSource": null,
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "no_source_id_title_search_unresolved",
+      "sources": [
+        "https://www.myvi.in/blog/malayalam-ott-releases-this-week"
+      ],
+      "platforms": [
+        "JioHotstar",
+        "Hotstar"
+      ],
+      "detail": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
+      "resolverDiagnostics": {
+        "stage": "no_source_id_title_search_unresolved",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "no_verified_candidate",
+            "queries": [
+              "Chikoo Aur Bunty On Mission Duty-Free Papa",
+              "Chikoo Aur Bunty On Mission Duty"
+            ]
+          }
+        ],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
+        "nextAction": "retry_provider_metadata"
+      }
+    },
+    {
+      "catalog": "dobins_ml_movie",
+      "language": "malayalam",
+      "type": "movie",
+      "title": "Band of Brothers",
+      "releaseDate": "2026-12-11",
+      "id": "tt49452211",
+      "reasonCategory": "metadata_incomplete",
+      "reason": "Provider identity found but metadata is incomplete: description",
+      "expectedOriginalLanguage": "ml",
+      "providerOriginalLanguage": null,
+      "metadataSource": null,
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "ambiguous_candidate_match",
+      "sources": [
+        "https://mollywoodmovieclub.com/theatre"
+      ],
+      "platforms": [
+        "Theatrical"
+      ],
+      "detail": "https://mollywoodmovieclub.com/movie/1756/band-of-brothers",
+      "resolverDiagnostics": {
+        "stage": "ambiguous_candidate_match",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "matched",
+            "id": "tt49452211"
+          }
+        ],
+        "ambiguousProviderCandidates": {
+          "provider": "TMDB title search",
+          "candidates": [
+            {
+              "id": "484744",
+              "score": 100.0
+            },
+            {
+              "id": "1842621",
+              "score": 100.0
+            }
+          ]
+        },
+        "ambiguousCandidateMatch": true,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://mollywoodmovieclub.com/movie/1756/band-of-brothers",
+        "nextAction": "retry_provider_metadata"
+      }
+    },
+    {
+      "catalog": "dobins_ml_movie",
+      "language": "malayalam",
+      "type": "movie",
+      "title": "Ruby",
+      "releaseDate": "2026-12-18",
+      "id": null,
+      "reasonCategory": "identity_unresolved",
+      "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+      "expectedOriginalLanguage": "ml",
+      "providerOriginalLanguage": null,
+      "metadataSource": null,
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "ambiguous_candidate_match",
+      "sources": [
+        "https://mollywoodmovieclub.com/theatre"
+      ],
+      "platforms": [
+        "Theatrical"
+      ],
+      "detail": "https://mollywoodmovieclub.com/movie/1757/ruby",
+      "resolverDiagnostics": {
+        "stage": "ambiguous_candidate_match",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "no_verified_candidate",
+            "queries": [
+              "Ruby"
+            ]
+          }
+        ],
+        "ambiguousProviderCandidates": {
+          "provider": "TMDB title search",
+          "candidates": [
+            {
+              "id": "70709",
+              "score": 100.0
+            },
+            {
+              "id": "85695",
+              "score": 100.0
+            },
+            {
+              "id": "687273",
+              "score": 100.0
+            },
+            {
+              "id": "636297",
+              "score": 100.0
+            },
+            {
+              "id": "1405296",
+              "score": 100.0
+            }
+          ]
+        },
+        "ambiguousCandidateMatch": true,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://mollywoodmovieclub.com/movie/1757/ruby",
+        "nextAction": "retry_provider_metadata"
+      }
+    },
+    {
+      "catalog": "dobins_ml_movie",
+      "language": "malayalam",
+      "type": "movie",
+      "title": "Picnic",
+      "releaseDate": "2027-01-14",
+      "id": "tt46101282",
+      "reasonCategory": "metadata_incomplete",
+      "reason": "Provider identity found but metadata is incomplete: description",
+      "expectedOriginalLanguage": "ml",
+      "providerOriginalLanguage": null,
+      "metadataSource": null,
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "ambiguous_candidate_match",
+      "sources": [
+        "https://mollywoodmovieclub.com/theatre"
+      ],
+      "platforms": [
+        "Theatrical"
+      ],
+      "detail": "https://mollywoodmovieclub.com/movie/1604/picnic",
+      "resolverDiagnostics": {
+        "stage": "ambiguous_candidate_match",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "matched",
+            "id": "tt46101282"
+          }
+        ],
+        "ambiguousProviderCandidates": {
+          "provider": "TMDB title search",
+          "candidates": [
+            {
+              "id": "40886",
+              "score": 100.0
+            },
+            {
+              "id": "39940",
+              "score": 100.0
+            },
+            {
+              "id": "318602",
+              "score": 100.0
+            },
+            {
+              "id": "666700",
+              "score": 100.0
+            },
+            {
+              "id": "556958",
+              "score": 100.0
+            }
+          ]
+        },
+        "ambiguousCandidateMatch": true,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://mollywoodmovieclub.com/movie/1604/picnic",
+        "nextAction": "retry_provider_metadata"
+      }
+    },
+    {
       "catalog": "dobins_ml_series",
       "language": "malayalam",
       "type": "series",
@@ -3470,13 +3789,7 @@
           "tvmaze": 92924
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:326794"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -4091,7 +4404,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -6096,7 +6410,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",

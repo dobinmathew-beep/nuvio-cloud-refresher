@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-12-04T20:52:03.272571+04:00",
+  "generatedAt": "2026-12-04T21:40:24.460422+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
-    "total": 33,
+    "total": 34,
     "byLanguage": {
       "hindi": 19,
       "tamil": 3,
       "telugu": 6,
-      "malayalam": 5
+      "malayalam": 6
     },
     "byType": {
-      "movie": 19,
+      "movie": 20,
       "series": 14
     },
     "byMatchState": {
       "published": 25,
-      "unmatched": 8
+      "unmatched": 9
     },
     "bySource": {
-      "https://www.dailyott.in/": 8,
       "https://ottasia.com/ott-releases-this-week?country=IN": 16,
+      "https://www.dailyott.in/": 8,
       "https://www.keralatv.in/channel/ott/": 4,
       "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json": 4,
       "https://v3-cinemeta.strem.io/": 4,
@@ -27,6 +27,7 @@
       "https://www.tvmaze.com/shows/96168/o-saathi-re": 1,
       "https://api.tvmaze.com/schedule/web": 1,
       "https://www.myvi.in/blog/ott-releases-this-week": 2,
+      "https://www.myvi.in/blog/malayalam-ott-releases-this-week": 1,
       "https://cinebuds.com/ott-releases-this-week/": 4,
       "https://www.themoviedb.org/movie/1624274/releases": 1,
       "https://www.myvi.in/blog/ott-releases-this-month": 3
@@ -42,8 +43,8 @@
         "ZEE5"
       ],
       "sources": [
-        "https://www.dailyott.in/",
-        "https://ottasia.com/ott-releases-this-week?country=IN"
+        "https://ottasia.com/ott-releases-this-week?country=IN",
+        "https://www.dailyott.in/"
       ],
       "confirmed": true,
       "releaseDateBasis": null,
@@ -419,8 +420,8 @@
         "Netflix"
       ],
       "sources": [
-        "https://www.dailyott.in/",
         "https://ottasia.com/ott-releases-this-week?country=IN",
+        "https://www.dailyott.in/",
         "https://www.tvmaze.com/shows/96168/o-saathi-re"
       ],
       "confirmed": true,
@@ -788,8 +789,8 @@
         "ZEE5"
       ],
       "sources": [
-        "https://www.dailyott.in/",
-        "https://ottasia.com/ott-releases-this-week?country=IN"
+        "https://ottasia.com/ott-releases-this-week?country=IN",
+        "https://www.dailyott.in/"
       ],
       "confirmed": true,
       "releaseDateBasis": null,
@@ -912,8 +913,8 @@
         "Netflix"
       ],
       "sources": [
-        "https://www.dailyott.in/",
         "https://api.tvmaze.com/schedule/web",
+        "https://www.dailyott.in/",
         "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json",
         "https://v3-cinemeta.strem.io/"
       ],
@@ -1020,6 +1021,79 @@
           "TVmaze series title search"
         ],
         "sourceDetail": "https://www.myvi.in/blog/ott-releases-this-week",
+        "nextAction": "retry_provider_metadata"
+      },
+      "metadataFields": {
+        "poster": false,
+        "description": false,
+        "genres": false,
+        "releaseInfo": false
+      },
+      "catalog": null
+    },
+    {
+      "title": "Chikoo Aur Bunty On Mission Duty-Free Papa",
+      "language": "malayalam",
+      "type": "movie",
+      "releaseDate": "2026-12-06",
+      "platforms": [
+        "JioHotstar",
+        "Hotstar"
+      ],
+      "sources": [
+        "https://www.myvi.in/blog/malayalam-ott-releases-this-week"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "Vi dated OTT release calendar",
+      "detail": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
+      "matchId": null,
+      "matchState": "unmatched",
+      "matchReason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+      "metadataComplete": false,
+      "metadataSource": null,
+      "resolverDiagnostics": {
+        "stage": "no_source_id_title_search_unresolved",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "no_verified_candidate",
+            "queries": [
+              "Chikoo Aur Bunty On Mission Duty-Free Papa",
+              "Chikoo Aur Bunty On Mission Duty"
+            ]
+          }
+        ],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
         "nextAction": "retry_provider_metadata"
       },
       "metadataFields": {
@@ -1372,13 +1446,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1624274"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1430,47 +1498,9 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TMDB IMDb external-ID lookup",
-            "status": "provider_error",
-            "error": "RuntimeError"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
-        "ambiguousProviderCandidates": {
-          "provider": "TMDB title search",
-          "candidates": [
-            {
-              "id": "718893",
-              "score": 100.0
-            },
-            {
-              "id": "588109",
-              "score": 100.0
-            },
-            {
-              "id": "80677",
-              "score": 100.0
-            }
-          ]
-        },
-        "ambiguousCandidateMatch": true,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -1605,13 +1635,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:341964"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1663,13 +1687,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:341964"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1904,7 +1922,9 @@
       "language": "malayalam",
       "type": "movie",
       "releaseDate": "2026-12-18",
-      "platforms": [],
+      "platforms": [
+        "Theatrical"
+      ],
       "sources": [
         "https://ottasia.com/ott-releases-this-week?country=IN"
       ],
@@ -1926,13 +1946,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1434462"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -3818,13 +3832,320 @@
   "malayalamReview": {
     "policy": "Unmatched Malayalam source detections are held out until an unambiguous IMDb or TMDB identity and complete metadata are verified.",
     "counts": {
-      "total": 18,
+      "total": 22,
       "byType": {
-        "movie": 8,
+        "movie": 12,
         "series": 10
       }
     },
     "items": [
+      {
+        "name": "Picnic",
+        "language": "malayalam",
+        "type": "movie",
+        "ottDate": "2027-01-14",
+        "reason": "Provider identity found but metadata is incomplete: description",
+        "sources": [
+          "https://mollywoodmovieclub.com/theatre"
+        ],
+        "platforms": [
+          "Theatrical"
+        ],
+        "detail": "https://mollywoodmovieclub.com/movie/1604/picnic",
+        "sourceRecord": {
+          "title": "Picnic",
+          "releaseDate": "2027-01-14",
+          "language": "malayalam",
+          "source": "https://mollywoodmovieclub.com/theatre"
+        },
+        "resolverDiagnostics": {
+          "stage": "ambiguous_candidate_match",
+          "sourceDetection": "detected",
+          "dateState": "confirmed_date",
+          "sourceIds": {
+            "tmdb": null,
+            "imdb": null,
+            "tvmaze": null
+          },
+          "candidateMatchesAtOrAbove85": 0,
+          "providerAttempts": [
+            {
+              "provider": "TMDB title search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "TVmaze title search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "IMDb title suggestion search",
+              "status": "matched",
+              "id": "tt46101282"
+            }
+          ],
+          "ambiguousProviderCandidates": {
+            "provider": "TMDB title search",
+            "candidates": [
+              {
+                "id": "40886",
+                "score": 100.0
+              },
+              {
+                "id": "39940",
+                "score": 100.0
+              },
+              {
+                "id": "318602",
+                "score": 100.0
+              },
+              {
+                "id": "666700",
+                "score": 100.0
+              },
+              {
+                "id": "556958",
+                "score": 100.0
+              }
+            ]
+          },
+          "ambiguousCandidateMatch": true,
+          "providersAttempted": [
+            "IMDb suggestion index",
+            "TMDB source ID/detail lookup",
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
+          ],
+          "sourceDetail": "https://mollywoodmovieclub.com/movie/1604/picnic",
+          "nextAction": "retry_provider_metadata"
+        }
+      },
+      {
+        "name": "Ruby",
+        "language": "malayalam",
+        "type": "movie",
+        "ottDate": "2026-12-18",
+        "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+        "sources": [
+          "https://mollywoodmovieclub.com/theatre"
+        ],
+        "platforms": [
+          "Theatrical"
+        ],
+        "detail": "https://mollywoodmovieclub.com/movie/1757/ruby",
+        "sourceRecord": {
+          "title": "Ruby",
+          "releaseDate": "2026-12-18",
+          "language": "malayalam",
+          "source": "https://mollywoodmovieclub.com/theatre"
+        },
+        "resolverDiagnostics": {
+          "stage": "ambiguous_candidate_match",
+          "sourceDetection": "detected",
+          "dateState": "confirmed_date",
+          "sourceIds": {
+            "tmdb": null,
+            "imdb": null,
+            "tvmaze": null
+          },
+          "candidateMatchesAtOrAbove85": 0,
+          "providerAttempts": [
+            {
+              "provider": "TMDB title search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "TVmaze title search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "IMDb title suggestion search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "IMDb suggestion index",
+              "status": "no_verified_candidate",
+              "queries": [
+                "Ruby"
+              ]
+            }
+          ],
+          "ambiguousProviderCandidates": {
+            "provider": "TMDB title search",
+            "candidates": [
+              {
+                "id": "70709",
+                "score": 100.0
+              },
+              {
+                "id": "85695",
+                "score": 100.0
+              },
+              {
+                "id": "687273",
+                "score": 100.0
+              },
+              {
+                "id": "636297",
+                "score": 100.0
+              },
+              {
+                "id": "1405296",
+                "score": 100.0
+              }
+            ]
+          },
+          "ambiguousCandidateMatch": true,
+          "providersAttempted": [
+            "IMDb suggestion index",
+            "TMDB source ID/detail lookup",
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
+          ],
+          "sourceDetail": "https://mollywoodmovieclub.com/movie/1757/ruby",
+          "nextAction": "retry_provider_metadata"
+        }
+      },
+      {
+        "name": "Band of Brothers",
+        "language": "malayalam",
+        "type": "movie",
+        "ottDate": "2026-12-11",
+        "reason": "Provider identity found but metadata is incomplete: description",
+        "sources": [
+          "https://mollywoodmovieclub.com/theatre"
+        ],
+        "platforms": [
+          "Theatrical"
+        ],
+        "detail": "https://mollywoodmovieclub.com/movie/1756/band-of-brothers",
+        "sourceRecord": {
+          "title": "Band of Brothers",
+          "releaseDate": "2026-12-11",
+          "language": "malayalam",
+          "source": "https://mollywoodmovieclub.com/theatre"
+        },
+        "resolverDiagnostics": {
+          "stage": "ambiguous_candidate_match",
+          "sourceDetection": "detected",
+          "dateState": "confirmed_date",
+          "sourceIds": {
+            "tmdb": null,
+            "imdb": null,
+            "tvmaze": null
+          },
+          "candidateMatchesAtOrAbove85": 0,
+          "providerAttempts": [
+            {
+              "provider": "TMDB title search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "TVmaze title search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "IMDb title suggestion search",
+              "status": "matched",
+              "id": "tt49452211"
+            }
+          ],
+          "ambiguousProviderCandidates": {
+            "provider": "TMDB title search",
+            "candidates": [
+              {
+                "id": "484744",
+                "score": 100.0
+              },
+              {
+                "id": "1842621",
+                "score": 100.0
+              }
+            ]
+          },
+          "ambiguousCandidateMatch": true,
+          "providersAttempted": [
+            "IMDb suggestion index",
+            "TMDB source ID/detail lookup",
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
+          ],
+          "sourceDetail": "https://mollywoodmovieclub.com/movie/1756/band-of-brothers",
+          "nextAction": "retry_provider_metadata"
+        }
+      },
+      {
+        "name": "Chikoo Aur Bunty On Mission Duty-Free Papa",
+        "language": "malayalam",
+        "type": "movie",
+        "ottDate": "2026-12-06",
+        "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+        "sources": [
+          "https://www.myvi.in/blog/malayalam-ott-releases-this-week"
+        ],
+        "platforms": [
+          "JioHotstar",
+          "Hotstar"
+        ],
+        "detail": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
+        "sourceRecord": {
+          "title": "Chikoo Aur Bunty On Mission Duty-Free Papa",
+          "releaseDate": "2026-12-06",
+          "source": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
+          "languageText": "Malayalam Dub",
+          "dateText": "Dec 6, 2026"
+        },
+        "resolverDiagnostics": {
+          "stage": "no_source_id_title_search_unresolved",
+          "sourceDetection": "detected",
+          "dateState": "confirmed_date",
+          "sourceIds": {
+            "tmdb": null,
+            "imdb": null,
+            "tvmaze": null
+          },
+          "candidateMatchesAtOrAbove85": 0,
+          "providerAttempts": [
+            {
+              "provider": "TMDB title search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "TVmaze title search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "IMDb title suggestion search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "IMDb suggestion index",
+              "status": "no_verified_candidate",
+              "queries": [
+                "Chikoo Aur Bunty On Mission Duty-Free Papa",
+                "Chikoo Aur Bunty On Mission Duty"
+              ]
+            }
+          ],
+          "ambiguousProviderCandidates": null,
+          "ambiguousCandidateMatch": false,
+          "providersAttempted": [
+            "IMDb suggestion index",
+            "TMDB source ID/detail lookup",
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
+          ],
+          "sourceDetail": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
+          "nextAction": "retry_provider_metadata"
+        }
+      },
       {
         "name": "Pozhi",
         "language": "malayalam",
@@ -3961,91 +4282,6 @@
             "TVmaze series title search"
           ],
           "sourceDetail": null,
-          "nextAction": "retry_provider_metadata"
-        }
-      },
-      {
-        "name": "ICU",
-        "language": "malayalam",
-        "type": "movie",
-        "ottDate": "2026-11-05",
-        "reason": "Provider identity found but metadata is incomplete: description",
-        "sources": [
-          "https://www.ottchecker.com/ott-releases/malayalam"
-        ],
-        "platforms": [
-          "Sun NXT"
-        ],
-        "detail": "https://www.ottchecker.com/movie/icu-2026",
-        "sourceRecord": {
-          "title": "ICU",
-          "releaseDate": "2026-11-05",
-          "language": "malayalam",
-          "platforms": [
-            "Sun NXT"
-          ],
-          "source": "https://www.ottchecker.com/ott-releases/malayalam"
-        },
-        "resolverDiagnostics": {
-          "stage": "ambiguous_candidate_match",
-          "sourceDetection": "detected",
-          "dateState": "confirmed_date",
-          "sourceIds": {
-            "tmdb": null,
-            "imdb": null,
-            "tvmaze": null
-          },
-          "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "matched",
-              "id": "tt40868717"
-            }
-          ],
-          "ambiguousProviderCandidates": {
-            "provider": "TMDB title search",
-            "candidates": [
-              {
-                "id": "1102533",
-                "score": 100.0
-              },
-              {
-                "id": "1301795",
-                "score": 100.0
-              },
-              {
-                "id": "1236021",
-                "score": 100.0
-              },
-              {
-                "id": "858958",
-                "score": 100.0
-              },
-              {
-                "id": "61767",
-                "score": 100.0
-              }
-            ]
-          },
-          "ambiguousCandidateMatch": true,
-          "providersAttempted": [
-            "IMDb suggestion index",
-            "TMDB source ID/detail lookup",
-            "TMDB IMDb external-ID lookup",
-            "TMDB multi-query title search",
-            "TVmaze direct IMDb/TVmaze-ID lookup",
-            "TVmaze series title search"
-          ],
-          "sourceDetail": "https://www.ottchecker.com/movie/icu-2026",
           "nextAction": "retry_provider_metadata"
         }
       },
@@ -4709,6 +4945,91 @@
         }
       },
       {
+        "name": "ICU",
+        "language": "malayalam",
+        "type": "movie",
+        "ottDate": "2026-11-05",
+        "reason": "Provider identity found but metadata is incomplete: description",
+        "sources": [
+          "https://www.ottchecker.com/ott-releases/malayalam"
+        ],
+        "platforms": [
+          "Sun NXT"
+        ],
+        "detail": "https://www.ottchecker.com/movie/icu-2026",
+        "sourceRecord": {
+          "title": "ICU",
+          "releaseDate": "2026-11-05",
+          "language": "malayalam",
+          "platforms": [
+            "Sun NXT"
+          ],
+          "source": "https://www.ottchecker.com/ott-releases/malayalam"
+        },
+        "resolverDiagnostics": {
+          "stage": "ambiguous_candidate_match",
+          "sourceDetection": "detected",
+          "dateState": "confirmed_date",
+          "sourceIds": {
+            "tmdb": null,
+            "imdb": null,
+            "tvmaze": null
+          },
+          "candidateMatchesAtOrAbove85": 0,
+          "providerAttempts": [
+            {
+              "provider": "TMDB title search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "TVmaze title search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "IMDb title suggestion search",
+              "status": "matched",
+              "id": "tt40868717"
+            }
+          ],
+          "ambiguousProviderCandidates": {
+            "provider": "TMDB title search",
+            "candidates": [
+              {
+                "id": "1102533",
+                "score": 100.0
+              },
+              {
+                "id": "1301795",
+                "score": 100.0
+              },
+              {
+                "id": "1236021",
+                "score": 100.0
+              },
+              {
+                "id": "858958",
+                "score": 100.0
+              },
+              {
+                "id": "61767",
+                "score": 100.0
+              }
+            ]
+          },
+          "ambiguousCandidateMatch": true,
+          "providersAttempted": [
+            "IMDb suggestion index",
+            "TMDB source ID/detail lookup",
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
+          ],
+          "sourceDetail": "https://www.ottchecker.com/movie/icu-2026",
+          "nextAction": "retry_provider_metadata"
+        }
+      },
+      {
         "name": "Gu",
         "language": "malayalam",
         "type": "movie",
@@ -5360,9 +5681,8 @@
     {
       "source": "Vi Malayalam weekly OTT calendar",
       "url": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
-      "state": "failed",
-      "records": 0,
-      "error": "Expected upcoming calendar section not found or parser returned no confirmed rows"
+      "state": "live",
+      "records": 1
     },
     {
       "source": "Vi monthly OTT calendar",
@@ -5465,9 +5785,8 @@
     {
       "source": "Mollywood Movie Club theatrical calendar",
       "url": "https://mollywoodmovieclub.com/theatre",
-      "state": "failed",
-      "records": 0,
-      "error": "Expected upcoming calendar section not found or parser returned no confirmed rows"
+      "state": "live",
+      "records": 29
     },
     {
       "source": "DailyOTT upcoming dates",
@@ -5492,13 +5811,13 @@
       "source": "Per-language source coverage",
       "url": "internal://source-coverage",
       "state": "partial",
-      "records": 123,
+      "records": 158,
       "languageCoverage": {
         "malayalam": {
           "checkedFeeds": 17,
           "checkedSources": 14,
-          "healthySources": 13,
-          "failedSources": 1,
+          "healthySources": 14,
+          "failedSources": 0,
           "healthySourceDomains": [
             "api.tvmaze.com",
             "cinebuds.com",
@@ -5507,6 +5826,7 @@
             "indianmoviereviews.com",
             "keralatv.in",
             "malayalammoviehub.com",
+            "mollywoodmovieclub.com",
             "myvi.in",
             "newindianmovies.com",
             "ottasia.com",
@@ -5514,21 +5834,21 @@
             "ottclock.com",
             "simplymollywood.com"
           ],
-          "failedSourceDomains": [
-            "mollywoodmovieclub.com"
-          ],
-          "sourcesWithRecords": 5,
+          "failedSourceDomains": [],
+          "sourcesWithRecords": 6,
           "sourceDomainsWithRecords": [
             "cinebuds.com",
             "keralatv.in",
+            "mollywoodmovieclub.com",
             "myvi.in",
             "ottasia.com",
             "ottchecker.com"
           ],
-          "sourcesWithMovieRecords": 5,
+          "sourcesWithMovieRecords": 6,
           "sourceDomainsWithMovieRecords": [
             "cinebuds.com",
             "keralatv.in",
+            "mollywoodmovieclub.com",
             "myvi.in",
             "ottasia.com",
             "ottchecker.com"
@@ -5538,8 +5858,8 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 29,
-          "coverageStatus": "partial",
+          "detectedRecords": 64,
+          "coverageStatus": "ok",
           "sources": [
             {
               "source": "Cinebuds upcoming calendar",
@@ -5571,10 +5891,10 @@
             {
               "source": "Vi Malayalam weekly OTT calendar",
               "url": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
-              "state": "failed",
-              "languageState": "failed",
-              "records": 0,
-              "movieRecords": 0,
+              "state": "live",
+              "languageState": "records_found",
+              "records": 1,
+              "movieRecords": 1,
               "seriesRecords": 0
             },
             {
@@ -5661,10 +5981,10 @@
             {
               "source": "Mollywood Movie Club theatrical calendar",
               "url": "https://mollywoodmovieclub.com/theatre",
-              "state": "failed",
-              "languageState": "failed",
-              "records": 0,
-              "movieRecords": 0,
+              "state": "live",
+              "languageState": "records_found",
+              "records": 34,
+              "movieRecords": 34,
               "seriesRecords": 0
             },
             {
@@ -5699,8 +6019,8 @@
         "tamil": {
           "checkedFeeds": 14,
           "checkedSources": 12,
-          "healthySources": 11,
-          "failedSources": 1,
+          "healthySources": 12,
+          "failedSources": 0,
           "healthySourceDomains": [
             "api.tvmaze.com",
             "cinebuds.com",
@@ -5708,15 +6028,14 @@
             "filmibeat.com",
             "indianmoviereviews.com",
             "keralatv.in",
+            "mollywoodmovieclub.com",
             "myvi.in",
             "newindianmovies.com",
             "ottasia.com",
             "ottchecker.com",
             "ottclock.com"
           ],
-          "failedSourceDomains": [
-            "mollywoodmovieclub.com"
-          ],
+          "failedSourceDomains": [],
           "sourcesWithRecords": 5,
           "sourceDomainsWithRecords": [
             "cinebuds.com",
@@ -5739,7 +6058,7 @@
             "ottchecker.com"
           ],
           "detectedRecords": 27,
-          "coverageStatus": "partial",
+          "coverageStatus": "ok",
           "sources": [
             {
               "source": "Cinebuds upcoming calendar",
@@ -5834,8 +6153,8 @@
             {
               "source": "Mollywood Movie Club theatrical calendar",
               "url": "https://mollywoodmovieclub.com/theatre",
-              "state": "failed",
-              "languageState": "failed",
+              "state": "live",
+              "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
               "seriesRecords": 0
@@ -5872,8 +6191,8 @@
         "telugu": {
           "checkedFeeds": 14,
           "checkedSources": 12,
-          "healthySources": 11,
-          "failedSources": 1,
+          "healthySources": 12,
+          "failedSources": 0,
           "healthySourceDomains": [
             "api.tvmaze.com",
             "cinebuds.com",
@@ -5881,15 +6200,14 @@
             "filmibeat.com",
             "indianmoviereviews.com",
             "keralatv.in",
+            "mollywoodmovieclub.com",
             "myvi.in",
             "newindianmovies.com",
             "ottasia.com",
             "ottchecker.com",
             "ottclock.com"
           ],
-          "failedSourceDomains": [
-            "mollywoodmovieclub.com"
-          ],
+          "failedSourceDomains": [],
           "sourcesWithRecords": 3,
           "sourceDomainsWithRecords": [
             "keralatv.in",
@@ -5909,7 +6227,7 @@
             "ottchecker.com"
           ],
           "detectedRecords": 22,
-          "coverageStatus": "partial",
+          "coverageStatus": "ok",
           "sources": [
             {
               "source": "Cinebuds upcoming calendar",
@@ -6004,8 +6322,8 @@
             {
               "source": "Mollywood Movie Club theatrical calendar",
               "url": "https://mollywoodmovieclub.com/theatre",
-              "state": "failed",
-              "languageState": "failed",
+              "state": "live",
+              "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
               "seriesRecords": 0
@@ -6042,14 +6360,15 @@
         "hindi": {
           "checkedFeeds": 14,
           "checkedSources": 12,
-          "healthySources": 10,
-          "failedSources": 2,
+          "healthySources": 11,
+          "failedSources": 1,
           "healthySourceDomains": [
             "api.tvmaze.com",
             "cinebuds.com",
             "dailyott.in",
             "indianmoviereviews.com",
             "keralatv.in",
+            "mollywoodmovieclub.com",
             "myvi.in",
             "newindianmovies.com",
             "ottasia.com",
@@ -6057,8 +6376,7 @@
             "ottclock.com"
           ],
           "failedSourceDomains": [
-            "filmibeat.com",
-            "mollywoodmovieclub.com"
+            "filmibeat.com"
           ],
           "sourcesWithRecords": 7,
           "sourceDomainsWithRecords": [
@@ -6182,8 +6500,8 @@
             {
               "source": "Mollywood Movie Club theatrical calendar",
               "url": "https://mollywoodmovieclub.com/theatre",
-              "state": "failed",
-              "languageState": "failed",
+              "state": "live",
+              "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
               "seriesRecords": 0
@@ -6353,8 +6671,8 @@
       "source": "TMDB theatrical and physical releases",
       "language": "hindi",
       "state": "live",
-      "records": 211,
-      "theatricalCandidates": 195,
+      "records": 210,
+      "theatricalCandidates": 194,
       "physicalCandidates": 17
     }
   ],
@@ -6362,8 +6680,8 @@
     "malayalam": {
       "checkedFeeds": 17,
       "checkedSources": 14,
-      "healthySources": 13,
-      "failedSources": 1,
+      "healthySources": 14,
+      "failedSources": 0,
       "healthySourceDomains": [
         "api.tvmaze.com",
         "cinebuds.com",
@@ -6372,6 +6690,7 @@
         "indianmoviereviews.com",
         "keralatv.in",
         "malayalammoviehub.com",
+        "mollywoodmovieclub.com",
         "myvi.in",
         "newindianmovies.com",
         "ottasia.com",
@@ -6379,21 +6698,21 @@
         "ottclock.com",
         "simplymollywood.com"
       ],
-      "failedSourceDomains": [
-        "mollywoodmovieclub.com"
-      ],
-      "sourcesWithRecords": 5,
+      "failedSourceDomains": [],
+      "sourcesWithRecords": 6,
       "sourceDomainsWithRecords": [
         "cinebuds.com",
         "keralatv.in",
+        "mollywoodmovieclub.com",
         "myvi.in",
         "ottasia.com",
         "ottchecker.com"
       ],
-      "sourcesWithMovieRecords": 5,
+      "sourcesWithMovieRecords": 6,
       "sourceDomainsWithMovieRecords": [
         "cinebuds.com",
         "keralatv.in",
+        "mollywoodmovieclub.com",
         "myvi.in",
         "ottasia.com",
         "ottchecker.com"
@@ -6403,8 +6722,8 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 29,
-      "coverageStatus": "partial",
+      "detectedRecords": 64,
+      "coverageStatus": "ok",
       "sources": [
         {
           "source": "Cinebuds upcoming calendar",
@@ -6436,10 +6755,10 @@
         {
           "source": "Vi Malayalam weekly OTT calendar",
           "url": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
-          "state": "failed",
-          "languageState": "failed",
-          "records": 0,
-          "movieRecords": 0,
+          "state": "live",
+          "languageState": "records_found",
+          "records": 1,
+          "movieRecords": 1,
           "seriesRecords": 0
         },
         {
@@ -6526,10 +6845,10 @@
         {
           "source": "Mollywood Movie Club theatrical calendar",
           "url": "https://mollywoodmovieclub.com/theatre",
-          "state": "failed",
-          "languageState": "failed",
-          "records": 0,
-          "movieRecords": 0,
+          "state": "live",
+          "languageState": "records_found",
+          "records": 34,
+          "movieRecords": 34,
           "seriesRecords": 0
         },
         {
@@ -6564,8 +6883,8 @@
     "tamil": {
       "checkedFeeds": 14,
       "checkedSources": 12,
-      "healthySources": 11,
-      "failedSources": 1,
+      "healthySources": 12,
+      "failedSources": 0,
       "healthySourceDomains": [
         "api.tvmaze.com",
         "cinebuds.com",
@@ -6573,15 +6892,14 @@
         "filmibeat.com",
         "indianmoviereviews.com",
         "keralatv.in",
+        "mollywoodmovieclub.com",
         "myvi.in",
         "newindianmovies.com",
         "ottasia.com",
         "ottchecker.com",
         "ottclock.com"
       ],
-      "failedSourceDomains": [
-        "mollywoodmovieclub.com"
-      ],
+      "failedSourceDomains": [],
       "sourcesWithRecords": 5,
       "sourceDomainsWithRecords": [
         "cinebuds.com",
@@ -6604,7 +6922,7 @@
         "ottchecker.com"
       ],
       "detectedRecords": 27,
-      "coverageStatus": "partial",
+      "coverageStatus": "ok",
       "sources": [
         {
           "source": "Cinebuds upcoming calendar",
@@ -6699,8 +7017,8 @@
         {
           "source": "Mollywood Movie Club theatrical calendar",
           "url": "https://mollywoodmovieclub.com/theatre",
-          "state": "failed",
-          "languageState": "failed",
+          "state": "live",
+          "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
           "seriesRecords": 0
@@ -6737,8 +7055,8 @@
     "telugu": {
       "checkedFeeds": 14,
       "checkedSources": 12,
-      "healthySources": 11,
-      "failedSources": 1,
+      "healthySources": 12,
+      "failedSources": 0,
       "healthySourceDomains": [
         "api.tvmaze.com",
         "cinebuds.com",
@@ -6746,15 +7064,14 @@
         "filmibeat.com",
         "indianmoviereviews.com",
         "keralatv.in",
+        "mollywoodmovieclub.com",
         "myvi.in",
         "newindianmovies.com",
         "ottasia.com",
         "ottchecker.com",
         "ottclock.com"
       ],
-      "failedSourceDomains": [
-        "mollywoodmovieclub.com"
-      ],
+      "failedSourceDomains": [],
       "sourcesWithRecords": 3,
       "sourceDomainsWithRecords": [
         "keralatv.in",
@@ -6774,7 +7091,7 @@
         "ottchecker.com"
       ],
       "detectedRecords": 22,
-      "coverageStatus": "partial",
+      "coverageStatus": "ok",
       "sources": [
         {
           "source": "Cinebuds upcoming calendar",
@@ -6869,8 +7186,8 @@
         {
           "source": "Mollywood Movie Club theatrical calendar",
           "url": "https://mollywoodmovieclub.com/theatre",
-          "state": "failed",
-          "languageState": "failed",
+          "state": "live",
+          "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
           "seriesRecords": 0
@@ -6907,14 +7224,15 @@
     "hindi": {
       "checkedFeeds": 14,
       "checkedSources": 12,
-      "healthySources": 10,
-      "failedSources": 2,
+      "healthySources": 11,
+      "failedSources": 1,
       "healthySourceDomains": [
         "api.tvmaze.com",
         "cinebuds.com",
         "dailyott.in",
         "indianmoviereviews.com",
         "keralatv.in",
+        "mollywoodmovieclub.com",
         "myvi.in",
         "newindianmovies.com",
         "ottasia.com",
@@ -6922,8 +7240,7 @@
         "ottclock.com"
       ],
       "failedSourceDomains": [
-        "filmibeat.com",
-        "mollywoodmovieclub.com"
+        "filmibeat.com"
       ],
       "sourcesWithRecords": 7,
       "sourceDomainsWithRecords": [
@@ -7047,8 +7364,8 @@
         {
           "source": "Mollywood Movie Club theatrical calendar",
           "url": "https://mollywoodmovieclub.com/theatre",
-          "state": "failed",
-          "languageState": "failed",
+          "state": "live",
+          "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
           "seriesRecords": 0
