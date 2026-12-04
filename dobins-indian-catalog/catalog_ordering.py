@@ -3,7 +3,7 @@
 Movies: theatrical titles first, upcoming OTT-only titles second, already
 streaming titles third. Inside each phase use the latest applicable release
 date, with a later OTT date superseding the theatrical date.
-Series: use the original digital premiere date, not the latest episode date.
+Series: use the latest verified digital release/episode date so newly released seasons and episodes rank correctly.
 """
 import re
 from datetime import datetime
@@ -72,11 +72,18 @@ def _first_digital_date(item):
 
 
 def series_catalog_sort_date(item):
-    """Use the first verified digital premiere date, not latest episode activity."""
-    premiere = _first_digital_date(item)
-    if premiere:
-        return premiere
-    # Fallback only when the record has no explicit OTT evidence at all.
+    """Use the newest verified digital release or released episode date."""
+    # Episode-level dates are authoritative when available: a series with a
+    # newly released season must not remain ranked by its original premiere.
+    episode_dates = _valid_dates([
+        item.get("latestEpisodeReleasedAt"),
+        item.get("latestEpisodeReleaseDate"),
+        item.get("latestDigitalReleaseDate"),
+    ])
+    digital_dates = _digital_dates(item)
+    if episode_dates or digital_dates:
+        return max([*episode_dates, *digital_dates])
+    # Fallback only when the record has no explicit OTT/episode evidence.
     return max(_valid_dates([
         item.get("releaseDate") if item.get("releaseKind") == "digital" else None,
         item.get("firstAired"),
