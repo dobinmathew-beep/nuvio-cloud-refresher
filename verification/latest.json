@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-05T00:54:48.816306+04:00",
+  "checked_at": "2026-12-05T01:06:35.515197+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
     "addon": {
       "status": "fail",
-      "checked_at": "2026-12-05T00:54:48.816306+04:00",
+      "checked_at": "2026-12-05T01:06:35.515197+04:00",
       "public_url": "https://the-great-indian-addon.vercel.app",
       "checks": [
         {
@@ -20,7 +20,7 @@
         {
           "name": "all eight public catalog endpoints",
           "status": "fail",
-          "error": "catalog release-order verification failed: [{\"catalog\": \"dobins_ml_movie\", \"error\": \"dobins_ml_movie is not newest-to-oldest at index 20: 2026-10-09 then 2026-10-16\"}, {\"catalog\": \"dobins_ta_movie\", \"error\": \"dobins_ta_movie is not newest-to-oldest at index 11: 2026-10-01 then 2026-10-09\"}, {\"catalog\": \"dobins_ta_series\", \"error\": \"dobins_ta_series is not newest-to-oldest at index 26: 2016-08-14 then 2026-05-10\"}, {\"catalog\": \"dobins_te_movie\", \"error\": \"dobins_te_movie is not newest-to-oldest at index 3: 2026-10-09 then 2026-11-06\"}, {\"catalog\": \"dobins_te_series\", \"error\": \"dobins_te_series is not newest-to-oldest at index 118: 2020-12-25 then 2021-02-02\"}, {\"catalog\": \"dobins_hi_movie\", \""
+          "error": "catalog release-order verification failed: [{\"catalog\": \"dobins_ml_movie\", \"error\": \"dobins_ml_movie is not newest-to-oldest at index 20: 2026-10-09 then 2026-10-16\"}, {\"catalog\": \"dobins_ml_series\", \"error\": \"dobins_ml_series is not newest-to-oldest at index 13: 2024-12-18 then 2026-07-10\"}, {\"catalog\": \"dobins_ta_movie\", \"error\": \"dobins_ta_movie is not newest-to-oldest at index 11: 2026-10-01 then 2026-10-09\"}, {\"catalog\": \"dobins_ta_series\", \"error\": \"dobins_ta_series is not newest-to-oldest at index 26: 2016-08-14 then 2026-05-10\"}, {\"catalog\": \"dobins_te_movie\", \"error\": \"dobins_te_movie is not newest-to-oldest at index 3: 2026-10-09 then 2026-11-06\"}, {\"catalog\": \"dobins_te_series\", \""
         },
         {
           "name": "public health endpoint",
@@ -678,13 +678,10 @@
   },
   "scope": {
     "outputs": [
-      "addon",
-      "epg",
-      "backdrops",
-      "reels"
+      "addon"
     ],
-    "passed": 2,
-    "total": 4,
+    "passed": 0,
+    "total": 1,
     "status": "fail"
   }
 }
