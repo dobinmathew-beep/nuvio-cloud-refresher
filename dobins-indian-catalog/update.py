@@ -664,13 +664,13 @@ def catalog_sort_phase(item,today=TODAY):
  # Keep movies that have not reached a confirmed digital release ahead of
  # movies already available digitally. A future OTT date remains in the
  # pre-digital group; a past confirmed OTT date moves the title behind it.
- if item.get('type')!='movie':return 0
+ if item.get('type')!='movie':return 1
  availability=item.get('availability') or []
  digital=[x.get('date') for x in availability if isinstance(x,dict) and x.get('kind')=='digital' and x.get('date')]
  if item.get('ottDate'):digital.append(item.get('ottDate'))
  elif item.get('releaseKind')=='digital':digital.append(item.get('releaseDate'))
- dates=sorted({str(value)[:10] for value in digital if re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}',str(value or '')[:10])})
- return 1 if dates and dates[0]<=today else 0
+ dates=sorted({str(value)[:10] for value in digital if re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(value or '')[:10])})
+ return 0 if dates and dates[0]<=today else 1
 
 
 def catalog_sort_key(item,today=TODAY):
