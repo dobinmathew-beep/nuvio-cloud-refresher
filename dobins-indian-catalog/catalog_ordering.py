@@ -159,4 +159,20 @@ def catalog_sort_key(item, today=None):
     phase = catalog_sort_phase(item, today)
     return (phase, bool(day), day, str(item.get("name") or "").casefold())
 
+
+def normalize_catalog_sort_date(item):
+    """Expose the exact date used for ordering as the catalog's releaseDate.
+
+    Keep the source/premiere date separately when normalization changes it, so
+    the display date and the chronological position cannot contradict each other.
+    """
+    day = catalog_sort_date(item)
+    if day:
+        original = item.get("releaseDate")
+        if original and str(original)[:10] != day:
+            item.setdefault("sourceReleaseDate", original)
+        item["releaseDate"] = day
+        item["catalogSortDate"] = day
+    return day
+
 # Rebuild trigger: rerun all eight catalogs after the chronological-order regression tests and publication gates are corrected.

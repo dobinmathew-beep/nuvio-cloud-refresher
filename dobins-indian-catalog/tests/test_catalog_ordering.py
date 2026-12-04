@@ -6,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from catalog_ordering import (
     catalog_sort_date,
     catalog_sort_key,
+    normalize_catalog_sort_date,
     movie_catalog_sort_phase,
     series_catalog_sort_date,
 )
@@ -115,6 +116,25 @@ class CatalogOrderingTests(unittest.TestCase):
                 ]}
         self.assertEqual(catalog_sort_date(item), "2026-12-10")
         self.assertEqual(movie_catalog_sort_phase(item, TODAY), 3)
+
+    def test_normalized_movie_display_date_matches_later_theatrical_or_digital_sort_date(self):
+        item = {"type": "movie", "releaseKind": "theatrical",
+                "releaseDate": "2026-11-20", "ottDate": "2026-12-10",
+                "availability": [
+                    {"kind": "theatrical", "date": "2026-11-20"},
+                    {"kind": "digital", "date": "2026-12-10"},
+                ]}
+        self.assertEqual(normalize_catalog_sort_date(item), "2026-12-10")
+        self.assertEqual(item["releaseDate"], "2026-12-10")
+        self.assertEqual(item["sourceReleaseDate"], "2026-11-20")
+
+    def test_normalized_series_display_date_matches_latest_episode_date(self):
+        item = {"type": "series", "releaseDate": "2026-09-06",
+                "availability": [{"kind": "digital", "date": "2026-09-06"}],
+                "latestEpisodeReleasedAt": "2026-12-03T21:30:00+00:00"}
+        self.assertEqual(normalize_catalog_sort_date(item), "2026-12-03")
+        self.assertEqual(item["releaseDate"], "2026-12-03")
+        self.assertEqual(item["sourceReleaseDate"], "2026-09-06")
 
     def test_series_uses_latest_verified_episode_date_over_original_premiere(self):
         item = {

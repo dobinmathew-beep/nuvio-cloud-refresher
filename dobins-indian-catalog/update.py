@@ -1072,6 +1072,10 @@ def build():
     item['nextEpisodeReleaseAt']=episode_badges.upcoming(metas.get(alternate.key('series',item['id']),{}).get('videos',[]),NOW,metas.get(alternate.key('series',item['id']),{}).get('seasons',[]))
     item['latestEpisodeReleasedAt'],item['hasNewEpisodes']=episode_badges.latest(metas.get(alternate.key('series',item['id']),{}).get('videos',[]),NOW)
     # Keep premiere metadata intact; catalog ordering separately uses latestEpisodeReleasedAt.
+  # Make the visible date identical to the effective date used for ordering.
+  # Preserve the source/premiere date separately when the effective date differs.
+  for item in ms:
+   catalog_ordering.normalize_catalog_sort_date(item)
   ms.sort(key=catalog_sort_key,reverse=True)
   if not ms and old_catalogs.get(cid):
    catalogs[cid]=old_catalogs[cid]
@@ -1091,12 +1095,20 @@ def build():
   kinds=sorted({str(item.get('releaseKind') or 'unknown') for item in items})
   sort_keys=[catalog_sort_key(item) for item in items]
   newest_first=sort_keys==sorted(sort_keys,reverse=True)
+  display_date_mismatches=[{'id':item.get('id'),'name':item.get('name'),
+    'displayReleaseDate':item.get('releaseDate'),'effectiveSortDate':catalog_sort_date(item)}
+    for item in items if item.get('releaseDate')!=catalog_sort_date(item)]
   sort_audit[cid]={'count':len(items),'sortedNewestToOldest':newest_first,
+   'displayDatesMatchSortDates':not display_date_mismatches,
+   'displayDateMismatchCount':len(display_date_mismatches),
+   'displayDateMismatchSample':display_date_mismatches[:10],
    'newestDate':max(dates) if dates else None,'oldestDate':min((day for day in dates if day),default=None),
    'missingReleaseDates':sum(1 for day in dates if not day),
    'releaseKinds':{kind:sum(1 for item in items if str(item.get('releaseKind') or 'unknown')==kind) for kind in kinds}}
   if not newest_first:
    raise RuntimeError('Catalog newest-to-oldest ordering audit failed for '+cid)
+  if display_date_mismatches:
+   raise RuntimeError('Catalog display release dates do not match effective sort dates for '+cid)
  malayalam_audit,malayalam_errors=validate_malayalam_catalogs(catalogs,metas)
  if malayalam_errors:
   save('metadata.json',metas);save('unmatched.json',unmatched)
