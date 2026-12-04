@@ -6,7 +6,7 @@ from bs4 import BeautifulSoup
 import subprocess,re,os
 import alternate
 
-POLICY='theatrical-first-multipage-v3'
+POLICY='india-priority-theatrical-multipage-v4'
 PRIORITY={'digital':0,'theatrical':1,'physical':2}
 
 def merge_events(events,norm,today=None):
@@ -95,6 +95,19 @@ def theatrical_releases(html,today):
    if day<=today:found.append({'date':day,'country':country,'region':region,'note':cells[4]})
  return sorted(found,key=lambda x:x['date'])
 
+def preferred_theatrical_releases(rows):
+ """Prefer Indian theatrical dates for Indian-language catalogs.
+
+ TMDB release tables are globally sorted in places that can put a foreign
+ territory ahead of the Indian theatrical premiere. Keep all Indian dates when
+ present; otherwise retain the earliest worldwide date as a documented fallback.
+ """
+ rows=list(rows or [])
+ india=[row for row in rows if re.search(r'\\bindia\\b',str(row.get('country') or ''),re.I)
+        or str(row.get('region') or '').upper() in ('IN','IND')]
+ chosen=india or rows
+ return sorted(chosen,key=lambda row:str(row.get('date') or ''))
+
 def collect(get,load,save,langs,today,now,norm):
  cache=load('physical.json',{'titles':{},'discovery':{}});titles=cache.setdefault('titles',{});discovery=cache.setdefault('discovery',{});candidates={};health=[]
  if cache.get('policy')!=POLICY:
@@ -138,7 +151,7 @@ def collect(get,load,save,langs,today,now,norm):
    events=[]
    if theatrical:
     first=theatrical[0]
-    events.append({**event,'name':meta['name'],'poster':meta.get('poster'),'year':meta.get('releaseInfo') or None,'ottDate':first['date'],'platforms':['Theatrical · '+first['country']],'source':url,'sources':[url],'confirmed':True,'releaseKind':'theatrical','releaseDateBasis':'TMDB first theatrical release date','theatricalReleases':theatrical,'_verifiedMetadata':meta})
+    events.append({**event,'name':meta['name'],'poster':meta.get('poster'),'year':meta.get('releaseInfo') or None,'ottDate':first['date'],'platforms':['Theatrical · '+first['country']],'source':url,'sources':[url],'confirmed':True,'releaseKind':'theatrical','releaseDateBasis':'TMDB India theatrical release date' if any(re.search(r'\\bindia\\b',str(x.get('country') or ''),re.I) or str(x.get('region') or '').upper() in ('IN','IND') for x in theatrical) else 'TMDB earliest worldwide theatrical release date','theatricalReleases':selected_theatrical,'theatricalReleaseEvidence':theatrical,'_verifiedMetadata':meta})
    if editions:
     first=editions[0]
     events.append({**event,'name':meta['name'],'poster':meta.get('poster'),'year':meta.get('releaseInfo') or None,'ottDate':first['date'],'platforms':[first['format']+' · '+first['country']],'source':url,'sources':[url],'confirmed':True,'releaseKind':'physical','releaseDateBasis':'TMDB physical release date','physicalReleases':editions,'_verifiedMetadata':meta})
