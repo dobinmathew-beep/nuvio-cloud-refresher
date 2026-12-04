@@ -592,10 +592,10 @@ def source_history(previous_items, current_items):
   if replacement:
    state='source_date_changed'
    new_date=str(replacement.get('releaseDate') or '')[:10]
-  elif day and day<TODAY:
-   state='release_date_elapsed'
-   new_date=None
   else:
+   # Absence from the current source is the primary outcome, even when the
+   # previously advertised release date has passed. Keep date status as
+   # separate diagnostic context rather than misclassifying removal as expiry.
    state='source_no_longer_listed'
    new_date=None
   retired.append({**old,'previousReleaseDate':day,'replacementReleaseDate':new_date,
