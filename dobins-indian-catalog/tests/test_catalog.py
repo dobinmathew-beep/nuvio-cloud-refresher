@@ -261,7 +261,7 @@ class CatalogTests(unittest.TestCase):
   alternate_source=(root/'alternate.py').read_text()
   self.assertIn("POLICY='tmdb-tvmaze-v3'",bootstrap_source)
   self.assertIn("BOOTSTRAP_POLICY='tmdb-tvmaze-v2'",bootstrap_source)
-  self.assertIn("POLICY='tmdb-tvmaze-v3'",alternate_source)
+  self.assertIn("POLICY='tmdb-tvmaze-v4-identity-bound-language-evidence'",alternate_source)
   # A newer release policy must not trigger restoration from the older bootstrap seed.
   self.assertIn("if not (D/'catalogs.json').exists() or not status.get('releasePolicy'):",bootstrap_source)
   self.assertIn("get('metadataPolicy') in (BOOTSTRAP_POLICY,POLICY)",bootstrap_source)

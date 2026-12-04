@@ -6,8 +6,8 @@ from urllib.parse import quote,urlparse
 from bs4 import BeautifulSoup
 from rapidfuzz.fuzz import ratio
 
-POLICY='tmdb-tvmaze-v3'
-RESOLVER_POLICY='tmdb-imdb-tvmaze-wikidata-v12-cross-source-language-consensus'
+POLICY='tmdb-tvmaze-v4-identity-bound-language-evidence'
+RESOLVER_POLICY='tmdb-imdb-tvmaze-wikidata-v13-identity-bound-majority-consensus'
 def key(typ,mid):return mid if mid.startswith('tt') else typ+'|'+mid
 def artid(typ,mid):return mid if mid.startswith('tt') else typ+'~'+mid
 def plain(name):
@@ -124,7 +124,7 @@ def imdb_page_poster(imdb_id,get,norm,expected_name):
    return value
  return None
 
-def tmdb(e,get,norm):
+def tmdb(e,get,norm,enforce_language=True):
  row=e.get('sourceRecord') or {};details=row.get('tmdbDetails') or {};tid=row.get('tmdbId') or details.get('tmdbId') or source_ids(e).get('tmdb')
  if not str(tid).isdigit() or int(tid)<=0:return None
  typ=e['type'];url='https://www.themoviedb.org/'+('movie' if typ=='movie' else 'tv')+'/'+str(tid)
@@ -144,7 +144,7 @@ def tmdb(e,get,norm):
   # original-language boundary. Missing language remains eligible for the
   # independent evidence/enrichment path; a known conflict fails closed.
   expected_language=language_codes.get(e.get('language'))
-  if expected_language and original_language!=expected_language:return None
+  if enforce_language and expected_language and original_language!=expected_language:return None
  canonical=urlparse(obj.get('url',''));category='movie' if typ=='movie' else 'tv'
  if canonical.hostname not in ('www.themoviedb.org','themoviedb.org') or not re.fullmatch('/'+category+'/'+str(tid)+r'(?:-[^/]*)?/?',canonical.path):return None
  date=next((x.get('startDate','') for x in obj.get('releasedEvent',[]) if isinstance(x,dict)),obj.get('startDate') or obj.get('datePublished',''))
@@ -189,7 +189,7 @@ def tmdb_find_imdb(e, get, norm):
  if result:result['metadataSource']='TMDB external IMDb-ID lookup + verified detail page'
  return result
 
-def tmdb_search(e,get,norm):
+def tmdb_search(e,get,norm,enforce_language=True):
  """Search TMDB with title variants and verify the canonical detail page."""
  name=plain(str(e.get('name') or '').strip())
  if not name:return None
@@ -219,7 +219,7 @@ def tmdb_search(e,get,norm):
  tid=ranked[0][0]
  event=dict(e)
  event['sourceRecord']={**(e.get('sourceRecord') or {}),'tmdbId':int(tid)}
- result=tmdb(event,get,norm)
+ result=tmdb(event,get,norm,enforce_language)
  if not result or not result.get('poster'):return None
  result['metadataSource']='TMDB multi-query title search + verified detail page'
  return result
@@ -334,22 +334,39 @@ def wikidata_language(e, meta, get, norm):
  return matches[0]
 
 def language_evidence(e, meta, get, norm):
- """Collect independent TMDB, TVmaze and Wikidata evidence. A source must
- match the same IMDb/TMDB identity; conflicting explicit sources fail closed."""
+ """Collect independent language evidence for the already-resolved identity.
+
+ Matched IMDb/TMDB/TVmaze IDs are passed into every provider lookup. TMDB's
+ direct lookup and title search count as one provider family. A conflicting
+ provider cannot be overridden unless two independent families agree.
+ """
+ evidence_event=dict(e)
+ source_record=dict(e.get('sourceRecord') or {})
+ imdb_id=meta.get('imdb_id') or meta.get('imdbId')
+ if not imdb_id and re.fullmatch(r'tt\d{7,}',str(meta.get('id') or '')):imdb_id=meta.get('id')
+ tmdb_id=meta.get('tmdb_id') or meta.get('tmdbId')
+ if not tmdb_id and str(meta.get('id') or '').startswith('tmdb:'):
+  tmdb_id=str(meta.get('id')).split(':',1)[1]
+ tvmaze_id=meta.get('tvmaze_id') or meta.get('tvmazeId')
+ if imdb_id:source_record['imdbId']=imdb_id
+ if tmdb_id:source_record['tmdbId']=tmdb_id
+ if tvmaze_id:source_record['tvmazeId']=tvmaze_id
+ evidence_event['sourceRecord']=source_record
  candidates=[]
- for fn in (tvmaze, tmdb, tmdb_search):
+ for fn,args in ((tvmaze,(evidence_event,get,norm)),
+                  (tmdb,(evidence_event,get,norm,False)),
+                  (tmdb_search,(evidence_event,get,norm,False))):
   try:
-   value=fn(e,get,norm)
+   value=fn(*args)
    if value and value.get('original_language'):candidates.append(value)
   except Exception:continue
  try:
-  value=wikidata_language(e,meta,get,norm)
+  value=wikidata_language(evidence_event,meta,get,norm)
   if value and value.get('original_language'):candidates.append(value)
  except Exception:pass
  known_tmdb_ids=set()
- for value in (meta.get('tmdb_id'),e.get('sourceRecord',{}).get('tmdbId'),
-               (e.get('sourceRecord',{}).get('tmdbDetails') or {}).get('tmdbId'),
-               meta.get('id')):
+ for value in (meta.get('tmdb_id'),meta.get('tmdbId'),source_record.get('tmdbId'),
+               (source_record.get('tmdbDetails') or {}).get('tmdbId'),meta.get('id')):
   if value is not None:
    known_tmdb_ids.add(str(value).removeprefix('tmdb:'))
  matching=[]
@@ -358,28 +375,45 @@ def language_evidence(e, meta, get, norm):
         (meta.get('id') and value.get('imdb_id')==meta.get('id')) or
         (meta.get('imdb_id') and value.get('id')==meta.get('imdb_id')) or
         (value.get('tmdb_id') is not None and
-         str(value.get('tmdb_id')).removeprefix('tmdb:') in known_tmdb_ids))
+         str(value.get('tmdb_id')).removeprefix('tmdb:') in known_tmdb_ids) or
+        (value.get('tvmaze_id') is not None and
+         str(value.get('tvmaze_id'))==str(meta.get('tvmaze_id') or meta.get('tvmazeId') or source_record.get('tvmazeId') or '')))
   if same:matching.append(value)
  if not matching:return None
  def language_code(value):
   value=str(value or '').strip().lower()
   return {'malayalam':'ml','tamil':'ta','telugu':'te','hindi':'hi'}.get(value,value)
- languages={language_code(x.get('original_language') or x.get('originalLanguage')) for x in matching}
- if len(languages)!=1:return None
- # Count distinct independent provider families. TMDB title search and direct
- # TMDB lookup are one provider, not two independent confirmations.
- providers=set()
+ # Build provider-family votes. Two TMDB endpoints are not independent, and
+ # one provider returning inconsistent languages is not allowed to vote.
+ votes={}
  for value in matching:
-  source=str(value.get('metadataSource') or '').lower()
-  if 'wikidata' in source:providers.add('Wikidata')
-  elif 'tvmaze' in source:providers.add('TVmaze')
-  elif 'themoviedb.org' in source or 'tmdb' in source:providers.add('TMDB')
- matching.sort(key=lambda x:('Wikidata' not in str(x.get('metadataSource','')),
-                              'TMDB' in str(x.get('metadataSource',''))),reverse=True)
- result=dict(matching[0])
- result['languageEvidenceSources']=sorted(providers)
- result['languageEvidenceProviderCount']=len(providers)
- result['languageEvidenceConsensus']='independent-provider-agreement'
+  source=str(value.get('metadataSource') or value.get('languageEvidenceSource') or '').lower()
+  if 'wikidata' in source:family='Wikidata'
+  elif 'tvmaze' in source:family='TVmaze'
+  elif 'themoviedb.org' in source or 'tmdb' in source:family='TMDB'
+  else:continue
+  votes.setdefault(family,set()).add(language_code(value.get('original_language') or value.get('originalLanguage')))
+ clean_votes={family:next(iter(languages)) for family,languages in votes.items() if len(languages)==1}
+ support={}
+ for family,language in clean_votes.items():support.setdefault(language,set()).add(family)
+ qualified=[language for language,families in support.items() if len(families)>=2]
+ if len(qualified)>1:return None
+ if len(qualified)==1:
+  chosen=qualified[0]
+ elif len(support)==1:
+  # A single unopposed provider is useful for missing fields. The caller still
+  # requires two independent families before correcting an explicit conflict.
+  chosen=next(iter(support))
+ else:return None
+ chosen_rows=[x for x in matching if language_code(x.get('original_language') or x.get('originalLanguage'))==chosen]
+ if not chosen_rows:return None
+ chosen_rows.sort(key=lambda x:('Wikidata' not in str(x.get('metadataSource','')),
+                                'TMDB' in str(x.get('metadataSource',''))),reverse=True)
+ result=dict(chosen_rows[0])
+ result['original_language']=chosen
+ result['languageEvidenceSources']=sorted(support.get(chosen,set()))
+ result['languageEvidenceProviderCount']=len(result['languageEvidenceSources'])
+ result['languageEvidenceConsensus']='independent-provider-agreement' if len(result['languageEvidenceSources'])>=2 else 'single-provider-only'
  return result
 
 def resolve(e,get,norm):

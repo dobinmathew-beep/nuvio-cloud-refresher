@@ -72,7 +72,8 @@ def enrich_original_language(event, meta):
                  str(meta.get('id')).split(':',1)[1]==str(verified.get('tmdb_id') or '')) or
                 (meta.get('tmdb_id') and str(meta.get('tmdb_id'))==str(verified.get('tmdb_id') or '')) or
                 (event.get('sourceRecord',{}).get('tmdbId') and
-                 str(event['sourceRecord']['tmdbId'])==str(verified.get('tmdb_id') or '')))
+                 str(event['sourceRecord']['tmdbId'])==str(verified.get('tmdb_id') or '')) or
+                (meta.get('tvmaze_id') and str(meta.get('tvmaze_id'))==str(verified.get('tvmaze_id') or '')))
  if not same_identity:return meta
  verified_language=str(verified.get('original_language') or verified.get('originalLanguage') or '').strip().lower()
  verified_language={'malayalam':'ml','tamil':'ta','telugu':'te','hindi':'hi'}.get(verified_language,verified_language)

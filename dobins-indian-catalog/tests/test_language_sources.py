@@ -118,8 +118,8 @@ class MultiSourceLanguageTests(unittest.TestCase):
         self.assertEqual(result["original_language"], "hi")
 
     def test_expanded_source_policy_invalidates_old_match_cache(self):
-        self.assertEqual(alternate.POLICY, "tmdb-tvmaze-v3")
-        self.assertEqual(alternate.RESOLVER_POLICY, "tmdb-imdb-tvmaze-wikidata-v12-cross-source-language-consensus")
+        self.assertEqual(alternate.POLICY, "tmdb-tvmaze-v4-identity-bound-language-evidence")
+        self.assertEqual(alternate.RESOLVER_POLICY, "tmdb-imdb-tvmaze-wikidata-v13-identity-bound-majority-consensus")
 
     def test_enrichment_accepts_verified_tmdb_cross_reference(self):
         original = update.alternate.language_evidence
@@ -247,6 +247,134 @@ class MultiSourceLanguageTests(unittest.TestCase):
         self.assertEqual(result["original_language"], "ml")
         self.assertEqual(result["languageConflictResolution"]["corroboratingProviders"],
                          ["TMDB", "Wikidata"])
+
+
+    def test_language_evidence_passes_resolved_ids_to_all_provider_lookups(self):
+        originals = (alternate.tvmaze, alternate.tmdb, alternate.tmdb_search,
+                     alternate.wikidata_language)
+        seen = {}
+        def tvmaze(event, get, normalize):
+            seen["tvmaze"] = dict(event["sourceRecord"])
+            return {"id": "tt1234567", "imdb_id": "tt1234567",
+                    "original_language": "ml", "metadataSource": "TVmaze exact ID"}
+        def tmdb(event, get, normalize, enforce_language=True):
+            seen["tmdb"] = dict(event["sourceRecord"])
+            seen["tmdb_enforce_language"] = enforce_language
+            return {"id": "tmdb:123", "tmdb_id": 123, "imdb_id": "tt1234567",
+                    "original_language": "ml", "metadataSource": "TMDB detail"}
+        def search(event, get, normalize, enforce_language=True):
+            seen["search"] = dict(event["sourceRecord"])
+            return None
+        alternate.tvmaze, alternate.tmdb, alternate.tmdb_search = tvmaze, tmdb, search
+        alternate.wikidata_language = lambda *args: None
+        try:
+            result = alternate.language_evidence(
+                {"name": "Example", "language": "malayalam", "type": "series",
+                 "ottDate": "2026-12-04", "sourceRecord": {}},
+                {"id": "tt1234567", "imdb_id": "tt1234567",
+                 "tmdb_id": 123, "tvmaze_id": 77}, lambda *args: {}, norm)
+        finally:
+            (alternate.tvmaze, alternate.tmdb, alternate.tmdb_search,
+             alternate.wikidata_language) = originals
+        for provider in ("tvmaze", "tmdb", "search"):
+            self.assertEqual(seen[provider]["imdbId"], "tt1234567")
+            self.assertEqual(seen[provider]["tmdbId"], 123)
+            self.assertEqual(seen[provider]["tvmazeId"], 77)
+        self.assertEqual(result["languageEvidenceSources"], ["TMDB", "TVmaze"])
+        self.assertFalse(seen["tmdb_enforce_language"])
+
+    def test_two_provider_consensus_overrides_one_conflicting_provider(self):
+        originals = (alternate.tvmaze, alternate.tmdb, alternate.tmdb_search,
+                     alternate.wikidata_language)
+        alternate.tvmaze = lambda *args: {
+            "id": "tt1234567", "imdb_id": "tt1234567",
+            "original_language": "en", "metadataSource": "TVmaze exact ID"}
+        alternate.tmdb = lambda *args: {
+            "id": "tmdb:123", "tmdb_id": 123, "imdb_id": "tt1234567",
+            "original_language": "hi", "metadataSource": "TMDB detail"}
+        alternate.tmdb_search = lambda *args: {
+            "id": "tmdb:123", "tmdb_id": 123, "imdb_id": "tt1234567",
+            "original_language": "hi", "metadataSource": "TMDB title search"}
+        alternate.wikidata_language = lambda *args: {
+            "id": "tt1234567", "imdb_id": "tt1234567",
+            "original_language": "hi", "metadataSource": "Wikidata P364"}
+        try:
+            result = alternate.language_evidence(
+                {"name": "Example", "language": "hindi", "type": "series",
+                 "ottDate": "2026-12-04", "sourceRecord": {}},
+                {"id": "tt1234567", "imdb_id": "tt1234567", "tmdb_id": 123},
+                lambda *args: {}, norm)
+        finally:
+            (alternate.tvmaze, alternate.tmdb, alternate.tmdb_search,
+             alternate.wikidata_language) = originals
+        self.assertEqual(result["original_language"], "hi")
+        self.assertEqual(result["languageEvidenceSources"], ["TMDB", "Wikidata"])
+        self.assertEqual(result["languageEvidenceProviderCount"], 2)
+
+    def test_two_conflicting_single_provider_votes_do_not_create_consensus(self):
+        originals = (alternate.tvmaze, alternate.tmdb, alternate.tmdb_search,
+                     alternate.wikidata_language)
+        alternate.tvmaze = lambda *args: {
+            "id": "tt1234567", "imdb_id": "tt1234567",
+            "original_language": "en", "metadataSource": "TVmaze exact ID"}
+        alternate.tmdb = lambda *args: {
+            "id": "tmdb:123", "tmdb_id": 123, "imdb_id": "tt1234567",
+            "original_language": "hi", "metadataSource": "TMDB detail"}
+        alternate.tmdb_search = lambda *args: None
+        alternate.wikidata_language = lambda *args: None
+        try:
+            result = alternate.language_evidence(
+                {"name": "Example", "language": "hindi", "type": "series",
+                 "ottDate": "2026-12-04", "sourceRecord": {}},
+                {"id": "tt1234567", "imdb_id": "tt1234567", "tmdb_id": 123},
+                lambda *args: {}, norm)
+        finally:
+            (alternate.tvmaze, alternate.tmdb, alternate.tmdb_search,
+             alternate.wikidata_language) = originals
+        self.assertIsNone(result)
+
+
+    def test_two_provider_consensus_can_override_a_conflicting_tmdb_value(self):
+        originals = (alternate.tvmaze, alternate.tmdb, alternate.tmdb_search,
+                     alternate.wikidata_language)
+        alternate.tvmaze = lambda *args: {
+            "id": "tt1234567", "imdb_id": "tt1234567",
+            "original_language": "hi", "metadataSource": "TVmaze exact ID"}
+        alternate.tmdb = lambda *args: {
+            "id": "tmdb:123", "tmdb_id": 123, "imdb_id": "tt1234567",
+            "original_language": "en", "metadataSource": "TMDB detail"}
+        alternate.tmdb_search = lambda *args: None
+        alternate.wikidata_language = lambda *args: {
+            "id": "tt1234567", "imdb_id": "tt1234567",
+            "original_language": "hi", "metadataSource": "Wikidata P364"}
+        try:
+            result = alternate.language_evidence(
+                {"name": "Example", "language": "hindi", "type": "series",
+                 "ottDate": "2026-12-04", "sourceRecord": {}},
+                {"id": "tt1234567", "imdb_id": "tt1234567", "tmdb_id": 123},
+                lambda *args: {}, norm)
+        finally:
+            (alternate.tvmaze, alternate.tmdb, alternate.tmdb_search,
+             alternate.wikidata_language) = originals
+        self.assertEqual(result["original_language"], "hi")
+        self.assertEqual(result["languageEvidenceSources"], ["TVmaze", "Wikidata"])
+
+
+    def test_language_enrichment_accepts_exact_tvmaze_identity_without_imdb_alias(self):
+        original = update.alternate.language_evidence
+        update.alternate.language_evidence = lambda *args: {
+            "id": "tvmaze:77", "tvmaze_id": 77,
+            "original_language": "ml",
+            "languageEvidenceSources": ["TMDB", "Wikidata"]
+        }
+        existing = {"id": "tt1234567", "type": "series", "name": "Example",
+                    "tvmaze_id": 77, "original_language": "en"}
+        try:
+            result = update.enrich_original_language(
+                {"language": "malayalam", "type": "series"}, existing)
+        finally:
+            update.alternate.language_evidence = original
+        self.assertEqual(result["original_language"], "ml")
 
 
 if __name__ == "__main__":
