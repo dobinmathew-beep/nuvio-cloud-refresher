@@ -1,15 +1,16 @@
 {
-  "checked_at": "2026-12-04T10:49:03.552373+04:00",
+  "checked_at": "2026-12-04T11:08:37.295499+04:00",
   "results": [
     {
       "component": "media",
       "due": "2026-12-04T10:00:00+04:00",
       "verification_error": "independent public verification failed: backdrops: independent public verification failed",
-      "state": "stale-retry-cooldown"
+      "state": "catch-up-dispatched"
     },
     {
       "component": "addon",
       "due": "2026-12-04T10:00:00+04:00",
+      "verification_error": "public catalog health degraded: dobins_ml_movie=catalog_release_order_mismatch, dobins_ta_movie=catalog_release_order_mismatch, dobins_te_movie=catalog_release_order_mismatch, dobins_hi_movie=catalog_release_order_mismatch",
       "state": "refresh-in-progress"
     },
     {
@@ -19,9 +20,8 @@
     }
   ],
   "errors": [
-    "media: independent public verification failed: backdrops: independent public verification failed"
+    "media: independent public verification failed: backdrops: independent public verification failed",
+    "addon: public catalog health degraded: dobins_ml_movie=catalog_release_order_mismatch, dobins_ta_movie=catalog_release_order_mismatch, dobins_te_movie=catalog_release_order_mismatch, dobins_hi_movie=catalog_release_order_mismatch"
   ],
-  "warnings": [
-    "media: overdue; recent attempt has not produced a valid current cycle"
-  ]
+  "warnings": []
 }
