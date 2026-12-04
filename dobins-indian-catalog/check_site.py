@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 from concurrent.futures import ThreadPoolExecutor
 from difflib import SequenceMatcher
 import os, json, subprocess, re, time
-from catalog_ordering import series_catalog_sort_date, movie_catalog_sort_phase
+from catalog_ordering import catalog_sort_date as canonical_catalog_sort_date, catalog_sort_key
 
 TODAY = datetime.now(ZoneInfo('Asia/Muscat')).date().isoformat()
 
@@ -28,33 +28,8 @@ def fetch_json(url):
     return json.loads(raw)
 
 def catalog_sort_date(item, kind):
-    if kind == 'series':
-        return series_catalog_sort_date(item)
-    def valid(values):
-        return sorted({str(value)[:10] for value in values if re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(value or '')[:10])})
-    availability = item.get('availability') or []
-    digital = [x.get('date') for x in availability if isinstance(x, dict) and x.get('kind') == 'digital' and x.get('date')]
-    if item.get('releaseKind') == 'digital':
-        digital.append(item.get('ottDate') or item.get('releaseDate'))
-    dates = valid(digital)
-    if dates:
-        return dates[0]
-    theatrical = [x.get('date') for x in availability if isinstance(x, dict) and x.get('kind') == 'theatrical']
-    theatrical.extend(x.get('date') for x in item.get('theatricalReleases', []) if isinstance(x, dict))
-    theatrical.append(item.get('originalReleaseDate'))
-    dates = valid(theatrical)
-    if dates:
-        return dates[0]
-    physical = [x.get('date') for x in availability if isinstance(x, dict) and x.get('kind') == 'physical']
-    physical.extend(x.get('date') for x in item.get('physicalReleases', []) if isinstance(x, dict))
-    dates = valid(physical)
-    if dates:
-        return dates[0]
-    return str(item.get('releaseDate') or item.get('ottDate') or '')[:10]
+    return canonical_catalog_sort_date(item)
 
-
-def catalog_sort_phase(item, kind):
-    return movie_catalog_sort_phase(item, TODAY) if kind == 'movie' else 1
 
 
 def latest_entry(rows, kind):
@@ -176,22 +151,16 @@ for lang in ('ml', 'ta', 'te', 'hi'):
             local_by_id = {str(item.get('id') or ''): item for item in local_rows}
             local_dates = [catalog_sort_date(item, typ) for item in local_rows]
             valid_dates = [day for day in local_dates if re.fullmatch(r'\d{4}-\d{2}-\d{2}', day)]
-            local_sort_keys = [
-                (catalog_sort_phase(item, typ), catalog_sort_date(item, typ))
-                for item in local_rows
-            ]
+            local_sort_keys = [catalog_sort_key(item) for item in local_rows]
             local_sort_ok = (
                 len(valid_dates) == len(local_dates)
                 and local_sort_keys == sorted(local_sort_keys, reverse=True)
             )
             # Public Stremio endpoints may reorder entries sharing the same
-            # release date. Validate phase priority and date order for every
-            # public ID; tie ordering is intentionally not significant.
+            # release date. Validate canonical date order for every public ID;
+            # tie ordering is intentionally not significant.
             endpoint_items = [local_by_id[mid] for mid in endpoint_order if mid in local_by_id]
-            endpoint_sort_keys = [
-                (catalog_sort_phase(item, typ), catalog_sort_date(item, typ))
-                for item in endpoint_items
-            ]
+            endpoint_sort_keys = [catalog_sort_key(item) for item in endpoint_items]
             endpoint_order_ok = (
                 len(endpoint_items) == len(endpoint_order)
                 and endpoint_sort_keys == sorted(endpoint_sort_keys, reverse=True)
