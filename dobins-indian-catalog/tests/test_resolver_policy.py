@@ -9,7 +9,7 @@ import alternate
 class ResolverPolicyTests(unittest.TestCase):
     def test_provider_matching_change_invalidates_legacy_match_cache(self):
         self.assertEqual(alternate.POLICY, "tmdb-tvmaze-v4-identity-bound-language-evidence")
-        self.assertEqual(alternate.RESOLVER_POLICY, "tmdb-imdb-tvmaze-wikidata-v13-identity-bound-majority-consensus")
+        self.assertEqual(alternate.RESOLVER_POLICY, "tmdb-imdb-tvmaze-wikidata-v14-regional-title-recovery")
 
 
 if __name__ == "__main__":

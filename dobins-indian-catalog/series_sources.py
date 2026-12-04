@@ -27,7 +27,10 @@ def verified_cached_events(titles,today):
  events=[]
  for value in titles.values():
   event=value.get('event') if isinstance(value,dict) else None
-  if not isinstance(event,dict) or not day(event.get('ottDate'),today):continue
+  if not isinstance(event,dict):continue
+  event_day=str(event.get('ottDate') or '')[:10]
+  future_premiere=bool(event.get('_futurePremiere') and re.fullmatch(r'\d{4}-\d{2}-\d{2}',event_day) and event_day>today)
+  if not day(event_day,today) and not future_premiere:continue
   if not metadata_complete(event.get('_verifiedMetadata')):continue
   events.append(event)
  return events
@@ -65,7 +68,7 @@ def collect(get,load,save,langs,today,now,norm):
   code=langs[lang];items={};states=[]
   # Read multiple pages; a short first page must not silently cap the catalog.
   seen=set();regional=[];regional_error=None
-  for page in range(int(os.environ.get('SERIES_REGIONAL_PAGES','15'))):
+  for page in range(int(os.environ.get('SERIES_REGIONAL_PAGES','25'))):
    url=f'{REGIONAL}/catalog/series/{code}_series'+(f'/skip={page*20}' if page else '')+'.json'
    try:rows=get(url).get('metas',[])
    except Exception as e:regional_error=str(e);break
@@ -80,7 +83,7 @@ def collect(get,load,save,langs,today,now,norm):
    if not (re.fullmatch(r'tt\d+',mid) or re.fullmatch(r'tmdb:\d+',mid)) or not m.get('name') or PROMO.search(m['name']):continue
    items[lang+'|'+mid]={'language':lang,'name':m['name'],'id':mid,'poster':m.get('poster'),'source':f'{REGIONAL}/catalog/series/{code}_series.json','discoveryKind':'regional'}
   tmdb={};error=None
-  for page in range(1,int(os.environ.get('SERIES_TMDB_PAGES','5'))+1):
+  for page in range(1,int(os.environ.get('SERIES_TMDB_PAGES','10'))+1):
    form=urlencode({'with_original_language':code,'sort_by':'first_air_date.desc','first_air_date.lte':today,'with_watch_monetization_types':'flatrate|free|ads','watch_region':'IN','page':page,'include_adult':'false','language':'en-US'})
    try:
     html=subprocess.check_output(['curl','-fsSL','--retry','1','--connect-timeout','10','--max-time','40','--data',form,'https://www.themoviedb.org/discover/tv/items']).decode('utf-8','replace');rows=tmdb_rows(html,today)
@@ -93,6 +96,32 @@ def collect(get,load,save,langs,today,now,norm):
   else:tmdb=discovery.get(key,{})
   states.append({'source':'TMDB streaming-series discovery','language':lang,'url':'https://www.themoviedb.org/discover/tv','state':'cached' if error and tmdb else 'failed' if error else 'live','records':len(tmdb)})
   for tid,row in tmdb.items():items[lang+'|tmdb:'+tid]={'language':lang,'name':row['name'],'id':'tmdb:'+tid,'poster':row.get('poster'),'releaseDate':row['date'],'source':'https://www.themoviedb.org/tv/'+tid,'discoveryKind':'tmdb'}
+  # Discover announced first-season premieres as well as already-aired shows.
+  # The previous lte=today query could never see a series whose first_air_date
+  # was still in the future, even when TMDB already had its canonical record.
+  future_end=(datetime.fromisoformat(today)+timedelta(days=int(os.environ.get('SERIES_PREMIERE_DAYS','180')))).date().isoformat()
+  future_rows={};future_error=None
+  for page in range(1,int(os.environ.get('SERIES_UPCOMING_TMDB_PAGES','4'))+1):
+   form=urlencode({'with_original_language':code,'sort_by':'first_air_date.asc',
+    'first_air_date.gte':today,'first_air_date.lte':future_end,
+    'watch_region':'IN','page':page,'include_adult':'false','language':'en-US'})
+   try:
+    html=subprocess.check_output(['curl','-fsSL','--retry','1','--connect-timeout','10','--max-time','40','--data',form,'https://www.themoviedb.org/discover/tv/items']).decode('utf-8','replace')
+    rows=tmdb_rows(html,future_end)
+    if page==1 and not rows and not re.search(r'no (?:results|tv shows|items).*found|there are no',BeautifulSoup(html,'html.parser').get_text(' ',strip=True),re.I):
+     raise ValueError('TMDB upcoming-series discovery markup was not recognised')
+    future_rows.update({tid:row for tid,row in rows.items() if row['date']>=today})
+    if not rows:break
+   except Exception as exc:future_error=str(exc);break
+  future_key='tmdb-upcoming-'+lang
+  if future_rows:discovery[future_key]=future_rows
+  else:future_rows=discovery.get(future_key,{})
+  states.append({'source':'TMDB upcoming first-air series discovery','language':lang,
+   'url':'https://www.themoviedb.org/discover/tv','state':'cached' if future_error and future_rows else 'failed' if future_error else 'live',
+   'records':len(future_rows),**({'error':future_error} if future_error else {})})
+  for tid,row in future_rows.items():
+   items[lang+'|tmdb:'+tid]={'language':lang,'name':row['name'],'id':'tmdb:'+tid,'poster':row.get('poster'),
+    'releaseDate':row['date'],'source':'https://www.themoviedb.org/tv/'+tid,'discoveryKind':'tmdb'}
   return items,states
  with ThreadPoolExecutor(max_workers=4) as pool:
   for rows,states in pool.map(listing,langs):candidates.update(rows);health.extend(states)
@@ -134,7 +163,7 @@ def collect(get,load,save,langs,today,now,norm):
  buckets={l:sorted([x for x in work if x[1]['language']==l],key=lambda x:x[1].get('releaseDate') or '',reverse=True) for l in langs}
  work=[rows[i] for i in range(max(map(len,buckets.values()),default=0)) for rows in buckets.values() if i<len(rows)]
  def inspect(pair):
-  key,item=pair;lang=item['language'];mid=item['id'];typ=item['discoveryKind'];e={'name':item['name'],'language':lang,'type':'series','ottDate':item.get('releaseDate') or today,'platforms':[],'sourceRecord':{'tmdbId':mid.split(':')[1]} if mid.startswith('tmdb:') else {}}
+  key,item=pair;lang=item['language'];mid=item['id'];typ=item['discoveryKind'];future_premiere=False;e={'name':item['name'],'language':lang,'type':'series','ottDate':item.get('releaseDate') or today,'platforms':[],'sourceRecord':{'tmdbId':mid.split(':')[1]} if mid.startswith('tmdb:') else {}}
   try:
    if typ=='tvmaze':
     show=item['show'];episodes=get('https://api.tvmaze.com/shows/'+str(show['id'])+'/episodes');m=tvmaze_meta(show,episodes);released,basis=latest_release(m,today,item.get('releaseDate'));platforms=[show['webChannel']['name']]
@@ -149,7 +178,7 @@ def collect(get,load,save,langs,today,now,norm):
      rows=get('https://api.tvmaze.com/lookup/shows?imdb='+mid)
      if rows.get('webChannel'):
       eps=get('https://api.tvmaze.com/shows/'+str(rows['id'])+'/episodes');vm=tvmaze_meta(rows,eps);r,b=latest_release(vm,today)
-      if r:released,basis=r,b
+      if r and (not released or r>released):released,basis=r,b
       if vm.get('videos'):m['videos']=vm['videos']
       platforms=[rows['webChannel']['name']]
     except Exception:pass
@@ -160,6 +189,9 @@ def collect(get,load,save,langs,today,now,norm):
     soup=BeautifulSoup(html,'html.parser')
     if any(x.get_text(' ',strip=True) in ('Type Talk Show','Type News') for x in soup.select('p')):raise ValueError('Not an episodic streaming series')
     released,basis=latest_release(m,today,item.get('releaseDate'));platforms=[]
+    future_premiere=bool(item.get('releaseDate') and item['releaseDate']>today)
+    if future_premiere and (not released or released<=today):
+     released=item['releaseDate'];basis='TMDB announced first-air date'
     # Resolve TMDB titles to the independently published IMDb mapping when possible.
     try:
      vm=alternate.tvmaze(e,get,norm)
@@ -172,7 +204,7 @@ def collect(get,load,save,langs,today,now,norm):
    m['_partial']=False
    if not metadata_complete(m):raise ValueError('Series provider metadata incomplete: poster, synopsis, release info and structured fields are required')
    m['_partial']=False;m['_metadataCheckedAt']=now.isoformat();m['metadataSource']=m.get('metadataSource') or 'https://v3-cinemeta.strem.io/'
-   e.update(name=m['name'],ottDate=released,year=None,poster=m['poster'],platforms=platforms,source=item['source'],sources=list(dict.fromkeys([item['source'],m['metadataSource']]+item.get('additionalSources',[]))),confirmed=True,releaseKind='digital',releaseDateBasis=basis,_verifiedMetadata=m)
+   e.update(name=m['name'],ottDate=released,year=None,poster=m['poster'],platforms=platforms,source=item['source'],sources=list(dict.fromkeys([item['source'],m['metadataSource']]+item.get('additionalSources',[]))),confirmed=True,releaseKind='digital',releaseDateBasis=basis,**({'_futurePremiere':True} if future_premiere else {}),_verifiedMetadata=m)
    return key,{'checkedAt':now.isoformat(),'policy':POLICY,'event':e}
   except Exception as error:return key,{**titles.get(key,{}),'lastAttemptAt':now.isoformat(),'lastError':str(error)}
  max_checks=int(os.environ.get('MAX_SERIES_CHECKS','500'))

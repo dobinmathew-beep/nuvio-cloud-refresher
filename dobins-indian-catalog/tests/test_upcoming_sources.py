@@ -390,5 +390,32 @@ class UpcomingSourceTests(unittest.TestCase):
         self.assertEqual(rows[0]["language"], "tamil")
         self.assertEqual(rows[0]["type"], "series")
 
+class RegionalTheatricalDiscoveryTests(unittest.TestCase):
+    def test_filmibeat_malayalam_theatrical_cards_are_discovered(self):
+        html = """<section><h2>Latest Malayalam Releases</h2>
+        <article><h3><a href="/malayalam/movies/mayan-chapter-1.html">Mayan: Chapter 1</a></h3>
+        <p>03 Dec 2026 · Jayasurya · Malayalam · Theatrical release</p></article>
+        <article><h3><a href="/malayalam/movies/many-many-happy-returns.html">Many Many Happy Returns</a></h3>
+        <p>04 Dec 2026 · Kalidas Jayaram · Malayalam · Theatrical release</p></article></section>"""
+        rows = upcoming_sources._regional_theatrical_calendar(
+            BeautifulSoup(html, "html.parser"), "Filmibeat Malayalam theatrical calendar",
+            "https://www.filmibeat.com/malayalam/movies.html", "2026-12-04",
+            {"malayalam":"ml","tamil":"ta","telugu":"te","hindi":"hi"},
+            lambda value: value.lower().replace(" ", ""))
+        self.assertEqual({x["name"] for x in rows}, {"Mayan: Chapter 1", "Many Many Happy Returns"})
+        self.assertTrue(all(x["language"] == "malayalam" and x["releaseKind"] == "theatrical" for x in rows))
+        self.assertEqual({x["ottDate"] for x in rows}, {"2026-12-03", "2026-12-04"})
+
+    def test_filmibeat_tamil_page_does_not_leak_into_other_languages(self):
+        html = """<article><h2><a href="/tamil/movies/sample.html">Sample Tamil Film</a></h2>
+        <p>20 Nov 2026 · Tamil theatrical release</p></article>"""
+        rows = upcoming_sources._regional_theatrical_calendar(
+            BeautifulSoup(html, "html.parser"), "Filmibeat Tamil theatrical calendar",
+            "https://www.filmibeat.com/tamil/movies.html", "2026-11-19",
+            {"malayalam":"ml","tamil":"ta","telugu":"te","hindi":"hi"},
+            lambda value: value.lower().replace(" ", ""))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["language"], "tamil")
+
 if __name__ == "__main__":
     unittest.main()

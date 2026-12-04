@@ -6,7 +6,7 @@ from bs4 import BeautifulSoup
 import subprocess,re,os
 import alternate
 
-POLICY='theatrical-first-multipage-v3'
+POLICY='india-priority-theatrical-multipage-v4'
 PRIORITY={'digital':0,'theatrical':1,'physical':2}
 
 def merge_events(events,norm,today=None):
@@ -95,6 +95,19 @@ def theatrical_releases(html,today):
    if day<=today:found.append({'date':day,'country':country,'region':region,'note':cells[4]})
  return sorted(found,key=lambda x:x['date'])
 
+def preferred_theatrical_releases(rows):
+ """Prefer Indian theatrical dates for Indian-language catalogs.
+
+ TMDB release tables are globally sorted in places that can put a foreign
+ territory ahead of the Indian theatrical premiere. Keep all Indian dates when
+ present; otherwise retain the earliest worldwide date as a documented fallback.
+ """
+ rows=list(rows or [])
+ india=[row for row in rows if re.search(r'\bindia\b',str(row.get('country') or ''),re.I)
+        or str(row.get('region') or '').upper() in ('IN','IND')]
+ chosen=india if india else rows[:1]
+ return sorted(chosen,key=lambda row:str(row.get('date') or ''))
+
 def collect(get,load,save,langs,today,now,norm):
  cache=load('physical.json',{'titles':{},'discovery':{}});titles=cache.setdefault('titles',{});discovery=cache.setdefault('discovery',{});candidates={};health=[]
  if cache.get('policy')!=POLICY:
@@ -116,6 +129,10 @@ def collect(get,load,save,langs,today,now,norm):
     discovery[lang]={'checkedAt':now.isoformat(),'titles':{tid:value['name'] for tid,value in rows.items()},'kinds':{tid:sorted(value['kinds']) for tid,value in rows.items()}}
    cached=discovery.get(lang,{})
    use=rows or {tid:{'name':name,'kinds':set(cached.get('kinds',{}).get(tid,['physical']))} for tid,name in cached.get('titles',{}).items()}
+   if lang=='malayalam':
+    # User-confirmed canonical identity: queue Mayan even if the discover index
+    # temporarily omits it; do not replace cached discovery with this seed.
+    use.setdefault('1654912',{'name':'Mayan - Chapter 1','kinds':{'theatrical'}})
    for tid,value in use.items():candidates[lang+'|'+tid]=(lang,tid,value['name'])
    health.append({'source':'TMDB theatrical and physical releases','language':lang,'state':'live' if not error else 'cached' if use else 'failed','records':len(use),'theatricalCandidates':sum('theatrical' in value['kinds'] for value in use.values()),'physicalCandidates':sum('physical' in value['kinds'] for value in use.values()),**({'error':error} if error else {})})
  work=[]
@@ -125,20 +142,24 @@ def collect(get,load,save,langs,today,now,norm):
   retry_after=10800 if old.get('lastError') else 2592000
   if checked and (now-datetime.fromisoformat(checked)).total_seconds()<retry_after:continue
   buckets[lang].append((key,lang,tid,name))
+ # Pin the explicit user-supplied ID ahead of the normal fair-share batch.
+ for lang,rows in buckets.items():
+  rows.sort(key=lambda row: 0 if lang=='malayalam' and row[2]=='1654912' else 1)
  work=[rows[i] for i in range(max((len(rows) for rows in buckets.values()),default=0)) for rows in buckets.values() if i<len(rows)]
  def inspect(item):
   key,lang,tid,name=item;url='https://www.themoviedb.org/movie/'+tid+'/releases'
   try:
    html=get(url,False);editions=releases(html,today);theatrical=theatrical_releases(html,today)
-   if not editions and not theatrical:return key,{'checkedAt':now.isoformat(),'editions':[],'theatrical':[],'events':[]}
-   first=theatrical[0] if theatrical else editions[0]
+   selected_theatrical=preferred_theatrical_releases(theatrical)
+   if not editions and not selected_theatrical:return key,{'checkedAt':now.isoformat(),'editions':[],'theatrical':[],'events':[]}
+   first=selected_theatrical[0] if selected_theatrical else editions[0]
    event={'name':name,'type':'movie','language':lang,'ottDate':first['date'],'sourceRecord':{'tmdbId':int(tid)}}
    meta=alternate.tmdb(event,get,norm)
    if not meta:raise ValueError('Theatrical/physical title identity could not be verified')
    events=[]
-   if theatrical:
-    first=theatrical[0]
-    events.append({**event,'name':meta['name'],'poster':meta.get('poster'),'year':meta.get('releaseInfo') or None,'ottDate':first['date'],'platforms':['Theatrical · '+first['country']],'source':url,'sources':[url],'confirmed':True,'releaseKind':'theatrical','releaseDateBasis':'TMDB first theatrical release date','theatricalReleases':theatrical,'_verifiedMetadata':meta})
+   if selected_theatrical:
+    first=selected_theatrical[0]
+    events.append({**event,'name':meta['name'],'poster':meta.get('poster'),'year':meta.get('releaseInfo') or None,'ottDate':first['date'],'platforms':['Theatrical · '+first['country']],'source':url,'sources':[url],'confirmed':True,'releaseKind':'theatrical','releaseDateBasis':'TMDB India theatrical release date' if any(re.search(r'\bindia\b',str(x.get('country') or ''),re.I) or str(x.get('region') or '').upper() in ('IN','IND') for x in theatrical) else 'TMDB earliest worldwide theatrical release date','theatricalReleases':selected_theatrical,'theatricalReleaseEvidence':theatrical,'_verifiedMetadata':meta})
    if editions:
     first=editions[0]
     events.append({**event,'name':meta['name'],'poster':meta.get('poster'),'year':meta.get('releaseInfo') or None,'ottDate':first['date'],'platforms':[first['format']+' · '+first['country']],'source':url,'sources':[url],'confirmed':True,'releaseKind':'physical','releaseDateBasis':'TMDB physical release date','physicalReleases':editions,'_verifiedMetadata':meta})
@@ -153,13 +174,14 @@ def collect(get,load,save,langs,today,now,norm):
   stored=value.get('events') or ([value['event']] if value.get('event') else [])
   editions=[x for x in value.get('editions',[]) if re.search(r'blu.?ray|\bdvd\b|uhd|4k',x.get('note',''),re.I) and x['date']<=today]
   theatrical=[x for x in value.get('theatrical',[]) if x.get('date') and x['date']<=today]
+  selected_theatrical=preferred_theatrical_releases(theatrical)
   for event in stored:
    if event.get('releaseKind')=='physical':
     if not editions:continue
     first=editions[0];event={**event,'ottDate':first['date'],'physicalReleases':editions,'platforms':[first['format']+' · '+first['country']]}
    elif event.get('releaseKind')=='theatrical':
-    if not theatrical:continue
-    first=theatrical[0];event={**event,'ottDate':first['date'],'theatricalReleases':theatrical,'platforms':['Theatrical · '+first['country']]}
+    if not selected_theatrical:continue
+    first=selected_theatrical[0];event={**event,'ottDate':first['date'],'theatricalReleases':selected_theatrical,'platforms':['Theatrical · '+first['country']]}
    events.append(event)
  return events,health
 

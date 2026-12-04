@@ -7,7 +7,7 @@ from bs4 import BeautifulSoup
 from rapidfuzz.fuzz import ratio
 
 POLICY='tmdb-tvmaze-v4-identity-bound-language-evidence'
-RESOLVER_POLICY='tmdb-imdb-tvmaze-wikidata-v13-identity-bound-majority-consensus'
+RESOLVER_POLICY='tmdb-imdb-tvmaze-wikidata-v14-regional-title-recovery'
 def key(typ,mid):return mid if mid.startswith('tt') else typ+'|'+mid
 def artid(typ,mid):return mid if mid.startswith('tt') else typ+'~'+mid
 def plain(name):
@@ -208,12 +208,12 @@ def tmdb_search(e,get,norm,enforce_language=True):
     image=anchor.select_one('img[alt]')
     title=str(image.get('alt') or '').strip() if image else ''
    score=ratio(norm(name),norm(title))
-   if score<90:continue
+   if score<85:continue
    tid=match.group(2)
    candidates[tid]=max(score,candidates.get(tid,0))
  if not candidates:return None
  ranked=sorted(candidates.items(),key=lambda x:x[1],reverse=True)
- if len(ranked)>1 and ranked[0][1]-ranked[1][1]<6:
+ if len(ranked)>1 and ranked[0][1]-ranked[1][1]<8:
   e['_resolverAmbiguous']={'provider':'TMDB title search','candidates':[{'id':x[0],'score':x[1]} for x in ranked[:5]]}
   return None
  tid=ranked[0][0]
