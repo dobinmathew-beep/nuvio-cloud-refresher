@@ -2,7 +2,7 @@
 
 **Backdrops · Reels · Addon · India EPG**
 
-Last checked: **04 Dec 2026, 23:53 Oman time**. [This check’s logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/47413008673)
+Last checked: **05 Dec 2026, 00:06 Oman time**. [This check’s logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/47415208476)
 
 **Refresh checks:** every 30 minutes. Outputs refresh when their two-hour cycle is due. **Dashboard:** refreshed immediately when a media, addon, or EPG workflow completes, plus the 30-minute watchdog check.
 
@@ -12,8 +12,8 @@ Last checked: **04 Dec 2026, 23:53 Oman time**. [This check’s logs](https://gi
 |---|---|---|---|---|---|
 | Backdrops | ❌ Public verification failed | 29 Nov 2026, 01:34 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/46191617894) | 04 Dec 2026, 20:41 | ? layouts; ? image checks | failure · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/47410374942) |
 | Reels | ⚠️ Public verification is stale | 29 Nov 2026, 01:34 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/46191617894) | 04 Dec 2026, 20:41 | 4 languages; 20 films per reel; this part verified, combined media cycle still pending | failure · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/47410374942) |
-| Addon | 🔄 Refresh running / queued | 04 Dec 2026, 23:17 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/47402817460) | 04 Dec 2026, 22:00 | 1474 catalog entries; 84 pending matches | pending · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/47412998734) |
-| EPG | ✅ Updated | 04 Dec 2026, 22:57 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/47402893672) | 04 Dec 2026, 22:55 | 600 / 825 channel IDs with listings; 225 unresolved; 66927 programmes. | success · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/47402893672) |
+| Addon | 🔄 Refresh running / queued | 05 Dec 2026, 00:06 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/47412891160) | 04 Dec 2026, 22:00 | 1476 catalog entries; 83 pending matches | in_progress · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/47412998734) |
+| EPG | 🔄 Retry requested | 04 Dec 2026, 22:57 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/47402893672) | 04 Dec 2026, 22:55 | 600 / 825 channel IDs with listings; 225 unresolved; 66927 programmes. | queued · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/47415264276) |
 
 ✅ Updated = verified for the current two-hour cycle. 🔄 Running / retry requested = work is pending. ⚠️ / ❌ = attention or retry needed. The two media outputs share one workflow and both must pass before the combined cycle is complete.
 
@@ -21,14 +21,13 @@ A successful check can keep the same movies or listings when the source has not 
 
 ## Today and past days
 
-- [Today’s detailed timeline](logs/2026-12-04/README.md)
+- [Today’s detailed timeline](logs/2026-12-05/README.md)
 - [Daily history — all saved dates](logs/README.md)
 - [All GitHub runs and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions)
 
 ## Issues at this check
 
 - media: independent public verification failed: backdrops: independent public verification failed
-- addon: public catalog health degraded: dobins_ml_movie=catalog_release_order_mismatch, dobins_ml_series=catalog_release_order_mismatch, dobins_ta_movie=catalog_release_order_mismatch, dobins_ta_series=catalog_release_order_mismatch, dobins_te_movie=catalog_release_order_mismatch, dobins_te_series=catalog_release_order_mismatch, dobins_hi_movie=catalog_release_order_mismatch, dobins_hi_series=catalog_release_order_mismatch
 
 ## Useful links
 
