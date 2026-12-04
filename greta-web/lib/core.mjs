@@ -78,7 +78,7 @@ export function effectiveCatalogDate(item){
   if(physical.length)return physical.sort()[0];
   return item.releaseKind!=='theatrical'&&item.releaseKind!=='physical'?(validDays([item.releaseDate])[0]||''):'';
 }
-function moviePhase(item,today){
+export function moviePhase(item,today){
   if(item.type!=='movie')return 1;
   const theatrical=theatricalDays(item),digital=digitalDays(item);
   if(theatrical.length)return 3;
