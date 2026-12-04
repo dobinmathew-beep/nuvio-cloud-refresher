@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T11:08:42.239207+04:00",
+  "generatedAt": "2026-12-04T11:14:39.390739+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
     "total": 34,
@@ -14,12 +14,12 @@
       "series": 15
     },
     "byMatchState": {
-      "published": 26,
-      "unmatched": 8
+      "published": 27,
+      "unmatched": 7
     },
     "bySource": {
-      "https://ottasia.com/ott-releases-this-week?country=IN": 17,
       "https://www.dailyott.in/": 9,
+      "https://ottasia.com/ott-releases-this-week?country=IN": 17,
       "https://www.keralatv.in/channel/ott/": 4,
       "https://www.themoviedb.org/tv/338656": 1,
       "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json": 3,
@@ -43,8 +43,8 @@
         "ZEE5"
       ],
       "sources": [
-        "https://ottasia.com/ott-releases-this-week?country=IN",
-        "https://www.dailyott.in/"
+        "https://www.dailyott.in/",
+        "https://ottasia.com/ott-releases-this-week?country=IN"
       ],
       "confirmed": true,
       "releaseDateBasis": null,
@@ -525,8 +525,8 @@
         "Netflix"
       ],
       "sources": [
-        "https://ottasia.com/ott-releases-this-week?country=IN",
         "https://www.dailyott.in/",
+        "https://ottasia.com/ott-releases-this-week?country=IN",
         "https://www.tvmaze.com/shows/96168/o-saathi-re"
       ],
       "confirmed": true,
@@ -889,8 +889,8 @@
         "ZEE5"
       ],
       "sources": [
-        "https://ottasia.com/ott-releases-this-week?country=IN",
-        "https://www.dailyott.in/"
+        "https://www.dailyott.in/",
+        "https://ottasia.com/ott-releases-this-week?country=IN"
       ],
       "confirmed": true,
       "releaseDateBasis": null,
@@ -942,8 +942,8 @@
         "Theatrical · United States"
       ],
       "sources": [
-        "https://www.ottchecker.com/ott-releases/telugu",
         "https://www.dailyott.in/",
+        "https://www.ottchecker.com/ott-releases/telugu",
         "https://www.themoviedb.org/movie/1803837/releases"
       ],
       "confirmed": true,
@@ -1467,7 +1467,7 @@
       "catalog": "dobins_ml_movie"
     },
     {
-      "title": "L&O: Law and Order",
+      "title": "Law",
       "language": "malayalam",
       "type": "movie",
       "releaseDate": "2026-12-11",
@@ -1476,17 +1476,17 @@
         "Manorama Max"
       ],
       "sources": [
-        "https://cinebuds.com/ott-releases-this-week/",
-        "https://www.dailyott.in/"
+        "https://www.dailyott.in/",
+        "https://cinebuds.com/ott-releases-this-week/"
       ],
       "confirmed": true,
       "releaseDateBasis": "confirmed announcement",
       "detail": "https://cinebuds.com/malayalam-movies-ott-release-dates/",
       "matchId": "tt43625955",
       "matchState": "published",
-      "matchReason": "https://www.themoviedb.org/movie/1588472",
+      "matchReason": "IMDb/TMDB/TVmaze verified metadata",
       "metadataComplete": true,
-      "metadataSource": "https://www.themoviedb.org/movie/1588472",
+      "metadataSource": "IMDb/TMDB/TVmaze verified metadata",
       "resolverDiagnostics": {
         "stage": "published",
         "sourceDetection": "detected",
@@ -1500,12 +1500,44 @@
         "providerAttempts": [
           {
             "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tt43625955"
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TMDB IMDb external-ID lookup",
+            "status": "provider_error",
+            "error": "RuntimeError"
+          },
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
           }
         ],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
+        "ambiguousProviderCandidates": {
+          "provider": "TMDB title search",
+          "candidates": [
+            {
+              "id": "718893",
+              "score": 100.0
+            },
+            {
+              "id": "588109",
+              "score": 100.0
+            },
+            {
+              "id": "80677",
+              "score": 100.0
+            }
+          ]
+        },
+        "ambiguousCandidateMatch": true,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -1897,13 +1929,13 @@
       "confirmed": true,
       "releaseDateBasis": "Vi dated OTT release calendar",
       "detail": "https://www.myvi.in/blog/ott-releases-this-month",
-      "matchId": null,
-      "matchState": "unmatched",
-      "matchReason": "Provider identity found but metadata is incomplete: description",
-      "metadataComplete": false,
-      "metadataSource": null,
+      "matchId": "tt52595848",
+      "matchState": "published",
+      "matchReason": "IMDb/TMDB/TVmaze verified metadata",
+      "metadataComplete": true,
+      "metadataSource": "IMDb/TMDB/TVmaze verified metadata",
       "resolverDiagnostics": {
-        "stage": "no_source_id_title_search_unresolved",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -1914,15 +1946,7 @@
         "candidateMatchesAtOrAbove85": 0,
         "providerAttempts": [
           {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
+            "provider": "IMDb suggestion index",
             "status": "matched",
             "id": "tt52595848"
           }
@@ -1938,15 +1962,15 @@
           "TVmaze series title search"
         ],
         "sourceDetail": "https://www.myvi.in/blog/ott-releases-this-month",
-        "nextAction": "retry_provider_metadata"
+        "nextAction": "none"
       },
       "metadataFields": {
-        "poster": false,
-        "description": false,
-        "genres": false,
-        "releaseInfo": false
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
       },
-      "catalog": null
+      "catalog": "dobins_hi_movie"
     },
     {
       "title": "Chiranjeevi's Megaverse",
@@ -2201,6 +2225,67 @@
         "releaseInfo": false
       },
       "catalog": null,
+      "previousReleaseDate": "2026-12-11",
+      "replacementReleaseDate": null
+    },
+    {
+      "title": "L&O: Law and Order",
+      "language": "malayalam",
+      "type": "movie",
+      "releaseDate": "2026-12-11",
+      "platforms": [
+        "ManoramaMAX",
+        "Manorama Max"
+      ],
+      "sources": [
+        "https://cinebuds.com/ott-releases-this-week/",
+        "https://www.dailyott.in/"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "confirmed announcement",
+      "detail": "https://cinebuds.com/malayalam-movies-ott-release-dates/",
+      "matchId": "tt43625955",
+      "matchState": "source_no_longer_listed",
+      "matchReason": "https://www.themoviedb.org/movie/1588472",
+      "metadataComplete": true,
+      "metadataSource": "https://www.themoviedb.org/movie/1588472",
+      "resolverDiagnostics": {
+        "stage": "source_no_longer_listed",
+        "sourceDetection": "previously_detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": 1588472,
+          "imdb": "tt43625955",
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tt43625955"
+          }
+        ],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://cinebuds.com/malayalam-movies-ott-release-dates/",
+        "nextAction": "retain_history_only"
+      },
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_ml_movie",
       "previousReleaseDate": "2026-12-11",
       "replacementReleaseDate": null
     },
@@ -3177,7 +3262,7 @@
     }
   ],
   "retiredCounts": {
-    "source_no_longer_listed": 10,
+    "source_no_longer_listed": 11,
     "release_date_elapsed": 9,
     "source_date_changed": 1
   },
@@ -4288,7 +4373,8 @@
             },
             {
               "provider": "TMDB title search",
-              "status": "no_verified_candidate"
+              "status": "provider_error",
+              "error": "RuntimeError"
             },
             {
               "provider": "TVmaze title search",
@@ -4465,7 +4551,8 @@
           "providerAttempts": [
             {
               "provider": "TMDB title search",
-              "status": "no_verified_candidate"
+              "status": "provider_error",
+              "error": "RuntimeError"
             },
             {
               "provider": "TVmaze title search",
