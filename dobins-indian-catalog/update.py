@@ -189,8 +189,32 @@ def append_legacy_series(current,legacy,today,metadata_cache=None,require_metada
   current.append(old);known_ids.add(oid)
   if name:known_names.add(name)
  return current
+def exclude_explicit_language_conflicts(catalogs,metadata):
+ # Provider-confirmed original-language conflicts must never be published in
+ # a regional catalog. Quarantine them for review/retry rather than blocking
+ # every otherwise-safe catalog or silently accepting the conflicting title.
+ reverse={code:language for language,code in LANGS.items()}
+ quarantined=[]
+ for cid,items in catalogs.items():
+  match=re.fullmatch(r'dobins_(ml|ta|te|hi)_(movie|series)',cid)
+  if not match:continue
+  expected=reverse[match.group(1)];typ=match.group(2);kept=[]
+  for item in items:
+   mid=str(item.get('id',''))
+   meta=metadata.get(alternate.key(typ,mid))
+   original=str(meta.get('original_language') or meta.get('originalLanguage') or '').strip().lower() if isinstance(meta,dict) else ''
+   if original and not original_language_matches({'language':expected},meta):
+    quarantined.append({'catalog':cid,'name':str(item.get('name','')),'id':mid,
+                        'expectedLanguage':expected,'providerOriginalLanguage':original,
+                        'reason':'Excluded from publication: provider metadata explicitly identifies a different original language'})
+    continue
+   kept.append(item)
+  catalogs[cid]=kept
+ return quarantined
+
+
 def validate_malayalam_catalogs(catalogs,metadata):
- # Preserve identity and metadata integrity checks; original language is diagnostic only.
+ # Verify identity and metadata integrity after explicit language conflicts are quarantined.
  checked=0;errors=[];missing_language=0;conflicts=[]
  reverse={code:language for language,code in LANGS.items()}
  for cid,items in catalogs.items():
@@ -223,7 +247,7 @@ def validate_malayalam_catalogs(catalogs,metadata):
  return {'checked':checked,'passed':checked-len(errors),'failed':len(errors),
          'missingOriginalLanguageField':missing_language,'languageConflicts':len(conflicts),
          'languageConflictsSample':conflicts[:60],
-         'policy':'source-assigned regional catalog; explicit original-language conflicts are rejected; missing language remains diagnostic'},errors
+         'policy':'explicit original-language conflicts are quarantined before publication; missing language remains diagnostic'},errors
 
 def cycle(now=NOW):
  # Use the same two-hour cycle as the lightweight schedule gate.
@@ -936,6 +960,12 @@ def build():
    catalogs[cid]=old_catalogs[cid]
    catalogs[cid].sort(key=catalog_sort_key,reverse=True)
  save('catalog-added.json',added_at)
+ language_conflicts=exclude_explicit_language_conflicts(catalogs,metas)
+ save('language-conflicts.json',{'generatedAt':NOW.isoformat(),
+      'policy':'exclude only when provider metadata explicitly confirms a conflicting original language; retain missing-language titles for diagnostic review',
+      'count':len(language_conflicts),'byCatalog':{cid:sum(1 for row in language_conflicts if row['catalog']==cid) for cid in catalogs},
+      'items':language_conflicts})
+ for items in catalogs.values():items.sort(key=catalog_sort_key,reverse=True)
  sort_audit={}
  for cid,items in catalogs.items():
   dates=[catalog_sort_date(item) for item in items]
@@ -973,8 +1003,9 @@ def build():
   expected=LANGS[e['language']]
   complete=bool(mid and meta.get('id')==mid and metadata_is_complete(meta,e['type']))
   published=bool(mid and mid in catalog_ids.get(f"dobins_{expected}_{e['type']}",set()))
-  state='published' if published else 'matched_not_published' if complete else 'metadata_incomplete' if mid else 'unmatched'
-  reason=match.get('reason') or match.get('method') or ('Title identity is not yet resolved' if not mid else 'Matched identity is not yet metadata-complete' if not complete else 'Matched metadata is not yet present in the target catalog')
+  language_conflict=bool(original and not original_language_matches({'language':e['language']},meta))
+  state='published' if published else 'language_conflict_quarantined' if language_conflict else 'matched_not_published' if complete else 'metadata_incomplete' if mid else 'unmatched'
+  reason=('Provider confirms a different original language; excluded from this regional catalog' if language_conflict else match.get('reason') or match.get('method') or ('Title identity is not yet resolved' if not mid else 'Matched identity is not yet metadata-complete' if not complete else 'Matched metadata is not yet present in the target catalog'))
   recent_release_items.append({'title':e['name'],'language':e['language'],'type':e['type'],'releaseDate':day,'releaseDateBasis':'first-verified-digital-arrival' if e.get('type')=='movie' else 'series-release-event','id':mid or None,'matchState':state,'matchReason':reason,'platforms':e.get('platforms') or [],'sources':list(dict.fromkeys(sources)),'detail':e.get('detail'),'resolverDiagnostics':resolver_diagnostics(e,match,meta,pool,published=published)})
  recent_counts={}
  for row in recent_release_items:recent_counts[row['matchState']]=recent_counts.get(row['matchState'],0)+1

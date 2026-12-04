@@ -2,6 +2,35 @@ import unittest,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import physical,update
+class LanguageConflictQuarantineTests(unittest.TestCase):
+ def test_explicit_language_conflicts_are_quarantined_but_missing_language_is_retained(self):
+  catalogs={
+   'dobins_ml_movie':[
+    {'id':'tmdb:101','name':'Wrong English Match'},
+    {'id':'tmdb:102','name':'Language Not Supplied'},
+    {'id':'tmdb:103','name':'Malayalam Original'}
+   ],
+   'dobins_ta_series':[{'id':'tt1234567','name':'Wrong Hindi Match'}]
+  }
+  metadata={
+   update.alternate.key('movie','tmdb:101'):{'original_language':'en'},
+   update.alternate.key('movie','tmdb:103'):{'original_language':'ml'},
+   update.alternate.key('series','tt1234567'):{'originalLanguage':'hi'}
+  }
+  removed=update.exclude_explicit_language_conflicts(catalogs,metadata)
+  self.assertEqual({row['id'] for row in removed},{'tmdb:101','tt1234567'})
+  self.assertEqual([row['id'] for row in catalogs['dobins_ml_movie']],['tmdb:102','tmdb:103'])
+  self.assertEqual(catalogs['dobins_ta_series'],[])
+  self.assertEqual(removed[0]['expectedLanguage'],'malayalam')
+  self.assertEqual(removed[1]['expectedLanguage'],'tamil')
+
+ def test_matching_original_language_is_not_quarantined(self):
+  catalogs={'dobins_hi_movie':[{'id':'tmdb:201','name':'Hindi Original'}]}
+  metadata={update.alternate.key('movie','tmdb:201'):{'original_language':'hi'}}
+  self.assertEqual(update.exclude_explicit_language_conflicts(catalogs,metadata),[])
+  self.assertEqual(len(catalogs['dobins_hi_movie']),1)
+
+
 class UpcomingIndexTests(unittest.TestCase):
  def test_upcoming_index_includes_movie_series_and_imdb_aliases(self):
   catalogs={'dobins_ml_movie':[
