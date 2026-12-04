@@ -301,7 +301,7 @@ def build_exclusion_ledger(events,catalogs,matches,metadata,unmatched,language_c
    conflict=conflict_by_identity.get((catalog,old_id))
    if conflict:
     category='explicit_language_conflict';reason=conflict.get('reason') or 'Provider metadata explicitly confirms a different original language.'
-   elif not old_id or not (is_imdb_id(old_id) or re.fullmatch(r'tmdb:\\d+',old_id) or re.fullmatch(r'tvmaze:\\d+',old_id)):
+   elif not old_id or not (is_imdb_id(old_id) or re.fullmatch(r'tmdb:\d+',old_id) or re.fullmatch(r'tvmaze:\d+',old_id)):
     category='identity_unresolved';reason='Previously published entry has no supported verified IMDb, TMDB or TVmaze identity.'
    elif not meta:
     category='metadata_missing';reason='Previously published title was not retained because its metadata record is missing from the current metadata cache.'
