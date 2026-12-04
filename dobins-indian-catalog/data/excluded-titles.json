@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-04T22:56:14.534046+04:00",
+  "generatedAt": "2026-12-04T23:53:55.570170+04:00",
   "policy": "Complete source-detected exclusion ledger; only explicitly conflicting original-language evidence is classified as a language conflict. Missing language remains recoverable/diagnostic.",
-  "count": 101,
+  "count": 100,
   "byLanguage": {
-    "malayalam": 23,
+    "malayalam": 22,
     "tamil": 17,
     "telugu": 29,
     "hindi": 32
   },
   "byReasonCategory": {
-    "metadata_incomplete": 16,
+    "metadata_incomplete": 15,
     "identity_unresolved": 68,
     "explicit_language_conflict": 17
   },
@@ -51,7 +51,20 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1455,7 +1468,28 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "no_verified_candidate",
+            "queries": [
+              "Bridgerton Season 4 Part 2",
+              "Bridgerton Part"
+            ]
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1551,7 +1585,27 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "no_verified_candidate",
+            "queries": [
+              "World On My Plate With Shipra Khanna"
+            ]
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1835,21 +1889,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "matched",
-            "id": "tt35051210"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1983,7 +2023,7 @@
       "language": "hindi",
       "type": "series",
       "title": "Koffee with Karan 9",
-      "releaseDate": "2026-12-02",
+      "releaseDate": "2026-10-28",
       "id": "tt0445883",
       "reasonCategory": "explicit_language_conflict",
       "reason": "Excluded from publication: provider metadata explicitly identifies a different original language",
@@ -2010,27 +2050,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB IMDb external-ID lookup",
-            "status": "provider_error",
-            "error": "RuntimeError"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "matched",
-            "id": "tt0445883"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "matched",
-            "id": "tt0445883"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -2818,79 +2838,6 @@
       "catalog": "dobins_ml_movie",
       "language": "malayalam",
       "type": "movie",
-      "title": "Band of Brothers",
-      "releaseDate": "2026-12-11",
-      "id": "tt49452211",
-      "reasonCategory": "metadata_incomplete",
-      "reason": "Provider identity found but metadata is incomplete: description",
-      "expectedOriginalLanguage": "ml",
-      "providerOriginalLanguage": null,
-      "metadataSource": null,
-      "languageVerificationSource": null,
-      "metadataMissingFields": [],
-      "matchState": "ambiguous_candidate_match",
-      "sources": [
-        "https://mollywoodmovieclub.com/theatre"
-      ],
-      "platforms": [
-        "Theatrical"
-      ],
-      "detail": "https://mollywoodmovieclub.com/movie/1756/band-of-brothers",
-      "resolverDiagnostics": {
-        "stage": "ambiguous_candidate_match",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": null,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "matched",
-            "id": "tt49452211"
-          }
-        ],
-        "ambiguousProviderCandidates": {
-          "provider": "TMDB title search",
-          "candidates": [
-            {
-              "id": "484744",
-              "score": 100.0
-            },
-            {
-              "id": "1842621",
-              "score": 100.0
-            }
-          ]
-        },
-        "ambiguousCandidateMatch": true,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": "https://mollywoodmovieclub.com/movie/1756/band-of-brothers",
-        "nextAction": "retry_provider_metadata"
-      }
-    },
-    {
-      "catalog": "dobins_ml_movie",
-      "language": "malayalam",
-      "type": "movie",
       "title": "Ruby",
       "releaseDate": "2026-12-18",
       "id": null,
@@ -2956,11 +2903,11 @@
               "score": 100.0
             },
             {
-              "id": "636297",
+              "id": "1405296",
               "score": 100.0
             },
             {
-              "id": "1405296",
+              "id": "636297",
               "score": 100.0
             }
           ]
@@ -6559,6 +6506,53 @@
       "catalog": "dobins_te_series",
       "language": "telugu",
       "type": "series",
+      "title": "Soul Trip",
+      "releaseDate": "2026-04-30",
+      "id": "tvmaze:95269",
+      "reasonCategory": "explicit_language_conflict",
+      "reason": "Excluded from publication: provider metadata explicitly identifies a different original language",
+      "expectedOriginalLanguage": "te",
+      "providerOriginalLanguage": "korean",
+      "metadataSource": "https://www.tvmaze.com/shows/95269/seoul-trip",
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "unresolved",
+      "sources": [
+        "https://www.dailyott.in/"
+      ],
+      "platforms": [
+        "ETV Win"
+      ],
+      "detail": null,
+      "resolverDiagnostics": {
+        "stage": "metadata_complete",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": null,
+        "nextAction": "none"
+      }
+    },
+    {
+      "catalog": "dobins_te_series",
+      "language": "telugu",
+      "type": "series",
       "title": "Auto Vijayashanthi (Episode 221)",
       "releaseDate": "2026-05-12",
       "id": null,
@@ -6683,67 +6677,6 @@
         ],
         "sourceDetail": null,
         "nextAction": "retry_provider_metadata"
-      }
-    },
-    {
-      "catalog": "dobins_te_series",
-      "language": "telugu",
-      "type": "series",
-      "title": "Soul Trip",
-      "releaseDate": "2026-05-24",
-      "id": "tvmaze:95269",
-      "reasonCategory": "explicit_language_conflict",
-      "reason": "Excluded from publication: provider metadata explicitly identifies a different original language",
-      "expectedOriginalLanguage": "te",
-      "providerOriginalLanguage": "korean",
-      "metadataSource": "https://www.tvmaze.com/shows/95269/seoul-trip",
-      "languageVerificationSource": null,
-      "metadataMissingFields": [],
-      "matchState": "unresolved",
-      "sources": [
-        "https://www.dailyott.in/"
-      ],
-      "platforms": [
-        "ETV Win"
-      ],
-      "detail": null,
-      "resolverDiagnostics": {
-        "stage": "metadata_complete",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": null,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "matched",
-            "id": "tvmaze:95269"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": null,
-        "nextAction": "none"
       }
     },
     {
