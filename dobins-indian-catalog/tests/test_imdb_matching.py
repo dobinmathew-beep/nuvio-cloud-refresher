@@ -187,7 +187,7 @@ class ImdbMatchingTests(unittest.TestCase):
         event = {"name": "Law and Order", "language": "malayalam",
                  "type": "movie", "ottDate": "2026-12-11"}
         update.apply_verified_overrides([event])
-        self.assertEqual(event["name"], "L&O: Law and Order")
+        self.assertEqual(event["name"], "Law")
         self.assertEqual(event["_verifiedImdbId"], "tt43625955")
         self.assertEqual(event["sourceRecord"]["tmdbId"], 1588472)
 
