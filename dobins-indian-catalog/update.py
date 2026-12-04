@@ -787,6 +787,14 @@ def release_classification(event,meta):
   original=year if re.fullmatch(r'\d{4}',year) else None
  return label,original,label_date
 
+def release_description_label(event, release_label=None, today=TODAY):
+ if release_label:return release_label
+ day=str(event.get('ottDate') or event.get('releaseDate') or '')[:10]
+ if event.get('releaseKind')=='theatrical':
+  return 'Upcoming theatrical release' if day and day>TODAY else 'Theatrical release'
+ return 'Upcoming OTT release' if day and day>TODAY else 'Home release'
+
+
 def catalog_sort_date(item):
  # Explicit catalog-level rule: series use latest verified episode;
  # movies use the earliest verified digital date whenever one exists, even if
@@ -1057,7 +1065,7 @@ def build():
   display_date=label_date or e['ottDate']
   display_kind='digital' if digital_date else e.get('releaseKind','digital')
   m['ott']={'date':digital_date or e['ottDate'],'kind':display_kind,'platforms':e['platforms'],'sources':e['sources']}
-  description_label=release_label or ('Upcoming OTT release' if e['ottDate']>TODAY else 'Home release')
+  description_label=release_description_label(e,release_label,TODAY)
   added_key=cid+'|'+str(mid)
   if should_stamp_catalog_first_seen(cid,e['type'],mid,previous_ids,added_at):
    added_at[added_key]=NOW.isoformat()
