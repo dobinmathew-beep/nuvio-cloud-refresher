@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-05T04:27:50.992794+04:00",
+  "checked_at": "2026-12-05T04:33:47.263943+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
@@ -38,28 +38,28 @@
     },
     "epg": {
       "status": "pass",
-      "checked_at": "2026-12-05T02:43:20.395603+04:00",
+      "checked_at": "2026-12-05T04:33:47.263943+04:00",
       "public_url": "https://dobin-india-epg-feed.quickfield138.chatgpt.site",
       "checks": [
         {
           "name": "public status and freshness",
           "status": "pass",
           "details": {
-            "revision": "9a00c7fd-72b7-45b3-9fe6-bd4b4ee9f54a",
-            "checked_utc": "2026-12-04T22:41:58.504827+00:00",
-            "matched_ids": 600,
+            "revision": "24046715-ffcb-441c-919e-21297af28561",
+            "checked_utc": "2026-12-05T00:28:07.724220+00:00",
+            "matched_ids": 599,
             "playlist_channel_ids": 825,
-            "unresolved_ids": 225,
-            "programmes": 63762
+            "unresolved_ids": 226,
+            "programmes": 62546
           }
         },
         {
           "name": "published XMLTV",
           "status": "pass",
           "details": {
-            "bytes": 1929554,
-            "channels": 600,
-            "programmes": 63762
+            "bytes": 1893905,
+            "channels": 599,
+            "programmes": 62546
           }
         },
         {
@@ -73,7 +73,7 @@
           "name": "Unresolved_Channels.csv",
           "status": "pass",
           "details": {
-            "rows": 225
+            "rows": 226
           }
         },
         {
@@ -678,11 +678,10 @@
   },
   "scope": {
     "outputs": [
-      "backdrops",
-      "reels"
+      "epg"
     ],
     "passed": 1,
-    "total": 2,
-    "status": "fail"
+    "total": 1,
+    "status": "pass"
   }
 }
