@@ -16,10 +16,18 @@ def js(url):return json.loads(get(url)[2])
 RAW_CATALOG_BASE="https://raw.githubusercontent.com/dobinmathew-beep/nuvio-cloud-refresher/"
 
 def catalog_order_date(item,kind):
- if kind=="series":
-  value=item.get("latestEpisodeReleasedAt") or item.get("releaseDate") or item.get("ottDate")
- else:
-  value=item.get("latestEpisodeReleasedAt") or item.get("ottDate") or item.get("releaseDate")
+ # The publisher normalizes releaseDate and catalogSortDate to the exact
+ # type-aware sort date: for movies, max(first theatrical, latest digital);
+ # for series, latest verified digital/episode date. Prefer that canonical
+ # value instead of recomputing it from raw source fields, whose precedence
+ # differs by title (an earlier OTT date must not displace a later theatrical
+ # date, and an old episode timestamp must not displace a newer series date).
+ value=item.get("catalogSortDate") or item.get("releaseDate")
+ if not value:
+  if kind=="series":
+   value=item.get("latestEpisodeReleasedAt") or item.get("ottDate")
+  else:
+   value=item.get("ottDate") or item.get("releaseDate")
  return str(value or "")[:10]
 
 def validate_catalog_order(public_rows,source_rows,kind,catalog_id):
