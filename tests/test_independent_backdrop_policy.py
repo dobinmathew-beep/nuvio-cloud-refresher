@@ -3,83 +3,63 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from verify_independent import backdrops, first_catalog_movie, validate_catalog_order, validate_catalog_order
+from verify_independent import backdrops, first_catalog_movie, validate_catalog_order
 
 
 class IndependentAddonOrderingTests(unittest.TestCase):
     def test_canonical_series_order_is_accepted(self):
         rows = [
-            {"id": "new-episode", "latestEpisodeReleasedAt": "2026-12-02T00:00:00Z", "releaseDate": "2026-11-01"},
-            {"id": "ott-release", "releaseDate": "2026-12-01"},
-            {"id": "older", "ottDate": "2026-11-30"},
+            {"id": "new-episode", "name": "New Episode", "releaseDate": "2026-12-02",
+             "catalogSortDate": "2026-12-02", "latestEpisodeReleasedAt": "2026-12-02T00:00:00Z"},
+            {"id": "ott-release", "name": "OTT Release", "releaseDate": "2026-12-01",
+             "catalogSortDate": "2026-12-01"},
+            {"id": "older", "name": "Older", "releaseDate": "2026-11-30",
+             "catalogSortDate": "2026-11-30"},
         ]
         result = validate_catalog_order(rows, rows, "series", "dobins_ta_series")
         self.assertEqual(result["entries"], 3)
-        self.assertEqual(result["order"], "release-dates-match")
+        self.assertEqual(result["order"], "canonical-phase-aware-order-match")
 
-    def test_same_day_public_reordering_is_allowed_but_dates_must_descend(self):
-        source = [
-            {"id": "madam", "releaseDate": "2026-12-03"},
-            {"id": "heart", "releaseDate": "2026-12-03"},
-            {"id": "older", "releaseDate": "2026-11-30"},
+    def test_theatrical_movie_precedes_future_digital_only_movie(self):
+        rows = [
+            {"id": "old-theatrical", "name": "Old Theatrical", "type": "movie",
+             "releaseDate": "1959-11-09", "catalogSortDate": "1959-11-09",
+             "releaseKind": "theatrical"},
+            {"id": "future-ott", "name": "Future OTT", "type": "movie",
+             "releaseDate": "2026-12-18", "catalogSortDate": "2026-12-18",
+             "releaseKind": "digital", "ottDate": "2026-12-18"},
         ]
-        public = [source[1], source[0], source[2]]
-        result = validate_catalog_order(public, source, "series", "dobins_ta_series")
-        self.assertEqual(result["order"], "release-dates-match")
+        result = validate_catalog_order(rows, rows, "movie", "dobins_ml_movie")
+        self.assertEqual(result["order"], "canonical-phase-aware-order-match")
+
+    def test_later_ott_date_does_not_override_theatrical_phase_or_date(self):
+        rows = [
+            {"id": "theatrical", "name": "Theatrical", "type": "movie",
+             "releaseDate": "2026-11-09", "catalogSortDate": "2026-11-09",
+             "ottDate": "2026-10-09", "releaseKind": "theatrical",
+             "hasTheatricalRelease": True},
+            {"id": "digital", "name": "Digital", "type": "movie",
+             "releaseDate": "2026-11-06", "catalogSortDate": "2026-11-06",
+             "ottDate": "2026-11-06", "releaseKind": "digital"},
+        ]
+        result = validate_catalog_order(rows, rows, "movie", "dobins_hi_movie")
+        self.assertEqual(result["order"], "canonical-phase-aware-order-match")
+
+    def test_public_endpoint_reordering_is_rejected(self):
+        source = [
+            {"id": "first", "name": "First", "releaseDate": "2026-12-03", "catalogSortDate": "2026-12-03"},
+            {"id": "second", "name": "Second", "releaseDate": "2026-11-30", "catalogSortDate": "2026-11-30"},
+        ]
+        with self.assertRaisesRegex(AssertionError, "public order differs from canonical"):
+            validate_catalog_order(list(reversed(source)), source, "series", "dobins_ta_series")
 
     def test_unsorted_canonical_snapshot_fails_closed(self):
         rows = [
-            {"id": "older", "releaseDate": "2026-11-30"},
-            {"id": "newer", "releaseDate": "2026-12-03"},
+            {"id": "older", "name": "Older", "releaseDate": "2026-11-30", "catalogSortDate": "2026-11-30"},
+            {"id": "newer", "name": "Newer", "releaseDate": "2026-12-03", "catalogSortDate": "2026-12-03"},
         ]
-        with self.assertRaisesRegex(AssertionError, "not newest-to-oldest"):
+        with self.assertRaisesRegex(AssertionError, "canonical snapshot is not phase-aware"):
             validate_catalog_order(rows, rows, "series", "dobins_hi_series")
-
-    def test_movie_order_uses_ott_date_before_original_release_date(self):
-        rows = [
-            {"id": "digital", "ottDate": "2026-12-03", "releaseDate": "2020-01-01"},
-            {"id": "older", "releaseDate": "2026-11-30"},
-        ]
-        result = validate_catalog_order(rows, rows, "movie", "dobins_hi_movie")
-        self.assertEqual(result["newest"], "2026-12-03")
-
-
-class IndependentAddonOrderingTests(unittest.TestCase):
-    def test_canonical_series_order_is_accepted(self):
-        rows = [
-            {"id": "new-episode", "latestEpisodeReleasedAt": "2026-12-02T00:00:00Z", "releaseDate": "2026-11-01"},
-            {"id": "ott-release", "releaseDate": "2026-12-01"},
-            {"id": "older", "ottDate": "2026-11-30"},
-        ]
-        result = validate_catalog_order(rows, rows, "series", "dobins_ta_series")
-        self.assertEqual(result["entries"], 3)
-        self.assertEqual(result["order"], "release-dates-match")
-
-    def test_same_day_public_reordering_is_allowed_but_dates_must_descend(self):
-        source = [
-            {"id": "madam", "releaseDate": "2026-12-03"},
-            {"id": "heart", "releaseDate": "2026-12-03"},
-            {"id": "older", "releaseDate": "2026-11-30"},
-        ]
-        public = [source[1], source[0], source[2]]
-        result = validate_catalog_order(public, source, "series", "dobins_ta_series")
-        self.assertEqual(result["order"], "release-dates-match")
-
-    def test_unsorted_canonical_snapshot_fails_closed(self):
-        rows = [
-            {"id": "older", "releaseDate": "2026-11-30"},
-            {"id": "newer", "releaseDate": "2026-12-03"},
-        ]
-        with self.assertRaisesRegex(AssertionError, "not newest-to-oldest"):
-            validate_catalog_order(rows, rows, "series", "dobins_hi_series")
-
-    def test_movie_order_uses_ott_date_before_original_release_date(self):
-        rows = [
-            {"id": "digital", "ottDate": "2026-12-03", "releaseDate": "2020-01-01"},
-            {"id": "older", "releaseDate": "2026-11-30"},
-        ]
-        result = validate_catalog_order(rows, rows, "movie", "dobins_hi_movie")
-        self.assertEqual(result["newest"], "2026-12-03")
 
 
 class IndependentBackdropPolicyTests(unittest.TestCase):
