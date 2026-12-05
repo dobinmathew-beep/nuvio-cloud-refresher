@@ -16,12 +16,9 @@ def js(url):return json.loads(get(url)[2])
 RAW_CATALOG_BASE="https://raw.githubusercontent.com/dobinmathew-beep/nuvio-cloud-refresher/"
 
 def catalog_order_date(item,kind):
- # The publisher normalizes releaseDate and catalogSortDate to the exact
- # type-aware sort date: for movies, max(first theatrical, latest digital);
- # for series, latest verified digital/episode date. Prefer that canonical
- # value instead of recomputing it from raw source fields, whose precedence
- # differs by title (an earlier OTT date must not displace a later theatrical
- # date, and an old episode timestamp must not displace a newer series date).
+ # The publisher normalizes catalogSortDate/releaseDate to the effective
+ # date: later of theatrical and digital for movies, latest digital/episode
+ # for series. Prefer that canonical value over stale raw provider dates.
  value=item.get("catalogSortDate") or item.get("releaseDate")
  if not value:
   if kind=="series":
@@ -30,22 +27,57 @@ def catalog_order_date(item,kind):
    value=item.get("ottDate") or item.get("releaseDate")
  return str(value or "")[:10]
 
+def catalog_order_key(item,kind,today=None):
+ today=today or dt.datetime.now(ZoneInfo("Asia/Muscat")).date().isoformat()
+ day=catalog_order_date(item,kind)
+ if kind=="series":
+  phase=1
+ else:
+  availability=item.get("availability") or []
+  theatrical_dates=[
+   entry.get("date") for entry in availability
+   if isinstance(entry,dict) and entry.get("kind")=="theatrical"
+  ]
+  theatrical_dates.extend(
+   entry.get("date") for entry in item.get("theatricalReleases",[])
+   if isinstance(entry,dict))
+  theatrical_dates.extend([item.get("theatricalReleaseDate")])
+  if item.get("hasTheatricalRelease"):
+   theatrical_dates.append(item.get("originalReleaseDate"))
+  if item.get("releaseKind")=="theatrical":
+   theatrical_dates.append(item.get("releaseDate"))
+  theatrical=any(re.fullmatch(r"\d{4}-\d{2}-\d{2}",str(x or "")[:10]) for x in theatrical_dates)
+  digital_dates=[
+   entry.get("date") for entry in availability
+   if isinstance(entry,dict) and entry.get("kind")=="digital"
+  ]
+  digital_dates.extend([item.get("ottDate"),item.get("digitalReleaseDate"),item.get("ottReleaseDate")])
+  digital=[str(x)[:10] for x in digital_dates if re.fullmatch(r"\d{4}-\d{2}-\d{2}",str(x or "")[:10])]
+  if not digital and item.get("releaseKind")=="digital" and re.fullmatch(r"\d{4}-\d{2}-\d{2}",str(item.get("releaseDate") or "")[:10]):
+   digital=[str(item.get("releaseDate"))[:10]]
+  first_digital=min(digital) if digital else ""
+  if theatrical: phase=3
+  elif first_digital and first_digital>today: phase=2
+  elif first_digital: phase=1
+  else:
+   physical=any(isinstance(entry,dict) and entry.get("kind")=="physical" and entry.get("date")
+                for entry in availability) or bool(item.get("physicalReleases"))
+   phase=0 if physical or day else -1
+ return (phase,bool(day),day,str(item.get("name") or "").casefold())
+
 def validate_catalog_order(public_rows,source_rows,kind,catalog_id):
- expected=[str(x.get("id","")) for x in source_rows]
  actual=[str(x.get("id","")) for x in public_rows]
- assert len(actual)==len(expected),f"{catalog_id} count mismatch: expected {len(expected)}, got {len(actual)}"
- # catalogs.json is the publisher's canonical, phase-aware order. Compare the
- # endpoint sequence directly with that snapshot. A global date-descending
- # check is incorrect for movies: verified theatrical releases intentionally
- # precede digital-only titles, even when an older theatrical title has a
- # much earlier date than a future OTT release. Series are already normalized
- # to their latest verified digital/episode sort date in the same snapshot.
+ assert len(actual)==len(source_rows),f"{catalog_id} count mismatch: expected {len(source_rows)}, got {len(actual)}"
+ expected_rows=sorted(source_rows,key=lambda item:catalog_order_key(item,kind),reverse=True)
+ expected=[str(x.get("id","")) for x in expected_rows]
+ source_ids=[str(x.get("id","")) for x in source_rows]
+ if source_ids!=expected:
+  mismatch=next(i for i,(a,e) in enumerate(zip(source_ids,expected)) if a!=e)
+  raise AssertionError(f"{catalog_id} canonical snapshot is not phase-aware newest-to-oldest at index {mismatch}: expected {expected[mismatch]}, got {source_ids[mismatch]}")
  if actual!=expected:
   mismatch=next(i for i,(a,e) in enumerate(zip(actual,expected)) if a!=e)
-  raise AssertionError(
-   f"{catalog_id} public order differs from canonical catalog order at index {mismatch}: "
-   f"expected {expected[mismatch]}, got {actual[mismatch]}")
- dates=[catalog_order_date(item,kind) for item in source_rows]
+  raise AssertionError(f"{catalog_id} public order differs from canonical phase-aware order at index {mismatch}: expected {expected[mismatch]}, got {actual[mismatch]}")
+ dates=[catalog_order_date(item,kind) for item in expected_rows]
  missing=[i for i,value in enumerate(dates) if not re.fullmatch(r"\d{4}-\d{2}-\d{2}",value)]
  assert not missing,f"{catalog_id} has missing/invalid canonical sort dates at indexes {missing[:8]}"
  return {"entries":len(actual),"order":"canonical-phase-aware-order-match","newest":dates[0] if dates else None,"oldest":dates[-1] if dates else None}
