@@ -34,15 +34,21 @@ def validate_catalog_order(public_rows,source_rows,kind,catalog_id):
  expected=[str(x.get("id","")) for x in source_rows]
  actual=[str(x.get("id","")) for x in public_rows]
  assert len(actual)==len(expected),f"{catalog_id} count mismatch: expected {len(expected)}, got {len(actual)}"
- assert sorted(actual)==sorted(expected),f"{catalog_id} public IDs differ from canonical snapshot"
- source_by_id={str(x.get("id","")):x for x in source_rows}
- dates=[catalog_order_date(source_by_id[mid],kind) for mid in actual]
+ # catalogs.json is the publisher's canonical, phase-aware order. Compare the
+ # endpoint sequence directly with that snapshot. A global date-descending
+ # check is incorrect for movies: verified theatrical releases intentionally
+ # precede digital-only titles, even when an older theatrical title has a
+ # much earlier date than a future OTT release. Series are already normalized
+ # to their latest verified digital/episode sort date in the same snapshot.
+ if actual!=expected:
+  mismatch=next(i for i,(a,e) in enumerate(zip(actual,expected)) if a!=e)
+  raise AssertionError(
+   f"{catalog_id} public order differs from canonical catalog order at index {mismatch}: "
+   f"expected {expected[mismatch]}, got {actual[mismatch]}")
+ dates=[catalog_order_date(item,kind) for item in source_rows]
  missing=[i for i,value in enumerate(dates) if not re.fullmatch(r"\d{4}-\d{2}-\d{2}",value)]
- assert not missing,f"{catalog_id} has missing/invalid release dates at indexes {missing[:8]}"
- if dates!=sorted(dates,reverse=True):
-  inversion=next(i for i in range(1,len(dates)) if dates[i-1]<dates[i])
-  raise AssertionError(f"{catalog_id} is not newest-to-oldest at index {inversion}: {dates[inversion-1]} then {dates[inversion]}")
- return {"entries":len(actual),"order":"release-dates-match","newest":dates[0] if dates else None,"oldest":dates[-1] if dates else None}
+ assert not missing,f"{catalog_id} has missing/invalid canonical sort dates at indexes {missing[:8]}"
+ return {"entries":len(actual),"order":"canonical-phase-aware-order-match","newest":dates[0] if dates else None,"oldest":dates[-1] if dates else None}
 def addon():
  c=[]
  def check(label,fn):
