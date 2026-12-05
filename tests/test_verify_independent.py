@@ -86,8 +86,10 @@ class CanonicalCatalogOrderTests(unittest.TestCase):
 
     def test_public_endpoint_must_match_canonical_order_exactly(self):
         source = [
-            {"id": "tt19590001", "releaseDate": "1959-11-09", "catalogSortDate": "1959-11-09"},
-            {"id": "tmdb:20261218", "releaseDate": "2026-12-18", "catalogSortDate": "2026-12-18"},
+            {"id": "tt19590001", "type": "movie", "releaseKind": "theatrical",
+             "releaseDate": "1959-11-09", "catalogSortDate": "1959-11-09"},
+            {"id": "tmdb:20261218", "type": "movie", "releaseKind": "digital",
+             "releaseDate": "2026-12-18", "ottDate": "2026-12-18", "catalogSortDate": "2026-12-18"},
         ]
         public = list(reversed(source))
         with self.assertRaisesRegex(AssertionError, "public order differs from canonical"):
