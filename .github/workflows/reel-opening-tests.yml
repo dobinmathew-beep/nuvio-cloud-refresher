@@ -7,6 +7,7 @@ on:
     paths:
       - verify_independent.py
       - tests/test_verify_independent.py
+      - tests/test_independent_backdrop_policy.py
       - .github/workflows/reel-opening-tests.yml
   pull_request:
     paths:
@@ -27,3 +28,5 @@ jobs:
           python-version: '3.12'
       - name: Run reel opening regression tests
         run: python -m unittest discover -s tests -p 'test_verify_independent.py' -v
+      - name: Run independent backdrop and addon ordering regression tests
+        run: python -m unittest discover -s tests -p 'test_independent_backdrop_policy.py' -v
