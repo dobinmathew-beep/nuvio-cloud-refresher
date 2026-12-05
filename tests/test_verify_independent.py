@@ -1,6 +1,6 @@
 import unittest
 
-from verify_independent import validate_reel_metadata, verification_summary
+from verify_independent import catalog_order_date, validate_reel_metadata, verification_summary
 
 
 class ReelOpeningVerificationTests(unittest.TestCase):
@@ -50,6 +50,27 @@ class ReelOpeningVerificationTests(unittest.TestCase):
                 metadata,
                 {"id": "tmdb:1822586", "name": "Mazhalai"},
             )
+
+
+class CatalogOrderVerificationTests(unittest.TestCase):
+    def test_movie_verification_uses_canonical_later_theatrical_date(self):
+        item = {
+            "type": "movie",
+            "releaseDate": "2026-11-09",
+            "ottDate": "2026-10-09",
+            "catalogSortDate": "2026-11-09",
+        }
+        self.assertEqual(catalog_order_date(item, "movie"), "2026-11-09")
+
+    def test_series_verification_uses_canonical_latest_digital_date(self):
+        item = {
+            "type": "series",
+            "releaseDate": "2026-05-10",
+            "ottDate": "2026-05-10",
+            "latestEpisodeReleasedAt": "2016-08-14T12:30:00+00:00",
+            "catalogSortDate": "2026-05-10",
+        }
+        self.assertEqual(catalog_order_date(item, "series"), "2026-05-10")
 
 
 class VerificationScopeTests(unittest.TestCase):
