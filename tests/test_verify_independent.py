@@ -1,6 +1,6 @@
 import unittest
 
-from verify_independent import catalog_order_date, validate_reel_metadata, verification_summary
+from verify_independent import catalog_order_date, validate_catalog_order, validate_reel_metadata, verification_summary
 
 
 class ReelOpeningVerificationTests(unittest.TestCase):
