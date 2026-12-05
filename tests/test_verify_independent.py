@@ -73,6 +73,27 @@ class CatalogOrderVerificationTests(unittest.TestCase):
         self.assertEqual(catalog_order_date(item, "series"), "2026-05-10")
 
 
+class CanonicalCatalogOrderTests(unittest.TestCase):
+    def test_theatrical_movies_remain_before_future_digital_only_titles(self):
+        source = [
+            {"id": "tt19590001", "type": "movie", "releaseDate": "1959-11-09",
+             "catalogSortDate": "1959-11-09", "releaseKind": "theatrical"},
+            {"id": "tmdb:20261218", "type": "movie", "releaseDate": "2026-12-18",
+             "catalogSortDate": "2026-12-18", "releaseKind": "digital"},
+        ]
+        result = validate_catalog_order(source, source, "movie", "dobins_ml_movie")
+        self.assertEqual(result["order"], "canonical-phase-aware-order-match")
+
+    def test_public_endpoint_must_match_canonical_order_exactly(self):
+        source = [
+            {"id": "tt19590001", "releaseDate": "1959-11-09", "catalogSortDate": "1959-11-09"},
+            {"id": "tmdb:20261218", "releaseDate": "2026-12-18", "catalogSortDate": "2026-12-18"},
+        ]
+        public = list(reversed(source))
+        with self.assertRaisesRegex(AssertionError, "public order differs from canonical"):
+            validate_catalog_order(public, source, "movie", "dobins_ml_movie")
+
+
 class VerificationScopeTests(unittest.TestCase):
     def test_addon_only_scope_passes_without_hiding_stale_backdrop_failure(self):
         outputs = {
