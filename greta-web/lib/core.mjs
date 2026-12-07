@@ -21,7 +21,7 @@ export function buildCatalogPosterUrl(origin,type,id,justAdded=false){
  return origin+'/art/poster/'+artId(type,id)+(justAdded?'?badge=just-added&v=8':'?v=8');
 }
 function metaKey(type,id){return id.startsWith('tt')?id:type+'|'+id;}
-const CATALOG_METADATA_FIELDS=['released','releaseDate','release_date','ottDate','ott','releaseKind','availability','digitalReleaseDate','nextReleaseDate','nextEpisodeReleaseAt','nextSeasonReleaseAt','videos','seasons','imdb_id','imdbId','imdb','externals','externalIds','ids'];
+const CATALOG_METADATA_FIELDS=['released','releaseDate','release_date','ottDate','ott','releaseKind','availability','digitalReleaseDate','ottReleaseDate','theatricalReleaseDate','theatricalReleases','originalReleaseDate','hasTheatricalRelease','physicalReleases','latestEpisodeReleasedAt','latestEpisodeReleaseDate','latestDigitalReleaseDate','firstAired','premiereDate','nextReleaseDate','nextEpisodeReleaseAt','nextSeasonReleaseAt','videos','seasons','imdb_id','imdbId','imdb','externals','externalIds','ids'];
 function hasMetadataValue(value){return value!==undefined&&value!==null&&value!==''&&!(Array.isArray(value)&&value.length===0);}
 export function enrichCatalogItem(item,details){
  const enriched={...item};
@@ -65,17 +65,27 @@ function physicalDays(item){
   return validDays([...availabilityDays(item,'physical'),
     ...(Array.isArray(item.physicalReleases)?item.physicalReleases.filter(x=>x&&x.date).map(x=>x.date):[])]);
 }
-export function effectiveCatalogDate(item){
+function latestReleasedEpisodeDays(item,today){
+  return validDays((Array.isArray(item.videos)?item.videos:[])
+    .map(video=>video?.released||video?.airdate))
+    .filter(day=>day<=today);
+}
+export function effectiveCatalogDate(item,now=new Date()){
+  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Muscat',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).reduce((o,p)=>(o[p.type]=p.value,o),{});
+  const today=parts.year+'-'+parts.month+'-'+parts.day;
   if(item.type==='series'){
-    const episodes=validDays([item.latestEpisodeReleasedAt,item.latestEpisodeReleaseDate,item.latestDigitalReleaseDate]);
+    const episodes=[...validDays([item.latestEpisodeReleasedAt,item.latestEpisodeReleaseDate,item.latestDigitalReleaseDate]),...latestReleasedEpisodeDays(item,today)];
     const digital=digitalDays(item);
     if(episodes.length||digital.length)return [...episodes,...digital].sort().at(-1)||'';
     return validDays([item.releaseKind==='digital'?item.releaseDate:null,item.firstAired,item.premiereDate]).sort().at(-1)||'';
   }
   const theatrical=theatricalDays(item),digital=digitalDays(item);
-  if(theatrical.length||digital.length)return [...(theatrical.length?[theatrical.sort()[0]]:[]),...(digital.length?[digital.sort().at(-1)]:[])].sort().at(-1)||'';
+  // Catalog position follows the newest verified release event. A later
+  // theatrical date moves a title forward; a later OTT date moves it forward
+  // again. Do not keep theatrical movies in a permanent priority bucket.
+  if(theatrical.length||digital.length)return [...theatrical,...digital].sort().at(-1)||'';
   const physical=physicalDays(item);
-  if(physical.length)return physical.sort()[0];
+  if(physical.length)return physical.sort().at(-1);
   return item.releaseKind!=='theatrical'&&item.releaseKind!=='physical'?(validDays([item.releaseDate])[0]||''):'';
 }
 export function moviePhase(item,today){
@@ -88,12 +98,8 @@ export function moviePhase(item,today){
   return physicalDays(item).length||effectiveCatalogDate(item)?0:-1;
 }
 export function sortCatalogMetas(items,now=new Date()){
-  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Muscat',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).reduce((o,p)=>(o[p.type]=p.value,o),{});
-  const today=parts.year+'-'+parts.month+'-'+parts.day;
   return [...(Array.isArray(items)?items:[])].sort((a,b)=>{
-    const ap=moviePhase(a,today),bp=moviePhase(b,today);
-    if(ap!==bp)return bp-ap;
-    const ad=effectiveCatalogDate(a),bd=effectiveCatalogDate(b);
+    const ad=effectiveCatalogDate(a,now),bd=effectiveCatalogDate(b,now);
     if(Boolean(ad)!==Boolean(bd))return ad?-1:1;
     if(ad!==bd)return bd.localeCompare(ad);
     return String(b.name||'').localeCompare(String(a.name||''),'en',{sensitivity:'base'});
@@ -265,7 +271,7 @@ export default {async fetch(request){const url=new URL(request.url);try{url.path
  else if(url.pathname==='/status.json')response=json(await data('status.json'));
  else if(url.pathname==='/upcoming-discovery.json')response=json(await data('upcoming-discovery.json'));
  else {const a=url.pathname.match(/^\/art\/(poster|background|logo)\/((?:tt\d+)|(?:(?:movie|series)~(?:tmdb|tvmaze):\d+))$/),m=url.pathname.match(/^\/meta\/(movie|series)\/((?:tt\d+)|(?:(?:tmdb|tvmaze):\d+))\.json$/),c=url.pathname.match(/^\/catalog\/(movie|series)\/(dobins_(?:ml|ta|te|hi)_(?:movie|series))(?:\/(.*))?\.json$/);
-  if(a)response=await art(a[1],a[2],request);else if(m)response=json({meta:await meta(m[1],m[2])});else if(c){const def=catalogDefs.find(d=>d.id===c[2]&&d.type===c[1]);if(!def)response=json({metas:[]});else {let p;try{p=new URLSearchParams(c[3]?decodeURIComponent(c[3]):url.search);}catch{p=new URLSearchParams();}const skip=Math.max(0,parseInt(p.get('skip')||'0',10)||0),search=(p.get('search')||'').toLowerCase();let all=sortCatalogMetas((await data('catalogs.json'))[c[2]]||[]);const details=await data('metadata.json');response=json({metas:all.filter(x=>!search||x.name.toLowerCase().includes(search)).slice(skip,skip+CATALOG_PAGE_SIZE).map(m=>{const d=details[metaKey(c[1],m.id)]||{};const enriched=enrichCatalogItem(m,d);const aliasImdb=IMDB_BY_META[metaKey(c[1],m.id)];if(!enriched.imdb_id&&aliasImdb)enriched.imdb_id=aliasImdb;return {...enriched,poster:buildCatalogPosterUrl(ORIGIN,m.type,m.id,m.justAdded===true),background:ORIGIN+'/art/background/'+artId(m.type,m.id),logo:ORIGIN+'/art/logo/'+artId(m.type,m.id)}})});}}else response=json({error:'Not found'},404);
+  if(a)response=await art(a[1],a[2],request);else if(m)response=json({meta:await meta(m[1],m[2])});else if(c){const def=catalogDefs.find(d=>d.id===c[2]&&d.type===c[1]);if(!def)response=json({metas:[]});else {let p;try{p=new URLSearchParams(c[3]?decodeURIComponent(c[3]):url.search);}catch{p=new URLSearchParams();}const skip=Math.max(0,parseInt(p.get('skip')||'0',10)||0),search=(p.get('search')||'').toLowerCase();const details=await data('metadata.json');let all=((await data('catalogs.json'))[c[2]]||[]).map(item=>enrichCatalogItem(item,details[metaKey(c[1],item.id)]||{}));all=sortCatalogMetas(all);response=json({metas:all.filter(x=>!search||x.name.toLowerCase().includes(search)).slice(skip,skip+CATALOG_PAGE_SIZE).map(m=>{const d=details[metaKey(c[1],m.id)]||{};const enriched=enrichCatalogItem(m,d);const aliasImdb=IMDB_BY_META[metaKey(c[1],m.id)];if(!enriched.imdb_id&&aliasImdb)enriched.imdb_id=aliasImdb;return {...enriched,poster:buildCatalogPosterUrl(ORIGIN,m.type,m.id,m.justAdded===true),background:ORIGIN+'/art/background/'+artId(m.type,m.id),logo:ORIGIN+'/art/logo/'+artId(m.type,m.id)}})});}}else response=json({error:'Not found'},404);
  }
  return request.method==='HEAD'?new Response(null,{status:response.status,headers:response.headers}):response;
 }};
