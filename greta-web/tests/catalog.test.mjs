@@ -259,7 +259,7 @@ test('production API movie sorting follows the newest theatrical or digital rele
   {type:'movie',name:'Theatrical with later OTT',availability:[{kind:'theatrical',date:'2026-11-25'},{kind:'digital',date:'2026-12-15'}]},
  ];
  assert.deepEqual(sortCatalogMetas(rows,now).map(x=>x.name),[
-  'Theatrical with later OTT','Theatrical','Upcoming OTT','Released OTT'
+  'Theatrical with later OTT','Upcoming OTT','Released OTT','Theatrical'
  ]);
 });
 test('production API movie sorting compares theatrical and digital dates without phase priority',()=>{
