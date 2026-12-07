@@ -4,7 +4,7 @@ import {sortCatalogMetas} from '../site/worker/server.mjs';
 
 const now=new Date('2026-12-04T12:00:00+04:00');
 
-test('movies are grouped theatrical, upcoming OTT-only, then released OTT-only',()=>{
+test('movies sort by newest verified release event without theatrical priority buckets',()=>{
   const rows=[
     {type:'movie',name:'Released OTT',availability:[{kind:'digital',date:'2026-12-03'}]},
     {type:'movie',name:'Upcoming OTT',availability:[{kind:'digital',date:'2026-12-10'}]},
@@ -12,16 +12,28 @@ test('movies are grouped theatrical, upcoming OTT-only, then released OTT-only',
     {type:'movie',name:'Theatrical with later OTT',availability:[{kind:'theatrical',date:'2026-11-25'},{kind:'digital',date:'2026-12-15'}]},
   ];
   assert.deepEqual(sortCatalogMetas(rows,now).map(x=>x.name),[
-    'Theatrical with later OTT','Theatrical','Upcoming OTT','Released OTT'
+    'Theatrical with later OTT','Upcoming OTT','Released OTT','Theatrical'
   ]);
 });
 
-test('the later of theatrical and digital dates controls a theatrical movie position',()=>{
+test('a new theatrical date moves a movie forward, and a later OTT date moves it forward again',()=>{
   const rows=[
-    {type:'movie',name:'Digital later',availability:[{kind:'theatrical',date:'2026-11-20'},{kind:'digital',date:'2026-12-10'}]},
-    {type:'movie',name:'Theatrical later',availability:[{kind:'theatrical',date:'2026-12-12'},{kind:'digital',date:'2026-11-20'}]},
+    {type:'movie',name:'Old theatre',theatricalReleaseDate:'2026-11-20'},
+    {type:'movie',name:'New theatre',theatricalReleases:[{date:'2026-12-05'}]},
+    {type:'movie',name:'Later OTT',theatricalReleaseDate:'2026-11-01',ottDate:'2026-12-10'},
   ];
-  assert.deepEqual(sortCatalogMetas(rows,now).map(x=>x.name),['Theatrical later','Digital later']);
+  assert.deepEqual(sortCatalogMetas(rows,now).map(x=>x.name),['Later OTT','New theatre','Old theatre']);
+  rows[0].ottDate='2026-12-16';
+  rows[0].availability=[{kind:'theatrical',date:'2026-11-20'},{kind:'digital',date:'2026-12-16'}];
+  assert.equal(sortCatalogMetas(rows,now)[0].name,'Old theatre');
+});
+
+test('the latest theatrical event, not the earliest one, determines movie order',()=>{
+  const rows=[
+    {type:'movie',name:'Re-release',theatricalReleases:[{date:'2020-01-01'},{date:'2026-12-12'}]},
+    {type:'movie',name:'Older OTT',ottDate:'2026-12-10'},
+  ];
+  assert.deepEqual(sortCatalogMetas(rows,now).map(x=>x.name),['Re-release','Older OTT']);
 });
 
 test('series use latest released digital or episode date, newest first',()=>{
@@ -37,5 +49,3 @@ test('normalization is applied before pagination by returning the entire sorted 
   rows[59].availability=[{kind:'digital',date:'2026-12-01'}];
   assert.equal(sortCatalogMetas(rows,now)[0].name,'Series 59');
 });
-
-// Serving-layer regressions are required before publication.
