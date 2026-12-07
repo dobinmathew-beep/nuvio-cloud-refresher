@@ -60,6 +60,7 @@ def _digital_dates(item):
         item.get("ottDate"),
         item.get("digitalReleaseDate"),
         item.get("ottReleaseDate"),
+        item.get("latestDigitalReleaseDate"),
     ])
     # releaseDate is a last-resort fallback only. It may be the original
     # theatrical date even when releaseKind has since become digital.
@@ -87,7 +88,6 @@ def series_catalog_sort_date(item, today=None):
     episode_dates = _valid_dates([
         item.get("latestEpisodeReleasedAt"),
         item.get("latestEpisodeReleaseDate"),
-        item.get("latestDigitalReleaseDate"),
     ])
     digital_dates = _digital_dates(item)
     today = today or _today_muscat()
