@@ -24,8 +24,11 @@ function metaKey(type,id){return id.startsWith('tt')?id:type+'|'+id;}
 const CATALOG_METADATA_FIELDS=['released','releaseDate','release_date','ottDate','ott','releaseKind','availability','digitalReleaseDate','ottReleaseDate','theatricalReleaseDate','theatricalReleases','originalReleaseDate','hasTheatricalRelease','physicalReleases','latestEpisodeReleasedAt','latestEpisodeReleaseDate','latestDigitalReleaseDate','firstAired','premiereDate','nextReleaseDate','nextEpisodeReleaseAt','nextSeasonReleaseAt','videos','seasons','imdb_id','imdbId','imdb','externals','externalIds','ids'];
 function hasMetadataValue(value){return value!==undefined&&value!==null&&value!==''&&!(Array.isArray(value)&&value.length===0);}
 const EVENT_DATE_FIELDS=new Set(['ottDate','digitalReleaseDate','ottReleaseDate','theatricalReleaseDate','originalReleaseDate','latestEpisodeReleasedAt','latestEpisodeReleaseDate','latestDigitalReleaseDate','firstAired','premiereDate']);
-function mergeCatalogRecords(existing,incoming,keyOf){
- const values=[...(Array.isArray(existing)?existing:[]),...(Array.isArray(incoming)?incoming:[])],map=new Map();
+function mergeCatalogRecords(existing,incoming,keyOf,onlyNewer=false){
+ const prior=Array.isArray(existing)?existing:[],next=Array.isArray(incoming)?incoming:[];
+ const latestPrior=prior.map(x=>String(x?.released||x?.airdate||x?.date||'').slice(0,10)).filter(x=>/^\\d{4}-\\d{2}-\\d{2}$/.test(x)).sort().at(-1)||'';
+ const additions=onlyNewer?next.filter(x=>String(x?.released||x?.airdate||x?.date||'').slice(0,10)>latestPrior):next;
+ const values=[...prior,...additions],map=new Map();
  for(const value of values){
   if(!value||typeof value!=='object')continue;
   const key=keyOf(value);
@@ -44,7 +47,7 @@ export function enrichCatalogItem(item,details={}){
    const keyOf=key==='availability'?x=>String(x.kind||'')+'|'+String(x.date||'')+'|'+String((x.platforms||[]).join(',')):
     key==='videos'?x=>String(x.id||[x.season,x.episode,x.name].join('|')):
     x=>String(x.date||'')+'|'+String(x.country||x.region||x.territory||'');
-   enriched[key]=mergeCatalogRecords(enriched[key],value,keyOf);
+   enriched[key]=mergeCatalogRecords(enriched[key],value,keyOf,key!=='videos');
   }else if(key==='ott'&&typeof value==='object'){
    const old=enriched.ott&&typeof enriched.ott==='object'?enriched.ott:{};
    enriched.ott={...old,...value,date:[old.date,value.date].filter(Boolean).map(x=>String(x).slice(0,10)).sort().at(-1)};
