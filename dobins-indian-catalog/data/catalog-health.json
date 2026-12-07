@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-07T08:48:09.456307+00:00",
+  "checkedAt": "2026-12-07T09:00:02.388771+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
   "workerUrl": "https://dobins-indian-catalog.quickfield138.chatgpt.site",
   "state": "degraded",
@@ -12,11 +12,11 @@
         "status.json": "github_raw",
         "metadata.json": "github_raw"
       },
-      "statusTimestampMatches": true,
+      "statusTimestampMatches": false,
       "catalogCountsMatch": true,
       "catalogIdsMatch": true,
       "metadataRecords": 2044,
-      "warning": null,
+      "warning": "Public status.json timestamp is behind the latest GitHub status; catalog data itself is current.",
       "error": null
     },
     {
@@ -42,15 +42,15 @@
     },
     {
       "path": "Worker /catalog/series/dobins_ta_series.json",
-      "state": "failed",
+      "state": "ok",
       "workerCount": 156,
       "error": null,
-      "catalogState": "worker_catalog_order_mismatch"
+      "catalogState": "ok"
     },
     {
       "path": "Worker /catalog/movie/dobins_te_movie.json",
       "state": "failed",
-      "workerCount": 143,
+      "workerCount": 144,
       "error": null,
       "catalogState": "worker_catalog_order_mismatch"
     },
@@ -64,7 +64,7 @@
     {
       "path": "Worker /catalog/movie/dobins_hi_movie.json",
       "state": "failed",
-      "workerCount": 165,
+      "workerCount": 166,
       "error": null,
       "catalogState": "worker_catalog_order_mismatch"
     },
@@ -490,20 +490,40 @@
       "localCount": 133,
       "state": "worker_catalog_order_mismatch",
       "workerCount": 133,
-      "missingIds": [
-        "tmdb:1861446"
-      ],
-      "extraIds": [
-        "tt42273710"
-      ],
+      "missingIds": [],
+      "extraIds": [],
       "sortedNewestToOldest": false,
-      "dateMismatchCount": 1,
+      "dateMismatchCount": 5,
       "dateMismatchSample": [
         {
-          "id": "tt42273710",
-          "releaseDate": "2026-12-04",
-          "releaseInfo": "2026-12-04",
-          "expected": ""
+          "id": "tmdb:1612811",
+          "releaseDate": "2026-06-11",
+          "releaseInfo": "2026-06-11",
+          "expected": "2026-11-06"
+        },
+        {
+          "id": "tmdb:1244711",
+          "releaseDate": "2026-04-12",
+          "releaseInfo": "2026-04-12",
+          "expected": "2026-12-04"
+        },
+        {
+          "id": "tmdb:1822049",
+          "releaseDate": "2026-03-12",
+          "releaseInfo": "2026-03-12",
+          "expected": "2026-12-10"
+        },
+        {
+          "id": "tmdb:1654912",
+          "releaseDate": "2026-03-12",
+          "releaseInfo": "2026-03-12",
+          "expected": "2026-12-03"
+        },
+        {
+          "id": "tt32086077",
+          "releaseDate": "2025-02-26",
+          "releaseInfo": "2025-02-26",
+          "expected": "2025-03-03"
         }
       ]
     },
@@ -513,16 +533,44 @@
       "localCount": 64,
       "state": "worker_catalog_order_mismatch",
       "workerCount": 64,
-      "missingIds": [],
-      "extraIds": [],
+      "missingIds": [
+        "tt14682792",
+        "tt14803240",
+        "tt27327486",
+        "tt30632873"
+      ],
+      "extraIds": [
+        "tmdb:224729",
+        "tmdb:236425",
+        "tmdb:275991",
+        "tmdb:338501"
+      ],
       "sortedNewestToOldest": false,
-      "dateMismatchCount": 1,
+      "dateMismatchCount": 4,
       "dateMismatchSample": [
         {
-          "id": "tt44686897",
-          "releaseDate": "2026-11-27",
-          "releaseInfo": "2026-11-27",
-          "expected": "2026-12-04"
+          "id": "tmdb:275991",
+          "releaseDate": "2023-02-06",
+          "releaseInfo": "2023-02-06",
+          "expected": ""
+        },
+        {
+          "id": "tmdb:236425",
+          "releaseDate": "2022-04-11",
+          "releaseInfo": "2022-04-11",
+          "expected": ""
+        },
+        {
+          "id": "tmdb:224729",
+          "releaseDate": "2020-09-21",
+          "releaseInfo": "2020-09-21",
+          "expected": ""
+        },
+        {
+          "id": "tmdb:338501",
+          "releaseDate": "2020-09-07",
+          "releaseInfo": "2020-09-07",
+          "expected": ""
         }
       ]
     },
@@ -535,19 +583,13 @@
       "missingIds": [],
       "extraIds": [],
       "sortedNewestToOldest": false,
-      "dateMismatchCount": 2,
+      "dateMismatchCount": 1,
       "dateMismatchSample": [
         {
-          "id": "tmdb:1786905",
-          "releaseDate": "2026-11-06",
-          "releaseInfo": "2026-11-06",
-          "expected": "2026-09-10"
-        },
-        {
-          "id": "tmdb:1819399",
-          "releaseDate": "2026-11-06",
-          "releaseInfo": "2026-11-06",
-          "expected": "2026-04-09"
+          "id": "tt0479751",
+          "releaseDate": "2007-08-06",
+          "releaseInfo": "2007-08-06",
+          "expected": "2013-03-01"
         }
       ]
     },
@@ -555,40 +597,62 @@
       "catalogId": "dobins_ta_series",
       "path": "/catalog/series/dobins_ta_series.json",
       "localCount": 156,
-      "state": "worker_catalog_order_mismatch",
+      "state": "ok",
       "workerCount": 156,
       "missingIds": [],
       "extraIds": [],
-      "sortedNewestToOldest": false,
-      "dateMismatchCount": 2,
-      "dateMismatchSample": [
-        {
-          "id": "tt44914967",
-          "releaseDate": "2026-11-27",
-          "releaseInfo": "2026-11-27",
-          "expected": "2026-12-04"
-        },
-        {
-          "id": "tt25966494",
-          "releaseDate": "2023-01-26",
-          "releaseInfo": "2023-01-26",
-          "expected": "2026-10-24"
-        }
-      ]
+      "sortedNewestToOldest": true,
+      "dateMismatchCount": 0,
+      "dateMismatchSample": []
     },
     {
       "catalogId": "dobins_te_movie",
       "path": "/catalog/movie/dobins_te_movie.json",
       "localCount": 144,
       "state": "worker_catalog_order_mismatch",
-      "workerCount": 143,
-      "missingIds": [
-        "tt37763027"
-      ],
+      "workerCount": 144,
+      "missingIds": [],
       "extraIds": [],
-      "sortedNewestToOldest": true,
-      "dateMismatchCount": 0,
-      "dateMismatchSample": []
+      "sortedNewestToOldest": false,
+      "dateMismatchCount": 6,
+      "dateMismatchSample": [
+        {
+          "id": "tmdb:1022453",
+          "releaseDate": "2026-08-01",
+          "releaseInfo": "2026-08-01",
+          "expected": "2026-09-01"
+        },
+        {
+          "id": "tmdb:857598",
+          "releaseDate": "2024-04-12",
+          "releaseInfo": "2024-04-12",
+          "expected": "2024-05-12"
+        },
+        {
+          "id": "tmdb:256040",
+          "releaseDate": "2015-10-07",
+          "releaseInfo": "2015-10-07",
+          "expected": "2020-06-11"
+        },
+        {
+          "id": "tt2631186",
+          "releaseDate": "2015-09-07",
+          "releaseInfo": "2015-09-07",
+          "expected": "2020-06-11"
+        },
+        {
+          "id": "tmdb:193197",
+          "releaseDate": "2013-11-01",
+          "releaseInfo": "2013-11-01",
+          "expected": "2025-07-03"
+        },
+        {
+          "id": "tt2198161",
+          "releaseDate": "2013-11-01",
+          "releaseInfo": "2013-11-01",
+          "expected": "2025-07-03"
+        }
+      ]
     },
     {
       "catalogId": "dobins_te_series",
@@ -607,14 +671,25 @@
       "path": "/catalog/movie/dobins_hi_movie.json",
       "localCount": 166,
       "state": "worker_catalog_order_mismatch",
-      "workerCount": 165,
-      "missingIds": [
-        "tmdb:1863311"
-      ],
+      "workerCount": 166,
+      "missingIds": [],
       "extraIds": [],
-      "sortedNewestToOldest": true,
-      "dateMismatchCount": 0,
-      "dateMismatchSample": []
+      "sortedNewestToOldest": false,
+      "dateMismatchCount": 2,
+      "dateMismatchSample": [
+        {
+          "id": "tmdb:1291608",
+          "releaseDate": "2025-05-12",
+          "releaseInfo": "2025-05-12",
+          "expected": "2026-12-03"
+        },
+        {
+          "id": "tmdb:12259",
+          "releaseDate": "1975-11-10",
+          "releaseInfo": "1975-11-10",
+          "expected": "2025-12-12"
+        }
+      ]
     },
     {
       "catalogId": "dobins_hi_series",
@@ -631,7 +706,7 @@
   ],
   "workerCatalogSummary": {
     "checked": 8,
-    "failed": 6
+    "failed": 5
   },
   "regionalMetadataAudit": {
     "state": "ok",
