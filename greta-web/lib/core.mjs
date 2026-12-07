@@ -85,7 +85,7 @@ function theatricalDays(item){
   return validDays(values);
 }
 function digitalDays(item){
-  let values=validDays([...availabilityDays(item,'digital'),item.ottDate,item.digitalReleaseDate,item.ottReleaseDate,item.ott?.date]);
+  let values=validDays([...availabilityDays(item,'digital'),item.ottDate,item.digitalReleaseDate,item.ottReleaseDate,item.latestDigitalReleaseDate,item.ott?.date]);
   if(!values.length&&item.releaseKind==='digital')values=validDays([item.releaseDate]);
   return values;
 }
@@ -102,9 +102,10 @@ export function effectiveCatalogDate(item,now=new Date()){
   const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Muscat',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).reduce((o,p)=>(o[p.type]=p.value,o),{});
   const today=parts.year+'-'+parts.month+'-'+parts.day;
   if(item.type==='series'){
-    const episodes=[...validDays([item.latestEpisodeReleasedAt,item.latestEpisodeReleaseDate,item.latestDigitalReleaseDate]),...latestReleasedEpisodeDays(item,today)];
+    const episodes=[...validDays([item.latestEpisodeReleasedAt,item.latestEpisodeReleaseDate]),...latestReleasedEpisodeDays(item,today)];
     const digital=digitalDays(item);
-    if(episodes.length)return episodes.sort().at(-1)||'';
+    const releasedDigital=digital.filter(day=>day<=today);
+    if(episodes.length||releasedDigital.length)return [...episodes,...releasedDigital].sort().at(-1)||'';
     if(digital.length)return digital.sort().at(-1)||'';
     return validDays([item.releaseKind==='digital'?item.releaseDate:null,item.firstAired,item.premiereDate]).sort().at(-1)||'';
   }
