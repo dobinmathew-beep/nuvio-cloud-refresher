@@ -236,16 +236,18 @@ test('live sorter merges metadata release dates before ordering all catalog entr
  const rows=[
   enrichCatalogItem({id:'tt1000001',type:'movie',name:'Old theatre',theatricalReleaseDate:'2026-11-20'},
    {ottDate:'2026-11-20'}),
-  enrichCatalogItem({id:'tt1000002',type:'movie',name:'New OTT',theatricalReleaseDate:'2026-11-01'},
-   {ottDate:'2026-12-10',availability:[{kind:'digital',date:'2026-12-10'}]})
+  enrichCatalogItem({id:'tt1000002',type:'movie',name:'New OTT',theatricalReleaseDate:'2026-11-01',
+   availability:[{kind:'theatrical',date:'2026-11-01'}]},
+   {availability:[{kind:'digital',date:'2026-12-10'}]})
  ];
  assert.deepEqual(sortCatalogMetas(rows,new Date('2026-12-04T12:00:00+04:00')).map(x=>x.name),['New OTT','Old theatre']);
 });
 test('series sorting uses the latest released episode date from merged episode metadata',()=>{
  const older={...enrichCatalogItem({id:'tt2000001',type:'series',name:'Older series',ottDate:'2026-12-01'},
   {videos:[{id:'s1e1',released:'2026-12-01T00:00:00Z'}]})};
- const fresh={...enrichCatalogItem({id:'tt2000002',type:'series',name:'New episode series',ottDate:'2026-09-01'},
-  {videos:[{id:'s1e1',released:'2026-09-01T00:00:00Z'},{id:'s2e1',released:'2026-12-03T20:00:00Z'}]})};
+ const fresh={...enrichCatalogItem({id:'tt2000002',type:'series',name:'New episode series',ottDate:'2026-09-01',
+  videos:[{id:'s1e1',released:'2026-09-01T00:00:00Z'}]},
+  {videos:[{id:'s2e1',released:'2026-12-03T20:00:00Z'}]})};
  assert.deepEqual(sortCatalogMetas([older,fresh],new Date('2026-12-04T12:00:00+04:00')).map(x=>x.name),
   ['New episode series','Older series']);
 });
