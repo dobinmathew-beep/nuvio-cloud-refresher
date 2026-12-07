@@ -52,7 +52,7 @@ export function enrichCatalogItem(item,details={}){
    const old=enriched.ott&&typeof enriched.ott==='object'?enriched.ott:{};
    enriched.ott={...old,...value,date:[old.date,value.date].filter(Boolean).map(x=>String(x).slice(0,10)).sort().at(-1)};
   }else if(EVENT_DATE_FIELDS.has(key)){
-   const dates=[enriched[key],value].filter(Boolean).map(x=>String(x).slice(0,10)).filter(x=>/^\\d{4}-\\d{2}-\\d{2}$/.test(x)).sort();
+   const dates=[enriched[key],value].filter(Boolean).map(x=>String(x).slice(0,10)).filter(x=>validDays([x]).length).sort();
    if(dates.length)enriched[key]=dates.at(-1);
   }else if(!hasMetadataValue(enriched[key]))enriched[key]=value;
  }
