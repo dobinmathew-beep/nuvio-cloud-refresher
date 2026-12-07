@@ -152,7 +152,8 @@ test('public series catalogs preserve canonical release-date order across all pa
   for(const code of ['ml','ta','te','hi']){
    const rows=source['dobins_'+code+'_series'];
    assert(Array.isArray(rows)&&rows.length>0,code+' series seed is missing');
-   const sortedRows=sortCatalogMetas(rows);
+   const metadata=JSON.parse(readFileSync(new URL('../seed/metadata.json',import.meta.url),'utf8'));
+   const sortedRows=sortCatalogMetas(rows.map(item=>enrichCatalogItem(item,metadata[item.id.startsWith('tt')?item.id:'series|'+item.id]||{})));
    const expected=sortedRows.map(x=>x.id);
    const dates=sortedRows.map(x=>effectiveCatalogDate(x));
    assert.deepEqual(dates,[...dates].sort().reverse(),code+' served series are not newest-to-oldest');
@@ -295,7 +296,9 @@ test('public movie catalogs serve newest release events first across all pages',
   for(const code of ['ml','ta','te','hi']){
    const rows=source['dobins_'+code+'_movie'];
    assert(Array.isArray(rows)&&rows.length>0,code+' movie seed is missing');
-   const sortedRows=sortCatalogMetas(rows,new Date('2026-12-04T12:00:00+04:00'));
+   const metadata=JSON.parse(readFileSync(new URL('../seed/metadata.json',import.meta.url),'utf8'));
+   const enriched=rows.map(item=>enrichCatalogItem(item,metadata[item.id.startsWith('tt')?item.id:'movie|'+item.id]||{}));
+   const sortedRows=sortCatalogMetas(enriched,new Date('2026-12-04T12:00:00+04:00'));
    const expected=sortedRows.map(x=>x.id);
    const phases=sortedRows.map(x=>moviePhase(x,'2026-12-04'));
    assert.deepEqual(phases,[...phases].sort((a,b)=>b-a),code+' movie release phases are not theatrical-first');
