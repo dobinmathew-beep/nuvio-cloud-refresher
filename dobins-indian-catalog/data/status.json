@@ -4,8 +4,8 @@
   "releasePolicy": "india-priority-theatrical-multipage-v4",
   "metadataPolicy": "tmdb-tvmaze-v4-identity-bound-language-evidence",
   "seriesPolicy": "multi-source-series-v2-complete-metadata",
-  "updatedAt": "2026-12-07T12:48:34.305865+04:00",
-  "lastMatchRetryAt": "2026-12-07T12:48:34.305865+04:00",
+  "updatedAt": "2026-12-07T13:00:22.410751+04:00",
+  "lastMatchRetryAt": "2026-12-07T13:00:22.410751+04:00",
   "lastSuccessCycle": "2026-12-07T12:00:00+04:00",
   "timezone": "Asia/Muscat",
   "schedule": "Every two hours daily, including 00:00 (Asia/Muscat); checked every 30 minutes with retries",
@@ -1037,7 +1037,7 @@
   ],
   "counts": {
     "dobins_ml_movie": 133,
-    "dobins_ml_series": 64,
+    "dobins_ml_series": 65,
     "dobins_ta_movie": 122,
     "dobins_ta_series": 156,
     "dobins_te_movie": 144,
@@ -1048,7 +1048,7 @@
   "catalogFreshness": {
     "dobins_ml_movie": {
       "count": 133,
-      "generatedAt": "2026-12-07T12:48:34.305865+04:00",
+      "generatedAt": "2026-12-07T13:00:22.410751+04:00",
       "latestEntry": {
         "id": "tmdb:1502062",
         "name": "Hello Dear",
@@ -1057,8 +1057,8 @@
       }
     },
     "dobins_ml_series": {
-      "count": 64,
-      "generatedAt": "2026-12-07T12:48:34.305865+04:00",
+      "count": 65,
+      "generatedAt": "2026-12-07T13:00:22.410751+04:00",
       "latestEntry": {
         "id": "tmdb:341964",
         "name": "Kireedam: Vilkkappetta Swapnangal",
@@ -1068,7 +1068,7 @@
     },
     "dobins_ta_movie": {
       "count": 122,
-      "generatedAt": "2026-12-07T12:48:34.305865+04:00",
+      "generatedAt": "2026-12-07T13:00:22.410751+04:00",
       "latestEntry": {
         "id": "tt33772380",
         "name": "The Black Gold",
@@ -1078,7 +1078,7 @@
     },
     "dobins_ta_series": {
       "count": 156,
-      "generatedAt": "2026-12-07T12:48:34.305865+04:00",
+      "generatedAt": "2026-12-07T13:00:22.410751+04:00",
       "latestEntry": {
         "id": "tmdb:339001",
         "name": "Madam Police",
@@ -1088,7 +1088,7 @@
     },
     "dobins_te_movie": {
       "count": 144,
-      "generatedAt": "2026-12-07T12:48:34.305865+04:00",
+      "generatedAt": "2026-12-07T13:00:22.410751+04:00",
       "latestEntry": {
         "id": "tmdb:1803837",
         "name": "Summer Holidays",
@@ -1098,7 +1098,7 @@
     },
     "dobins_te_series": {
       "count": 138,
-      "generatedAt": "2026-12-07T12:48:34.305865+04:00",
+      "generatedAt": "2026-12-07T13:00:22.410751+04:00",
       "latestEntry": {
         "id": "tmdb:340391",
         "name": "Chiranjeevi's Megaverse",
@@ -1108,7 +1108,7 @@
     },
     "dobins_hi_movie": {
       "count": 166,
-      "generatedAt": "2026-12-07T12:48:34.305865+04:00",
+      "generatedAt": "2026-12-07T13:00:22.410751+04:00",
       "latestEntry": {
         "id": "tt52595848",
         "name": "Love Scam Aur Dhokha: The Sukesh Chandrashekhar Story",
@@ -1118,7 +1118,7 @@
     },
     "dobins_hi_series": {
       "count": 563,
-      "generatedAt": "2026-12-07T12:48:34.305865+04:00",
+      "generatedAt": "2026-12-07T13:00:22.410751+04:00",
       "latestEntry": {
         "id": "tt51408055",
         "name": "Dr. Hassan",
@@ -1165,7 +1165,7 @@
       }
     },
     "dobins_ml_series": {
-      "count": 64,
+      "count": 65,
       "sortedNewestToOldest": true,
       "displayDatesMatchSortDates": true,
       "displayDateMismatchCount": 0,
@@ -1174,7 +1174,7 @@
       "oldestDate": "2011-01-31",
       "missingReleaseDates": 0,
       "releaseKinds": {
-        "digital": 64
+        "digital": 65
       }
     },
     "dobins_ta_movie": {
@@ -1253,19 +1253,20 @@
       "displayDateMismatchCount": 0,
       "displayDateMismatchSample": [],
       "newestDate": "2026-12-17",
-      "oldestDate": "2021-03-08",
+      "oldestDate": "2012-05-08",
       "missingReleaseDates": 0,
       "releaseKinds": {
         "digital": 563
       }
     }
   },
-  "movieSortPolicy": "Earliest verified digital/OTT date wins when available; otherwise earliest theatrical date, then physical; catalog arrays newest-to-oldest.",
+  "movieSortPolicy": "Newest verified theatrical or digital/OTT release event wins; later events move the title to the front, regardless of release type. If neither exists, use the latest verified physical date as fallback; catalog arrays newest-to-oldest.",
+  "seriesSortPolicy": "Newest verified digital/OTT release or latest released episode date wins; catalog arrays newest-to-oldest.",
   "pendingMatches": 77,
   "checkedCandidates": 1557,
   "malayalamMetadataAudit": {
-    "checked": 1486,
-    "passed": 1486,
+    "checked": 1487,
+    "passed": 1487,
     "failed": 0,
     "missingOriginalLanguageField": 581,
     "languageConflicts": 0,
@@ -1360,7 +1361,7 @@
     "malayalamReviewCount": 19
   },
   "recentReleaseAudit": {
-    "generatedAt": "2026-12-07T12:48:34.305865+04:00",
+    "generatedAt": "2026-12-07T13:00:22.410751+04:00",
     "badgePolicy": "first-verified-digital-arrival-v1",
     "windowDays": 35,
     "source": "all active discovery sources (rolling 35-day window)",
@@ -1513,8 +1514,8 @@
           "Theatrical · India"
         ],
         "sources": [
-          "https://www.dailyott.in/",
           "https://www.ottchecker.com/ott-releases/tamil",
+          "https://www.dailyott.in/",
           "https://cinebuds.com/ott-release-dates/",
           "https://www.themoviedb.org/movie/1402181/releases"
         ],
@@ -1558,8 +1559,8 @@
           "SunNXT"
         ],
         "sources": [
-          "https://www.dailyott.in/",
-          "https://www.ottchecker.com/ott-releases/tamil"
+          "https://www.ottchecker.com/ott-releases/tamil",
+          "https://www.dailyott.in/"
         ],
         "detail": "https://www.ottchecker.com/movie/black-gold-2026",
         "resolverDiagnostics": {
@@ -1642,8 +1643,8 @@
           "Theatrical · India"
         ],
         "sources": [
-          "https://www.dailyott.in/",
           "https://www.ottchecker.com/ott-releases/tamil",
+          "https://www.dailyott.in/",
           "https://cinebuds.com/ott-release-dates/",
           "https://www.themoviedb.org/movie/1327835/releases"
         ],
@@ -1725,14 +1726,14 @@
         "matchState": "published",
         "matchReason": "https://www.themoviedb.org/movie/1709391",
         "platforms": [
-          "SonyLIV",
           "Netflix",
+          "SonyLIV",
           "Theatrical · India"
         ],
         "sources": [
           "https://www.dailyott.in/",
-          "https://www.ottchecker.com/ott-releases/hindi",
           "https://cinebuds.com/ott-release-dates/",
+          "https://www.ottchecker.com/ott-releases/hindi",
           "https://www.themoviedb.org/movie/1709391/releases"
         ],
         "detail": "https://cinebuds.com/movies/hanuman-ansh/",
@@ -1771,8 +1772,8 @@
         "matchState": "published",
         "matchReason": "IMDb/TMDB/TVmaze verified metadata",
         "platforms": [
-          "Amazon Prime Video",
-          "Prime Video"
+          "Prime Video",
+          "Amazon Prime Video"
         ],
         "sources": [
           "https://www.dailyott.in/",
@@ -1927,8 +1928,8 @@
           "ZEE5"
         ],
         "sources": [
-          "https://www.dailyott.in/",
           "https://www.ottchecker.com/ott-releases/tamil",
+          "https://www.dailyott.in/",
           "https://cinebuds.com/ott-release-dates/"
         ],
         "detail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
@@ -2178,8 +2179,8 @@
           "Theatrical · India"
         ],
         "sources": [
-          "https://www.dailyott.in/",
           "https://www.ottchecker.com/ott-releases/tamil",
+          "https://www.dailyott.in/",
           "https://cinebuds.com/ott-release-dates/",
           "https://www.themoviedb.org/movie/1431738/releases"
         ],
@@ -2345,8 +2346,8 @@
           "Netflix"
         ],
         "sources": [
-          "https://www.dailyott.in/",
           "https://www.ottchecker.com/ott-releases/tamil",
+          "https://www.dailyott.in/",
           "https://cinebuds.com/ott-release-dates/"
         ],
         "detail": "https://cinebuds.com/movies/haiku/",
@@ -2824,12 +2825,12 @@
         "matchState": "published",
         "matchReason": "IMDb/TMDB/TVmaze verified metadata",
         "platforms": [
-          "Amazon Prime Video",
-          "Prime Video"
+          "Prime Video",
+          "Amazon Prime Video"
         ],
         "sources": [
-          "https://www.dailyott.in/",
           "https://www.ottchecker.com/ott-releases/tamil",
+          "https://www.dailyott.in/",
           "https://cinebuds.com/ott-release-dates/"
         ],
         "detail": "https://cinebuds.com/movies/jailer-2/",
@@ -3043,8 +3044,8 @@
         "matchState": "published",
         "matchReason": "https://www.themoviedb.org/movie/1555215",
         "platforms": [
-          "SunNXT",
           "Prime Video",
+          "SunNXT",
           "Theatrical · India"
         ],
         "sources": [
@@ -3565,13 +3566,13 @@
         "matchState": "published",
         "matchReason": "https://www.themoviedb.org/movie/1640396",
         "platforms": [
-          "Amazon Prime Video",
           "Prime Video",
+          "Amazon Prime Video",
           "Theatrical · India"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/hindi",
           "https://cinebuds.com/ott-release-dates/",
+          "https://www.ottchecker.com/ott-releases/hindi",
           "https://www.themoviedb.org/movie/1640396/releases"
         ],
         "detail": "https://cinebuds.com/bollywood-movies-digital-release-dates/",
@@ -3746,8 +3747,8 @@
           "Netflix"
         ],
         "sources": [
-          "https://www.ottchecker.com/ott-releases/hindi",
-          "https://cinebuds.com/ott-release-dates/"
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.ottchecker.com/ott-releases/hindi"
         ],
         "detail": "https://cinebuds.com/movies/daayra/",
         "resolverDiagnostics": {
@@ -3960,9 +3961,9 @@
         "type": "series",
         "releaseDate": "2026-11-26",
         "releaseDateBasis": "series-release-event",
-        "id": "tt50508547",
+        "id": "tmdb:342403",
         "matchState": "published",
-        "matchReason": "https://v3-cinemeta.strem.io/",
+        "matchReason": "TMDB multi-query title search + verified detail page",
         "platforms": [
           "ZEE5"
         ],
@@ -3980,7 +3981,21 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 1,
-          "providerAttempts": [],
+          "providerAttempts": [
+            {
+              "provider": "TMDB title search",
+              "status": "matched",
+              "id": "tmdb:342403"
+            },
+            {
+              "provider": "TVmaze title search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "IMDb title suggestion search",
+              "status": "no_verified_candidate"
+            }
+          ],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
