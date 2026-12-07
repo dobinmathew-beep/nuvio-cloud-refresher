@@ -18,21 +18,21 @@ class IndependentAddonOrderingTests(unittest.TestCase):
         ]
         result = validate_catalog_order(rows, rows, "series", "dobins_ta_series")
         self.assertEqual(result["entries"], 3)
-        self.assertEqual(result["order"], "canonical-phase-aware-order-match")
+        self.assertEqual(result["order"], "canonical-newest-to-oldest-order-match")
 
-    def test_theatrical_movie_precedes_future_digital_only_movie(self):
+    def test_future_digital_only_movie_precedes_older_theatrical_movie(self):
         rows = [
-            {"id": "old-theatrical", "name": "Old Theatrical", "type": "movie",
-             "releaseDate": "1959-11-09", "catalogSortDate": "1959-11-09",
-             "releaseKind": "theatrical"},
             {"id": "future-ott", "name": "Future OTT", "type": "movie",
              "releaseDate": "2026-12-18", "catalogSortDate": "2026-12-18",
              "releaseKind": "digital", "ottDate": "2026-12-18"},
+            {"id": "old-theatrical", "name": "Old Theatrical", "type": "movie",
+             "releaseDate": "1959-11-09", "catalogSortDate": "1959-11-09",
+             "releaseKind": "theatrical"},
         ]
         result = validate_catalog_order(rows, rows, "movie", "dobins_ml_movie")
-        self.assertEqual(result["order"], "canonical-phase-aware-order-match")
+        self.assertEqual(result["order"], "canonical-newest-to-oldest-order-match")
 
-    def test_later_ott_date_does_not_override_theatrical_phase_or_date(self):
+    def test_earlier_ott_date_does_not_override_later_theatrical_date(self):
         rows = [
             {"id": "theatrical", "name": "Theatrical", "type": "movie",
              "releaseDate": "2026-11-09", "catalogSortDate": "2026-11-09",
@@ -43,7 +43,7 @@ class IndependentAddonOrderingTests(unittest.TestCase):
              "ottDate": "2026-11-06", "releaseKind": "digital"},
         ]
         result = validate_catalog_order(rows, rows, "movie", "dobins_hi_movie")
-        self.assertEqual(result["order"], "canonical-phase-aware-order-match")
+        self.assertEqual(result["order"], "canonical-newest-to-oldest-order-match")
 
     def test_public_endpoint_reordering_is_rejected(self):
         source = [
@@ -58,7 +58,7 @@ class IndependentAddonOrderingTests(unittest.TestCase):
             {"id": "older", "name": "Older", "releaseDate": "2026-11-30", "catalogSortDate": "2026-11-30"},
             {"id": "newer", "name": "Newer", "releaseDate": "2026-12-03", "catalogSortDate": "2026-12-03"},
         ]
-        with self.assertRaisesRegex(AssertionError, "canonical snapshot is not phase-aware"):
+        with self.assertRaisesRegex(AssertionError, "canonical snapshot is not newest-to-oldest"):
             validate_catalog_order(rows, rows, "series", "dobins_hi_series")
 
 
