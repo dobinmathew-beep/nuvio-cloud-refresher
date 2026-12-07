@@ -90,8 +90,10 @@ def series_catalog_sort_date(item):
         item.get("latestDigitalReleaseDate"),
     ])
     digital_dates = _digital_dates(item)
-    if episode_dates or digital_dates:
-        return max([*episode_dates, *digital_dates])
+    if episode_dates:
+        return max(episode_dates)
+    if digital_dates:
+        return max(digital_dates)
     # Fallback only when the record has no explicit OTT/episode evidence.
     return max(_valid_dates([
         item.get("releaseDate") if item.get("releaseKind") == "digital" else None,
