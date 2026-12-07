@@ -218,7 +218,38 @@ test('public data-health route exposes GitHub snapshot provenance and catalog co
 });
 
 
-test('production API movie sorting enforces theatrical, upcoming OTT-only, released OTT-only phases',()=>{
+
+test('a later theatrical event or a later OTT event moves a movie to the front',()=>{
+ const now=new Date('2026-12-04T12:00:00+04:00');
+ const rows=[
+  {type:'movie',name:'Older theatrical',theatricalReleaseDate:'2026-11-20'},
+  {type:'movie',name:'New theatrical',theatricalReleases:[{date:'2026-12-05'}]},
+  {type:'movie',name:'Later OTT',theatricalReleaseDate:'2026-11-01',ottDate:'2026-12-10'},
+  {type:'movie',name:'OTT after new theatrical',theatricalReleaseDate:'2026-12-05',ottDate:'2026-12-15'}
+ ];
+ assert.deepEqual(sortCatalogMetas(rows,now).map(x=>x.name),[
+  'OTT after new theatrical','Later OTT','New theatrical','Older theatrical'
+ ]);
+});
+test('live sorter merges metadata release dates before ordering all catalog entries',()=>{
+ const rows=[
+  enrichCatalogItem({id:'tt1000001',type:'movie',name:'Old theatre',theatricalReleaseDate:'2026-11-20'},
+   {ottDate:'2026-11-20'}),
+  enrichCatalogItem({id:'tt1000002',type:'movie',name:'New OTT',theatricalReleaseDate:'2026-11-01'},
+   {ottDate:'2026-12-10',availability:[{kind:'digital',date:'2026-12-10'}]})
+ ];
+ assert.deepEqual(sortCatalogMetas(rows,new Date('2026-12-04T12:00:00+04:00')).map(x=>x.name),['New OTT','Old theatre']);
+});
+test('series sorting uses the latest released episode date from merged episode metadata',()=>{
+ const older={...enrichCatalogItem({id:'tt2000001',type:'series',name:'Older series',ottDate:'2026-12-01'},
+  {videos:[{id:'s1e1',released:'2026-12-01T00:00:00Z'}]})};
+ const fresh={...enrichCatalogItem({id:'tt2000002',type:'series',name:'New episode series',ottDate:'2026-09-01'},
+  {videos:[{id:'s1e1',released:'2026-09-01T00:00:00Z'},{id:'s2e1',released:'2026-12-03T20:00:00Z'}]})};
+ assert.deepEqual(sortCatalogMetas([older,fresh],new Date('2026-12-04T12:00:00+04:00')).map(x=>x.name),
+  ['New episode series','Older series']);
+});
+
+test('production API movie sorting follows the newest theatrical or digital release event',()=>{
  const now=new Date('2026-12-04T12:00:00+04:00');
  const rows=[
   {type:'movie',name:'Released OTT',availability:[{kind:'digital',date:'2026-12-03'}]},
@@ -230,7 +261,7 @@ test('production API movie sorting enforces theatrical, upcoming OTT-only, relea
   'Theatrical with later OTT','Theatrical','Upcoming OTT','Released OTT'
  ]);
 });
-test('production API movie sorting uses the later theatrical or digital date inside theatrical group',()=>{
+test('production API movie sorting compares theatrical and digital dates without phase priority',()=>{
  const now=new Date('2026-12-04T12:00:00+04:00');
  const rows=[
   {type:'movie',name:'Digital later',availability:[{kind:'theatrical',date:'2026-11-20'},{kind:'digital',date:'2026-12-10'}]},
@@ -256,7 +287,7 @@ test('production API sorts the complete catalog before pagination',()=>{
 });
 
 
-test('public movie catalogs serve theatrical-first phases and canonical dates across all pages',async()=>{
+test('public movie catalogs serve newest release events first across all pages',async()=>{
  const originalFetch=globalThis.fetch;
  globalThis.fetch=async()=>{throw Error('offline fixture')};
  try{
