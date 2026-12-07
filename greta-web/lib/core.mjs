@@ -104,7 +104,8 @@ export function effectiveCatalogDate(item,now=new Date()){
   if(item.type==='series'){
     const episodes=[...validDays([item.latestEpisodeReleasedAt,item.latestEpisodeReleaseDate,item.latestDigitalReleaseDate]),...latestReleasedEpisodeDays(item,today)];
     const digital=digitalDays(item);
-    if(episodes.length||digital.length)return [...episodes,...digital].sort().at(-1)||'';
+    if(episodes.length)return episodes.sort().at(-1)||'';
+    if(digital.length)return digital.sort().at(-1)||'';
     return validDays([item.releaseKind==='digital'?item.releaseDate:null,item.firstAired,item.premiereDate]).sort().at(-1)||'';
   }
   const theatrical=theatricalDays(item),digital=digitalDays(item);
