@@ -171,6 +171,17 @@ class CatalogOrderingTests(unittest.TestCase):
         self.assertEqual(series_catalog_sort_date(item), "2026-12-03")
         self.assertEqual(catalog_sort_date(item), "2026-12-03")
 
+    def test_released_episode_date_beats_a_future_episode_or_digital_schedule(self):
+        item = {
+            "type": "series",
+            "latestEpisodeReleasedAt": "2026-12-05T21:30:00+00:00",
+            "nextEpisodeReleaseAt": "2026-12-12T21:30:00+00:00",
+            "availability": [{"kind": "digital", "date": "2026-12-12"}],
+            "ottDate": "2026-09-06",
+        }
+        self.assertEqual(series_catalog_sort_date(item), "2026-12-05")
+        self.assertEqual(normalize_catalog_sort_date(item), "2026-12-05")
+
     def test_series_uses_latest_verified_digital_date_when_multiple_platform_dates_exist(self):
         item = {"type": "series", "availability": [
             {"kind": "digital", "date": "2026-12-03"},
