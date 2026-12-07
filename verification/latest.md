@@ -1,19 +1,19 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-07T14:55:38.609868+04:00 (Oman time)
-**Overall stored outputs:** 2/4 passed
-**This run's scope:** addon — 0/1 passed
+**Checked:** 2026-12-07T18:09:13.745194+04:00 (Oman time)
+**Overall stored outputs:** 3/4 passed
+**This run's scope:** addon, epg, backdrops, reels — 3/4 passed
 
 | Output | Result |
 |---|---|
-| Addon | FAIL |
+| Addon | PASS |
 | Epg | PASS |
 | Backdrops | FAIL |
 | Reels | PASS |
 
-## Addon — FAIL
+## Addon — PASS
 - **PASS** public manifest: {"name": "The Great Indian Addon", "catalogs": 8}
-- **FAIL** all eight public catalog endpoints: "catalog release-order verification failed: [{\"catalog\": \"dobins_ml_movie\", \"error\": \"dobins_ml_movie canonical snapshot is not phase-aware newest-to-oldest at index 4: expected tt42644188, got tmdb:1434462\"}, {\"catalog\": \"dobins_ta_movie\", \"error\": \"dobins_ta_movie canonical snapshot is not phase-aware newest-to-oldest at index 0: expected tmdb:1402181, got tt33772380\"}, {\"catalog\": \"dobins_te_movie\", \"error\": \"dobins_te_movie canonical snapshot is not phase-aware newest-to-oldest at index 1: expected tmdb:1049064, got tt52803314\"}, {\"catalog\": \"dobins_hi_movie\", \"error\": \"dobins_hi_movie canonical snapshot is not phase-aware newest-to-oldest at index 0: expec
+- **PASS** all eight public catalog endpoints: {"catalogs": 8, "entries": {"dobins_ml_movie": 133, "dobins_ml_series": 65, "dobins_ta_movie": 122, "dobins_ta_series": 156, "dobins_te_movie": 144, "dobins_te_series": 138, "dobins_hi_movie": 166, "dobins_hi_series": 563}, "source_commit": "a694bbf13503c62b8fdcce31cb8dc11e1ca070a2", "order_checks": {"dobins_ml_movie": {"entries": 133, "order": "canonical-newest-to-oldest-order-match", "newest": "2027-01-29", "oldest": "1959-11-09"}, "dobins_ml_series": {"entries": 65, "order": "canonical-newest-to-oldest-order-match", "newest": "2026-12-14", "oldest": "2011-01-31"}, "dobins_ta_movie": {"entries": 122, "order": "canonical-newest-to-oldest-order-match", "newest": "2026-12-04", "oldest": "1965
 - **PASS** public health endpoint: {"checkout": {"ready": false, "configured": false, "provider": "Bank Muscat", "amountMode": "provider-entered"}}
 
 ## Epg — PASS
@@ -36,6 +36,10 @@
   },
   "errors": [
     {
+      "status": "tamil/movies/cascade",
+      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt18933846\", \"name\": \"Nooru Kodi Vaanavil\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+    },
+    {
       "status": "tamil/movies/wall",
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt18933846\", \"name\": \"Nooru Kodi Vaanavil\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
@@ -44,11 +48,11 @@
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt18933846\", \"name\": \"Nooru Kodi Vaanavil\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
-      "status": "tamil/movies/cascade",
+      "status": "tamil/movies/filmstrip",
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt18933846\", \"name\": \"Nooru Kodi Vaanavil\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
-      "status": "tamil/movies/filmstrip",
+      "status": "tamil/movies/ribbon",
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt18933846\", \"name\": \"Nooru Kodi Vaanavil\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
@@ -56,13 +60,10 @@
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt18933846\", \"name\": \"Nooru Kodi Vaanavil\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
-      "status": "tamil/movies/polaroid",
+      "status": "tamil/movies/duo",
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt18933846\", \"name\": \"Nooru Kodi Vaanavil\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
-    {
-      "status": "tamil/movies/ribbon",
-      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt18933846\", \"name\": \"Nooru Kodi Vaanavil\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-    }
+   
 
 ## Reels — PASS
 - **PASS** hindi: 50.0
