@@ -57,6 +57,14 @@ test('Worker merges fresh OTT and episode metadata before sorting',()=>{
   assert.equal(sortCatalogMetas([series,{type:'series',name:'Other series',latestEpisodeReleasedAt:'2026-12-01'}],now)[0].name,'Series');
 });
 
+test('series order follows the latest released episode rather than future schedules',()=>{
+  const scheduled={type:'series',name:'Future schedule',latestEpisodeReleasedAt:'2026-12-05T21:30:00+00:00',
+    nextEpisodeReleaseAt:'2026-12-12T21:30:00+00:00',availability:[{kind:'digital',date:'2026-12-12'}]};
+  const fresh={type:'series',name:'New episode',latestEpisodeReleasedAt:'2026-12-06T21:30:00+00:00',
+    nextEpisodeReleaseAt:'2026-12-13T21:30:00+00:00',availability:[{kind:'digital',date:'2026-12-13'}]};
+  assert.deepEqual(sortCatalogMetas([scheduled,fresh],now).map(x=>x.name),['New episode','Future schedule']);
+});
+
 test('normalization is applied before pagination by returning the entire sorted list',()=>{
   const rows=Array.from({length:60},(_,i)=>({type:'series',name:'Series '+i,availability:[{kind:'digital',date:'2026-01-01'}]}));
   rows[59].availability=[{kind:'digital',date:'2026-12-01'}];
