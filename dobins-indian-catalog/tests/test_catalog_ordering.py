@@ -22,12 +22,12 @@ class CatalogOrderingTests(unittest.TestCase):
         ]}
         self.assertEqual(catalog_sort_date(item), "2026-12-10")
 
-    def test_first_theatrical_date_is_used_when_no_digital_date_exists(self):
+    def test_latest_theatrical_release_event_is_used_when_no_digital_date_exists(self):
         item = {"type": "movie", "availability": [
             {"kind": "theatrical", "date": "2026-12-03"},
             {"kind": "theatrical", "date": "2026-12-10"},
         ]}
-        self.assertEqual(catalog_sort_date(item), "2026-12-03")
+        self.assertEqual(catalog_sort_date(item), "2026-12-10")
 
     def test_theatrical_date_wins_when_digital_date_was_earlier(self):
         item = {"type": "movie", "availability": [
@@ -58,12 +58,32 @@ class CatalogOrderingTests(unittest.TestCase):
             {"kind": "digital", "date": "2026-12-03"}]}
         self.assertEqual(movie_catalog_sort_phase(item, TODAY), 1)
 
-    def test_theatrical_movie_stays_ahead_even_after_ott_release(self):
+    def test_later_ott_event_moves_a_previously_theatrical_movie_by_its_ott_date(self):
         item = {"type": "movie", "availability": [
             {"kind": "theatrical", "date": "2026-11-20"},
             {"kind": "digital", "date": "2026-12-03"}]}
         self.assertEqual(movie_catalog_sort_phase(item, TODAY), 3)
         self.assertEqual(catalog_sort_date(item), "2026-12-03")
+
+    def test_a_newer_theatrical_event_can_move_a_title_ahead_of_an_older_ott_event(self):
+        rows = [
+            {"type": "movie", "name": "Later theatrical",
+             "theatricalReleases": [{"date": "2026-12-12"}]},
+            {"type": "movie", "name": "Earlier OTT",
+             "theatricalReleaseDate": "2026-11-01", "ottDate": "2026-12-10"},
+        ]
+        ordered = sorted(rows, key=lambda row: catalog_sort_key(row, TODAY), reverse=True)
+        self.assertEqual([row["name"] for row in ordered], ["Later theatrical", "Earlier OTT"])
+
+    def test_a_subsequent_ott_event_moves_the_same_movie_back_to_the_front(self):
+        movie = {"type": "movie", "name": "Same title",
+                 "theatricalReleaseDate": "2026-11-01", "ottDate": "2026-12-10"}
+        other = {"type": "movie", "name": "Other", "theatricalReleaseDate": "2026-12-12"}
+        self.assertEqual(catalog_sort_date(movie), "2026-12-10")
+        movie["ottDate"] = "2026-12-15"
+        movie["availability"] = [{"kind": "digital", "date": "2026-12-15"}]
+        ordered = sorted([other, movie], key=lambda row: catalog_sort_key(row, TODAY), reverse=True)
+        self.assertEqual([row["name"] for row in ordered], ["Same title", "Other"])
 
     def test_first_digital_arrival_not_later_platform_addition_drives_phase_and_date(self):
         item = {"type": "movie", "availability": [
@@ -76,7 +96,7 @@ class CatalogOrderingTests(unittest.TestCase):
         # group even after its first digital arrival.
         self.assertEqual(movie_catalog_sort_phase(item, TODAY), 3)
 
-    def test_movie_order_is_theatrical_then_upcoming_ott_then_released_ott(self):
+    def test_movie_order_uses_latest_release_event_across_theatrical_and_ott(self):
         rows = [
             {"type": "movie", "name": "Released OTT",
              "availability": [{"kind": "digital", "date": "2026-12-03"}]},
@@ -90,11 +110,11 @@ class CatalogOrderingTests(unittest.TestCase):
         ]
         ordered = sorted(rows, key=lambda row: catalog_sort_key(row, TODAY), reverse=True)
         self.assertEqual([row["name"] for row in ordered], [
-            "Theatrical with future OTT", "Currently Theatrical",
-            "Upcoming OTT", "Released OTT",
+            "Theatrical with future OTT", "Upcoming OTT",
+            "Released OTT", "Currently Theatrical",
         ])
 
-    def test_newest_first_inside_each_movie_phase(self):
+    def test_newest_theatrical_event_ranks_ahead_of_older_digital_event(self):
         rows = [
             {"type": "movie", "name": "Older theatrical",
              "availability": [{"kind": "theatrical", "date": "2026-11-20"}]},
@@ -105,7 +125,7 @@ class CatalogOrderingTests(unittest.TestCase):
         ]
         ordered = sorted(rows, key=lambda row: catalog_sort_key(row, TODAY), reverse=True)
         self.assertEqual([row["name"] for row in ordered],
-                         ["Newer theatrical", "Older theatrical", "Released OTT"])
+                         ["Newer theatrical", "Released OTT", "Older theatrical"])
 
     def test_latest_digital_arrival_supersedes_earlier_digital_and_theatrical_dates(self):
         item = {"type": "movie", "releaseKind": "theatrical",
