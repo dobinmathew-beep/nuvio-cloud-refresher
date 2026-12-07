@@ -1,6 +1,6 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-07T13:12:04.279072+04:00 (Oman time)
+**Checked:** 2026-12-07T13:21:22.654134+04:00 (Oman time)
 **Overall stored outputs:** 2/4 passed
 **This run's scope:** addon — 0/1 passed
 
@@ -13,7 +13,7 @@
 
 ## Addon — FAIL
 - **PASS** public manifest: {"name": "The Great Indian Addon", "catalogs": 8}
-- **FAIL** all eight public catalog endpoints: "catalog release-order verification failed: [{\"catalog\": \"dobins_ml_movie\", \"error\": \"dobins_ml_movie canonical snapshot is not phase-aware newest-to-oldest at index 4: expected tt42644188, got tmdb:1434462\"}, {\"catalog\": \"dobins_ta_movie\", \"error\": \"dobins_ta_movie canonical snapshot is not phase-aware newest-to-oldest at index 0: expected tmdb:1402181, got tt33772380\"}, {\"catalog\": \"dobins_ta_series\", \"error\": \"dobins_ta_series public order differs from canonical phase-aware order at index 12: expected tmdb:296253, got tt25966494\"}, {\"catalog\": \"dobins_te_movie\", \"error\": \"dobins_te_movie canonical snapshot is not phase-aware newest-to-oldest at index 1: expe
+- **FAIL** all eight public catalog endpoints: "catalog release-order verification failed: [{\"catalog\": \"dobins_ml_movie\", \"error\": \"dobins_ml_movie canonical snapshot is not phase-aware newest-to-oldest at index 4: expected tt42644188, got tmdb:1434462\"}, {\"catalog\": \"dobins_ta_movie\", \"error\": \"dobins_ta_movie canonical snapshot is not phase-aware newest-to-oldest at index 0: expected tmdb:1402181, got tt33772380\"}, {\"catalog\": \"dobins_te_movie\", \"error\": \"dobins_te_movie canonical snapshot is not phase-aware newest-to-oldest at index 1: expected tmdb:1049064, got tt52803314\"}, {\"catalog\": \"dobins_hi_movie\", \"error\": \"dobins_hi_movie canonical snapshot is not phase-aware newest-to-oldest at index 0: expec
 - **PASS** public health endpoint: {"checkout": {"ready": false, "configured": false, "provider": "Bank Muscat", "amountMode": "provider-entered"}}
 
 ## Epg — PASS
