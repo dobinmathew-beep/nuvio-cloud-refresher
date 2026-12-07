@@ -74,15 +74,30 @@ class CatalogOrderVerificationTests(unittest.TestCase):
 
 
 class CanonicalCatalogOrderTests(unittest.TestCase):
-    def test_theatrical_movies_remain_before_future_digital_only_titles(self):
+    def test_newer_digital_release_moves_movie_ahead_on_one_timeline(self):
         source = [
-            {"id": "tt19590001", "type": "movie", "releaseDate": "1959-11-09",
-             "catalogSortDate": "1959-11-09", "releaseKind": "theatrical"},
             {"id": "tmdb:20261218", "type": "movie", "releaseDate": "2026-12-18",
              "catalogSortDate": "2026-12-18", "releaseKind": "digital"},
+            {"id": "tt19590001", "type": "movie", "releaseDate": "1959-11-09",
+             "catalogSortDate": "1959-11-09", "releaseKind": "theatrical"},
         ]
         result = validate_catalog_order(source, source, "movie", "dobins_ml_movie")
-        self.assertEqual(result["order"], "canonical-phase-aware-order-match")
+        self.assertEqual(result["order"], "canonical-newest-to-oldest-order-match")
+
+    def test_later_ott_date_is_the_effective_movie_sort_date(self):
+        theatrical_then_ott = {
+            "id": "tt10000001", "type": "movie",
+            "releaseDate": "2026-11-09", "catalogSortDate": "2026-12-09",
+            "releaseKind": "theatrical", "ottDate": "2026-12-09",
+        }
+        older_theatrical = {
+            "id": "tt10000002", "type": "movie",
+            "releaseDate": "2026-11-30", "catalogSortDate": "2026-11-30",
+            "releaseKind": "theatrical",
+        }
+        source = [theatrical_then_ott, older_theatrical]
+        result = validate_catalog_order(source, source, "movie", "dobins_ml_movie")
+        self.assertEqual(result["newest"], "2026-12-09")
 
     def test_public_endpoint_must_match_canonical_order_exactly(self):
         source = [
