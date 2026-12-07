@@ -80,7 +80,7 @@ def _latest_digital_date(item):
     return max(dates) if dates else ""
 
 
-def series_catalog_sort_date(item):
+def series_catalog_sort_date(item, today=None):
     """Use the newest verified digital release or released episode date."""
     # Episode-level dates are authoritative when available: a series with a
     # newly released season must not remain ranked by its original premiere.
@@ -90,9 +90,13 @@ def series_catalog_sort_date(item):
         item.get("latestDigitalReleaseDate"),
     ])
     digital_dates = _digital_dates(item)
-    if episode_dates:
-        return max(episode_dates)
+    today = today or _today_muscat()
+    released_digital_dates = [day for day in digital_dates if day <= today]
+    if episode_dates or released_digital_dates:
+        return max([*episode_dates, *released_digital_dates])
     if digital_dates:
+        # A series with no released episode yet may still be an upcoming
+        # digital premiere; retain its verified future premiere date.
         return max(digital_dates)
     # Fallback only when the record has no explicit OTT/episode evidence.
     return max(_valid_dates([
@@ -150,25 +154,25 @@ def catalog_sort_phase(item, today=None):
     return movie_catalog_sort_phase(item, today)
 
 
-def catalog_sort_date(item):
+def catalog_sort_date(item, today=None):
     if item.get("type") == "series":
-        return series_catalog_sort_date(item)
+        return series_catalog_sort_date(item, today)
     return movie_catalog_sort_date(item)
 
 
 def catalog_sort_key(item, today=None):
     """Sort all titles by the newest applicable release event, newest first."""
-    day = catalog_sort_date(item)
+    day = catalog_sort_date(item, today)
     return (bool(day), day, str(item.get("name") or "").casefold())
 
 
-def normalize_catalog_sort_date(item):
+def normalize_catalog_sort_date(item, today=None):
     """Expose the exact date used for ordering as the catalog's releaseDate.
 
     Keep the source/premiere date separately when normalization changes it, so
     the display date and the chronological position cannot contradict each other.
     """
-    day = catalog_sort_date(item)
+    day = catalog_sort_date(item, today)
     if day:
         original = item.get("releaseDate")
         if original and str(original)[:10] != day:
