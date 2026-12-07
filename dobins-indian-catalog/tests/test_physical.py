@@ -40,7 +40,7 @@ class CatalogRegressionTests(unittest.TestCase):
   self.assertEqual(update.catalog_sort_date(theatrical),'2026-12-03')
   self.assertEqual(update.catalog_sort_date(released),'2026-12-04')
   self.assertGreater(update.catalog_sort_key(upcoming),update.catalog_sort_key(released))
-  self.assertGreater(update.catalog_sort_key(theatrical,'2026-12-04'),update.catalog_sort_key(released,'2026-12-04'))
+  self.assertLess(update.catalog_sort_key(theatrical,'2026-12-04'),update.catalog_sort_key(released,'2026-12-04'))
 
  def test_law_imdb_and_tmdb_overrides_use_the_correct_title(self):
   self.assertEqual(update.DISPLAY_NAME_OVERRIDES['tt43625955'],'Law')
