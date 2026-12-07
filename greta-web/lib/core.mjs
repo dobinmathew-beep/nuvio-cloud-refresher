@@ -23,10 +23,35 @@ export function buildCatalogPosterUrl(origin,type,id,justAdded=false){
 function metaKey(type,id){return id.startsWith('tt')?id:type+'|'+id;}
 const CATALOG_METADATA_FIELDS=['released','releaseDate','release_date','ottDate','ott','releaseKind','availability','digitalReleaseDate','ottReleaseDate','theatricalReleaseDate','theatricalReleases','originalReleaseDate','hasTheatricalRelease','physicalReleases','latestEpisodeReleasedAt','latestEpisodeReleaseDate','latestDigitalReleaseDate','firstAired','premiereDate','nextReleaseDate','nextEpisodeReleaseAt','nextSeasonReleaseAt','videos','seasons','imdb_id','imdbId','imdb','externals','externalIds','ids'];
 function hasMetadataValue(value){return value!==undefined&&value!==null&&value!==''&&!(Array.isArray(value)&&value.length===0);}
-export function enrichCatalogItem(item,details){
+const EVENT_DATE_FIELDS=new Set(['ottDate','digitalReleaseDate','ottReleaseDate','theatricalReleaseDate','originalReleaseDate','latestEpisodeReleasedAt','latestEpisodeReleaseDate','latestDigitalReleaseDate','firstAired','premiereDate']);
+function mergeCatalogRecords(existing,incoming,keyOf){
+ const values=[...(Array.isArray(existing)?existing:[]),...(Array.isArray(incoming)?incoming:[])],map=new Map();
+ for(const value of values){
+  if(!value||typeof value!=='object')continue;
+  const key=keyOf(value);
+  if(!map.has(key)){map.set(key,value);continue;}
+  const old=map.get(key),oldDay=String(old.released||old.airdate||old.date||'').slice(0,10),newDay=String(value.released||value.airdate||value.date||'').slice(0,10);
+  map.set(key,newDay>oldDay?{...old,...value}:{...value,...old});
+ }
+ return [...map.values()];
+}
+export function enrichCatalogItem(item,details={}){
  const enriched={...item};
  for(const key of CATALOG_METADATA_FIELDS){
-  if(!hasMetadataValue(enriched[key])&&hasMetadataValue(details?.[key]))enriched[key]=details[key];
+  if(!hasMetadataValue(details?.[key]))continue;
+  const value=details[key];
+  if(['availability','theatricalReleases','physicalReleases','videos'].includes(key)){
+   const keyOf=key==='availability'?x=>String(x.kind||'')+'|'+String(x.date||'')+'|'+String((x.platforms||[]).join(',')):
+    key==='videos'?x=>String(x.id||[x.season,x.episode,x.name].join('|')):
+    x=>String(x.date||'')+'|'+String(x.country||x.region||x.territory||'');
+   enriched[key]=mergeCatalogRecords(enriched[key],value,keyOf);
+  }else if(key==='ott'&&typeof value==='object'){
+   const old=enriched.ott&&typeof enriched.ott==='object'?enriched.ott:{};
+   enriched.ott={...old,...value,date:[old.date,value.date].filter(Boolean).map(x=>String(x).slice(0,10)).sort().at(-1)};
+  }else if(EVENT_DATE_FIELDS.has(key)){
+   const dates=[enriched[key],value].filter(Boolean).map(x=>String(x).slice(0,10)).filter(x=>/^\\d{4}-\\d{2}-\\d{2}$/.test(x)).sort();
+   if(dates.length)enriched[key]=dates.at(-1);
+  }else if(!hasMetadataValue(enriched[key]))enriched[key]=value;
  }
  return enriched;
 }
@@ -57,7 +82,7 @@ function theatricalDays(item){
   return validDays(values);
 }
 function digitalDays(item){
-  let values=validDays([...availabilityDays(item,'digital'),item.ottDate,item.digitalReleaseDate,item.ottReleaseDate]);
+  let values=validDays([...availabilityDays(item,'digital'),item.ottDate,item.digitalReleaseDate,item.ottReleaseDate,item.ott?.date]);
   if(!values.length&&item.releaseKind==='digital')values=validDays([item.releaseDate]);
   return values;
 }
