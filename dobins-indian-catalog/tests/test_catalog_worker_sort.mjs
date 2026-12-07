@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {sortCatalogMetas} from '../site/worker/server.mjs';
+import {sortCatalogMetas,enrichCatalogItem} from '../site/worker/server.mjs';
 
 const now=new Date('2026-12-04T12:00:00+04:00');
 
@@ -42,6 +42,19 @@ test('series use latest released digital or episode date, newest first',()=>{
     {type:'series',name:'New episode',releaseDate:'2026-09-01',latestEpisodeReleasedAt:'2026-12-03T20:00:00Z',availability:[{kind:'digital',date:'2026-09-01'}]},
   ];
   assert.deepEqual(sortCatalogMetas(rows,now).map(x=>x.name),['New episode','Older']);
+});
+
+test('Worker merges fresh OTT and episode metadata before sorting',()=>{
+  const movie=enrichCatalogItem(
+    {type:'movie',name:'Movie',availability:[{kind:'theatrical',date:'2026-11-20'}]},
+    {availability:[{kind:'digital',date:'2026-12-10'}],ottDate:'2026-12-10'}
+  );
+  const series=enrichCatalogItem(
+    {type:'series',name:'Series',latestEpisodeReleasedAt:'2026-11-27'},
+    {videos:[{id:'s2e1',season:2,episode:1,released:'2026-12-03T20:00:00Z'}]}
+  );
+  assert.equal(sortCatalogMetas([movie,{type:'movie',name:'Other',availability:[{kind:'digital',date:'2026-12-05'}]}],now)[0].name,'Movie');
+  assert.equal(sortCatalogMetas([series,{type:'series',name:'Other series',latestEpisodeReleasedAt:'2026-12-01'}],now)[0].name,'Series');
 });
 
 test('normalization is applied before pagination by returning the entire sorted list',()=>{
