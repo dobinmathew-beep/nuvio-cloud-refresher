@@ -53,8 +53,11 @@ function effectiveCatalogDate(item,now=new Date()){
 }
 const CATALOG_METADATA_FIELDS=['released','releaseDate','release_date','ottDate','ott','releaseKind','availability','digitalReleaseDate','ottReleaseDate','theatricalReleaseDate','theatricalReleases','originalReleaseDate','hasTheatricalRelease','physicalReleases','latestEpisodeReleasedAt','latestEpisodeReleaseDate','latestDigitalReleaseDate','firstAired','premiereDate','videos','seasons','imdb_id','imdbId','imdb','externals','externalIds','ids'];
 const EVENT_DATE_FIELDS=new Set(['ottDate','digitalReleaseDate','ottReleaseDate','theatricalReleaseDate','originalReleaseDate','latestEpisodeReleasedAt','latestEpisodeReleaseDate','latestDigitalReleaseDate','firstAired','premiereDate']);
-function mergeRecords(existing,incoming,keyOf){
-  const values=[...(Array.isArray(existing)?existing:[]),...(Array.isArray(incoming)?incoming:[])],map=new Map();
+function mergeRecords(existing,incoming,keyOf,onlyNewer=false){
+  const prior=Array.isArray(existing)?existing:[],next=Array.isArray(incoming)?incoming:[];
+  const latestPrior=prior.map(x=>String(x?.released||x?.airdate||x?.date||'').slice(0,10)).filter(x=>DATE_RE.test(x)).sort().at(-1)||'';
+  const additions=onlyNewer?next.filter(x=>String(x?.released||x?.airdate||x?.date||'').slice(0,10)>latestPrior):next;
+  const values=[...prior,...additions],map=new Map();
   for(const value of values){if(!value||typeof value!=='object')continue;const key=keyOf(value);if(!map.has(key)){map.set(key,value);continue;}
     const old=map.get(key),oldDay=String(old.released||old.airdate||old.date||'').slice(0,10),newDay=String(value.released||value.airdate||value.date||'').slice(0,10);
     map.set(key,newDay>oldDay?{...old,...value}:{...value,...old});
@@ -70,7 +73,7 @@ export function enrichCatalogItem(item,metadata={}){
       const keyOf=field==='availability'?x=>String(x.kind||'')+'|'+String(x.date||'')+'|'+String((x.platforms||[]).join(',')):
         field==='videos'?x=>String(x.id||[x.season,x.episode,x.name].join('|')):
         x=>String(x.date||'')+'|'+String(x.country||x.region||x.territory||'');
-      out[field]=mergeRecords(out[field],value,keyOf);
+      out[field]=mergeRecords(out[field],value,keyOf,field!=='videos');
     }else if(field==='ott'&&typeof value==='object'){
       const old=out.ott&&typeof out.ott==='object'?out.ott:{};
       out.ott={...old,...value,date:[old.date,value.date].filter(Boolean).map(x=>String(x).slice(0,10)).sort().at(-1)};
