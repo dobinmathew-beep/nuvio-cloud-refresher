@@ -83,8 +83,8 @@
     "ottDate": "2026-12-04",
     "reason": "Provider identity found but metadata is incomplete: structured_metadata",
     "sources": [
-      "https://www.ottchecker.com/ott-releases/tamil",
-      "https://www.dailyott.in/"
+      "https://www.dailyott.in/",
+      "https://www.ottchecker.com/ott-releases/tamil"
     ],
     "platforms": [
       "Sun NXT",
@@ -2622,91 +2622,6 @@
     }
   },
   {
-    "name": "ICU",
-    "language": "malayalam",
-    "type": "movie",
-    "ottDate": "2026-11-05",
-    "reason": "Provider identity found but metadata is incomplete: description",
-    "sources": [
-      "https://www.ottchecker.com/ott-releases/malayalam"
-    ],
-    "platforms": [
-      "Sun NXT"
-    ],
-    "detail": "https://www.ottchecker.com/movie/icu-2026",
-    "sourceRecord": {
-      "title": "ICU",
-      "releaseDate": "2026-11-05",
-      "language": "malayalam",
-      "platforms": [
-        "Sun NXT"
-      ],
-      "source": "https://www.ottchecker.com/ott-releases/malayalam"
-    },
-    "resolverDiagnostics": {
-      "stage": "ambiguous_candidate_match",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "matched",
-          "id": "tt40868717"
-        }
-      ],
-      "ambiguousProviderCandidates": {
-        "provider": "TMDB title search",
-        "candidates": [
-          {
-            "id": "1102533",
-            "score": 100.0
-          },
-          {
-            "id": "1301795",
-            "score": 100.0
-          },
-          {
-            "id": "1236021",
-            "score": 100.0
-          },
-          {
-            "id": "858958",
-            "score": 100.0
-          },
-          {
-            "id": "61767",
-            "score": 100.0
-          }
-        ]
-      },
-      "ambiguousCandidateMatch": true,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": "https://www.ottchecker.com/movie/icu-2026",
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "The Eternal Love - Prologue",
     "language": "telugu",
     "type": "series",
@@ -5026,80 +4941,6 @@
     }
   },
   {
-    "name": "Vani Na Rani",
-    "language": "telugu",
-    "type": "movie",
-    "ottDate": "2026-05-16",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "ETV Win"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6a07e9279dcddba08328ec63",
-      "platform": "ETV Win",
-      "title": "Vani Na Rani",
-      "createdAt": "2026-05-16T03:48:55.554Z",
-      "genre": "Family Drama",
-      "imdbRating": null,
-      "languages": [
-        "Telugu"
-      ],
-      "releaseDate": "2026-05-16",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-05-16T03:48:55.554Z",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Vani Na Rani"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Gu",
     "language": "malayalam",
     "type": "movie",
@@ -5200,6 +5041,80 @@
         ]
       },
       "ambiguousCandidateMatch": true,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
+    "name": "Vani Na Rani",
+    "language": "telugu",
+    "type": "movie",
+    "ottDate": "2026-05-16",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "ETV Win"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "6a07e9279dcddba08328ec63",
+      "platform": "ETV Win",
+      "title": "Vani Na Rani",
+      "createdAt": "2026-05-16T03:48:55.554Z",
+      "genre": "Family Drama",
+      "imdbRating": null,
+      "languages": [
+        "Telugu"
+      ],
+      "releaseDate": "2026-05-16",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-05-16T03:48:55.554Z",
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Vani Na Rani"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
       "providersAttempted": [
         "IMDb suggestion index",
         "TMDB source ID/detail lookup",
@@ -5537,6 +5452,92 @@
     }
   },
   {
+    "name": "Derby",
+    "language": "malayalam",
+    "type": "movie",
+    "ottDate": "2026-05-15",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "ManoramaMAX"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "6a0697819dcddba08328e1c3",
+      "platform": "ManoramaMAX",
+      "title": "Derby",
+      "createdAt": "2026-05-15T03:48:17.340Z",
+      "genre": "Action, Drama, Romance",
+      "imdbRating": 5.8,
+      "languages": [
+        "Malayalam"
+      ],
+      "releaseDate": "2026-05-15",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-05-15T03:48:32.769Z",
+      "posterUrl": "https://image.tmdb.org/t/p/w300/9TVHxWbWAHiIQjzGTx1vXi95r2X.jpg",
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "ambiguous_candidate_match",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "ambiguous",
+          "candidateIds": [
+            "tt40430802",
+            "tt10509944"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": {
+        "provider": "IMDb suggestion index",
+        "candidateIds": [
+          "tt40430802",
+          "tt10509944"
+        ],
+        "scores": [
+          100.0,
+          100.0
+        ]
+      },
+      "ambiguousCandidateMatch": true,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
     "name": "Chitti Thalli",
     "language": "telugu",
     "type": "movie",
@@ -5691,10 +5692,10 @@
     }
   },
   {
-    "name": "Derby",
+    "name": "Laika",
     "language": "malayalam",
     "type": "movie",
-    "ottDate": "2026-05-15",
+    "ottDate": "2026-05-02",
     "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
     "sources": [
       "https://www.dailyott.in/"
@@ -5704,20 +5705,20 @@
     ],
     "detail": null,
     "sourceRecord": {
-      "_id": "6a0697819dcddba08328e1c3",
+      "_id": "69f5733e36465ddb3f139668",
       "platform": "ManoramaMAX",
-      "title": "Derby",
-      "createdAt": "2026-05-15T03:48:17.340Z",
-      "genre": "Action, Drama, Romance",
-      "imdbRating": 5.8,
+      "title": "Laika",
+      "createdAt": "2026-05-02T03:45:02.120Z",
+      "genre": "Drama, Family, Comedy",
+      "imdbRating": 7,
       "languages": [
         "Malayalam"
       ],
-      "releaseDate": "2026-05-15",
+      "releaseDate": "2026-05-02",
       "source_verified": true,
       "type": "Movie",
-      "updatedAt": "2026-05-15T03:48:32.769Z",
-      "posterUrl": "https://image.tmdb.org/t/p/w300/9TVHxWbWAHiIQjzGTx1vXi95r2X.jpg",
+      "updatedAt": "2026-05-02T03:45:12.686Z",
+      "posterUrl": "https://image.tmdb.org/t/p/w300/e0GYeRSbLpYmn6YVCbPPQW2qbzJ.jpg",
       "verified": true
     },
     "resolverDiagnostics": {
@@ -5747,16 +5748,16 @@
           "provider": "IMDb suggestion index",
           "status": "ambiguous",
           "candidateIds": [
-            "tt40430802",
-            "tt10509944"
+            "tt3037136",
+            "tt26757150"
           ]
         }
       ],
       "ambiguousProviderCandidates": {
         "provider": "IMDb suggestion index",
         "candidateIds": [
-          "tt40430802",
-          "tt10509944"
+          "tt3037136",
+          "tt26757150"
         ],
         "scores": [
           100.0,
@@ -5921,92 +5922,6 @@
         "scores": [
           100.0,
           95.65217391304348
-        ]
-      },
-      "ambiguousCandidateMatch": true,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
-    "name": "Laika",
-    "language": "malayalam",
-    "type": "movie",
-    "ottDate": "2026-05-02",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "ManoramaMAX"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "69f5733e36465ddb3f139668",
-      "platform": "ManoramaMAX",
-      "title": "Laika",
-      "createdAt": "2026-05-02T03:45:02.120Z",
-      "genre": "Drama, Family, Comedy",
-      "imdbRating": 7,
-      "languages": [
-        "Malayalam"
-      ],
-      "releaseDate": "2026-05-02",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-05-02T03:45:12.686Z",
-      "posterUrl": "https://image.tmdb.org/t/p/w300/e0GYeRSbLpYmn6YVCbPPQW2qbzJ.jpg",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "ambiguous_candidate_match",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "ambiguous",
-          "candidateIds": [
-            "tt3037136",
-            "tt26757150"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": {
-        "provider": "IMDb suggestion index",
-        "candidateIds": [
-          "tt3037136",
-          "tt26757150"
-        ],
-        "scores": [
-          100.0,
-          100.0
         ]
       },
       "ambiguousCandidateMatch": true,

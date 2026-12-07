@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-07T02:26:07.114513+04:00",
+  "generatedAt": "2026-12-07T05:41:43.224297+04:00",
   "policy": "Complete source-detected exclusion ledger; only explicitly conflicting original-language evidence is classified as a language conflict. Missing language remains recoverable/diagnostic.",
-  "count": 97,
+  "count": 96,
   "byLanguage": {
-    "malayalam": 21,
+    "malayalam": 20,
     "tamil": 17,
     "telugu": 29,
     "hindi": 30
   },
   "byReasonCategory": {
-    "metadata_incomplete": 15,
+    "metadata_incomplete": 14,
     "identity_unresolved": 65,
     "explicit_language_conflict": 17
   },
@@ -2466,95 +2466,6 @@
       "catalog": "dobins_ml_movie",
       "language": "malayalam",
       "type": "movie",
-      "title": "ICU",
-      "releaseDate": "2026-11-05",
-      "id": "tt40868717",
-      "reasonCategory": "metadata_incomplete",
-      "reason": "Provider identity found but metadata is incomplete: description",
-      "expectedOriginalLanguage": "ml",
-      "providerOriginalLanguage": null,
-      "metadataSource": "Verified IMDb title/year match",
-      "languageVerificationSource": null,
-      "metadataMissingFields": [
-        "poster",
-        "description",
-        "releaseInfo"
-      ],
-      "matchState": "ambiguous_candidate_match",
-      "sources": [
-        "https://www.ottchecker.com/ott-releases/malayalam"
-      ],
-      "platforms": [
-        "Sun NXT"
-      ],
-      "detail": "https://www.ottchecker.com/movie/icu-2026",
-      "resolverDiagnostics": {
-        "stage": "ambiguous_candidate_match",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": null,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "matched",
-            "id": "tt40868717"
-          }
-        ],
-        "ambiguousProviderCandidates": {
-          "provider": "TMDB title search",
-          "candidates": [
-            {
-              "id": "1102533",
-              "score": 100.0
-            },
-            {
-              "id": "1301795",
-              "score": 100.0
-            },
-            {
-              "id": "1236021",
-              "score": 100.0
-            },
-            {
-              "id": "858958",
-              "score": 100.0
-            },
-            {
-              "id": "61767",
-              "score": 100.0
-            }
-          ]
-        },
-        "ambiguousCandidateMatch": true,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": "https://www.ottchecker.com/movie/icu-2026",
-        "nextAction": "retry_provider_metadata"
-      }
-    },
-    {
-      "catalog": "dobins_ml_movie",
-      "language": "malayalam",
-      "type": "movie",
       "title": "Pozhi",
       "releaseDate": "2026-11-30",
       "id": null,
@@ -3759,8 +3670,8 @@
       "metadataMissingFields": [],
       "matchState": "ambiguous_candidate_match",
       "sources": [
-        "https://www.ottchecker.com/ott-releases/tamil",
-        "https://www.dailyott.in/"
+        "https://www.dailyott.in/",
+        "https://www.ottchecker.com/ott-releases/tamil"
       ],
       "platforms": [
         "Sun NXT",
