@@ -38,26 +38,16 @@ function effectiveCatalogDate(item){
     return validDays([item.releaseKind==='digital'?item.releaseDate:null,item.firstAired,item.premiereDate]).sort().at(-1)||'';
   }
   const theatrical=theatricalDays(item),digital=digitalDays(item);
-  if(theatrical.length||digital.length)return [...(theatrical.length?[theatrical.sort()[0]]:[]),...(digital.length?[digital.sort().at(-1)]:[])].sort().at(-1)||'';
+  // Every movie competes on one timeline: its latest verified theatrical or
+  // digital event. A later OTT date supersedes the theatre date; a later
+  // theatrical event can move it forward again. No permanent phase buckets.
+  if(theatrical.length||digital.length)return [...theatrical,...digital].sort().at(-1)||'';
   const physical=physicalDays(item);
-  if(physical.length)return physical.sort()[0];
+  if(physical.length)return physical.sort().at(-1);
   return item.releaseKind!=='theatrical'&&item.releaseKind!=='physical'?(validDays([item.releaseDate])[0]||''):'';
 }
-function moviePhase(item,today){
-  if(item.type!=='movie')return 1;
-  const theatrical=theatricalDays(item),digital=digitalDays(item);
-  if(theatrical.length)return 3;
-  const firstDigital=digital.sort()[0]||'';
-  if(firstDigital&&firstDigital>today)return 2;
-  if(firstDigital)return 1;
-  return physicalDays(item).length||effectiveCatalogDate(item)?0:-1;
-}
 export function sortCatalogMetas(items,now=new Date()){
-  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Muscat',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).reduce((o,p)=>(o[p.type]=p.value,o),{});
-  const today=parts.year+'-'+parts.month+'-'+parts.day;
   return [...(Array.isArray(items)?items:[])].sort((a,b)=>{
-    const ap=moviePhase(a,today),bp=moviePhase(b,today);
-    if(ap!==bp)return bp-ap;
     const ad=effectiveCatalogDate(a),bd=effectiveCatalogDate(b);
     if(Boolean(ad)!==Boolean(bd))return ad?-1:1;
     if(ad!==bd)return bd.localeCompare(ad);
