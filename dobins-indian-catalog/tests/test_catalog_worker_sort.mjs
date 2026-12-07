@@ -65,6 +65,14 @@ test('series order follows the latest released episode rather than future schedu
   assert.deepEqual(sortCatalogMetas([scheduled,fresh],now).map(x=>x.name),['New episode','Future schedule']);
 });
 
+test('a later already-released digital event can move a series forward',()=>{
+  const older={type:'series',name:'Later digital',latestEpisodeReleasedAt:'2026-12-05T21:30:00+00:00',
+    availability:[{kind:'digital',date:'2026-12-06'}]};
+  const newer={type:'series',name:'Episode date',latestEpisodeReleasedAt:'2026-12-05T21:30:00+00:00',
+    availability:[{kind:'digital',date:'2026-09-06'}]};
+  assert.deepEqual(sortCatalogMetas([newer,older],now).map(x=>x.name),['Later digital','Episode date']);
+});
+
 test('normalization is applied before pagination by returning the entire sorted list',()=>{
   const rows=Array.from({length:60},(_,i)=>({type:'series',name:'Series '+i,availability:[{kind:'digital',date:'2026-01-01'}]}));
   rows[59].availability=[{kind:'digital',date:'2026-12-01'}];
