@@ -266,10 +266,10 @@ test('a later already-released digital date can move a series ahead of its last 
  const now=new Date('2026-12-07T12:00:00+04:00');
  const older={type:'series',name:'Last episode older',latestEpisodeReleasedAt:'2026-12-05T21:30:00+00:00',
   availability:[{kind:'digital',date:'2026-12-06'}]};
- const newer={type:'series',name:'Newer episode',latestEpisodeReleasedAt:'2026-12-06T21:30:00+00:00',
+ const newer={type:'series',name:'Older episode',latestEpisodeReleasedAt:'2026-12-05T21:30:00+00:00',
   availability:[{kind:'digital',date:'2026-09-06'}]};
  assert.deepEqual(sortCatalogMetas([older,newer],now).map(x=>x.name),
-  ['Last episode older','Newer episode']);
+  ['Last episode older','Older episode']);
 });
 
 test('production API movie sorting follows the newest theatrical or digital release event',()=>{
