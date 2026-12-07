@@ -1,8 +1,8 @@
 """Canonical, type-aware release ordering for all eight regional catalogs.
 
-Movies: theatrical titles first, upcoming OTT-only titles second, already
-streaming titles third. Inside each phase use the latest applicable release
-date, with a later OTT date superseding the theatrical date.
+Movies: order every title by its newest verified release event. Start with the
+latest theatrical date; when a later OTT/digital date is verified, that date
+becomes the sort date. A still later theatrical or digital event moves it again.
 Series: use the latest verified digital release/episode date so newly released seasons and episodes rank correctly.
 """
 import re
@@ -101,19 +101,19 @@ def series_catalog_sort_date(item):
 
 
 def movie_catalog_sort_date(item):
-    """Use later of first theatrical date and latest verified digital arrival."""
+    """Use the newest verified theatrical or OTT/digital release event."""
     theatrical = _theatrical_dates(item)
-    first_theatrical = min(theatrical) if theatrical else ""
+    latest_theatrical = max(theatrical) if theatrical else ""
     latest_digital = _latest_digital_date(item)
-    if first_theatrical or latest_digital:
-        return max(first_theatrical, latest_digital)
+    if latest_theatrical or latest_digital:
+        return max(latest_theatrical, latest_digital)
     physical = _valid_dates([
         *_availability_dates(item, "physical"),
         *(entry.get("date") for entry in item.get("physicalReleases", [])
           if isinstance(entry, dict)),
     ])
     if physical:
-        return min(physical)
+        return max(physical)
     return max(_valid_dates([
         item.get("releaseDate") if item.get("releaseKind") not in ("theatrical", "physical") else None,
     ]), default="")
@@ -155,9 +155,9 @@ def catalog_sort_date(item):
 
 
 def catalog_sort_key(item, today=None):
+    """Sort all titles by the newest applicable release event, newest first."""
     day = catalog_sort_date(item)
-    phase = catalog_sort_phase(item, today)
-    return (phase, bool(day), day, str(item.get("name") or "").casefold())
+    return (bool(day), day, str(item.get("name") or "").casefold())
 
 
 def normalize_catalog_sort_date(item):
