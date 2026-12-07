@@ -300,12 +300,8 @@ test('public movie catalogs serve newest release events first across all pages',
    const enriched=rows.map(item=>enrichCatalogItem(item,metadata[item.id.startsWith('tt')?item.id:'movie|'+item.id]||{}));
    const sortedRows=sortCatalogMetas(enriched,new Date('2026-12-04T12:00:00+04:00'));
    const expected=sortedRows.map(x=>x.id);
-   const phases=sortedRows.map(x=>moviePhase(x,'2026-12-04'));
-   assert.deepEqual(phases,[...phases].sort((a,b)=>b-a),code+' movie release phases are not theatrical-first');
-   for(const phase of [...new Set(phases)]){
-    const dates=sortedRows.filter(x=>moviePhase(x,'2026-12-04')===phase).map(x=>effectiveCatalogDate(x));
-    assert.deepEqual(dates,[...dates].sort().reverse(),code+' movie phase '+phase+' is not newest-to-oldest');
-   }
+   const dates=sortedRows.map(x=>effectiveCatalogDate(x,new Date('2026-12-04T12:00:00+04:00')));
+   assert.deepEqual(dates,[...dates].sort().reverse(),code+' movie release events are not newest-to-oldest');
    const actual=[];
    for(let skip=0;skip<expected.length;skip+=50){
     const route='/catalog/movie/dobins_'+code+'_movie'+(skip?'/skip='+skip:'')+'.json';
