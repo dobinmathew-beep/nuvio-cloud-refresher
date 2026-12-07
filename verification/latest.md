@@ -1,19 +1,19 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-07T12:47:11.078101+04:00 (Oman time)
-**Overall stored outputs:** 3/4 passed
-**This run's scope:** addon — 1/1 passed
+**Checked:** 2026-12-07T12:48:45.172696+04:00 (Oman time)
+**Overall stored outputs:** 2/4 passed
+**This run's scope:** addon — 0/1 passed
 
 | Output | Result |
 |---|---|
-| Addon | PASS |
+| Addon | FAIL |
 | Epg | PASS |
 | Backdrops | FAIL |
 | Reels | PASS |
 
-## Addon — PASS
+## Addon — FAIL
 - **PASS** public manifest: {"name": "The Great Indian Addon", "catalogs": 8}
-- **PASS** all eight public catalog endpoints: {"catalogs": 8, "entries": {"dobins_ml_movie": 133, "dobins_ml_series": 64, "dobins_ta_movie": 122, "dobins_ta_series": 156, "dobins_te_movie": 144, "dobins_te_series": 138, "dobins_hi_movie": 166, "dobins_hi_series": 563}, "source_commit": "13f67deed4cca2b3478156798422c3ab88546f39", "order_checks": {"dobins_ml_movie": {"entries": 133, "order": "canonical-phase-aware-order-match", "newest": "2027-01-29", "oldest": "2025-02-26"}, "dobins_ml_series": {"entries": 64, "order": "canonical-phase-aware-order-match", "newest": "2026-12-14", "oldest": "2011-01-31"}, "dobins_ta_movie": {"entries": 122, "order": "canonical-phase-aware-order-match", "newest": "2026-11-30", "oldest": "2026-02-25"}, "dobi
+- **FAIL** all eight public catalog endpoints: "catalog release-order verification failed: [{\"catalog\": \"dobins_ml_movie\", \"error\": \"dobins_ml_movie public order differs from canonical phase-aware order at index 50: expected tmdb:1149791, got tt10908160\"}, {\"catalog\": \"dobins_ta_movie\", \"error\": \"dobins_ta_movie public order differs from canonical phase-aware order at index 0: expected tmdb:1402181, got tt33772380\"}, {\"catalog\": \"dobins_te_movie\", \"error\": \"dobins_te_movie public order differs from canonical phase-aware order at index 1: expected tmdb:1049064, got tt52803314\"}, {\"catalog\": \"dobins_hi_movie\", \"error\": \"dobins_hi_movie public order differs from canonical phase-aware order at index 0: expected
 - **PASS** public health endpoint: {"checkout": {"ready": false, "configured": false, "provider": "Bank Muscat", "amountMode": "provider-entered"}}
 
 ## Epg — PASS

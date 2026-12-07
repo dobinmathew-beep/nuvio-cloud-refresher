@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-07T12:47:11.078101+04:00",
+  "checked_at": "2026-12-07T12:48:45.172696+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
     "addon": {
-      "status": "pass",
-      "checked_at": "2026-12-07T12:47:11.078101+04:00",
+      "status": "fail",
+      "checked_at": "2026-12-07T12:48:45.172696+04:00",
       "public_url": "https://the-great-indian-addon.vercel.app",
       "checks": [
         {
@@ -19,71 +19,8 @@
         },
         {
           "name": "all eight public catalog endpoints",
-          "status": "pass",
-          "details": {
-            "catalogs": 8,
-            "entries": {
-              "dobins_ml_movie": 133,
-              "dobins_ml_series": 64,
-              "dobins_ta_movie": 122,
-              "dobins_ta_series": 156,
-              "dobins_te_movie": 144,
-              "dobins_te_series": 138,
-              "dobins_hi_movie": 166,
-              "dobins_hi_series": 563
-            },
-            "source_commit": "13f67deed4cca2b3478156798422c3ab88546f39",
-            "order_checks": {
-              "dobins_ml_movie": {
-                "entries": 133,
-                "order": "canonical-phase-aware-order-match",
-                "newest": "2027-01-29",
-                "oldest": "2025-02-26"
-              },
-              "dobins_ml_series": {
-                "entries": 64,
-                "order": "canonical-phase-aware-order-match",
-                "newest": "2026-12-14",
-                "oldest": "2011-01-31"
-              },
-              "dobins_ta_movie": {
-                "entries": 122,
-                "order": "canonical-phase-aware-order-match",
-                "newest": "2026-11-30",
-                "oldest": "2026-02-25"
-              },
-              "dobins_ta_series": {
-                "entries": 156,
-                "order": "canonical-phase-aware-order-match",
-                "newest": "2026-12-14",
-                "oldest": "2000-04-01"
-              },
-              "dobins_te_movie": {
-                "entries": 144,
-                "order": "canonical-phase-aware-order-match",
-                "newest": "2027-03-03",
-                "oldest": "2026-02-25"
-              },
-              "dobins_te_series": {
-                "entries": 138,
-                "order": "canonical-phase-aware-order-match",
-                "newest": "2026-12-18",
-                "oldest": "2001-11-18"
-              },
-              "dobins_hi_movie": {
-                "entries": 166,
-                "order": "canonical-phase-aware-order-match",
-                "newest": "2026-11-27",
-                "oldest": "2020-11-02"
-              },
-              "dobins_hi_series": {
-                "entries": 563,
-                "order": "canonical-phase-aware-order-match",
-                "newest": "2026-12-17",
-                "oldest": "2021-03-08"
-              }
-            }
-          }
+          "status": "fail",
+          "error": "catalog release-order verification failed: [{\"catalog\": \"dobins_ml_movie\", \"error\": \"dobins_ml_movie public order differs from canonical phase-aware order at index 50: expected tmdb:1149791, got tt10908160\"}, {\"catalog\": \"dobins_ta_movie\", \"error\": \"dobins_ta_movie public order differs from canonical phase-aware order at index 0: expected tmdb:1402181, got tt33772380\"}, {\"catalog\": \"dobins_te_movie\", \"error\": \"dobins_te_movie public order differs from canonical phase-aware order at index 1: expected tmdb:1049064, got tt52803314\"}, {\"catalog\": \"dobins_hi_movie\", \"error\": \"dobins_hi_movie public order differs from canonical phase-aware order at index 0: expected tmdb:1640396, got tt52595848\"}]"
         },
         {
           "name": "public health endpoint",
@@ -735,7 +672,7 @@
     }
   },
   "summary": {
-    "passed": 3,
+    "passed": 2,
     "total": 4,
     "status": "fail"
   },
@@ -743,8 +680,8 @@
     "outputs": [
       "addon"
     ],
-    "passed": 1,
+    "passed": 0,
     "total": 1,
-    "status": "pass"
+    "status": "fail"
   }
 }
