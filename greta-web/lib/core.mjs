@@ -26,7 +26,7 @@ function hasMetadataValue(value){return value!==undefined&&value!==null&&value!=
 const EVENT_DATE_FIELDS=new Set(['ottDate','digitalReleaseDate','ottReleaseDate','theatricalReleaseDate','originalReleaseDate','latestEpisodeReleasedAt','latestEpisodeReleaseDate','latestDigitalReleaseDate','firstAired','premiereDate']);
 function mergeCatalogRecords(existing,incoming,keyOf,onlyNewer=false){
  const prior=Array.isArray(existing)?existing:[],next=Array.isArray(incoming)?incoming:[];
- const latestPrior=prior.map(x=>String(x?.released||x?.airdate||x?.date||'').slice(0,10)).filter(x=>/^\\d{4}-\\d{2}-\\d{2}$/.test(x)).sort().at(-1)||'';
+ const latestPrior=prior.map(x=>String(x?.released||x?.airdate||x?.date||'').slice(0,10)).filter(x=>validDays([x]).length).sort().at(-1)||'';
  const additions=onlyNewer?next.filter(x=>String(x?.released||x?.airdate||x?.date||'').slice(0,10)>latestPrior):next;
  const values=[...prior,...additions],map=new Map();
  for(const value of values){
