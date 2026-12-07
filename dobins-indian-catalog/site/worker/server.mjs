@@ -85,7 +85,7 @@ export function enrichCatalogItem(item,metadata={}){
 }
 export function sortCatalogMetas(items,now=new Date()){
   return [...(Array.isArray(items)?items:[])].sort((a,b)=>{
-    const ad=effectiveCatalogDate(a),bd=effectiveCatalogDate(b);
+    const ad=effectiveCatalogDate(a,now),bd=effectiveCatalogDate(b,now);
     if(Boolean(ad)!==Boolean(bd))return ad?-1:1;
     if(ad!==bd)return bd.localeCompare(ad);
     return String(b.name||'').localeCompare(String(a.name||''),'en',{sensitivity:'base'});
