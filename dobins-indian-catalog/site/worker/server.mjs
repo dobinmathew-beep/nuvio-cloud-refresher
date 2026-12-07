@@ -22,7 +22,7 @@ function theatricalDays(item){
   return validDays(values);
 }
 function digitalDays(item){
-  let values=validDays([...availabilityDays(item,'digital'),item.ottDate,item.digitalReleaseDate,item.ottReleaseDate]);
+  let values=validDays([...availabilityDays(item,'digital'),item.ottDate,item.digitalReleaseDate,item.ottReleaseDate,item.ott?.date]);
   if(!values.length&&item.releaseKind==='digital')values=validDays([item.releaseDate]);
   return values;
 }
@@ -30,21 +30,56 @@ function physicalDays(item){
   return validDays([...availabilityDays(item,'physical'),
     ...(Array.isArray(item.physicalReleases)?item.physicalReleases.filter(x=>x&&x.date).map(x=>x.date):[])]);
 }
-function effectiveCatalogDate(item){
+function latestReleasedEpisodeDays(item,today){
+  return validDays((Array.isArray(item.videos)?item.videos:[])
+    .map(video=>video?.released||video?.airdate))
+    .filter(day=>day<=today);
+}
+function effectiveCatalogDate(item,now=new Date()){
   if(item.type==='series'){
-    const episodes=validDays([item.latestEpisodeReleasedAt,item.latestEpisodeReleaseDate,item.latestDigitalReleaseDate]);
+    const episodes=[...validDays([item.latestEpisodeReleasedAt,item.latestEpisodeReleaseDate,item.latestDigitalReleaseDate]),
+      ...latestReleasedEpisodeDays(item,now.toISOString().slice(0,10))];
     const digital=digitalDays(item);
     if(episodes.length||digital.length)return [...episodes,...digital].sort().at(-1)||'';
     return validDays([item.releaseKind==='digital'?item.releaseDate:null,item.firstAired,item.premiereDate]).sort().at(-1)||'';
   }
   const theatrical=theatricalDays(item),digital=digitalDays(item);
-  // Every movie competes on one timeline: its latest verified theatrical or
-  // digital event. A later OTT date supersedes the theatre date; a later
-  // theatrical event can move it forward again. No permanent phase buckets.
   if(theatrical.length||digital.length)return [...theatrical,...digital].sort().at(-1)||'';
   const physical=physicalDays(item);
   if(physical.length)return physical.sort().at(-1);
   return item.releaseKind!=='theatrical'&&item.releaseKind!=='physical'?(validDays([item.releaseDate])[0]||''):'';
+}
+const CATALOG_METADATA_FIELDS=['released','releaseDate','release_date','ottDate','ott','releaseKind','availability','digitalReleaseDate','ottReleaseDate','theatricalReleaseDate','theatricalReleases','originalReleaseDate','hasTheatricalRelease','physicalReleases','latestEpisodeReleasedAt','latestEpisodeReleaseDate','latestDigitalReleaseDate','firstAired','premiereDate','videos','seasons','imdb_id','imdbId','imdb','externals','externalIds','ids'];
+const EVENT_DATE_FIELDS=new Set(['ottDate','digitalReleaseDate','ottReleaseDate','theatricalReleaseDate','originalReleaseDate','latestEpisodeReleasedAt','latestEpisodeReleaseDate','latestDigitalReleaseDate','firstAired','premiereDate']);
+function mergeRecords(existing,incoming,keyOf){
+  const values=[...(Array.isArray(existing)?existing:[]),...(Array.isArray(incoming)?incoming:[])],map=new Map();
+  for(const value of values){if(!value||typeof value!=='object')continue;const key=keyOf(value);if(!map.has(key)){map.set(key,value);continue;}
+    const old=map.get(key),oldDay=String(old.released||old.airdate||old.date||'').slice(0,10),newDay=String(value.released||value.airdate||value.date||'').slice(0,10);
+    map.set(key,newDay>oldDay?{...old,...value}:{...value,...old});
+  }
+  return [...map.values()];
+}
+export function enrichCatalogItem(item,metadata={}){
+  const out={...item};
+  for(const field of CATALOG_METADATA_FIELDS){
+    if(metadata[field]===undefined||metadata[field]===null)continue;
+    const value=metadata[field];
+    if(['availability','theatricalReleases','physicalReleases','videos'].includes(field)){
+      const keyOf=field==='availability'?x=>String(x.kind||'')+'|'+String(x.date||'')+'|'+String((x.platforms||[]).join(',')):
+        field==='videos'?x=>String(x.id||[x.season,x.episode,x.name].join('|')):
+        x=>String(x.date||'')+'|'+String(x.country||x.region||x.territory||'');
+      out[field]=mergeRecords(out[field],value,keyOf);
+    }else if(field==='ott'&&typeof value==='object'){
+      const old=out.ott&&typeof out.ott==='object'?out.ott:{};
+      out.ott={...old,...value,date:[old.date,value.date].filter(Boolean).map(x=>String(x).slice(0,10)).sort().at(-1)};
+    }else if(EVENT_DATE_FIELDS.has(field)){
+      const dates=[out[field],value].filter(Boolean).map(x=>String(x).slice(0,10)).filter(x=>DATE_RE.test(x)).sort();
+      if(dates.length)out[field]=dates.at(-1);
+    }else if(out[field]===undefined||out[field]===null||out[field]===''){
+      out[field]=value;
+    }
+  }
+  return out;
 }
 export function sortCatalogMetas(items,now=new Date()){
   return [...(Array.isArray(items)?items:[])].sort((a,b)=>{
@@ -81,7 +116,7 @@ export default {async fetch(request){const url=new URL(request.url);try{url.path
  else if(url.pathname==='/status.json')response=json(await data('status.json'));
  else if((()=>{const x=url.pathname.match(/^\/stream\/(movie|series)\/((?:tt\d+)|(?:(?:tmdb|tvmaze):\d+))\.json$/);return !!x;})()){const x=url.pathname.match(/^\/stream\/(movie|series)\/((?:tt\d+)|(?:(?:tmdb|tvmaze):\d+))\.json$/);const item=await meta(x[1],x[2]);const streams=item?await freeStreams({type:x[1],id:x[2],metadata:item}):[];response=json({streams});}
  else {const a=url.pathname.match(/^\/art\/(poster|background|logo)\/((?:tt\d+)|(?:(?:movie|series)~(?:tmdb|tvmaze):\d+))$/),m=url.pathname.match(/^\/meta\/(movie|series)\/((?:tt\d+)|(?:(?:tmdb|tvmaze):\d+))\.json$/),c=url.pathname.match(/^\/catalog\/(movie|series)\/(dobins_(?:ml|ta|te|hi)_(?:movie|series))(?:\/(.*))?\.json$/);
-  if(a)response=await art(a[1],a[2],request);else if(m)response=json({meta:await meta(m[1],m[2])});else if(c){const def=catalogDefs.find(d=>d.id===c[2]&&d.type===c[1]);if(!def)response=json({metas:[]});else {let p;try{p=new URLSearchParams(c[3]?decodeURIComponent(c[3]):url.search);}catch{p=new URLSearchParams();}const skip=Math.max(0,parseInt(p.get('skip')||'0',10)||0),search=(p.get('search')||'').toLowerCase();const all=sortCatalogMetas((await data('catalogs.json'))[c[2]]||[]);response=json({metas:all.filter(x=>!search||String(x.name||'').toLowerCase().includes(search)).slice(skip,skip+50).map(m=>({...m,poster:ORIGIN+'/art/poster/'+artId(m.type,m.id)+'?v='+encodeURIComponent(String(m.posterVersion||'1')),background:ORIGIN+'/art/background/'+artId(m.type,m.id),logo:ORIGIN+'/art/logo/'+artId(m.type,m.id)}))});}}else response=json({error:'Not found'},404);
+  if(a)response=await art(a[1],a[2],request);else if(m)response=json({meta:await meta(m[1],m[2])});else if(c){const def=catalogDefs.find(d=>d.id===c[2]&&d.type===c[1]);if(!def)response=json({metas:[]});else {let p;try{p=new URLSearchParams(c[3]?decodeURIComponent(c[3]):url.search);}catch{p=new URLSearchParams();}const skip=Math.max(0,parseInt(p.get('skip')||'0',10)||0),search=(p.get('search')||'').toLowerCase();const details=await data('metadata.json');const source=(await data('catalogs.json'))[c[2]]||[];const all=sortCatalogMetas(source.map(item=>enrichCatalogItem(item,details[metaKey(c[1],item.id)]||{})));response=json({metas:all.filter(x=>!search||String(x.name||'').toLowerCase().includes(search)).slice(skip,skip+50).map(m=>({...m,poster:ORIGIN+'/art/poster/'+artId(m.type,m.id)+'?v='+encodeURIComponent(String(m.posterVersion||'1')),background:ORIGIN+'/art/background/'+artId(m.type,m.id),logo:ORIGIN+'/art/logo/'+artId(m.type,m.id)}))});}}else response=json({error:'Not found'},404);
  }
  return request.method==='HEAD'?new Response(null,{status:response.status,headers:response.headers}):response;
 }};
