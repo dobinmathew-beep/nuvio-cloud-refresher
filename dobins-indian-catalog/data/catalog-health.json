@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-07T09:00:02.388771+00:00",
+  "checkedAt": "2026-12-07T09:11:35.265082+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
   "workerUrl": "https://dobins-indian-catalog.quickfield138.chatgpt.site",
   "state": "degraded",
@@ -12,74 +12,74 @@
         "status.json": "github_raw",
         "metadata.json": "github_raw"
       },
-      "statusTimestampMatches": false,
+      "statusTimestampMatches": true,
       "catalogCountsMatch": true,
       "catalogIdsMatch": true,
       "metadataRecords": 2044,
-      "warning": "Public status.json timestamp is behind the latest GitHub status; catalog data itself is current.",
+      "warning": null,
       "error": null
     },
     {
       "path": "Worker /catalog/movie/dobins_ml_movie.json",
-      "state": "failed",
+      "state": "ok",
       "workerCount": 133,
       "error": null,
-      "catalogState": "worker_catalog_order_mismatch"
+      "catalogState": "ok"
     },
     {
       "path": "Worker /catalog/series/dobins_ml_series.json",
-      "state": "failed",
-      "workerCount": 64,
+      "state": "ok",
+      "workerCount": 65,
       "error": null,
-      "catalogState": "worker_catalog_order_mismatch"
+      "catalogState": "ok"
     },
     {
       "path": "Worker /catalog/movie/dobins_ta_movie.json",
-      "state": "failed",
+      "state": "ok",
       "workerCount": 122,
       "error": null,
-      "catalogState": "worker_catalog_order_mismatch"
+      "catalogState": "ok"
     },
     {
       "path": "Worker /catalog/series/dobins_ta_series.json",
-      "state": "ok",
+      "state": "failed",
       "workerCount": 156,
       "error": null,
-      "catalogState": "ok"
+      "catalogState": "worker_catalog_order_mismatch"
     },
     {
       "path": "Worker /catalog/movie/dobins_te_movie.json",
-      "state": "failed",
+      "state": "ok",
       "workerCount": 144,
       "error": null,
-      "catalogState": "worker_catalog_order_mismatch"
+      "catalogState": "ok"
     },
     {
       "path": "Worker /catalog/series/dobins_te_series.json",
-      "state": "ok",
-      "workerCount": 138,
-      "error": null,
-      "catalogState": "ok"
-    },
-    {
-      "path": "Worker /catalog/movie/dobins_hi_movie.json",
       "state": "failed",
-      "workerCount": 166,
+      "workerCount": 138,
       "error": null,
       "catalogState": "worker_catalog_order_mismatch"
     },
     {
-      "path": "Worker /catalog/series/dobins_hi_series.json",
+      "path": "Worker /catalog/movie/dobins_hi_movie.json",
       "state": "ok",
-      "workerCount": 563,
+      "workerCount": 166,
       "error": null,
       "catalogState": "ok"
+    },
+    {
+      "path": "Worker /catalog/series/dobins_hi_series.json",
+      "state": "failed",
+      "workerCount": 563,
+      "error": null,
+      "catalogState": "worker_catalog_order_mismatch"
     },
     {
       "path": "/meta/* (all regional catalog audits)",
       "state": "ok",
-      "checked": 1486,
-      "passed": 1486,
+      "checked": 1487,
+      "passed": 1487,
       "failed": 0,
       "missingOriginalLanguageField": 581
     },
@@ -155,18 +155,18 @@
       "language": "ml",
       "type": "series",
       "path": "/install/ff/catalog/series/dobins_ml_series.json",
-      "localPublishedCount": 64,
-      "localUniqueIdCount": 64,
+      "localPublishedCount": 65,
+      "localUniqueIdCount": 65,
       "localDuplicateIdCount": 0,
       "localInvalidIdCount": 0,
       "localDuplicateIds": [],
-      "endpointRawCount": 64,
-      "endpointUniqueIdCount": 64,
+      "endpointRawCount": 65,
+      "endpointUniqueIdCount": 65,
       "endpointDuplicateIdCount": 0,
       "endpointInvalidIdCount": 0,
       "endpointPageCounts": [
         50,
-        14
+        15
       ],
       "endpointPageSize": 50,
       "missingIds": [],
@@ -274,18 +274,72 @@
         "name": "Madam Police",
         "releaseDate": "2026-12-14"
       },
-      "endpointReleaseInfoMatchesSortDates": true,
-      "endpointReleaseInfoMismatchCount": 0,
-      "endpointReleaseInfoMismatchSample": [],
-      "displayDatesMatchSortDates": true,
-      "displayReleaseInfoMatchesSortDates": true,
-      "displayDateMismatchCount": 0,
-      "displayDateMismatchSample": [],
-      "sortedNewestToOldest": true,
-      "endpointOrderMatchesLocal": true,
+      "endpointReleaseInfoMatchesSortDates": false,
+      "endpointReleaseInfoMismatchCount": 4,
+      "endpointReleaseInfoMismatchSample": [
+        {
+          "id": "tt25966494",
+          "name": "Ayali",
+          "releaseInfo": "2023-01-26",
+          "effectiveSortDate": "2026-10-24"
+        },
+        {
+          "id": "tt2575614",
+          "name": "Neeya Naana",
+          "releaseInfo": "2016-08-14",
+          "effectiveSortDate": "2026-05-10"
+        },
+        {
+          "id": "tt27671508",
+          "name": "Mathagam",
+          "releaseInfo": "2023-08-18",
+          "effectiveSortDate": "2023-10-19"
+        },
+        {
+          "id": "tt8273246",
+          "name": "As I'm Suffering From Kadhal",
+          "releaseInfo": "2017-06-15",
+          "effectiveSortDate": "2017-06-16"
+        }
+      ],
+      "displayDatesMatchSortDates": false,
+      "displayReleaseInfoMatchesSortDates": false,
+      "displayDateMismatchCount": 4,
+      "displayDateMismatchSample": [
+        {
+          "id": "tt27671508",
+          "name": "Mathagam",
+          "displayReleaseDate": "2023-08-18",
+          "displayReleaseInfo": "2023-08-18",
+          "effectiveSortDate": "2023-10-19"
+        },
+        {
+          "id": "tt25966494",
+          "name": "Ayali",
+          "displayReleaseDate": "2023-01-26",
+          "displayReleaseInfo": "2023-01-26",
+          "effectiveSortDate": "2026-10-24"
+        },
+        {
+          "id": "tt8273246",
+          "name": "As I'm Suffering From Kadhal",
+          "displayReleaseDate": "2017-06-15",
+          "displayReleaseInfo": "2017-06-15",
+          "effectiveSortDate": "2017-06-16"
+        },
+        {
+          "id": "tt2575614",
+          "name": "Neeya Naana",
+          "displayReleaseDate": "2016-08-14",
+          "displayReleaseInfo": "2016-08-14",
+          "effectiveSortDate": "2026-05-10"
+        }
+      ],
+      "sortedNewestToOldest": false,
+      "endpointOrderMatchesLocal": false,
       "missingReleaseDates": 0,
       "latestEntryMatches": true,
-      "state": "ok",
+      "state": "catalog_release_order_mismatch",
       "check": "ok"
     },
     {
@@ -366,18 +420,85 @@
         "name": "Chiranjeevi's Megaverse",
         "releaseDate": "2026-12-18"
       },
-      "endpointReleaseInfoMatchesSortDates": true,
-      "endpointReleaseInfoMismatchCount": 0,
-      "endpointReleaseInfoMismatchSample": [],
-      "displayDatesMatchSortDates": true,
-      "displayReleaseInfoMatchesSortDates": true,
-      "displayDateMismatchCount": 0,
-      "displayDateMismatchSample": [],
-      "sortedNewestToOldest": true,
-      "endpointOrderMatchesLocal": true,
+      "endpointReleaseInfoMatchesSortDates": false,
+      "endpointReleaseInfoMismatchCount": 5,
+      "endpointReleaseInfoMismatchSample": [
+        {
+          "id": "tt40857865",
+          "name": "Jagamae Sangeetham",
+          "releaseInfo": "2026-09-03",
+          "effectiveSortDate": "2026-09-04"
+        },
+        {
+          "id": "tt29225030",
+          "name": "Kumari Srimathi",
+          "releaseInfo": "2023-09-27",
+          "effectiveSortDate": "2023-09-28"
+        },
+        {
+          "id": "tt14932842",
+          "name": "Kudi Yedamaithe",
+          "releaseInfo": "2021-07-15",
+          "effectiveSortDate": "2021-07-16"
+        },
+        {
+          "id": "tt12929228",
+          "name": "Shootout at Alair",
+          "releaseInfo": "2020-12-25",
+          "effectiveSortDate": "2021-02-12"
+        },
+        {
+          "id": "tt12127974",
+          "name": "Locked",
+          "releaseInfo": "2020-03-27",
+          "effectiveSortDate": "2020-04-01"
+        }
+      ],
+      "displayDatesMatchSortDates": false,
+      "displayReleaseInfoMatchesSortDates": false,
+      "displayDateMismatchCount": 5,
+      "displayDateMismatchSample": [
+        {
+          "id": "tt40857865",
+          "name": "Jagamae Sangeetham",
+          "displayReleaseDate": "2026-09-03",
+          "displayReleaseInfo": "2026-09-03",
+          "effectiveSortDate": "2026-09-04"
+        },
+        {
+          "id": "tt29225030",
+          "name": "Kumari Srimathi",
+          "displayReleaseDate": "2023-09-27",
+          "displayReleaseInfo": "2023-09-27",
+          "effectiveSortDate": "2023-09-28"
+        },
+        {
+          "id": "tt14932842",
+          "name": "Kudi Yedamaithe",
+          "displayReleaseDate": "2021-07-15",
+          "displayReleaseInfo": "2021-07-15",
+          "effectiveSortDate": "2021-07-16"
+        },
+        {
+          "id": "tt12929228",
+          "name": "Shootout at Alair",
+          "displayReleaseDate": "2020-12-25",
+          "displayReleaseInfo": "2020-12-25",
+          "effectiveSortDate": "2021-02-12"
+        },
+        {
+          "id": "tt12127974",
+          "name": "Locked",
+          "displayReleaseDate": "2020-03-27",
+          "displayReleaseInfo": "2020-03-27",
+          "effectiveSortDate": "2020-04-01"
+        }
+      ],
+      "sortedNewestToOldest": false,
+      "endpointOrderMatchesLocal": false,
       "missingReleaseDates": 0,
       "latestEntryMatches": true,
-      "state": "ok",
+      "state": "catalog_release_order_mismatch",
       "check": "ok"
     },
     {
@@ -459,27 +580,159 @@
       "missingIds": [],
       "extraIds": [],
       "endpointLatestEntry": {
-        "id": "tmdb:238108",
-        "name": "Call Me Bae",
-        "releaseDate": "2026-12-17"
+        "id": "tt51408055",
+        "name": "Dr. Hassan",
+        "releaseDate": "2026-12-11"
       },
       "localLatestEntry": {
-        "id": "tmdb:238108",
-        "name": "Call Me Bae",
-        "releaseDate": "2026-12-17"
+        "id": "tt51408055",
+        "name": "Dr. Hassan",
+        "releaseDate": "2026-12-11"
       },
-      "endpointReleaseInfoMatchesSortDates": true,
-      "endpointReleaseInfoMismatchCount": 0,
-      "endpointReleaseInfoMismatchSample": [],
-      "displayDatesMatchSortDates": true,
-      "displayReleaseInfoMatchesSortDates": true,
-      "displayDateMismatchCount": 0,
-      "displayDateMismatchSample": [],
-      "sortedNewestToOldest": true,
-      "endpointOrderMatchesLocal": true,
+      "endpointReleaseInfoMatchesSortDates": false,
+      "endpointReleaseInfoMismatchCount": 33,
+      "endpointReleaseInfoMismatchSample": [
+        {
+          "id": "tt14650074",
+          "name": "Dhindora",
+          "releaseInfo": "2026-11-20",
+          "effectiveSortDate": "2026-11-21"
+        },
+        {
+          "id": "tt33094114",
+          "name": "India's Got Latent",
+          "releaseInfo": "2026-10-25",
+          "effectiveSortDate": "2026-11-15"
+        },
+        {
+          "id": "tt40856820",
+          "name": "Chaar Yaar",
+          "releaseInfo": "2026-10-22",
+          "effectiveSortDate": "2026-10-23"
+        },
+        {
+          "id": "tt33144230",
+          "name": "Murshid",
+          "releaseInfo": "2024-08-30",
+          "effectiveSortDate": "2026-08-30"
+        },
+        {
+          "id": "tt33254124",
+          "name": "Cadets",
+          "releaseInfo": "2024-08-30",
+          "effectiveSortDate": "2026-08-30"
+        },
+        {
+          "id": "tt29261323",
+          "name": "Campus Beats",
+          "releaseInfo": "2025-04-10",
+          "effectiveSortDate": "2026-08-07"
+        },
+        {
+          "id": "tt17736900",
+          "name": "Lock Upp",
+          "releaseInfo": "2026-08-05",
+          "effectiveSortDate": "2026-08-06"
+        },
+        {
+          "id": "tt32333001",
+          "name": "Kamen Rider Gavv",
+          "releaseInfo": "2025-12-21",
+          "effectiveSortDate": "2026-08-06"
+        },
+        {
+          "id": "tt11854694",
+          "name": "Special OPS",
+          "releaseInfo": "2025-07-18",
+          "effectiveSortDate": "2026-08-02"
+        },
+        {
+          "id": "tt40856520",
+          "name": "Adarsh Baal Vidyalaya",
+          "releaseInfo": "2026-07-23",
+          "effectiveSortDate": "2026-07-24"
+        }
+      ],
+      "displayDatesMatchSortDates": false,
+      "displayReleaseInfoMatchesSortDates": false,
+      "displayDateMismatchCount": 33,
+      "displayDateMismatchSample": [
+        {
+          "id": "tmdb:238108",
+          "name": "Call Me Bae",
+          "displayReleaseDate": "2026-12-17",
+          "displayReleaseInfo": "2026-12-17",
+          "effectiveSortDate": "2024-09-06"
+        },
+        {
+          "id": "tt14650074",
+          "name": "Dhindora",
+          "displayReleaseDate": "2026-11-20",
+          "displayReleaseInfo": "2026-11-20",
+          "effectiveSortDate": "2026-11-21"
+        },
+        {
+          "id": "tt33094114",
+          "name": "India's Got Latent",
+          "displayReleaseDate": "2026-10-25",
+          "displayReleaseInfo": "2026-10-25",
+          "effectiveSortDate": "2026-11-15"
+        },
+        {
+          "id": "tt40856820",
+          "name": "Chaar Yaar",
+          "displayReleaseDate": "2026-10-22",
+          "displayReleaseInfo": "2026-10-22",
+          "effectiveSortDate": "2026-10-23"
+        },
+        {
+          "id": "tt17736900",
+          "name": "Lock Upp",
+          "displayReleaseDate": "2026-08-05",
+          "displayReleaseInfo": "2026-08-05",
+          "effectiveSortDate": "2026-08-06"
+        },
+        {
+          "id": "tt40856520",
+          "name": "Adarsh Baal Vidyalaya",
+          "displayReleaseDate": "2026-07-23",
+          "displayReleaseInfo": "2026-07-23",
+          "effectiveSortDate": "2026-07-24"
+        },
+        {
+          "id": "tt35674465",
+          "name": "Made in India: A Titan Story",
+          "displayReleaseDate": "2026-06-02",
+          "displayReleaseInfo": "2026-06-02",
+          "effectiveSortDate": "2026-06-03"
+        },
+        {
+          "id": "tt32333001",
+          "name": "Kamen Rider Gavv",
+          "displayReleaseDate": "2025-12-21",
+          "displayReleaseInfo": "2025-12-21",
+          "effectiveSortDate": "2026-08-06"
+        },
+        {
+          "id": "tt31702041",
+          "name": "Perfect Family",
+          "displayReleaseDate": "2025-11-27",
+          "displayReleaseInfo": "2025-11-27",
+          "effectiveSortDate": "2026-06-26"
+        },
+        {
+          "id": "tt37660537",
+          "name": "Two Much with Kajol and Twinkle",
+          "displayReleaseDate": "2025-11-25",
+          "displayReleaseInfo": "2025-11-25",
+          "effectiveSortDate": "2025-11-26"
+        }
+      ],
+      "sortedNewestToOldest": false,
+      "endpointOrderMatchesLocal": false,
       "missingReleaseDates": 0,
       "latestEntryMatches": true,
-      "state": "ok",
+      "state": "catalog_release_order_mismatch",
       "check": "ok"
     }
   ],
@@ -488,230 +741,224 @@
       "catalogId": "dobins_ml_movie",
       "path": "/catalog/movie/dobins_ml_movie.json",
       "localCount": 133,
-      "state": "worker_catalog_order_mismatch",
+      "state": "ok",
       "workerCount": 133,
+      "missingIds": [],
+      "extraIds": [],
+      "sortedNewestToOldest": true,
+      "dateMismatchCount": 0,
+      "dateMismatchSample": []
+    },
+    {
+      "catalogId": "dobins_ml_series",
+      "path": "/catalog/series/dobins_ml_series.json",
+      "localCount": 65,
+      "state": "ok",
+      "workerCount": 65,
+      "missingIds": [],
+      "extraIds": [],
+      "sortedNewestToOldest": true,
+      "dateMismatchCount": 0,
+      "dateMismatchSample": []
+    },
+    {
+      "catalogId": "dobins_ta_movie",
+      "path": "/catalog/movie/dobins_ta_movie.json",
+      "localCount": 122,
+      "state": "ok",
+      "workerCount": 122,
+      "missingIds": [],
+      "extraIds": [],
+      "sortedNewestToOldest": true,
+      "dateMismatchCount": 0,
+      "dateMismatchSample": []
+    },
+    {
+      "catalogId": "dobins_ta_series",
+      "path": "/catalog/series/dobins_ta_series.json",
+      "localCount": 156,
+      "state": "worker_catalog_order_mismatch",
+      "workerCount": 156,
+      "missingIds": [],
+      "extraIds": [],
+      "sortedNewestToOldest": false,
+      "dateMismatchCount": 4,
+      "dateMismatchSample": [
+        {
+          "id": "tt27671508",
+          "releaseDate": "2023-08-18",
+          "releaseInfo": "2023-08-18",
+          "expected": "2023-10-19"
+        },
+        {
+          "id": "tt25966494",
+          "releaseDate": "2023-01-26",
+          "releaseInfo": "2023-01-26",
+          "expected": "2026-10-24"
+        },
+        {
+          "id": "tt8273246",
+          "releaseDate": "2017-06-15",
+          "releaseInfo": "2017-06-15",
+          "expected": "2017-06-16"
+        },
+        {
+          "id": "tt2575614",
+          "releaseDate": "2016-08-14",
+          "releaseInfo": "2016-08-14",
+          "expected": "2026-05-10"
+        }
+      ]
+    },
+    {
+      "catalogId": "dobins_te_movie",
+      "path": "/catalog/movie/dobins_te_movie.json",
+      "localCount": 144,
+      "state": "ok",
+      "workerCount": 144,
+      "missingIds": [],
+      "extraIds": [],
+      "sortedNewestToOldest": true,
+      "dateMismatchCount": 0,
+      "dateMismatchSample": []
+    },
+    {
+      "catalogId": "dobins_te_series",
+      "path": "/catalog/series/dobins_te_series.json",
+      "localCount": 138,
+      "state": "worker_catalog_order_mismatch",
+      "workerCount": 138,
       "missingIds": [],
       "extraIds": [],
       "sortedNewestToOldest": false,
       "dateMismatchCount": 5,
       "dateMismatchSample": [
         {
-          "id": "tmdb:1612811",
-          "releaseDate": "2026-06-11",
-          "releaseInfo": "2026-06-11",
-          "expected": "2026-11-06"
+          "id": "tt40857865",
+          "releaseDate": "2026-09-03",
+          "releaseInfo": "2026-09-03",
+          "expected": "2026-09-04"
         },
         {
-          "id": "tmdb:1244711",
-          "releaseDate": "2026-04-12",
-          "releaseInfo": "2026-04-12",
-          "expected": "2026-12-04"
+          "id": "tt29225030",
+          "releaseDate": "2023-09-27",
+          "releaseInfo": "2023-09-27",
+          "expected": "2023-09-28"
         },
         {
-          "id": "tmdb:1822049",
-          "releaseDate": "2026-03-12",
-          "releaseInfo": "2026-03-12",
-          "expected": "2026-12-10"
+          "id": "tt14932842",
+          "releaseDate": "2021-07-15",
+          "releaseInfo": "2021-07-15",
+          "expected": "2021-07-16"
         },
         {
-          "id": "tmdb:1654912",
-          "releaseDate": "2026-03-12",
-          "releaseInfo": "2026-03-12",
-          "expected": "2026-12-03"
+          "id": "tt12929228",
+          "releaseDate": "2020-12-25",
+          "releaseInfo": "2020-12-25",
+          "expected": "2021-02-12"
         },
         {
-          "id": "tt32086077",
-          "releaseDate": "2025-02-26",
-          "releaseInfo": "2025-02-26",
-          "expected": "2025-03-03"
+          "id": "tt12127974",
+          "releaseDate": "2020-03-27",
+          "releaseInfo": "2020-03-27",
+          "expected": "2020-04-01"
         }
       ]
-    },
-    {
-      "catalogId": "dobins_ml_series",
-      "path": "/catalog/series/dobins_ml_series.json",
-      "localCount": 64,
-      "state": "worker_catalog_order_mismatch",
-      "workerCount": 64,
-      "missingIds": [
-        "tt14682792",
-        "tt14803240",
-        "tt27327486",
-        "tt30632873"
-      ],
-      "extraIds": [
-        "tmdb:224729",
-        "tmdb:236425",
-        "tmdb:275991",
-        "tmdb:338501"
-      ],
-      "sortedNewestToOldest": false,
-      "dateMismatchCount": 4,
-      "dateMismatchSample": [
-        {
-          "id": "tmdb:275991",
-          "releaseDate": "2023-02-06",
-          "releaseInfo": "2023-02-06",
-          "expected": ""
-        },
-        {
-          "id": "tmdb:236425",
-          "releaseDate": "2022-04-11",
-          "releaseInfo": "2022-04-11",
-          "expected": ""
-        },
-        {
-          "id": "tmdb:224729",
-          "releaseDate": "2020-09-21",
-          "releaseInfo": "2020-09-21",
-          "expected": ""
-        },
-        {
-          "id": "tmdb:338501",
-          "releaseDate": "2020-09-07",
-          "releaseInfo": "2020-09-07",
-          "expected": ""
-        }
-      ]
-    },
-    {
-      "catalogId": "dobins_ta_movie",
-      "path": "/catalog/movie/dobins_ta_movie.json",
-      "localCount": 122,
-      "state": "worker_catalog_order_mismatch",
-      "workerCount": 122,
-      "missingIds": [],
-      "extraIds": [],
-      "sortedNewestToOldest": false,
-      "dateMismatchCount": 1,
-      "dateMismatchSample": [
-        {
-          "id": "tt0479751",
-          "releaseDate": "2007-08-06",
-          "releaseInfo": "2007-08-06",
-          "expected": "2013-03-01"
-        }
-      ]
-    },
-    {
-      "catalogId": "dobins_ta_series",
-      "path": "/catalog/series/dobins_ta_series.json",
-      "localCount": 156,
-      "state": "ok",
-      "workerCount": 156,
-      "missingIds": [],
-      "extraIds": [],
-      "sortedNewestToOldest": true,
-      "dateMismatchCount": 0,
-      "dateMismatchSample": []
-    },
-    {
-      "catalogId": "dobins_te_movie",
-      "path": "/catalog/movie/dobins_te_movie.json",
-      "localCount": 144,
-      "state": "worker_catalog_order_mismatch",
-      "workerCount": 144,
-      "missingIds": [],
-      "extraIds": [],
-      "sortedNewestToOldest": false,
-      "dateMismatchCount": 6,
-      "dateMismatchSample": [
-        {
-          "id": "tmdb:1022453",
-          "releaseDate": "2026-08-01",
-          "releaseInfo": "2026-08-01",
-          "expected": "2026-09-01"
-        },
-        {
-          "id": "tmdb:857598",
-          "releaseDate": "2024-04-12",
-          "releaseInfo": "2024-04-12",
-          "expected": "2024-05-12"
-        },
-        {
-          "id": "tmdb:256040",
-          "releaseDate": "2015-10-07",
-          "releaseInfo": "2015-10-07",
-          "expected": "2020-06-11"
-        },
-        {
-          "id": "tt2631186",
-          "releaseDate": "2015-09-07",
-          "releaseInfo": "2015-09-07",
-          "expected": "2020-06-11"
-        },
-        {
-          "id": "tmdb:193197",
-          "releaseDate": "2013-11-01",
-          "releaseInfo": "2013-11-01",
-          "expected": "2025-07-03"
-        },
-        {
-          "id": "tt2198161",
-          "releaseDate": "2013-11-01",
-          "releaseInfo": "2013-11-01",
-          "expected": "2025-07-03"
-        }
-      ]
-    },
-    {
-      "catalogId": "dobins_te_series",
-      "path": "/catalog/series/dobins_te_series.json",
-      "localCount": 138,
-      "state": "ok",
-      "workerCount": 138,
-      "missingIds": [],
-      "extraIds": [],
-      "sortedNewestToOldest": true,
-      "dateMismatchCount": 0,
-      "dateMismatchSample": []
     },
     {
       "catalogId": "dobins_hi_movie",
       "path": "/catalog/movie/dobins_hi_movie.json",
       "localCount": 166,
-      "state": "worker_catalog_order_mismatch",
-      "workerCount": 166,
-      "missingIds": [],
-      "extraIds": [],
-      "sortedNewestToOldest": false,
-      "dateMismatchCount": 2,
-      "dateMismatchSample": [
-        {
-          "id": "tmdb:1291608",
-          "releaseDate": "2025-05-12",
-          "releaseInfo": "2025-05-12",
-          "expected": "2026-12-03"
-        },
-        {
-          "id": "tmdb:12259",
-          "releaseDate": "1975-11-10",
-          "releaseInfo": "1975-11-10",
-          "expected": "2025-12-12"
-        }
-      ]
-    },
-    {
-      "catalogId": "dobins_hi_series",
-      "path": "/catalog/series/dobins_hi_series.json",
-      "localCount": 563,
       "state": "ok",
-      "workerCount": 563,
+      "workerCount": 166,
       "missingIds": [],
       "extraIds": [],
       "sortedNewestToOldest": true,
       "dateMismatchCount": 0,
       "dateMismatchSample": []
+    },
+    {
+      "catalogId": "dobins_hi_series",
+      "path": "/catalog/series/dobins_hi_series.json",
+      "localCount": 563,
+      "state": "worker_catalog_order_mismatch",
+      "workerCount": 563,
+      "missingIds": [],
+      "extraIds": [],
+      "sortedNewestToOldest": false,
+      "dateMismatchCount": 33,
+      "dateMismatchSample": [
+        {
+          "id": "tmdb:238108",
+          "releaseDate": "2026-12-17",
+          "releaseInfo": "2026-12-17",
+          "expected": "2024-09-06"
+        },
+        {
+          "id": "tt14650074",
+          "releaseDate": "2026-11-20",
+          "releaseInfo": "2026-11-20",
+          "expected": "2026-11-21"
+        },
+        {
+          "id": "tt33094114",
+          "releaseDate": "2026-10-25",
+          "releaseInfo": "2026-10-25",
+          "expected": "2026-11-15"
+        },
+        {
+          "id": "tt40856820",
+          "releaseDate": "2026-10-22",
+          "releaseInfo": "2026-10-22",
+          "expected": "2026-10-23"
+        },
+        {
+          "id": "tt17736900",
+          "releaseDate": "2026-08-05",
+          "releaseInfo": "2026-08-05",
+          "expected": "2026-08-06"
+        },
+        {
+          "id": "tt40856520",
+          "releaseDate": "2026-07-23",
+          "releaseInfo": "2026-07-23",
+          "expected": "2026-07-24"
+        },
+        {
+          "id": "tt35674465",
+          "releaseDate": "2026-06-02",
+          "releaseInfo": "2026-06-02",
+          "expected": "2026-06-03"
+        },
+        {
+          "id": "tt32333001",
+          "releaseDate": "2025-12-21",
+          "releaseInfo": "2025-12-21",
+          "expected": "2026-08-06"
+        },
+        {
+          "id": "tt31702041",
+          "releaseDate": "2025-11-27",
+          "releaseInfo": "2025-11-27",
+          "expected": "2026-06-26"
+        },
+        {
+          "id": "tt37660537",
+          "releaseDate": "2025-11-25",
+          "releaseInfo": "2025-11-25",
+          "expected": "2025-11-26"
+        }
+      ]
     }
   ],
   "workerCatalogSummary": {
     "checked": 8,
-    "failed": 5
+    "failed": 3
   },
   "regionalMetadataAudit": {
     "state": "ok",
-    "checked": 1486,
-    "passed": 1486,
+    "checked": 1487,
+    "passed": 1487,
     "failed": 0,
     "missingOriginalLanguageField": 581,
     "languageMetadataConflicts": 0,
@@ -729,8 +976,8 @@
   },
   "malayalamMetadataAudit": {
     "state": "ok",
-    "checked": 1486,
-    "passed": 1486,
+    "checked": 1487,
+    "passed": 1487,
     "failed": 0,
     "missingOriginalLanguageField": 581,
     "languageMetadataConflicts": 0,
@@ -750,7 +997,7 @@
     "checked": 8,
     "failed": 0,
     "possibleTruncationOrLag": 0,
-    "countMismatches": 0,
+    "countMismatches": 3,
     "firstPageSize50": [
       "dobins_ml_movie",
       "dobins_ml_series",
