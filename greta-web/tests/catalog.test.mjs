@@ -252,6 +252,16 @@ test('series sorting uses the latest released episode date from merged episode m
   ['New episode series','Older series']);
 });
 
+test('series sort by the latest released episode, not a future episode schedule',()=>{
+ const now=new Date('2026-12-07T12:00:00+04:00');
+ const scheduled={type:'series',name:'Future schedule',latestEpisodeReleasedAt:'2026-12-05T21:30:00+00:00',
+  nextEpisodeReleaseAt:'2026-12-12T21:30:00+00:00',availability:[{kind:'digital',date:'2026-12-12'}]};
+ const fresh={type:'series',name:'Newly released episode',latestEpisodeReleasedAt:'2026-12-06T21:30:00+00:00',
+  nextEpisodeReleaseAt:'2026-12-13T21:30:00+00:00',availability:[{kind:'digital',date:'2026-12-13'}]};
+ assert.deepEqual(sortCatalogMetas([scheduled,fresh],now).map(x=>x.name),
+  ['Newly released episode','Future schedule']);
+});
+
 test('production API movie sorting follows the newest theatrical or digital release event',()=>{
  const now=new Date('2026-12-04T12:00:00+04:00');
  const rows=[
