@@ -36,9 +36,11 @@ function latestReleasedEpisodeDays(item,today){
     .filter(day=>day<=today);
 }
 function effectiveCatalogDate(item,now=new Date()){
+  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Muscat',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).reduce((o,p)=>(o[p.type]=p.value,o),{});
+  const today=parts.year+'-'+parts.month+'-'+parts.day;
   if(item.type==='series'){
     const episodes=[...validDays([item.latestEpisodeReleasedAt,item.latestEpisodeReleaseDate,item.latestDigitalReleaseDate]),
-      ...latestReleasedEpisodeDays(item,now.toISOString().slice(0,10))];
+      ...latestReleasedEpisodeDays(item,today)];
     const digital=digitalDays(item);
     if(episodes.length||digital.length)return [...episodes,...digital].sort().at(-1)||'';
     return validDays([item.releaseKind==='digital'?item.releaseDate:null,item.firstAired,item.premiereDate]).sort().at(-1)||'';
