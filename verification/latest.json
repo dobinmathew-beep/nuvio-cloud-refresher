@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-08T19:24:22.035384+04:00",
+  "checked_at": "2026-12-08T19:25:20.094143+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
@@ -101,28 +101,28 @@
     },
     "epg": {
       "status": "pass",
-      "checked_at": "2026-12-08T16:49:43.029955+04:00",
+      "checked_at": "2026-12-08T19:25:20.094143+04:00",
       "public_url": "https://dobin-india-epg-feed.quickfield138.chatgpt.site",
       "checks": [
         {
           "name": "public status and freshness",
           "status": "pass",
           "details": {
-            "revision": "39ae3673-b296-4580-ae4a-e4bbe3165ff3",
-            "checked_utc": "2026-12-08T12:46:08.725271+00:00",
+            "revision": "eb69ec51-9fde-49db-baac-dd06c458bd34",
+            "checked_utc": "2026-12-08T15:23:53.136862+00:00",
             "matched_ids": 595,
             "playlist_channel_ids": 827,
             "unresolved_ids": 232,
-            "programmes": 65889
+            "programmes": 63523
           }
         },
         {
           "name": "published XMLTV",
           "status": "pass",
           "details": {
-            "bytes": 1865541,
+            "bytes": 1815987,
             "channels": 595,
-            "programmes": 65889
+            "programmes": 63523
           }
         },
         {
@@ -143,7 +143,7 @@
           "name": "Source_Crosscheck_Report.csv",
           "status": "pass",
           "details": {
-            "rows": 4484
+            "rows": 4481
           }
         },
         {
@@ -169,7 +169,6 @@
           "status": "pass",
           "details": {
             "keys": [
-              "India_EPG.xml",
               "airtel.xml",
               "ca.xml",
               "dishtv.xml",
@@ -178,7 +177,8 @@
               "jiotv.xml",
               "m3u-dishtv.xml",
               "open-india.xml",
-              "pw.xml"
+              "pw.xml",
+              "samsung-in.xml"
             ]
           }
         }
@@ -741,7 +741,7 @@
   },
   "scope": {
     "outputs": [
-      "addon"
+      "epg"
     ],
     "passed": 1,
     "total": 1,
