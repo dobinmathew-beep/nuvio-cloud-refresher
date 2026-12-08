@@ -1,8 +1,8 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-08T16:44:06.741812+04:00 (Oman time)
+**Checked:** 2026-12-08T16:49:43.029955+04:00 (Oman time)
 **Overall stored outputs:** 3/4 passed
-**This run's scope:** backdrops, reels — 1/2 passed
+**This run's scope:** epg — 1/1 passed
 
 | Output | Result |
 |---|---|
@@ -17,13 +17,13 @@
 - **PASS** public health endpoint: {"checkout": {"ready": false, "configured": false, "provider": "Bank Muscat", "amountMode": "provider-entered"}}
 
 ## Epg — PASS
-- **PASS** public status and freshness: {"revision": "bfcf6669-c42a-4e3f-9dfd-31923f6c9ef9", "checked_utc": "2026-12-08T04:06:00.763480+00:00", "matched_ids": 595, "playlist_channel_ids": 827, "unresolved_ids": 232, "programmes": 65370}
-- **PASS** published XMLTV: {"bytes": 1956054, "channels": 595, "programmes": 65370}
+- **PASS** public status and freshness: {"revision": "39ae3673-b296-4580-ae4a-e4bbe3165ff3", "checked_utc": "2026-12-08T12:46:08.725271+00:00", "matched_ids": 595, "playlist_channel_ids": 827, "unresolved_ids": 232, "programmes": 65889}
+- **PASS** published XMLTV: {"bytes": 1865541, "channels": 595, "programmes": 65889}
 - **PASS** Channel_Matching_Report.csv: {"rows": 827}
 - **PASS** Unresolved_Channels.csv: {"rows": 232}
-- **PASS** Source_Crosscheck_Report.csv: {"rows": 4481}
+- **PASS** Source_Crosscheck_Report.csv: {"rows": 4484}
 - **PASS** Validation_Summary.json: {"keys": ["checked_utc", "playlist_url", "playlist_sha256", "playlist_channel_ids", "matched_ids", "unresolved_ids", "programmes", "sources_with_parsed_guides", "selected_source_counts", "programme_source_counts"]}
-- **PASS** Source_Health_Report.json: {"keys": ["airtel.xml", "ca.xml", "dishtv.xml", "free-epg.xml", "guide.xml", "jiotv.xml", "m3u-dishtv.xml", "open-india.xml", "pw.xml", "samsung-in.xml"]}
+- **PASS** Source_Health_Report.json: {"keys": ["India_EPG.xml", "airtel.xml", "ca.xml", "dishtv.xml", "free-epg.xml", "guide.xml", "jiotv.xml", "m3u-dishtv.xml", "open-india.xml", "pw.xml"]}
 
 ## Backdrops — FAIL
 {
