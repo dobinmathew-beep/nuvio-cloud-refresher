@@ -1,25 +1,27 @@
 {
-  "checked_at": "2026-12-08T05:28:10.233752+04:00",
+  "checked_at": "2026-12-08T06:12:24.433238+04:00",
   "results": [
     {
       "component": "media",
-      "due": "2026-12-08T04:00:00+04:00",
+      "due": "2026-12-08T06:00:00+04:00",
       "verification_error": "independent public verification failed: backdrops: independent public verification failed",
       "state": "catch-up-dispatched"
     },
     {
       "component": "addon",
-      "due": "2026-12-08T04:00:00+04:00",
-      "state": "fresh"
+      "due": "2026-12-08T06:00:00+04:00",
+      "verification_error": "public catalog health report is stale for the current cycle",
+      "state": "catch-up-dispatched"
     },
     {
       "component": "epg",
-      "due": "2026-12-08T04:00:00+04:00",
-      "state": "fresh"
+      "due": "2026-12-08T06:00:00+04:00",
+      "state": "catch-up-dispatched"
     }
   ],
   "errors": [
-    "media: independent public verification failed: backdrops: independent public verification failed"
+    "media: independent public verification failed: backdrops: independent public verification failed",
+    "addon: public catalog health report is stale for the current cycle"
   ],
   "warnings": []
 }
