@@ -499,11 +499,11 @@
             "score": 100.0
           },
           {
-            "id": "1405296",
+            "id": "636297",
             "score": 100.0
           },
           {
-            "id": "636297",
+            "id": "1405296",
             "score": 100.0
           }
         ]
@@ -1543,6 +1543,81 @@
     }
   },
   {
+    "name": "Khushi - The Princess of the Jungle",
+    "language": "malayalam",
+    "type": "series",
+    "ottDate": "2026-04-15",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "ManoramaMAX"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "69df08dbeb1fc7a84c1e3bda",
+      "platform": "ManoramaMAX",
+      "title": "Khushi - The Princess of the Jungle",
+      "createdAt": "2026-04-15T03:41:15.494Z",
+      "genre": "Animation, Adventure, Kids",
+      "imdbRating": null,
+      "languages": [
+        "Malayalam"
+      ],
+      "releaseDate": "2026-04-15",
+      "source_verified": true,
+      "type": "Series",
+      "updatedAt": "2026-04-15T03:41:15.494Z",
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Khushi - The Princess of the Jungle",
+            "Khushi"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
     "name": "Marpu - Not For You, But For The Future",
     "language": "telugu",
     "type": "movie",
@@ -1601,81 +1676,6 @@
           "queries": [
             "Marpu - Not For You, But For The Future",
             "Marpu"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
-    "name": "Khushi - The Princess of the Jungle",
-    "language": "malayalam",
-    "type": "series",
-    "ottDate": "2026-04-15",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "ManoramaMAX"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "69df08dbeb1fc7a84c1e3bda",
-      "platform": "ManoramaMAX",
-      "title": "Khushi - The Princess of the Jungle",
-      "createdAt": "2026-04-15T03:41:15.494Z",
-      "genre": "Animation, Adventure, Kids",
-      "imdbRating": null,
-      "languages": [
-        "Malayalam"
-      ],
-      "releaseDate": "2026-04-15",
-      "source_verified": true,
-      "type": "Series",
-      "updatedAt": "2026-04-15T03:41:15.494Z",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Khushi - The Princess of the Jungle",
-            "Khushi"
           ]
         }
       ],
@@ -3046,7 +3046,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -3704,125 +3705,6 @@
     }
   },
   {
-    "name": "Anaganaga O Sukravaram",
-    "language": "telugu",
-    "type": "movie",
-    "ottDate": "2026-07-19",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "ETV Win"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6a5c69856089cba51a11c572",
-      "platform": "ETV Win",
-      "title": "Anaganaga O Sukravaram",
-      "createdAt": "2026-07-19T06:07:01.506Z",
-      "genre": "Drama, Emotional Thriller",
-      "imdbRating": null,
-      "languages": [
-        "Telugu"
-      ],
-      "original_language": "Telugu",
-      "releaseDate": "2026-07-19",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-07-21T05:36:57.312Z",
-      "posterUrl": "https://image.tmdb.org/t/p/w300/jBU7czdumUn86vkfRJ9qy3aPm5g.jpg",
-      "tmdbDetails": {
-        "tmdbId": 1734432,
-        "director": "Avinash Manchiraju",
-        "cast": [
-          {
-            "name": "Indraja",
-            "character": "Lakshmi"
-          },
-          {
-            "name": "Mohana Sree Suraaga",
-            "character": "Meghana"
-          },
-          {
-            "name": "Sree Saran",
-            "character": "Rahul"
-          },
-          {
-            "name": "Sunitha Manohar",
-            "character": ""
-          }
-        ],
-        "overview": "After the loss of her father, Meghana buries herself in work while her overprotective mother, Lakshmi, tries to control every aspect of her life. But when a mysterious twist swaps their bodies for a day, the mother-daughter duo are forced to live each other's struggles, secrets, and emotions. As chaos turns into understanding, one question remains: what caused the swap in the first place?",
-        "runtime": 34,
-        "genres": [
-          "Family",
-          "Drama",
-          "Comedy"
-        ],
-        "originalLanguage": "en",
-        "spokenLanguages": [
-          "Telugu"
-        ],
-        "releaseDate": "2026-07-19",
-        "voteAverage": null,
-        "trailerKey": "YLOClw5ZZW8",
-        "fetchedAt": "2026-10-15T16:29:44.792Z"
-      },
-      "tmdbId": 1734432,
-      "votes": 1,
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "source_id_found_provider_verification_failed",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": 1734432,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB direct source ID",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Anaganaga O Sukravaram"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Welcome to the Jungle",
     "language": "hindi",
     "type": "movie",
@@ -3971,6 +3853,125 @@
         ]
       },
       "ambiguousCandidateMatch": true,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
+    "name": "Anaganaga O Sukravaram",
+    "language": "telugu",
+    "type": "movie",
+    "ottDate": "2026-07-19",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "ETV Win"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "6a5c69856089cba51a11c572",
+      "platform": "ETV Win",
+      "title": "Anaganaga O Sukravaram",
+      "createdAt": "2026-07-19T06:07:01.506Z",
+      "genre": "Drama, Emotional Thriller",
+      "imdbRating": null,
+      "languages": [
+        "Telugu"
+      ],
+      "original_language": "Telugu",
+      "releaseDate": "2026-07-19",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-07-21T05:36:57.312Z",
+      "posterUrl": "https://image.tmdb.org/t/p/w300/jBU7czdumUn86vkfRJ9qy3aPm5g.jpg",
+      "tmdbDetails": {
+        "tmdbId": 1734432,
+        "director": "Avinash Manchiraju",
+        "cast": [
+          {
+            "name": "Indraja",
+            "character": "Lakshmi"
+          },
+          {
+            "name": "Mohana Sree Suraaga",
+            "character": "Meghana"
+          },
+          {
+            "name": "Sree Saran",
+            "character": "Rahul"
+          },
+          {
+            "name": "Sunitha Manohar",
+            "character": ""
+          }
+        ],
+        "overview": "After the loss of her father, Meghana buries herself in work while her overprotective mother, Lakshmi, tries to control every aspect of her life. But when a mysterious twist swaps their bodies for a day, the mother-daughter duo are forced to live each other's struggles, secrets, and emotions. As chaos turns into understanding, one question remains: what caused the swap in the first place?",
+        "runtime": 34,
+        "genres": [
+          "Family",
+          "Drama",
+          "Comedy"
+        ],
+        "originalLanguage": "en",
+        "spokenLanguages": [
+          "Telugu"
+        ],
+        "releaseDate": "2026-07-19",
+        "voteAverage": null,
+        "trailerKey": "YLOClw5ZZW8",
+        "fetchedAt": "2026-10-15T16:29:44.792Z"
+      },
+      "tmdbId": 1734432,
+      "votes": 1,
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "source_id_found_provider_verification_failed",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": 1734432,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB direct source ID",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Anaganaga O Sukravaram"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
       "providersAttempted": [
         "IMDb suggestion index",
         "TMDB source ID/detail lookup",
@@ -4313,7 +4314,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4638,80 +4640,6 @@
     }
   },
   {
-    "name": "Uthutha Herolu",
-    "language": "telugu",
-    "type": "movie",
-    "ottDate": "2026-05-21",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "ETV Win"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6a0e807fffe2674e7ae98250",
-      "title": "Uthutha Herolu",
-      "platform": "ETV Win",
-      "createdAt": "2026-05-21T03:48:15.770Z",
-      "genre": "Crime Comedy",
-      "imdbRating": null,
-      "languages": [
-        "Telugu"
-      ],
-      "releaseDate": "2026-05-21",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-05-21T03:48:15.770Z",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Uthutha Herolu"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Manipur Files",
     "language": "hindi",
     "type": "movie",
@@ -4900,6 +4828,80 @@
     }
   },
   {
+    "name": "Uthutha Herolu",
+    "language": "telugu",
+    "type": "movie",
+    "ottDate": "2026-05-21",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "ETV Win"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "6a0e807fffe2674e7ae98250",
+      "title": "Uthutha Herolu",
+      "platform": "ETV Win",
+      "createdAt": "2026-05-21T03:48:15.770Z",
+      "genre": "Crime Comedy",
+      "imdbRating": null,
+      "languages": [
+        "Telugu"
+      ],
+      "releaseDate": "2026-05-21",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-05-21T03:48:15.770Z",
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Uthutha Herolu"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
     "name": "Vani Na Rani",
     "language": "telugu",
     "type": "movie",
@@ -5074,7 +5076,8 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -5180,7 +5183,6 @@
           "status": "ambiguous",
           "candidateIds": [
             "tt40430802",
-            "tt0169756",
             "tt10509944",
             "tt37539349"
           ]
@@ -5190,85 +5192,16 @@
         "provider": "IMDb suggestion index",
         "candidateIds": [
           "tt40430802",
-          "tt0169756",
           "tt10509944",
           "tt37539349"
         ],
         "scores": [
           100.0,
           100.0,
-          100.0,
           100.0
         ]
       },
       "ambiguousCandidateMatch": true,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
-    "name": "Chitti Thalli",
-    "language": "telugu",
-    "type": "movie",
-    "ottDate": "2026-04-12",
-    "reason": "Provider identity found but metadata is incomplete: poster, description",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "ETV Win"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "69db1544eb1fc7a84cedc6c7",
-      "title": "Chitti Thalli",
-      "platform": "ETV Win",
-      "createdAt": "2026-04-12T03:45:08.800Z",
-      "genre": "Family, Drama",
-      "imdbRating": null,
-      "languages": [
-        "Telugu"
-      ],
-      "releaseDate": "2026-04-12",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-04-12T03:45:08.800Z",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
       "providersAttempted": [
         "IMDb suggestion index",
         "TMDB source ID/detail lookup",
@@ -5411,7 +5344,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -5442,6 +5376,73 @@
         ]
       },
       "ambiguousCandidateMatch": true,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
+    "name": "Chitti Thalli",
+    "language": "telugu",
+    "type": "movie",
+    "ottDate": "2026-04-12",
+    "reason": "Provider identity found but metadata is incomplete: poster, description",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "ETV Win"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "69db1544eb1fc7a84cedc6c7",
+      "title": "Chitti Thalli",
+      "platform": "ETV Win",
+      "createdAt": "2026-04-12T03:45:08.800Z",
+      "genre": "Family, Drama",
+      "imdbRating": null,
+      "languages": [
+        "Telugu"
+      ],
+      "releaseDate": "2026-04-12",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-04-12T03:45:08.800Z",
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
       "providersAttempted": [
         "IMDb suggestion index",
         "TMDB source ID/detail lookup",
@@ -5571,7 +5572,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -5987,7 +5989,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -6158,7 +6161,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -6244,7 +6248,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
