@@ -1,8 +1,8 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-08T22:49:12.280479+04:00 (Oman time)
+**Checked:** 2026-12-09T04:37:19.392539+04:00 (Oman time)
 **Overall stored outputs:** 3/4 passed
-**This run's scope:** addon — 1/1 passed
+**This run's scope:** backdrops, reels — 1/2 passed
 
 | Output | Result |
 |---|---|
@@ -27,7 +27,7 @@
 
 ## Backdrops — FAIL
 {
-  "day": "2026-12-08",
+  "day": "2026-12-09",
   "statuses": 160,
   "images": 16,
   "states": {
@@ -35,10 +35,6 @@
     "cached": 0
   },
   "errors": [
-    {
-      "status": "tamil/movies/spotlight",
-      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt32909364\", \"name\": \"Mookuthi Amman 2\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-    },
     {
       "status": "tamil/movies/wall",
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt32909364\", \"name\": \"Mookuthi Amman 2\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
@@ -52,7 +48,7 @@
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt32909364\", \"name\": \"Mookuthi Amman 2\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
-      "status": "tamil/movies/duo",
+      "status": "tamil/movies/spotlight",
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt32909364\", \"name\": \"Mookuthi Amman 2\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
@@ -64,7 +60,11 @@
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt32909364\", \"name\": \"Mookuthi Amman 2\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
-      "status": "t
+      "status": "tamil/movies/polaroid",
+      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt32909364\", \"name\": \"Mookuthi Amman 2\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+    },
+    {
+      "status
 
 ## Reels — PASS
 - **PASS** hindi: 50.0
