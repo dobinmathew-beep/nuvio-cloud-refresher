@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-09T04:37:19.392539+04:00",
+  "checked_at": "2026-12-09T04:43:43.747023+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
@@ -101,42 +101,42 @@
     },
     "epg": {
       "status": "pass",
-      "checked_at": "2026-12-08T22:44:13.327400+04:00",
+      "checked_at": "2026-12-09T04:43:43.747023+04:00",
       "public_url": "https://dobin-india-epg-feed.quickfield138.chatgpt.site",
       "checks": [
         {
           "name": "public status and freshness",
           "status": "pass",
           "details": {
-            "revision": "11a8aff4-f914-404c-bf55-6336dfcb8581",
-            "checked_utc": "2026-12-08T18:41:25.308014+00:00",
+            "revision": "fe13e76a-b249-4523-b628-9db8df59402c",
+            "checked_utc": "2026-12-09T00:37:41.315776+00:00",
             "matched_ids": 597,
-            "playlist_channel_ids": 827,
-            "unresolved_ids": 230,
-            "programmes": 62479
+            "playlist_channel_ids": 828,
+            "unresolved_ids": 231,
+            "programmes": 66111
           }
         },
         {
           "name": "published XMLTV",
           "status": "pass",
           "details": {
-            "bytes": 1752990,
+            "bytes": 2019579,
             "channels": 597,
-            "programmes": 62479
+            "programmes": 66111
           }
         },
         {
           "name": "Channel_Matching_Report.csv",
           "status": "pass",
           "details": {
-            "rows": 827
+            "rows": 828
           }
         },
         {
           "name": "Unresolved_Channels.csv",
           "status": "pass",
           "details": {
-            "rows": 230
+            "rows": 231
           }
         },
         {
@@ -741,11 +741,10 @@
   },
   "scope": {
     "outputs": [
-      "backdrops",
-      "reels"
+      "epg"
     ],
     "passed": 1,
-    "total": 2,
-    "status": "fail"
+    "total": 1,
+    "status": "pass"
   }
 }
