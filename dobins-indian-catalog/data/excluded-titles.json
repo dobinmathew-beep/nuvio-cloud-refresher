@@ -1,16 +1,17 @@
 {
-  "generatedAt": "2026-12-09T04:37:29.086995+04:00",
+  "generatedAt": "2026-12-09T05:23:03.636865+04:00",
   "policy": "Complete source-detected exclusion ledger; only explicitly conflicting original-language evidence is classified as a language conflict. Missing language remains recoverable/diagnostic.",
-  "count": 92,
+  "count": 94,
   "byLanguage": {
     "malayalam": 20,
-    "tamil": 16,
-    "telugu": 27,
-    "hindi": 29
+    "tamil": 15,
+    "telugu": 29,
+    "hindi": 30
   },
   "byReasonCategory": {
     "metadata_incomplete": 11,
-    "identity_unresolved": 64,
+    "identity_unresolved": 63,
+    "source_not_rediscovered": 3,
     "explicit_language_conflict": 17
   },
   "items": [
@@ -114,7 +115,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -259,7 +261,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -337,7 +340,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -1034,6 +1038,34 @@
       }
     },
     {
+      "catalog": "dobins_hi_movie",
+      "language": "hindi",
+      "type": "movie",
+      "title": "Nayyi Navelli",
+      "releaseDate": "2026-12-11",
+      "id": "tt40855841",
+      "reasonCategory": "source_not_rediscovered",
+      "reason": "Previously published title was not detected by the current active source feeds; it was not carried forward automatically.",
+      "expectedOriginalLanguage": "hi",
+      "providerOriginalLanguage": "hi",
+      "metadataSource": null,
+      "languageVerificationSource": "TMDB multi-query title search + verified detail page",
+      "metadataMissingFields": [],
+      "matchState": "previously_published_not_retained",
+      "origin": "previous_catalog_snapshot",
+      "sources": [
+        "https://cinebuds.com/ott-releases-this-week/"
+      ],
+      "platforms": [
+        "Prime Video"
+      ],
+      "detail": null,
+      "resolverDiagnostics": {
+        "stage": "previously_published_not_retained",
+        "nextAction": "review_source_coverage_and_metadata"
+      }
+    },
+    {
       "catalog": "dobins_hi_series",
       "language": "hindi",
       "type": "series",
@@ -1249,7 +1281,28 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "no_verified_candidate",
+            "queries": [
+              "Bridgerton Season 4 Part 2",
+              "Bridgerton Part"
+            ]
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1348,7 +1401,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -1415,7 +1469,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -1493,7 +1548,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -1571,7 +1627,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -1636,21 +1693,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "matched",
-            "id": "tt35051210"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1811,27 +1854,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB IMDb external-ID lookup",
-            "status": "provider_error",
-            "error": "RuntimeError"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "matched",
-            "id": "tt0445883"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "matched",
-            "id": "tt0445883"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -2265,7 +2288,8 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -2532,11 +2556,11 @@
               "score": 100.0
             },
             {
-              "id": "1405296",
+              "id": "636297",
               "score": 100.0
             },
             {
-              "id": "636297",
+              "id": "1405296",
               "score": 100.0
             }
           ]
@@ -3595,87 +3619,6 @@
       }
     },
     {
-      "catalog": "dobins_ta_movie",
-      "language": "tamil",
-      "type": "movie",
-      "title": "John Doe",
-      "releaseDate": "2026-12-11",
-      "id": null,
-      "reasonCategory": "identity_unresolved",
-      "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-      "expectedOriginalLanguage": "ta",
-      "providerOriginalLanguage": null,
-      "metadataSource": null,
-      "languageVerificationSource": null,
-      "metadataMissingFields": [],
-      "matchState": "ambiguous_candidate_match",
-      "sources": [
-        "https://cinebuds.com/ott-releases-this-week/"
-      ],
-      "platforms": [
-        "Netflix"
-      ],
-      "detail": "https://cinebuds.com/movies/john-doe/",
-      "resolverDiagnostics": {
-        "stage": "ambiguous_candidate_match",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": null,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "ambiguous",
-            "candidateIds": [
-              "tt49855692",
-              "tt42171078",
-              "tt7241536"
-            ]
-          }
-        ],
-        "ambiguousProviderCandidates": {
-          "provider": "IMDb suggestion index",
-          "candidateIds": [
-            "tt49855692",
-            "tt42171078",
-            "tt7241536"
-          ],
-          "scores": [
-            100.0,
-            100.0,
-            100.0
-          ]
-        },
-        "ambiguousCandidateMatch": true,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": "https://cinebuds.com/movies/john-doe/",
-        "nextAction": "retry_provider_metadata"
-      }
-    },
-    {
       "catalog": "dobins_ta_series",
       "language": "tamil",
       "type": "series",
@@ -4491,7 +4434,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -4541,7 +4485,7 @@
         "description",
         "structured_metadata"
       ],
-      "matchState": "ambiguous_candidate_match",
+      "matchState": "no_source_id_title_search_unresolved",
       "sources": [
         "https://www.dailyott.in/"
       ],
@@ -4550,7 +4494,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "ambiguous_candidate_match",
+        "stage": "no_source_id_title_search_unresolved",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -4562,7 +4506,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -4573,28 +4518,8 @@
             "status": "no_verified_candidate"
           }
         ],
-        "ambiguousProviderCandidates": {
-          "provider": "TMDB title search",
-          "candidates": [
-            {
-              "id": "874181",
-              "score": 87.5
-            },
-            {
-              "id": "787538",
-              "score": 87.5
-            },
-            {
-              "id": "1814045",
-              "score": 85.71428571428572
-            },
-            {
-              "id": "1153894",
-              "score": 85.71428571428572
-            }
-          ]
-        },
-        "ambiguousCandidateMatch": true,
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -5237,6 +5162,62 @@
         ],
         "sourceDetail": null,
         "nextAction": "retry_provider_metadata"
+      }
+    },
+    {
+      "catalog": "dobins_te_movie",
+      "language": "telugu",
+      "type": "movie",
+      "title": "DNK",
+      "releaseDate": "2026-12-11",
+      "id": "tt43738410",
+      "reasonCategory": "source_not_rediscovered",
+      "reason": "Previously published title was not detected by the current active source feeds; it was not carried forward automatically.",
+      "expectedOriginalLanguage": "te",
+      "providerOriginalLanguage": null,
+      "metadataSource": null,
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "previously_published_not_retained",
+      "origin": "previous_catalog_snapshot",
+      "sources": [
+        "https://cinebuds.com/ott-releases-this-week/"
+      ],
+      "platforms": [
+        "Netflix"
+      ],
+      "detail": null,
+      "resolverDiagnostics": {
+        "stage": "previously_published_not_retained",
+        "nextAction": "review_source_coverage_and_metadata"
+      }
+    },
+    {
+      "catalog": "dobins_te_movie",
+      "language": "telugu",
+      "type": "movie",
+      "title": "Aakasamlo Oka Tara",
+      "releaseDate": "2026-12-18",
+      "id": "tmdb:1322273",
+      "reasonCategory": "source_not_rediscovered",
+      "reason": "Previously published title was not detected by the current active source feeds; it was not carried forward automatically.",
+      "expectedOriginalLanguage": "te",
+      "providerOriginalLanguage": "te",
+      "metadataSource": "TMDB multi-query title search + verified detail page",
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "previously_published_not_retained",
+      "origin": "previous_catalog_snapshot",
+      "sources": [
+        "https://cinebuds.com/ott-releases-this-week/"
+      ],
+      "platforms": [
+        "Netflix"
+      ],
+      "detail": null,
+      "resolverDiagnostics": {
+        "stage": "previously_published_not_retained",
+        "nextAction": "review_source_coverage_and_metadata"
       }
     },
     {
@@ -5915,21 +5896,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "matched",
-            "id": "tvmaze:95269"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
