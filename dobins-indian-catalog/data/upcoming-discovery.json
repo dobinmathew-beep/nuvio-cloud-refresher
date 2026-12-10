@@ -1,28 +1,28 @@
 {
-  "generatedAt": "2026-12-11T01:37:12.668545+04:00",
+  "generatedAt": "2026-12-11T02:58:23.414043+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
-    "total": 20,
+    "total": 21,
     "byLanguage": {
-      "hindi": 9,
+      "hindi": 10,
       "malayalam": 4,
       "telugu": 6,
       "tamil": 1
     },
     "byType": {
       "movie": 12,
-      "series": 8
+      "series": 9
     },
     "byMatchState": {
       "unmatched": 2,
-      "published": 18
+      "published": 19
     },
     "bySource": {
       "https://cinebuds.com/ott-releases-this-week/": 6,
       "https://ottasia.com/ott-releases-this-week?country=IN": 7,
       "https://www.dailyott.in/": 3,
-      "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json": 3,
-      "https://v3-cinemeta.strem.io/": 3,
+      "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json": 4,
+      "https://v3-cinemeta.strem.io/": 4,
       "https://newindianmovies.com/": 1,
       "https://api.tvmaze.com/schedule/web": 1,
       "https://www.myvi.in/blog/ott-releases-this-month": 3,
@@ -174,6 +174,56 @@
       "releaseDateBasis": "episode",
       "detail": null,
       "matchId": "tt39632118",
+      "matchState": "published",
+      "matchReason": "https://v3-cinemeta.strem.io/",
+      "metadataComplete": true,
+      "metadataSource": "https://v3-cinemeta.strem.io/",
+      "resolverDiagnostics": {
+        "stage": "published",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 1,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": null,
+        "nextAction": "none"
+      },
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_hi_series"
+    },
+    {
+      "title": "Pushpa Impossible",
+      "language": "hindi",
+      "type": "series",
+      "releaseDate": "2026-12-11",
+      "platforms": [],
+      "sources": [
+        "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json",
+        "https://v3-cinemeta.strem.io/"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "episode",
+      "detail": null,
+      "matchId": "tt20872936",
       "matchState": "published",
       "matchReason": "https://v3-cinemeta.strem.io/",
       "metadataComplete": true,
@@ -962,8 +1012,8 @@
       "type": "movie",
       "releaseDate": "2026-12-18",
       "platforms": [
-        "SonyLIV",
         "Netflix",
+        "SonyLIV",
         "Theatrical · India"
       ],
       "sources": [
@@ -6635,8 +6685,7 @@
             },
             {
               "provider": "TMDB title search",
-              "status": "provider_error",
-              "error": "RuntimeError"
+              "status": "no_verified_candidate"
             },
             {
               "provider": "TVmaze title search",
@@ -6781,7 +6830,8 @@
             },
             {
               "provider": "TMDB title search",
-              "status": "no_verified_candidate"
+              "status": "provider_error",
+              "error": "RuntimeError"
             },
             {
               "provider": "TVmaze title search",
@@ -7072,8 +7122,7 @@
             },
             {
               "provider": "TMDB title search",
-              "status": "provider_error",
-              "error": "RuntimeError"
+              "status": "no_verified_candidate"
             },
             {
               "provider": "TVmaze title search",
