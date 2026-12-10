@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-10T10:25:04.543540+04:00",
+  "generatedAt": "2026-12-10T18:45:40.934638+04:00",
   "policy": "Complete source-detected exclusion ledger; only explicitly conflicting original-language evidence is classified as a language conflict. Missing language remains recoverable/diagnostic.",
-  "count": 93,
+  "count": 94,
   "byLanguage": {
     "malayalam": 20,
     "tamil": 16,
-    "telugu": 27,
+    "telugu": 28,
     "hindi": 30
   },
   "byReasonCategory": {
     "metadata_incomplete": 11,
-    "identity_unresolved": 65,
+    "identity_unresolved": 66,
     "explicit_language_conflict": 17
   },
   "items": [
@@ -5306,6 +5306,74 @@
           "TVmaze series title search"
         ],
         "sourceDetail": null,
+        "nextAction": "retry_provider_metadata"
+      }
+    },
+    {
+      "catalog": "dobins_te_movie",
+      "language": "telugu",
+      "type": "movie",
+      "title": "Itllu Arjuna Romance",
+      "releaseDate": "2026-12-11",
+      "id": null,
+      "reasonCategory": "identity_unresolved",
+      "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+      "expectedOriginalLanguage": "te",
+      "providerOriginalLanguage": null,
+      "metadataSource": null,
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "no_source_id_title_search_unresolved",
+      "sources": [
+        "https://newindianmovies.com/"
+      ],
+      "platforms": [
+        "JioHotstar",
+        "Hotstar"
+      ],
+      "detail": "https://newindianmovies.com/movie/itllu-arjuna",
+      "resolverDiagnostics": {
+        "stage": "no_source_id_title_search_unresolved",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "no_verified_candidate",
+            "queries": [
+              "Itllu Arjuna Romance"
+            ]
+          }
+        ],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://newindianmovies.com/movie/itllu-arjuna",
         "nextAction": "retry_provider_metadata"
       }
     },
