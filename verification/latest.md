@@ -1,8 +1,8 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-10T07:19:49.567215+04:00 (Oman time)
+**Checked:** 2026-12-10T07:40:38.513364+04:00 (Oman time)
 **Overall stored outputs:** 3/4 passed
-**This run's scope:** epg — 1/1 passed
+**This run's scope:** addon — 1/1 passed
 
 | Output | Result |
 |---|---|
@@ -13,7 +13,7 @@
 
 ## Addon — PASS
 - **PASS** public manifest: {"name": "The Great Indian Addon", "catalogs": 8}
-- **PASS** all eight public catalog endpoints: {"catalogs": 8, "entries": {"dobins_ml_movie": 133, "dobins_ml_series": 64, "dobins_ta_movie": 123, "dobins_ta_series": 156, "dobins_te_movie": 147, "dobins_te_series": 138, "dobins_hi_movie": 167, "dobins_hi_series": 563}, "source_commit": "d10454f11d1479aad1534e2906430cec792d8ac6", "order_checks": {"dobins_ml_movie": {"entries": 133, "order": "canonical-newest-to-oldest-order-match", "newest": "2027-01-29", "oldest": "1959-11-09"}, "dobins_ml_series": {"entries": 64, "order": "canonical-newest-to-oldest-order-match", "newest": "2026-12-14", "oldest": "2011-01-31"}, "dobins_ta_movie": {"entries": 123, "order": "canonical-newest-to-oldest-order-match", "newest": "2026-12-07", "oldest": "1965
+- **PASS** all eight public catalog endpoints: {"catalogs": 8, "entries": {"dobins_ml_movie": 133, "dobins_ml_series": 64, "dobins_ta_movie": 124, "dobins_ta_series": 156, "dobins_te_movie": 147, "dobins_te_series": 138, "dobins_hi_movie": 168, "dobins_hi_series": 563}, "source_commit": "4a3bcd2f8daaed9fc1b76772bf1a8392c823fd72", "order_checks": {"dobins_ml_movie": {"entries": 133, "order": "canonical-newest-to-oldest-order-match", "newest": "2027-01-29", "oldest": "1959-11-09"}, "dobins_ml_series": {"entries": 64, "order": "canonical-newest-to-oldest-order-match", "newest": "2026-12-14", "oldest": "2011-01-31"}, "dobins_ta_movie": {"entries": 124, "order": "canonical-newest-to-oldest-order-match", "newest": "2026-12-07", "oldest": "1965
 - **PASS** public health endpoint: {"checkout": {"ready": false, "configured": false, "provider": "Bank Muscat", "amountMode": "provider-entered"}}
 
 ## Epg — PASS
