@@ -6,13 +6,23 @@
     "ottDate": "2026-12-11",
     "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
     "sources": [
+      "https://www.ottchecker.com/ott-releases/tamil",
       "https://cinebuds.com/ott-release-dates/"
     ],
     "platforms": [
+      "Amazon Prime Video",
       "Prime Video"
     ],
     "detail": "https://cinebuds.com/movies/niram/",
-    "sourceRecord": {},
+    "sourceRecord": {
+      "title": "Niram",
+      "releaseDate": "2026-12-11",
+      "language": "tamil",
+      "platforms": [
+        "Amazon Prime Video"
+      ],
+      "source": "https://www.ottchecker.com/ott-releases/tamil"
+    },
     "resolverDiagnostics": {
       "stage": "ambiguous_candidate_match",
       "sourceDetection": "detected",
@@ -66,6 +76,71 @@
         "TVmaze series title search"
       ],
       "sourceDetail": "https://cinebuds.com/movies/niram/",
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
+    "name": "Chaalchitra: The Sacred Frame",
+    "language": "telugu",
+    "type": "series",
+    "ottDate": "2026-12-04",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.keralatv.in/channel/ott/"
+    ],
+    "platforms": [
+      "Netflix"
+    ],
+    "detail": "https://www.keralatv.in/chaalchitra-the-sacred-frame-ott-release-date-netflix/",
+    "sourceRecord": {
+      "title": "Chaalchitra: The Sacred Frame",
+      "releaseDate": "2026-12-04",
+      "source": "https://www.keralatv.in/channel/ott/",
+      "headline": "Chaalchitra: The Sacred Frame OTT Release Date – Netflix to Stream the Series from 4 December in Hindi, Tamil and Telugu"
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Chaalchitra: The Sacred Frame",
+            "Chaalchitra"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": "https://www.keralatv.in/chaalchitra-the-sacred-frame-ott-release-date-netflix/",
       "nextAction": "retry_provider_metadata"
     }
   },
@@ -141,71 +216,6 @@
         "TVmaze series title search"
       ],
       "sourceDetail": "https://www.keralatv.in/bhogi-movie-ott-release-date-and-platform/",
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
-    "name": "Chaalchitra: The Sacred Frame",
-    "language": "telugu",
-    "type": "series",
-    "ottDate": "2026-12-04",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.keralatv.in/channel/ott/"
-    ],
-    "platforms": [
-      "Netflix"
-    ],
-    "detail": "https://www.keralatv.in/chaalchitra-the-sacred-frame-ott-release-date-netflix/",
-    "sourceRecord": {
-      "title": "Chaalchitra: The Sacred Frame",
-      "releaseDate": "2026-12-04",
-      "source": "https://www.keralatv.in/channel/ott/",
-      "headline": "Chaalchitra: The Sacred Frame OTT Release Date – Netflix to Stream the Series from 4 December in Hindi, Tamil and Telugu"
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Chaalchitra: The Sacred Frame",
-            "Chaalchitra"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": "https://www.keralatv.in/chaalchitra-the-sacred-frame-ott-release-date-netflix/",
       "nextAction": "retry_provider_metadata"
     }
   },
@@ -490,7 +500,7 @@
             "score": 100.0
           },
           {
-            "id": "636297",
+            "id": "1816829",
             "score": 100.0
           }
         ]
@@ -2345,82 +2355,6 @@
     }
   },
   {
-    "name": "Avalaga Irunthal",
-    "language": "tamil",
-    "type": "movie",
-    "ottDate": "2026-10-14",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "ZEE5"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6acee68b3249ff69efda4163",
-      "platform": "ZEE5",
-      "title": "Avalaga Irunthal",
-      "createdAt": "2026-10-14T02:18:51.600Z",
-      "genre": "Drama, Romance",
-      "imdbRating": null,
-      "languages": [
-        "Tamil"
-      ],
-      "original_language": "Tamil",
-      "releaseDate": "2026-10-14",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-10-14T02:18:51.600Z",
-      "votes": 0,
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Avalaga Irunthal"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "WWE (Tamil Dub)",
     "language": "tamil",
     "type": "series",
@@ -2612,8 +2546,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -2622,6 +2555,82 @@
         {
           "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
+    "name": "Avalaga Irunthal",
+    "language": "tamil",
+    "type": "movie",
+    "ottDate": "2026-10-14",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "ZEE5"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "6acee68b3249ff69efda4163",
+      "platform": "ZEE5",
+      "title": "Avalaga Irunthal",
+      "createdAt": "2026-10-14T02:18:51.600Z",
+      "genre": "Drama, Romance",
+      "imdbRating": null,
+      "languages": [
+        "Tamil"
+      ],
+      "original_language": "Tamil",
+      "releaseDate": "2026-10-14",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-10-14T02:18:51.600Z",
+      "votes": 0,
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Avalaga Irunthal"
+          ]
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -2680,8 +2689,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -2927,8 +2935,7 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -3331,8 +3338,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -3797,8 +3803,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -3818,162 +3823,6 @@
       ],
       "ambiguousProviderCandidates": null,
       "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
-    "name": "Breakfast",
-    "language": "tamil",
-    "type": "movie",
-    "ottDate": "2026-06-24",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "Prime Video"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6a3b4fedebd6d70e6bcc716b",
-      "platform": "Prime Video",
-      "title": "Breakfast",
-      "createdAt": "2026-06-24T03:33:01.300Z",
-      "genre": "Romance, Drama",
-      "imdbRating": null,
-      "languages": [
-        "Tamil"
-      ],
-      "original_language": "Tamil",
-      "releaseDate": "2026-06-24",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-06-24T03:33:12.377Z",
-      "posterUrl": "https://image.tmdb.org/t/p/w300/wUoVWmajZYcRqhLfRhicxitz7eo.jpg",
-      "tmdbDetails": {
-        "tmdbId": 2108,
-        "director": "John Hughes",
-        "cast": [
-          {
-            "name": "Emilio Estevez",
-            "character": "Andrew Clark"
-          },
-          {
-            "name": "Judd Nelson",
-            "character": "John Bender"
-          },
-          {
-            "name": "Molly Ringwald",
-            "character": "Claire Standish"
-          },
-          {
-            "name": "Anthony Michael Hall",
-            "character": "Brian Johnson"
-          },
-          {
-            "name": "Ally Sheedy",
-            "character": "Allison Reynolds"
-          },
-          {
-            "name": "Paul Gleason",
-            "character": "Richard Vernon"
-          },
-          {
-            "name": "John Kapelos",
-            "character": "Carl"
-          },
-          {
-            "name": "Perry Crawford",
-            "character": "Allison's Father"
-          }
-        ],
-        "overview": "Five high school students from different walks of life endure a Saturday detention under a power-hungry principal. The disparate group includes rebel John, princess Claire, outcast Allison, brainy Brian and Andrew, the jock. Each has a chance to tell his or her story, making the others see them a little differently -- and when the day ends, they question whether school will ever be the same.",
-        "runtime": 98,
-        "genres": [
-          "Comedy",
-          "Drama"
-        ],
-        "originalLanguage": "en",
-        "spokenLanguages": [
-          "English"
-        ],
-        "releaseDate": "1985-02-15",
-        "voteAverage": 7.721,
-        "fetchedAt": "2026-07-11T15:30:13.532Z"
-      },
-      "tmdbId": 2108,
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "ambiguous_candidate_match",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": 2108,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB direct source ID",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Breakfast"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": {
-        "provider": "TMDB title search",
-        "candidates": [
-          {
-            "id": "1417247",
-            "score": 100.0
-          },
-          {
-            "id": "1720375",
-            "score": 100.0
-          },
-          {
-            "id": "679221",
-            "score": 100.0
-          },
-          {
-            "id": "1382381",
-            "score": 100.0
-          },
-          {
-            "id": "1372963",
-            "score": 100.0
-          }
-        ]
-      },
-      "ambiguousCandidateMatch": true,
       "providersAttempted": [
         "IMDb suggestion index",
         "TMDB source ID/detail lookup",
@@ -4183,6 +4032,162 @@
     }
   },
   {
+    "name": "Breakfast",
+    "language": "tamil",
+    "type": "movie",
+    "ottDate": "2026-06-24",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "Prime Video"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "6a3b4fedebd6d70e6bcc716b",
+      "platform": "Prime Video",
+      "title": "Breakfast",
+      "createdAt": "2026-06-24T03:33:01.300Z",
+      "genre": "Romance, Drama",
+      "imdbRating": null,
+      "languages": [
+        "Tamil"
+      ],
+      "original_language": "Tamil",
+      "releaseDate": "2026-06-24",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-06-24T03:33:12.377Z",
+      "posterUrl": "https://image.tmdb.org/t/p/w300/wUoVWmajZYcRqhLfRhicxitz7eo.jpg",
+      "tmdbDetails": {
+        "tmdbId": 2108,
+        "director": "John Hughes",
+        "cast": [
+          {
+            "name": "Emilio Estevez",
+            "character": "Andrew Clark"
+          },
+          {
+            "name": "Judd Nelson",
+            "character": "John Bender"
+          },
+          {
+            "name": "Molly Ringwald",
+            "character": "Claire Standish"
+          },
+          {
+            "name": "Anthony Michael Hall",
+            "character": "Brian Johnson"
+          },
+          {
+            "name": "Ally Sheedy",
+            "character": "Allison Reynolds"
+          },
+          {
+            "name": "Paul Gleason",
+            "character": "Richard Vernon"
+          },
+          {
+            "name": "John Kapelos",
+            "character": "Carl"
+          },
+          {
+            "name": "Perry Crawford",
+            "character": "Allison's Father"
+          }
+        ],
+        "overview": "Five high school students from different walks of life endure a Saturday detention under a power-hungry principal. The disparate group includes rebel John, princess Claire, outcast Allison, brainy Brian and Andrew, the jock. Each has a chance to tell his or her story, making the others see them a little differently -- and when the day ends, they question whether school will ever be the same.",
+        "runtime": 98,
+        "genres": [
+          "Comedy",
+          "Drama"
+        ],
+        "originalLanguage": "en",
+        "spokenLanguages": [
+          "English"
+        ],
+        "releaseDate": "1985-02-15",
+        "voteAverage": 7.721,
+        "fetchedAt": "2026-07-11T15:30:13.532Z"
+      },
+      "tmdbId": 2108,
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "ambiguous_candidate_match",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": 2108,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB direct source ID",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Breakfast"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": {
+        "provider": "TMDB title search",
+        "candidates": [
+          {
+            "id": "1417247",
+            "score": 100.0
+          },
+          {
+            "id": "1720375",
+            "score": 100.0
+          },
+          {
+            "id": "679221",
+            "score": 100.0
+          },
+          {
+            "id": "1382381",
+            "score": 100.0
+          },
+          {
+            "id": "1372963",
+            "score": 100.0
+          }
+        ]
+      },
+      "ambiguousCandidateMatch": true,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
     "name": "Danger Devil",
     "language": "telugu",
     "type": "movie",
@@ -4284,8 +4289,7 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -4438,8 +4442,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -4701,8 +4704,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -5213,8 +5215,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -5500,8 +5501,7 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -5889,8 +5889,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -6209,8 +6208,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -6433,28 +6431,7 @@
         "tvmaze": null
       },
       "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Bridgerton Season 4 Part 2",
-            "Bridgerton Part"
-          ]
-        }
-      ],
+      "providerAttempts": [],
       "ambiguousProviderCandidates": null,
       "ambiguousCandidateMatch": false,
       "providersAttempted": [
