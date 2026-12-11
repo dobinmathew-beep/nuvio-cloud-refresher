@@ -1,25 +1,92 @@
 [
   {
-    "name": "John Doe",
+    "name": "Niram",
     "language": "tamil",
     "type": "movie",
-    "ottDate": "2026-12-10",
+    "ottDate": "2026-12-11",
     "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
     "sources": [
-      "https://cinebuds.com/ott-releases-this-week/"
+      "https://cinebuds.com/ott-release-dates/"
     ],
     "platforms": [
-      "Netflix"
+      "Prime Video"
     ],
-    "detail": "https://cinebuds.com/movies/john-doe/",
-    "sourceRecord": {
-      "title": "John Doe",
-      "releaseDate": "2026-12-10",
-      "language": "tamil",
-      "platforms": [
-        "Netflix"
+    "detail": "https://cinebuds.com/movies/niram/",
+    "sourceRecord": {},
+    "resolverDiagnostics": {
+      "stage": "ambiguous_candidate_match",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "ambiguous",
+          "candidateIds": [
+            "tt38677070",
+            "tt0255426"
+          ]
+        }
       ],
-      "source": "https://www.ottchecker.com/ott-releases/tamil"
+      "ambiguousProviderCandidates": {
+        "provider": "IMDb suggestion index",
+        "candidateIds": [
+          "tt38677070",
+          "tt0255426"
+        ],
+        "scores": [
+          100.0,
+          100.0
+        ]
+      },
+      "ambiguousCandidateMatch": true,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": "https://cinebuds.com/movies/niram/",
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
+    "name": "Bhogi",
+    "language": "tamil",
+    "type": "movie",
+    "ottDate": "2026-12-11",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.keralatv.in/channel/ott/"
+    ],
+    "platforms": [
+      "Prime Video"
+    ],
+    "detail": "https://www.keralatv.in/bhogi-movie-ott-release-date-and-platform/",
+    "sourceRecord": {
+      "title": "Bhogi",
+      "releaseDate": "2026-12-11",
+      "source": "https://www.keralatv.in/channel/ott/",
+      "headline": "Bhogi Movie OTT Release – Sharwanand Starrer Now Streaming on Prime Video , Find More 11 December Releases"
     },
     "resolverDiagnostics": {
       "stage": "ambiguous_candidate_match",
@@ -48,21 +115,18 @@
           "provider": "IMDb suggestion index",
           "status": "ambiguous",
           "candidateIds": [
-            "tt49855692",
-            "tt42171078",
-            "tt7241536"
+            "tt33056753",
+            "tt7053112"
           ]
         }
       ],
       "ambiguousProviderCandidates": {
         "provider": "IMDb suggestion index",
         "candidateIds": [
-          "tt49855692",
-          "tt42171078",
-          "tt7241536"
+          "tt33056753",
+          "tt7053112"
         ],
         "scores": [
-          100.0,
           100.0,
           100.0
         ]
@@ -76,7 +140,7 @@
         "TVmaze direct IMDb/TVmaze-ID lookup",
         "TVmaze series title search"
       ],
-      "sourceDetail": "https://cinebuds.com/movies/john-doe/",
+      "sourceDetail": "https://www.keralatv.in/bhogi-movie-ott-release-date-and-platform/",
       "nextAction": "retry_provider_metadata"
     }
   },
@@ -357,72 +421,6 @@
     }
   },
   {
-    "name": "Prahaar: The Nikam Story",
-    "language": "hindi",
-    "type": "movie",
-    "ottDate": "2026-12-11",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://cinebuds.com/ott-releases-this-week/"
-    ],
-    "platforms": [
-      "Netflix",
-      "Aha",
-      "aha"
-    ],
-    "detail": "https://cinebuds.com/movies/prahaar-the-nikam-story/",
-    "sourceRecord": {
-      "title": "Prahaar: The Nikam Story",
-      "releaseDate": "2026-12-11",
-      "source": "https://cinebuds.com/ott-releases-this-week/"
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Prahaar: The Nikam Story",
-            "Prahaar"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": "https://cinebuds.com/movies/prahaar-the-nikam-story/",
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Ruby",
     "language": "malayalam",
     "type": "movie",
@@ -488,11 +486,11 @@
             "score": 100.0
           },
           {
-            "id": "636297",
+            "id": "1405296",
             "score": 100.0
           },
           {
-            "id": "1405296",
+            "id": "1816829",
             "score": 100.0
           }
         ]
@@ -507,6 +505,66 @@
         "TVmaze series title search"
       ],
       "sourceDetail": "https://mollywoodmovieclub.com/movie/1757/ruby",
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
+    "name": "Prahaar: The Nikam Story",
+    "language": "hindi",
+    "type": "movie",
+    "ottDate": "2026-12-11",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://cinebuds.com/ott-release-dates/"
+    ],
+    "platforms": [
+      "Netflix"
+    ],
+    "detail": "https://cinebuds.com/movies/prahaar-the-nikam-story/",
+    "sourceRecord": {},
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Prahaar: The Nikam Story",
+            "Prahaar"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": "https://cinebuds.com/movies/prahaar-the-nikam-story/",
       "nextAction": "retry_provider_metadata"
     }
   },
@@ -1971,177 +2029,6 @@
     }
   },
   {
-    "name": "The Last Treatment",
-    "language": "hindi",
-    "type": "movie",
-    "ottDate": "2026-10-03",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "Chaupal"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6ac0660aa856b76067264fe2",
-      "title": "The Last Treatment",
-      "platform": "Chaupal",
-      "createdAt": "2026-10-03T02:18:50.655Z",
-      "genre": "Medical Drama, Suspense Thriller",
-      "imdbRating": null,
-      "languages": [
-        "Hindi"
-      ],
-      "original_language": "Hindi",
-      "releaseDate": "2026-10-03",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-10-03T02:18:50.655Z",
-      "votes": 1,
-      "tmdbDetails": {
-        "tmdbId": 1789965,
-        "director": null,
-        "cast": [],
-        "overview": "The Last Treatment follows a renowned doctor trapped in a deadly night of crime, fear and impossible choices. As danger closes in, he is forced to fight for survival while facing revenge, sacrifice and painful decisions. Packed with action, suspense and emotional moments, the story explores a father's unstoppable love and the lengths he will go to protect those he cares for.",
-        "runtime": null,
-        "genres": [],
-        "originalLanguage": "en",
-        "spokenLanguages": [],
-        "releaseDate": null,
-        "voteAverage": null,
-        "trailerKey": null,
-        "fetchedAt": "2026-10-07T13:10:36.712Z"
-      },
-      "tmdbId": 1789965,
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "source_id_found_provider_verification_failed",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": 1789965,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB direct source ID",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "The Last Treatment"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
-    "name": "Avalaga Irunthal",
-    "language": "tamil",
-    "type": "movie",
-    "ottDate": "2026-10-14",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "ZEE5"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6acee68b3249ff69efda4163",
-      "platform": "ZEE5",
-      "title": "Avalaga Irunthal",
-      "createdAt": "2026-10-14T02:18:51.600Z",
-      "genre": "Drama, Romance",
-      "imdbRating": null,
-      "languages": [
-        "Tamil"
-      ],
-      "original_language": "Tamil",
-      "releaseDate": "2026-10-14",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-10-14T02:18:51.600Z",
-      "votes": 0,
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Avalaga Irunthal"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Thai Maaman",
     "language": "tamil",
     "type": "series",
@@ -2357,6 +2244,170 @@
         ]
       },
       "ambiguousCandidateMatch": true,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
+    "name": "The Last Treatment",
+    "language": "hindi",
+    "type": "movie",
+    "ottDate": "2026-10-03",
+    "reason": "Provider identity found but metadata is incomplete: poster",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "Chaupal"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "6ac0660aa856b76067264fe2",
+      "title": "The Last Treatment",
+      "platform": "Chaupal",
+      "createdAt": "2026-10-03T02:18:50.655Z",
+      "genre": "Medical Drama, Suspense Thriller",
+      "imdbRating": null,
+      "languages": [
+        "Hindi"
+      ],
+      "original_language": "Hindi",
+      "releaseDate": "2026-10-03",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-10-03T02:18:50.655Z",
+      "votes": 1,
+      "tmdbDetails": {
+        "tmdbId": 1789965,
+        "director": null,
+        "cast": [],
+        "overview": "The Last Treatment follows a renowned doctor trapped in a deadly night of crime, fear and impossible choices. As danger closes in, he is forced to fight for survival while facing revenge, sacrifice and painful decisions. Packed with action, suspense and emotional moments, the story explores a father's unstoppable love and the lengths he will go to protect those he cares for.",
+        "runtime": null,
+        "genres": [],
+        "originalLanguage": "en",
+        "spokenLanguages": [],
+        "releaseDate": null,
+        "voteAverage": null,
+        "trailerKey": null,
+        "fetchedAt": "2026-10-07T13:10:36.712Z"
+      },
+      "tmdbId": 1789965,
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "source_id_found_provider_verification_failed",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": 1789965,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB direct source ID",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
+    "name": "Avalaga Irunthal",
+    "language": "tamil",
+    "type": "movie",
+    "ottDate": "2026-10-14",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "ZEE5"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "6acee68b3249ff69efda4163",
+      "platform": "ZEE5",
+      "title": "Avalaga Irunthal",
+      "createdAt": "2026-10-14T02:18:51.600Z",
+      "genre": "Drama, Romance",
+      "imdbRating": null,
+      "languages": [
+        "Tamil"
+      ],
+      "original_language": "Tamil",
+      "releaseDate": "2026-10-14",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-10-14T02:18:51.600Z",
+      "votes": 0,
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Avalaga Irunthal"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
       "providersAttempted": [
         "IMDb suggestion index",
         "TMDB source ID/detail lookup",
@@ -2996,6 +3047,85 @@
     }
   },
   {
+    "name": "Malli",
+    "language": "tamil",
+    "type": "series",
+    "ottDate": "2026-04-09",
+    "reason": "Provider identity found but metadata is incomplete: poster",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "JioHotStar"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "69d71ed2eb1fc7a84cb42f9b",
+      "platform": "JioHotStar",
+      "title": "Malli",
+      "createdAt": "2026-04-09T03:36:49.924Z",
+      "genre": "Drama",
+      "imdbRating": null,
+      "languages": [
+        "Tamil"
+      ],
+      "releaseDate": "2026-04-09",
+      "source_verified": true,
+      "type": "Series",
+      "updatedAt": "2026-04-09T03:36:49.924Z",
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "ambiguous_candidate_match",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        }
+      ],
+      "ambiguousProviderCandidates": {
+        "provider": "TMDB title search",
+        "candidates": [
+          {
+            "id": "105264",
+            "score": 88.88888888888889
+          },
+          {
+            "id": "42198",
+            "score": 88.88888888888889
+          }
+        ]
+      },
+      "ambiguousCandidateMatch": true,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
     "name": "Brothers",
     "language": "hindi",
     "type": "movie",
@@ -3156,85 +3286,6 @@
     }
   },
   {
-    "name": "Malli",
-    "language": "tamil",
-    "type": "series",
-    "ottDate": "2026-04-09",
-    "reason": "Provider identity found but metadata is incomplete: poster",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "JioHotStar"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "69d71ed2eb1fc7a84cb42f9b",
-      "platform": "JioHotStar",
-      "title": "Malli",
-      "createdAt": "2026-04-09T03:36:49.924Z",
-      "genre": "Drama",
-      "imdbRating": null,
-      "languages": [
-        "Tamil"
-      ],
-      "releaseDate": "2026-04-09",
-      "source_verified": true,
-      "type": "Series",
-      "updatedAt": "2026-04-09T03:36:49.924Z",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "ambiguous_candidate_match",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        }
-      ],
-      "ambiguousProviderCandidates": {
-        "provider": "TMDB title search",
-        "candidates": [
-          {
-            "id": "105264",
-            "score": 88.88888888888889
-          },
-          {
-            "id": "42198",
-            "score": 88.88888888888889
-          }
-        ]
-      },
-      "ambiguousCandidateMatch": true,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Chikoo Vs Bunty: Kushti Ki Jung",
     "language": "hindi",
     "type": "movie",
@@ -3311,81 +3362,6 @@
     }
   },
   {
-    "name": "Jungle Tales With Mowgli",
-    "language": "hindi",
-    "type": "movie",
-    "ottDate": "2026-09-12",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "JioHotStar"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6aa4b6881ead1413382425a4",
-      "title": "Jungle Tales With Mowgli",
-      "platform": "JioHotStar",
-      "createdAt": "2026-09-12T02:18:48.886Z",
-      "genre": "Animation, Adventure",
-      "imdbRating": null,
-      "languages": [
-        "Hindi"
-      ],
-      "original_language": "Hindi",
-      "releaseDate": "2026-09-12",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-09-12T02:18:48.886Z",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Jungle Tales With Mowgli"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Chumbak Part 2",
     "language": "hindi",
     "type": "series",
@@ -3444,6 +3420,81 @@
           "queries": [
             "Chumbak Part 2",
             "Chumbak Part"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
+    "name": "Jungle Tales With Mowgli",
+    "language": "hindi",
+    "type": "movie",
+    "ottDate": "2026-09-12",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "JioHotStar"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "6aa4b6881ead1413382425a4",
+      "title": "Jungle Tales With Mowgli",
+      "platform": "JioHotStar",
+      "createdAt": "2026-09-12T02:18:48.886Z",
+      "genre": "Animation, Adventure",
+      "imdbRating": null,
+      "languages": [
+        "Hindi"
+      ],
+      "original_language": "Hindi",
+      "releaseDate": "2026-09-12",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-09-12T02:18:48.886Z",
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Jungle Tales With Mowgli"
           ]
         }
       ],
@@ -3931,83 +3982,6 @@
     }
   },
   {
-    "name": "108 Base Hospital Uri",
-    "language": "hindi",
-    "type": "movie",
-    "ottDate": "2026-08-15",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "JioHotStar"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6a7fcf2d3fab9691478b6fa2",
-      "title": "108 Base Hospital Uri",
-      "platform": "JioHotStar",
-      "createdAt": "2026-08-15T02:30:05.632Z",
-      "genre": "Drama",
-      "imdbRating": null,
-      "languages": [
-        "Hindi"
-      ],
-      "original_language": "Hindi",
-      "releaseDate": "2026-08-15",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-08-17T01:43:50.495Z",
-      "posterUrl": "https://image.tmdb.org/t/p/w300/s2zF4NDPU0xTPKb5wrOhsFdYARR.jpg",
-      "instagramPostedAt": "2026-08-17T01:44:13Z",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "108 Base Hospital Uri"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Anaganaga O Sukravaram",
     "language": "telugu",
     "type": "movie",
@@ -4127,35 +4101,35 @@
     }
   },
   {
-    "name": "The Legend of Karna",
+    "name": "108 Base Hospital Uri",
     "language": "hindi",
     "type": "movie",
-    "ottDate": "2026-07-31",
+    "ottDate": "2026-08-15",
     "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
     "sources": [
       "https://www.dailyott.in/"
     ],
     "platforms": [
-      "SonyLIV"
+      "JioHotStar"
     ],
     "detail": null,
     "sourceRecord": {
-      "_id": "6a6c25cc1638e3b61f1d6767",
-      "platform": "SonyLIV",
-      "title": "The Legend of Karna",
-      "createdAt": "2026-07-31T04:34:20.405Z",
-      "genre": "Mythology",
+      "_id": "6a7fcf2d3fab9691478b6fa2",
+      "title": "108 Base Hospital Uri",
+      "platform": "JioHotStar",
+      "createdAt": "2026-08-15T02:30:05.632Z",
+      "genre": "Drama",
       "imdbRating": null,
       "languages": [
         "Hindi"
       ],
       "original_language": "Hindi",
-      "releaseDate": "2026-07-31",
+      "releaseDate": "2026-08-15",
       "source_verified": true,
       "type": "Movie",
-      "updatedAt": "2026-07-31T04:34:44.156Z",
-      "posterUrl": "https://image.tmdb.org/t/p/w300/jzVP9rqT2YH2nTx3l3csmmU9B1q.jpg",
-      "instagramPostedAt": "2026-07-31T04:35:54Z",
+      "updatedAt": "2026-08-17T01:43:50.495Z",
+      "posterUrl": "https://image.tmdb.org/t/p/w300/s2zF4NDPU0xTPKb5wrOhsFdYARR.jpg",
+      "instagramPostedAt": "2026-08-17T01:44:13Z",
       "verified": true
     },
     "resolverDiagnostics": {
@@ -4171,8 +4145,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -4186,7 +4159,7 @@
           "provider": "IMDb suggestion index",
           "status": "no_verified_candidate",
           "queries": [
-            "The Legend of Karna"
+            "108 Base Hospital Uri"
           ]
         }
       ],
@@ -4321,6 +4294,83 @@
           "status": "no_verified_candidate",
           "queries": [
             "Danger Devil"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
+    "name": "The Legend of Karna",
+    "language": "hindi",
+    "type": "movie",
+    "ottDate": "2026-07-31",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "SonyLIV"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "6a6c25cc1638e3b61f1d6767",
+      "platform": "SonyLIV",
+      "title": "The Legend of Karna",
+      "createdAt": "2026-07-31T04:34:20.405Z",
+      "genre": "Mythology",
+      "imdbRating": null,
+      "languages": [
+        "Hindi"
+      ],
+      "original_language": "Hindi",
+      "releaseDate": "2026-07-31",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-07-31T04:34:44.156Z",
+      "posterUrl": "https://image.tmdb.org/t/p/w300/jzVP9rqT2YH2nTx3l3csmmU9B1q.jpg",
+      "instagramPostedAt": "2026-07-31T04:35:54Z",
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "The Legend of Karna"
           ]
         }
       ],
@@ -4569,8 +4619,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -4645,8 +4694,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -4918,8 +4966,7 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -5158,8 +5205,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -5552,93 +5598,6 @@
     }
   },
   {
-    "name": "The Kerala Story 2: Goes Beyond",
-    "language": "hindi",
-    "type": "movie",
-    "ottDate": "2026-05-01",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "ZEE5"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "69f4224814fef940afcced99",
-      "title": "The Kerala Story 2: Goes Beyond",
-      "platform": "ZEE5",
-      "createdAt": "2026-05-01T03:47:20.854Z",
-      "genre": "Political Drama, Thriller",
-      "imdbRating": 5.3,
-      "languages": [
-        "Hindi"
-      ],
-      "releaseDate": "2026-05-01",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-05-01T03:47:39.787Z",
-      "posterUrl": "https://image.tmdb.org/t/p/w300/97jAFQcAnspd416cupbAbGMNT9z.jpg",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "ambiguous_candidate_match",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "ambiguous",
-          "candidateIds": [
-            "tt39310158",
-            "tt24268454"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": {
-        "provider": "IMDb suggestion index",
-        "candidateIds": [
-          "tt39310158",
-          "tt24268454"
-        ],
-        "scores": [
-          100.0,
-          95.65217391304348
-        ]
-      },
-      "ambiguousCandidateMatch": true,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Chitti Thalli",
     "language": "telugu",
     "type": "movie",
@@ -5706,6 +5665,92 @@
     }
   },
   {
+    "name": "The Kerala Story 2: Goes Beyond",
+    "language": "hindi",
+    "type": "movie",
+    "ottDate": "2026-05-01",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "ZEE5"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "69f4224814fef940afcced99",
+      "title": "The Kerala Story 2: Goes Beyond",
+      "platform": "ZEE5",
+      "createdAt": "2026-05-01T03:47:20.854Z",
+      "genre": "Political Drama, Thriller",
+      "imdbRating": 5.3,
+      "languages": [
+        "Hindi"
+      ],
+      "releaseDate": "2026-05-01",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-05-01T03:47:39.787Z",
+      "posterUrl": "https://image.tmdb.org/t/p/w300/97jAFQcAnspd416cupbAbGMNT9z.jpg",
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "ambiguous_candidate_match",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "ambiguous",
+          "candidateIds": [
+            "tt39310158",
+            "tt24268454"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": {
+        "provider": "IMDb suggestion index",
+        "candidateIds": [
+          "tt39310158",
+          "tt24268454"
+        ],
+        "scores": [
+          100.0,
+          95.65217391304348
+        ]
+      },
+      "ambiguousCandidateMatch": true,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
     "name": "Maaricha",
     "language": "telugu",
     "type": "movie",
@@ -5735,7 +5780,7 @@
       "verified": true
     },
     "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
+      "stage": "ambiguous_candidate_match",
       "sourceDetection": "detected",
       "dateState": "confirmed_date",
       "sourceIds": {
@@ -5747,8 +5792,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -5759,8 +5803,28 @@
           "status": "no_verified_candidate"
         }
       ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
+      "ambiguousProviderCandidates": {
+        "provider": "TMDB title search",
+        "candidates": [
+          {
+            "id": "874181",
+            "score": 87.5
+          },
+          {
+            "id": "787538",
+            "score": 87.5
+          },
+          {
+            "id": "1814045",
+            "score": 85.71428571428572
+          },
+          {
+            "id": "1153894",
+            "score": 85.71428571428572
+          }
+        ]
+      },
+      "ambiguousCandidateMatch": true,
       "providersAttempted": [
         "IMDb suggestion index",
         "TMDB source ID/detail lookup",
@@ -5815,8 +5879,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -6179,74 +6242,6 @@
     }
   },
   {
-    "name": "BAKI-DOU: The Invincible Samurai",
-    "language": "hindi",
-    "type": "movie",
-    "ottDate": "2026-02-26",
-    "reason": "Provider identity found but metadata is incomplete: description, structured_metadata",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "Netflix"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "699fbc8c0265db7795223e90",
-      "platform": "Netflix",
-      "releaseDate": "2026-02-26",
-      "title": "BAKI-DOU: The Invincible Samurai",
-      "createdAt": "2026-02-26T03:22:52.158Z",
-      "languages": [
-        "Japanese",
-        "English",
-        "Hindi"
-      ],
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-03-19T03:40:30.946Z",
-      "posterUrl": "https://image.tmdb.org/t/p/w300/frtzbwANetYd0M4zdrZ5gx0E89q.jpg",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "World On My Plate With Shipra Khanna",
     "language": "hindi",
     "type": "series",
@@ -6321,6 +6316,74 @@
     }
   },
   {
+    "name": "BAKI-DOU: The Invincible Samurai",
+    "language": "hindi",
+    "type": "movie",
+    "ottDate": "2026-02-26",
+    "reason": "Provider identity found but metadata is incomplete: description, structured_metadata",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "Netflix"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "699fbc8c0265db7795223e90",
+      "platform": "Netflix",
+      "releaseDate": "2026-02-26",
+      "title": "BAKI-DOU: The Invincible Samurai",
+      "createdAt": "2026-02-26T03:22:52.158Z",
+      "languages": [
+        "Japanese",
+        "English",
+        "Hindi"
+      ],
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-03-19T03:40:30.946Z",
+      "posterUrl": "https://image.tmdb.org/t/p/w300/frtzbwANetYd0M4zdrZ5gx0E89q.jpg",
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
     "name": "Bridgerton Season 4 Part 2",
     "language": "hindi",
     "type": "series",
@@ -6358,28 +6421,7 @@
         "tvmaze": null
       },
       "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Bridgerton Season 4 Part 2",
-            "Bridgerton Part"
-          ]
-        }
-      ],
+      "providerAttempts": [],
       "ambiguousProviderCandidates": null,
       "ambiguousCandidateMatch": false,
       "providersAttempted": [
