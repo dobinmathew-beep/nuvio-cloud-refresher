@@ -1,22 +1,22 @@
 {
-  "checked_at": "2026-12-11T03:25:38.516424+04:00",
+  "checked_at": "2026-12-11T14:26:00.177656+04:00",
   "results": [
     {
       "component": "media",
-      "due": "2026-12-11T02:00:00+04:00",
+      "due": "2026-12-11T14:00:00+04:00",
       "verification_error": "independent public verification failed: backdrops: independent public verification failed",
-      "state": "stale-retry-cooldown"
+      "state": "catch-up-dispatched"
     },
     {
       "component": "addon",
-      "due": "2026-12-11T02:00:00+04:00",
+      "due": "2026-12-11T14:00:00+04:00",
       "verification_error": "public catalog health degraded: dobins_ta_series=catalog_release_order_mismatch",
       "state": "stale-retry-cooldown"
     },
     {
       "component": "epg",
-      "due": "2026-12-11T02:00:00+04:00",
-      "state": "fresh"
+      "due": "2026-12-11T14:00:00+04:00",
+      "state": "catch-up-dispatched"
     }
   ],
   "errors": [
@@ -24,7 +24,6 @@
     "addon: public catalog health degraded: dobins_ta_series=catalog_release_order_mismatch"
   ],
   "warnings": [
-    "media: overdue; recent attempt has not produced a valid current cycle",
     "addon: overdue; recent attempt has not produced a valid current cycle"
   ]
 }
