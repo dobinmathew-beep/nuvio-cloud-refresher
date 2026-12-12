@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-12T14:55:47.069267+00:00",
+  "checkedAt": "2026-12-12T19:35:55.916506+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
   "workerUrl": "https://dobins-indian-catalog.quickfield138.chatgpt.site",
   "state": "degraded",
@@ -15,7 +15,7 @@
       "statusTimestampMatches": true,
       "catalogCountsMatch": true,
       "catalogIdsMatch": true,
-      "metadataRecords": 2137,
+      "metadataRecords": 2138,
       "warning": null,
       "error": null
     },
@@ -50,7 +50,7 @@
     {
       "path": "Worker /catalog/movie/dobins_te_movie.json",
       "state": "ok",
-      "workerCount": 154,
+      "workerCount": 155,
       "error": null,
       "catalogState": "ok"
     },
@@ -78,8 +78,8 @@
     {
       "path": "/meta/* (all regional catalog audits)",
       "state": "ok",
-      "checked": 1516,
-      "passed": 1516,
+      "checked": 1517,
+      "passed": 1517,
       "failed": 0,
       "missingOriginalLanguageField": 524
     },
@@ -188,11 +188,11 @@
       "displayReleaseInfoMatchesSortDates": true,
       "displayDateMismatchCount": 0,
       "displayDateMismatchSample": [],
-      "sortedNewestToOldest": false,
-      "endpointOrderMatchesLocal": false,
+      "sortedNewestToOldest": true,
+      "endpointOrderMatchesLocal": true,
       "missingReleaseDates": 0,
       "latestEntryMatches": true,
-      "state": "catalog_release_order_mismatch",
+      "state": "ok",
       "check": "ok"
     },
     {
@@ -218,13 +218,13 @@
       "missingIds": [],
       "extraIds": [],
       "endpointLatestEntry": {
-        "id": "tmdb:1680033",
-        "name": "Appa Kutty",
+        "id": "tmdb:1213227",
+        "name": "Train",
         "releaseDate": "2026-12-12"
       },
       "localLatestEntry": {
-        "id": "tmdb:1680033",
-        "name": "Appa Kutty",
+        "id": "tmdb:1213227",
+        "name": "Train",
         "releaseDate": "2026-12-12"
       },
       "endpointReleaseInfoMatchesSortDates": true,
@@ -293,20 +293,20 @@
       "language": "te",
       "type": "movie",
       "path": "/install/ff/catalog/movie/dobins_te_movie.json",
-      "localPublishedCount": 154,
-      "localUniqueIdCount": 154,
+      "localPublishedCount": 155,
+      "localUniqueIdCount": 155,
       "localDuplicateIdCount": 0,
       "localInvalidIdCount": 0,
       "localDuplicateIds": [],
-      "endpointRawCount": 154,
-      "endpointUniqueIdCount": 154,
+      "endpointRawCount": 155,
+      "endpointUniqueIdCount": 155,
       "endpointDuplicateIdCount": 0,
       "endpointInvalidIdCount": 0,
       "endpointPageCounts": [
         50,
         50,
         50,
-        4
+        5
       ],
       "endpointPageSize": 50,
       "missingIds": [],
@@ -374,11 +374,11 @@
       "displayReleaseInfoMatchesSortDates": true,
       "displayDateMismatchCount": 0,
       "displayDateMismatchSample": [],
-      "sortedNewestToOldest": true,
-      "endpointOrderMatchesLocal": true,
+      "sortedNewestToOldest": false,
+      "endpointOrderMatchesLocal": false,
       "missingReleaseDates": 0,
       "latestEntryMatches": true,
-      "state": "ok",
+      "state": "catalog_release_order_mismatch",
       "check": "ok"
     },
     {
@@ -536,9 +536,9 @@
     {
       "catalogId": "dobins_te_movie",
       "path": "/catalog/movie/dobins_te_movie.json",
-      "localCount": 154,
+      "localCount": 155,
       "state": "ok",
-      "workerCount": 154,
+      "workerCount": 155,
       "missingIds": [],
       "extraIds": [],
       "sortedNewestToOldest": true,
@@ -588,8 +588,8 @@
   },
   "regionalMetadataAudit": {
     "state": "ok",
-    "checked": 1516,
-    "passed": 1516,
+    "checked": 1517,
+    "passed": 1517,
     "failed": 0,
     "missingOriginalLanguageField": 524,
     "languageMetadataConflicts": 0,
@@ -607,8 +607,8 @@
   },
   "malayalamMetadataAudit": {
     "state": "ok",
-    "checked": 1516,
-    "passed": 1516,
+    "checked": 1517,
+    "passed": 1517,
     "failed": 0,
     "missingOriginalLanguageField": 524,
     "languageMetadataConflicts": 0,
