@@ -179,8 +179,8 @@ class CatalogOrderingTests(unittest.TestCase):
             "availability": [{"kind": "digital", "date": "2026-12-12"}],
             "ottDate": "2026-09-06",
         }
-        self.assertEqual(series_catalog_sort_date(item), "2026-12-05")
-        self.assertEqual(normalize_catalog_sort_date(item), "2026-12-05")
+        self.assertEqual(series_catalog_sort_date(item, TODAY), "2026-12-05")
+        self.assertEqual(normalize_catalog_sort_date(item, TODAY), "2026-12-05")
 
     def test_later_already_released_digital_event_can_move_series_forward(self):
         item = {
