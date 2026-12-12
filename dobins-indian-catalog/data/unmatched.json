@@ -436,7 +436,7 @@
             "score": 100.0
           },
           {
-            "id": "1816829",
+            "id": "636297",
             "score": 100.0
           }
         ]
@@ -1156,7 +1156,7 @@
     "language": "malayalam",
     "type": "series",
     "ottDate": "2026-04-28",
-    "reason": "Provider identity found but metadata is incomplete: poster, description, structured_metadata",
+    "reason": "Provider identity found but metadata is incomplete: poster, description",
     "sources": [
       "https://www.dailyott.in/"
     ],
@@ -2822,86 +2822,11 @@
     }
   },
   {
-    "name": "Roadies Rebirth",
-    "language": "hindi",
-    "type": "series",
-    "ottDate": "2026-10-16",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "JioHotStar"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6ad1898c3249ff69efda9cee",
-      "platform": "JioHotStar",
-      "title": "Roadies Rebirth",
-      "createdAt": "2026-10-16T02:18:52.613Z",
-      "genre": "Reality, Adventure",
-      "imdbRating": null,
-      "languages": [
-        "Hindi"
-      ],
-      "original_language": "Hindi",
-      "releaseDate": "2026-10-16",
-      "source_verified": true,
-      "type": "Series",
-      "updatedAt": "2026-10-16T02:18:52.613Z",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Roadies Rebirth"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Malli",
     "language": "tamil",
     "type": "series",
     "ottDate": "2026-04-09",
-    "reason": "Provider identity found but metadata is incomplete: poster, description, structured_metadata",
+    "reason": "Provider identity found but metadata is incomplete: poster",
     "sources": [
       "https://www.dailyott.in/"
     ],
@@ -3054,6 +2979,82 @@
           "status": "no_verified_candidate",
           "queries": [
             "Least Eligible Bachelor"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
+    "name": "Roadies Rebirth",
+    "language": "hindi",
+    "type": "series",
+    "ottDate": "2026-10-16",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "JioHotStar"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "6ad1898c3249ff69efda9cee",
+      "platform": "JioHotStar",
+      "title": "Roadies Rebirth",
+      "createdAt": "2026-10-16T02:18:52.613Z",
+      "genre": "Reality, Adventure",
+      "imdbRating": null,
+      "languages": [
+        "Hindi"
+      ],
+      "original_language": "Hindi",
+      "releaseDate": "2026-10-16",
+      "source_verified": true,
+      "type": "Series",
+      "updatedAt": "2026-10-16T02:18:52.613Z",
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "provider_error",
+          "error": "RuntimeError"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Roadies Rebirth"
           ]
         }
       ],
@@ -3274,7 +3275,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -3350,7 +3352,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -3501,7 +3504,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -3739,7 +3743,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -3935,7 +3940,8 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4491,7 +4497,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4566,7 +4573,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4912,7 +4920,8 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -5586,7 +5595,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -5825,7 +5835,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -6367,7 +6378,28 @@
         "tvmaze": null
       },
       "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [],
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Bridgerton Season 4 Part 2",
+            "Bridgerton Part"
+          ]
+        }
+      ],
       "ambiguousProviderCandidates": null,
       "ambiguousCandidateMatch": false,
       "providersAttempted": [
