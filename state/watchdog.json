@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-12T08:52:07.874641+04:00",
+  "checked_at": "2026-12-12T08:53:48.602958+04:00",
   "results": [
     {
       "component": "media",
@@ -10,20 +10,21 @@
     {
       "component": "addon",
       "due": "2026-12-12T08:00:00+04:00",
-      "verification_error": "public catalog health report is stale for the current cycle",
-      "state": "catch-up-dispatched"
+      "verification_error": "public catalog health degraded: dobins_ta_series=catalog_release_order_mismatch, dobins_hi_series=catalog_release_order_mismatch",
+      "state": "stale-retry-cooldown"
     },
     {
       "component": "epg",
       "due": "2026-12-12T08:00:00+04:00",
-      "state": "catch-up-dispatched"
+      "state": "fresh"
     }
   ],
   "errors": [
     "media: independent public verification failed: backdrops: independent public verification failed",
-    "addon: public catalog health report is stale for the current cycle"
+    "addon: public catalog health degraded: dobins_ta_series=catalog_release_order_mismatch, dobins_hi_series=catalog_release_order_mismatch"
   ],
   "warnings": [
-    "media: overdue; recent attempt has not produced a valid current cycle"
+    "media: overdue; recent attempt has not produced a valid current cycle",
+    "addon: overdue; recent attempt has not produced a valid current cycle"
   ]
 }
