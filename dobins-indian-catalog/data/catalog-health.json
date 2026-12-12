@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-11T15:31:03.137342+00:00",
+  "checkedAt": "2026-12-12T03:35:47.790570+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
   "workerUrl": "https://dobins-indian-catalog.quickfield138.chatgpt.site",
   "state": "degraded",
@@ -70,10 +70,10 @@
     },
     {
       "path": "Worker /catalog/series/dobins_hi_series.json",
-      "state": "ok",
+      "state": "failed",
       "workerCount": 563,
       "error": null,
-      "catalogState": "ok"
+      "catalogState": "worker_catalog_order_mismatch"
     },
     {
       "path": "/meta/* (all regional catalog audits)",
@@ -460,27 +460,42 @@
       "missingIds": [],
       "extraIds": [],
       "endpointLatestEntry": {
-        "id": "tt20872936",
-        "name": "Pushpa Impossible",
-        "releaseDate": "2026-12-11"
+        "id": "tt30003786",
+        "name": "The Great Indian Kapil Show",
+        "releaseDate": "2026-12-12"
       },
       "localLatestEntry": {
-        "id": "tt20872936",
-        "name": "Pushpa Impossible",
-        "releaseDate": "2026-12-11"
+        "id": "tt30003786",
+        "name": "The Great Indian Kapil Show",
+        "releaseDate": "2026-12-12"
       },
-      "endpointReleaseInfoMatchesSortDates": true,
-      "endpointReleaseInfoMismatchCount": 0,
-      "endpointReleaseInfoMismatchSample": [],
-      "displayDatesMatchSortDates": true,
-      "displayReleaseInfoMatchesSortDates": true,
-      "displayDateMismatchCount": 0,
-      "displayDateMismatchSample": [],
-      "sortedNewestToOldest": true,
-      "endpointOrderMatchesLocal": true,
+      "endpointReleaseInfoMatchesSortDates": false,
+      "endpointReleaseInfoMismatchCount": 1,
+      "endpointReleaseInfoMismatchSample": [
+        {
+          "id": "tt30003786",
+          "name": "The Great Indian Kapil Show",
+          "releaseInfo": "2026-12-05",
+          "effectiveSortDate": "2026-12-12"
+        }
+      ],
+      "displayDatesMatchSortDates": false,
+      "displayReleaseInfoMatchesSortDates": false,
+      "displayDateMismatchCount": 1,
+      "displayDateMismatchSample": [
+        {
+          "id": "tt30003786",
+          "name": "The Great Indian Kapil Show",
+          "displayReleaseDate": "2026-12-05",
+          "displayReleaseInfo": "2026-12-05",
+          "effectiveSortDate": "2026-12-12"
+        }
+      ],
+      "sortedNewestToOldest": false,
+      "endpointOrderMatchesLocal": false,
       "missingReleaseDates": 0,
       "latestEntryMatches": true,
-      "state": "ok",
+      "state": "catalog_release_order_mismatch",
       "check": "ok"
     }
   ],
@@ -573,18 +588,25 @@
       "catalogId": "dobins_hi_series",
       "path": "/catalog/series/dobins_hi_series.json",
       "localCount": 563,
-      "state": "ok",
+      "state": "worker_catalog_order_mismatch",
       "workerCount": 563,
       "missingIds": [],
       "extraIds": [],
-      "sortedNewestToOldest": true,
-      "dateMismatchCount": 0,
-      "dateMismatchSample": []
+      "sortedNewestToOldest": false,
+      "dateMismatchCount": 1,
+      "dateMismatchSample": [
+        {
+          "id": "tt30003786",
+          "releaseDate": "2026-12-05",
+          "releaseInfo": "2026-12-05",
+          "expected": "2026-12-12"
+        }
+      ]
     }
   ],
   "workerCatalogSummary": {
     "checked": 8,
-    "failed": 0
+    "failed": 1
   },
   "regionalMetadataAudit": {
     "state": "ok",
@@ -628,7 +650,7 @@
     "checked": 8,
     "failed": 0,
     "possibleTruncationOrLag": 0,
-    "countMismatches": 1,
+    "countMismatches": 2,
     "firstPageSize50": [
       "dobins_ml_movie",
       "dobins_ml_series",
