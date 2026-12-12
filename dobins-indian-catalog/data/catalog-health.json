@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-12T14:40:45.063455+00:00",
+  "checkedAt": "2026-12-12T14:48:20.364275+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
   "workerUrl": "https://dobins-indian-catalog.quickfield138.chatgpt.site",
   "state": "degraded",
@@ -15,7 +15,7 @@
       "statusTimestampMatches": true,
       "catalogCountsMatch": true,
       "catalogIdsMatch": true,
-      "metadataRecords": 2135,
+      "metadataRecords": 2136,
       "warning": null,
       "error": null
     },
@@ -50,7 +50,7 @@
     {
       "path": "Worker /catalog/movie/dobins_te_movie.json",
       "state": "ok",
-      "workerCount": 152,
+      "workerCount": 154,
       "error": null,
       "catalogState": "ok"
     },
@@ -64,7 +64,7 @@
     {
       "path": "Worker /catalog/movie/dobins_hi_movie.json",
       "state": "ok",
-      "workerCount": 173,
+      "workerCount": 174,
       "error": null,
       "catalogState": "ok"
     },
@@ -77,11 +77,11 @@
     },
     {
       "path": "/meta/* (all regional catalog audits)",
-      "state": "ok",
-      "checked": 1513,
-      "passed": 1513,
-      "failed": 0,
-      "missingOriginalLanguageField": 522
+      "state": "failed",
+      "checked": 1516,
+      "passed": 1507,
+      "failed": 9,
+      "missingOriginalLanguageField": 523
     },
     {
       "path": "/art/poster/Pantham",
@@ -293,33 +293,33 @@
       "language": "te",
       "type": "movie",
       "path": "/install/ff/catalog/movie/dobins_te_movie.json",
-      "localPublishedCount": 152,
-      "localUniqueIdCount": 152,
+      "localPublishedCount": 154,
+      "localUniqueIdCount": 154,
       "localDuplicateIdCount": 0,
       "localInvalidIdCount": 0,
       "localDuplicateIds": [],
-      "endpointRawCount": 152,
-      "endpointUniqueIdCount": 152,
+      "endpointRawCount": 154,
+      "endpointUniqueIdCount": 154,
       "endpointDuplicateIdCount": 0,
       "endpointInvalidIdCount": 0,
       "endpointPageCounts": [
         50,
         50,
         50,
-        2
+        4
       ],
       "endpointPageSize": 50,
       "missingIds": [],
       "extraIds": [],
       "endpointLatestEntry": {
-        "id": "tmdb:303313",
-        "name": "Rayavalasa",
-        "releaseDate": "2026-12-11"
+        "id": "tmdb:1322273",
+        "name": "Aakasamlo Oka Tara",
+        "releaseDate": "2026-12-18"
       },
       "localLatestEntry": {
-        "id": "tmdb:303313",
-        "name": "Rayavalasa",
-        "releaseDate": "2026-12-11"
+        "id": "tmdb:1322273",
+        "name": "Aakasamlo Oka Tara",
+        "releaseDate": "2026-12-18"
       },
       "endpointReleaseInfoMatchesSortDates": true,
       "endpointReleaseInfoMismatchCount": 0,
@@ -386,20 +386,20 @@
       "language": "hi",
       "type": "movie",
       "path": "/install/ff/catalog/movie/dobins_hi_movie.json",
-      "localPublishedCount": 173,
-      "localUniqueIdCount": 173,
+      "localPublishedCount": 174,
+      "localUniqueIdCount": 174,
       "localDuplicateIdCount": 0,
       "localInvalidIdCount": 0,
       "localDuplicateIds": [],
-      "endpointRawCount": 173,
-      "endpointUniqueIdCount": 173,
+      "endpointRawCount": 174,
+      "endpointUniqueIdCount": 174,
       "endpointDuplicateIdCount": 0,
       "endpointInvalidIdCount": 0,
       "endpointPageCounts": [
         50,
         50,
         50,
-        23
+        24
       ],
       "endpointPageSize": 50,
       "missingIds": [],
@@ -536,9 +536,9 @@
     {
       "catalogId": "dobins_te_movie",
       "path": "/catalog/movie/dobins_te_movie.json",
-      "localCount": 152,
+      "localCount": 154,
       "state": "ok",
-      "workerCount": 152,
+      "workerCount": 154,
       "missingIds": [],
       "extraIds": [],
       "sortedNewestToOldest": true,
@@ -560,9 +560,9 @@
     {
       "catalogId": "dobins_hi_movie",
       "path": "/catalog/movie/dobins_hi_movie.json",
-      "localCount": 173,
+      "localCount": 174,
       "state": "ok",
-      "workerCount": 173,
+      "workerCount": 174,
       "missingIds": [],
       "extraIds": [],
       "sortedNewestToOldest": true,
@@ -587,13 +587,77 @@
     "failed": 0
   },
   "regionalMetadataAudit": {
-    "state": "ok",
-    "checked": 1513,
-    "passed": 1513,
-    "failed": 0,
-    "missingOriginalLanguageField": 522,
+    "state": "failed",
+    "checked": 1516,
+    "passed": 1507,
+    "failed": 9,
+    "missingOriginalLanguageField": 523,
     "languageMetadataConflicts": 0,
-    "failures": [],
+    "failures": [
+      {
+        "language": "ml",
+        "type": "series",
+        "id": "tmdb:236058",
+        "name": "Masterpeace",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "ta",
+        "type": "movie",
+        "id": "tmdb:1655020",
+        "name": "John Doe",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "ta",
+        "type": "movie",
+        "id": "tmdb:1404362",
+        "name": "Mr. Bhaarath",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "ta",
+        "type": "series",
+        "id": "tmdb:235372",
+        "name": "Siragadikka Aasai",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "ta",
+        "type": "series",
+        "id": "tt12299942",
+        "name": "Time Enna Boss!?",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "te",
+        "type": "series",
+        "id": "tmdb:226542",
+        "name": "Dead Pixels (IN)",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "te",
+        "type": "series",
+        "id": "tmdb:218025",
+        "name": "Anger Tales",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "te",
+        "type": "series",
+        "id": "tmdb:138179",
+        "name": "Oka Chinna Family Story",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "movie",
+        "id": "tmdb:1815854",
+        "name": "Mr & Mrs Grey",
+        "error": "Public metadata endpoint returned no metadata"
+      }
+    ],
     "languagesChecked": [
       "ml",
       "ta",
@@ -606,13 +670,77 @@
     ]
   },
   "malayalamMetadataAudit": {
-    "state": "ok",
-    "checked": 1513,
-    "passed": 1513,
-    "failed": 0,
-    "missingOriginalLanguageField": 522,
+    "state": "failed",
+    "checked": 1516,
+    "passed": 1507,
+    "failed": 9,
+    "missingOriginalLanguageField": 523,
     "languageMetadataConflicts": 0,
-    "failures": [],
+    "failures": [
+      {
+        "language": "ml",
+        "type": "series",
+        "id": "tmdb:236058",
+        "name": "Masterpeace",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "ta",
+        "type": "movie",
+        "id": "tmdb:1655020",
+        "name": "John Doe",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "ta",
+        "type": "movie",
+        "id": "tmdb:1404362",
+        "name": "Mr. Bhaarath",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "ta",
+        "type": "series",
+        "id": "tmdb:235372",
+        "name": "Siragadikka Aasai",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "ta",
+        "type": "series",
+        "id": "tt12299942",
+        "name": "Time Enna Boss!?",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "te",
+        "type": "series",
+        "id": "tmdb:226542",
+        "name": "Dead Pixels (IN)",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "te",
+        "type": "series",
+        "id": "tmdb:218025",
+        "name": "Anger Tales",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "te",
+        "type": "series",
+        "id": "tmdb:138179",
+        "name": "Oka Chinna Family Story",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "movie",
+        "id": "tmdb:1815854",
+        "name": "Mr & Mrs Grey",
+        "error": "Public metadata endpoint returned no metadata"
+      }
+    ],
     "languagesChecked": [
       "ml",
       "ta",
