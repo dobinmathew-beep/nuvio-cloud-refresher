@@ -1,17 +1,18 @@
 {
-  "generatedAt": "2026-12-11T19:23:39.247448+04:00",
+  "generatedAt": "2026-12-12T18:17:48.902139+04:00",
   "policy": "Complete source-detected exclusion ledger; only explicitly conflicting original-language evidence is classified as a language conflict. Missing language remains recoverable/diagnostic.",
-  "count": 95,
+  "count": 107,
   "byLanguage": {
     "malayalam": 20,
-    "tamil": 17,
-    "telugu": 28,
-    "hindi": 30
+    "tamil": 22,
+    "telugu": 30,
+    "hindi": 35
   },
   "byReasonCategory": {
     "metadata_incomplete": 12,
     "identity_unresolved": 66,
-    "explicit_language_conflict": 17
+    "source_not_rediscovered": 6,
+    "explicit_language_conflict": 23
   },
   "items": [
     {
@@ -51,20 +52,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -114,8 +102,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -193,8 +180,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -339,8 +325,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -407,8 +392,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -609,8 +593,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -839,8 +822,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -1101,6 +1083,35 @@
       }
     },
     {
+      "catalog": "dobins_hi_movie",
+      "language": "hindi",
+      "type": "movie",
+      "title": "Ramayana",
+      "releaseDate": "2026-12-17",
+      "id": "tt27988879",
+      "reasonCategory": "source_not_rediscovered",
+      "reason": "Previously published title was not detected by the current active source feeds; it was not carried forward automatically.",
+      "expectedOriginalLanguage": "hi",
+      "providerOriginalLanguage": null,
+      "metadataSource": null,
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "previously_published_not_retained",
+      "origin": "previous_catalog_snapshot",
+      "sources": [
+        "https://cinebuds.com/ott-releases-this-week/"
+      ],
+      "platforms": [
+        "JioHotstar",
+        "Hotstar"
+      ],
+      "detail": null,
+      "resolverDiagnostics": {
+        "stage": "previously_published_not_retained",
+        "nextAction": "review_source_coverage_and_metadata"
+      }
+    },
+    {
       "catalog": "dobins_hi_series",
       "language": "hindi",
       "type": "series",
@@ -1242,6 +1253,82 @@
       "catalog": "dobins_hi_series",
       "language": "hindi",
       "type": "series",
+      "title": "CO-ED",
+      "releaseDate": "2025-11-20",
+      "id": "tt9107288",
+      "reasonCategory": "explicit_language_conflict",
+      "reason": "Excluded from publication: provider metadata explicitly identifies a different original language",
+      "expectedOriginalLanguage": "hi",
+      "providerOriginalLanguage": "english",
+      "metadataSource": "https://www.tvmaze.com/shows/55396/co-ed",
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "unresolved",
+      "sources": [
+        "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json",
+        "https://v3-cinemeta.strem.io/",
+        "https://www.themoviedb.org/tv/306089",
+        "https://www.tvmaze.com/shows/55396/co-ed"
+      ],
+      "platforms": [],
+      "detail": null,
+      "resolverDiagnostics": {
+        "stage": "metadata_complete",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": 306089,
+          "imdb": null,
+          "tvmaze": 55396
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": null,
+        "nextAction": "none"
+      }
+    },
+    {
+      "catalog": "dobins_hi_series",
+      "language": "hindi",
+      "type": "series",
+      "title": "CO-ED",
+      "releaseDate": "2025-11-20",
+      "id": "tt38947670",
+      "reasonCategory": "source_not_rediscovered",
+      "reason": "Previously published title was not detected by the current active source feeds; it was not carried forward automatically.",
+      "expectedOriginalLanguage": "hi",
+      "providerOriginalLanguage": null,
+      "metadataSource": "https://v3-cinemeta.strem.io/",
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "previously_published_not_retained",
+      "origin": "previous_catalog_snapshot",
+      "sources": [
+        "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json",
+        "https://v3-cinemeta.strem.io/",
+        "https://www.themoviedb.org/tv/306089"
+      ],
+      "platforms": [],
+      "detail": null,
+      "resolverDiagnostics": {
+        "stage": "previously_published_not_retained",
+        "nextAction": "review_source_coverage_and_metadata"
+      }
+    },
+    {
+      "catalog": "dobins_hi_series",
+      "language": "hindi",
+      "type": "series",
       "title": "Markham",
       "releaseDate": "2026-01-01",
       "id": "tt0052491",
@@ -1316,28 +1403,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "no_verified_candidate",
-            "queries": [
-              "Bridgerton Season 4 Part 2",
-              "Bridgerton Part"
-            ]
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1433,28 +1499,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "no_verified_candidate",
-            "queries": [
-              "World On My Plate With Shipra Khanna"
-            ]
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1504,8 +1549,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -1583,8 +1627,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -1625,6 +1668,88 @@
         ],
         "sourceDetail": null,
         "nextAction": "retry_provider_metadata"
+      }
+    },
+    {
+      "catalog": "dobins_hi_series",
+      "language": "hindi",
+      "type": "series",
+      "title": "Perfect Family",
+      "releaseDate": "2026-06-26",
+      "id": "tt33096403",
+      "reasonCategory": "explicit_language_conflict",
+      "reason": "Excluded from publication: provider metadata explicitly identifies a different original language",
+      "expectedOriginalLanguage": "hi",
+      "providerOriginalLanguage": "korean",
+      "metadataSource": "https://www.tvmaze.com/shows/77781/perfect-family",
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "unresolved",
+      "sources": [
+        "https://www.dailyott.in/",
+        "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json",
+        "https://v3-cinemeta.strem.io/",
+        "https://www.themoviedb.org/tv/306974",
+        "https://www.tvmaze.com/shows/77781/perfect-family"
+      ],
+      "platforms": [
+        "SonyLIV"
+      ],
+      "detail": null,
+      "resolverDiagnostics": {
+        "stage": "metadata_complete",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": 306974,
+          "imdb": null,
+          "tvmaze": 77781
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": null,
+        "nextAction": "none"
+      }
+    },
+    {
+      "catalog": "dobins_hi_series",
+      "language": "hindi",
+      "type": "series",
+      "title": "Perfect Family",
+      "releaseDate": "2026-06-26",
+      "id": "tt31702041",
+      "reasonCategory": "source_not_rediscovered",
+      "reason": "Previously published title was not detected by the current active source feeds; it was not carried forward automatically.",
+      "expectedOriginalLanguage": "hi",
+      "providerOriginalLanguage": null,
+      "metadataSource": "https://v3-cinemeta.strem.io/",
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "previously_published_not_retained",
+      "origin": "previous_catalog_snapshot",
+      "sources": [
+        "https://www.dailyott.in/",
+        "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json",
+        "https://v3-cinemeta.strem.io/",
+        "https://www.themoviedb.org/tv/306974"
+      ],
+      "platforms": [
+        "SonyLIV"
+      ],
+      "detail": null,
+      "resolverDiagnostics": {
+        "stage": "previously_published_not_retained",
+        "nextAction": "review_source_coverage_and_metadata"
       }
     },
     {
@@ -1727,7 +1852,21 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "matched",
+            "id": "tt35051210"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1888,7 +2027,27 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB IMDb external-ID lookup",
+            "status": "provider_error",
+            "error": "RuntimeError"
+          },
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "matched",
+            "id": "tt0445883"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "matched",
+            "id": "tt0445883"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -2234,8 +2393,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -2410,8 +2568,7 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -3037,7 +3194,7 @@
       "releaseDate": "2026-04-28",
       "id": "tt9885436",
       "reasonCategory": "metadata_incomplete",
-      "reason": "Provider identity found but metadata is incomplete: poster, description",
+      "reason": "Provider identity found but metadata is incomplete: poster, description, structured_metadata",
       "expectedOriginalLanguage": "ml",
       "providerOriginalLanguage": null,
       "metadataSource": "Verified IMDb title/year match",
@@ -3409,7 +3566,13 @@
           "tvmaze": 92924
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:326794"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -3657,6 +3820,89 @@
       "catalog": "dobins_ta_movie",
       "language": "tamil",
       "type": "movie",
+      "title": "John Doe",
+      "releaseDate": "2026-12-10",
+      "id": null,
+      "reasonCategory": "identity_unresolved",
+      "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+      "expectedOriginalLanguage": "ta",
+      "providerOriginalLanguage": null,
+      "metadataSource": null,
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "ambiguous_candidate_match",
+      "sources": [
+        "https://www.dailyott.in/",
+        "https://www.ottchecker.com/ott-releases/tamil",
+        "https://cinebuds.com/ott-release-dates/"
+      ],
+      "platforms": [
+        "Netflix"
+      ],
+      "detail": "https://cinebuds.com/movies/john-doe/",
+      "resolverDiagnostics": {
+        "stage": "ambiguous_candidate_match",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 1,
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "ambiguous",
+            "candidateIds": [
+              "tt49855692",
+              "tt42171078",
+              "tt7241536"
+            ]
+          }
+        ],
+        "ambiguousProviderCandidates": {
+          "provider": "IMDb suggestion index",
+          "candidateIds": [
+            "tt49855692",
+            "tt42171078",
+            "tt7241536"
+          ],
+          "scores": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "ambiguousCandidateMatch": true,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://cinebuds.com/movies/john-doe/",
+        "nextAction": "retry_provider_metadata"
+      }
+    },
+    {
+      "catalog": "dobins_ta_movie",
+      "language": "tamil",
+      "type": "movie",
       "title": "Bhogi",
       "releaseDate": "2026-12-11",
       "id": null,
@@ -3747,12 +3993,12 @@
       "metadataMissingFields": [],
       "matchState": "ambiguous_candidate_match",
       "sources": [
-        "https://cinebuds.com/ott-release-dates/",
-        "https://www.ottchecker.com/ott-releases/tamil"
+        "https://www.ottchecker.com/ott-releases/tamil",
+        "https://cinebuds.com/ott-release-dates/"
       ],
       "platforms": [
-        "Amazon Prime Video",
-        "Prime Video"
+        "Prime Video",
+        "Amazon Prime Video"
       ],
       "detail": "https://cinebuds.com/movies/niram/",
       "resolverDiagnostics": {
@@ -3907,11 +4153,167 @@
       "catalog": "dobins_ta_series",
       "language": "tamil",
       "type": "series",
+      "title": "Victim",
+      "releaseDate": "2022-08-05",
+      "id": "tt8178650",
+      "reasonCategory": "explicit_language_conflict",
+      "reason": "Excluded from publication: provider metadata explicitly identifies a different original language",
+      "expectedOriginalLanguage": "ta",
+      "providerOriginalLanguage": "english",
+      "metadataSource": "https://www.tvmaze.com/shows/34995/the-victim",
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "unresolved",
+      "sources": [
+        "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/ta_series.json",
+        "https://v3-cinemeta.strem.io/",
+        "https://www.themoviedb.org/tv/206268",
+        "https://www.tvmaze.com/shows/34995/the-victim"
+      ],
+      "platforms": [
+        "SonyLIV"
+      ],
+      "detail": null,
+      "resolverDiagnostics": {
+        "stage": "metadata_complete",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": 206268,
+          "imdb": null,
+          "tvmaze": 34995
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": null,
+        "nextAction": "none"
+      }
+    },
+    {
+      "catalog": "dobins_ta_series",
+      "language": "tamil",
+      "type": "series",
+      "title": "Victim",
+      "releaseDate": "2022-08-05",
+      "id": "tmdb:206268",
+      "reasonCategory": "source_not_rediscovered",
+      "reason": "Previously published title was not detected by the current active source feeds; it was not carried forward automatically.",
+      "expectedOriginalLanguage": "ta",
+      "providerOriginalLanguage": "ta",
+      "metadataSource": "https://www.themoviedb.org/tv/206268",
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "previously_published_not_retained",
+      "origin": "previous_catalog_snapshot",
+      "sources": [
+        "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/ta_series.json",
+        "https://v3-cinemeta.strem.io/",
+        "https://www.themoviedb.org/tv/206268"
+      ],
+      "platforms": [
+        "SonyLIV"
+      ],
+      "detail": null,
+      "resolverDiagnostics": {
+        "stage": "previously_published_not_retained",
+        "nextAction": "review_source_coverage_and_metadata"
+      }
+    },
+    {
+      "catalog": "dobins_ta_series",
+      "language": "tamil",
+      "type": "series",
+      "title": "Fall",
+      "releaseDate": "2022-12-23",
+      "id": "tt2294189",
+      "reasonCategory": "explicit_language_conflict",
+      "reason": "Excluded from publication: provider metadata explicitly identifies a different original language",
+      "expectedOriginalLanguage": "ta",
+      "providerOriginalLanguage": "english",
+      "metadataSource": "https://www.tvmaze.com/shows/320/the-fall",
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "unresolved",
+      "sources": [
+        "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/ta_series.json",
+        "https://v3-cinemeta.strem.io/",
+        "https://www.themoviedb.org/tv/215330",
+        "https://www.tvmaze.com/shows/320/the-fall"
+      ],
+      "platforms": [],
+      "detail": null,
+      "resolverDiagnostics": {
+        "stage": "metadata_complete",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": 215330,
+          "imdb": null,
+          "tvmaze": 320
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": null,
+        "nextAction": "none"
+      }
+    },
+    {
+      "catalog": "dobins_ta_series",
+      "language": "tamil",
+      "type": "series",
+      "title": "Fall",
+      "releaseDate": "2022-12-23",
+      "id": "tmdb:215330",
+      "reasonCategory": "source_not_rediscovered",
+      "reason": "Previously published title was not detected by the current active source feeds; it was not carried forward automatically.",
+      "expectedOriginalLanguage": "ta",
+      "providerOriginalLanguage": "ta",
+      "metadataSource": "https://www.themoviedb.org/tv/215330",
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "previously_published_not_retained",
+      "origin": "previous_catalog_snapshot",
+      "sources": [
+        "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/ta_series.json",
+        "https://v3-cinemeta.strem.io/",
+        "https://www.themoviedb.org/tv/215330"
+      ],
+      "platforms": [],
+      "detail": null,
+      "resolverDiagnostics": {
+        "stage": "previously_published_not_retained",
+        "nextAction": "review_source_coverage_and_metadata"
+      }
+    },
+    {
+      "catalog": "dobins_ta_series",
+      "language": "tamil",
+      "type": "series",
       "title": "Malli",
       "releaseDate": "2026-04-09",
       "id": "tt33525859",
       "reasonCategory": "metadata_incomplete",
-      "reason": "Provider identity found but metadata is incomplete: poster",
+      "reason": "Provider identity found but metadata is incomplete: poster, description, structured_metadata",
       "expectedOriginalLanguage": "ta",
       "providerOriginalLanguage": null,
       "metadataSource": "Verified IMDb title/year match",
@@ -4627,8 +5029,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -4752,7 +5153,7 @@
       "releaseDate": "2026-04-12",
       "id": "tt8706868",
       "reasonCategory": "metadata_incomplete",
-      "reason": "Provider identity found but metadata is incomplete: poster, description",
+      "reason": "Provider identity found but metadata is incomplete: poster, description, structured_metadata",
       "expectedOriginalLanguage": "te",
       "providerOriginalLanguage": null,
       "metadataSource": "Verified IMDb title/year match",
@@ -4782,8 +5183,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -4843,8 +5243,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -5207,8 +5606,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -5383,68 +5781,28 @@
       "catalog": "dobins_te_movie",
       "language": "telugu",
       "type": "movie",
-      "title": "Itllu Arjuna Romance",
-      "releaseDate": "2026-12-11",
-      "id": null,
-      "reasonCategory": "identity_unresolved",
-      "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+      "title": "Aakasamlo Oka Tara",
+      "releaseDate": "2026-12-18",
+      "id": "tmdb:1322273",
+      "reasonCategory": "source_not_rediscovered",
+      "reason": "Previously published title was not detected by the current active source feeds; it was not carried forward automatically.",
       "expectedOriginalLanguage": "te",
-      "providerOriginalLanguage": null,
-      "metadataSource": null,
+      "providerOriginalLanguage": "te",
+      "metadataSource": "TMDB multi-query title search + verified detail page",
       "languageVerificationSource": null,
       "metadataMissingFields": [],
-      "matchState": "no_source_id_title_search_unresolved",
+      "matchState": "previously_published_not_retained",
+      "origin": "previous_catalog_snapshot",
       "sources": [
-        "https://newindianmovies.com/"
+        "https://cinebuds.com/ott-releases-this-week/"
       ],
       "platforms": [
-        "JioHotstar",
-        "Hotstar"
+        "Netflix"
       ],
-      "detail": "https://newindianmovies.com/movie/itllu-arjuna",
+      "detail": null,
       "resolverDiagnostics": {
-        "stage": "no_source_id_title_search_unresolved",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": null,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "no_verified_candidate",
-            "queries": [
-              "Itllu Arjuna Romance"
-            ]
-          }
-        ],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": "https://newindianmovies.com/movie/itllu-arjuna",
-        "nextAction": "retry_provider_metadata"
+        "stage": "previously_published_not_retained",
+        "nextAction": "review_source_coverage_and_metadata"
       }
     },
     {
@@ -5522,6 +5880,106 @@
           "tmdb": 279237,
           "imdb": null,
           "tvmaze": 56348
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": null,
+        "nextAction": "none"
+      }
+    },
+    {
+      "catalog": "dobins_te_series",
+      "language": "telugu",
+      "type": "series",
+      "title": "Shaitan",
+      "releaseDate": "2023-06-15",
+      "id": "tt27412560",
+      "reasonCategory": "explicit_language_conflict",
+      "reason": "Excluded from publication: provider metadata explicitly identifies a different original language",
+      "expectedOriginalLanguage": "te",
+      "providerOriginalLanguage": "hindi",
+      "metadataSource": "https://www.tvmaze.com/shows/69420/shaitan",
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "unresolved",
+      "sources": [
+        "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/te_series.json",
+        "https://v3-cinemeta.strem.io/",
+        "https://www.themoviedb.org/tv/228554",
+        "https://www.tvmaze.com/shows/69420/shaitan"
+      ],
+      "platforms": [
+        "JioHotstar"
+      ],
+      "detail": null,
+      "resolverDiagnostics": {
+        "stage": "metadata_complete",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": 228554,
+          "imdb": null,
+          "tvmaze": 69420
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": null,
+        "nextAction": "none"
+      }
+    },
+    {
+      "catalog": "dobins_te_series",
+      "language": "telugu",
+      "type": "series",
+      "title": "Baahubali: Crown of Blood",
+      "releaseDate": "2024-07-04",
+      "id": "tt32263319",
+      "reasonCategory": "explicit_language_conflict",
+      "reason": "Excluded from publication: provider metadata explicitly identifies a different original language",
+      "expectedOriginalLanguage": "te",
+      "providerOriginalLanguage": "hindi",
+      "metadataSource": "https://www.tvmaze.com/shows/77175/baahubali-crown-of-blood",
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "unresolved",
+      "sources": [
+        "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/te_series.json",
+        "https://v3-cinemeta.strem.io/",
+        "https://www.themoviedb.org/tv/253371",
+        "https://www.tvmaze.com/shows/77175/baahubali-crown-of-blood"
+      ],
+      "platforms": [
+        "JioHotstar"
+      ],
+      "detail": null,
+      "resolverDiagnostics": {
+        "stage": "metadata_complete",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": 253371,
+          "imdb": null,
+          "tvmaze": 77175
         },
         "candidateMatchesAtOrAbove85": 0,
         "providerAttempts": [],
@@ -5792,8 +6250,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -6124,7 +6581,21 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "matched",
+            "id": "tvmaze:95269"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
