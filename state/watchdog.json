@@ -1,29 +1,27 @@
 {
-  "checked_at": "2026-12-12T13:45:25.349013+04:00",
+  "checked_at": "2026-12-12T18:41:00.926852+04:00",
   "results": [
     {
       "component": "media",
-      "due": "2026-12-12T12:00:00+04:00",
+      "due": "2026-12-12T18:00:00+04:00",
       "verification_error": "independent public verification failed: backdrops: HTTP Error 520: <none>; reels: independent public verification failed",
-      "state": "refresh-in-progress"
+      "state": "catch-up-dispatched"
     },
     {
       "component": "addon",
-      "due": "2026-12-12T12:00:00+04:00",
-      "verification_error": "public catalog health degraded: dobins_ta_series=catalog_release_order_mismatch, dobins_hi_series=catalog_release_order_mismatch",
-      "state": "stale-retry-cooldown"
+      "due": "2026-12-12T18:00:00+04:00",
+      "verification_error": "public catalog health degraded: dobins_ml_series=catalog_release_order_mismatch, dobins_ta_series=catalog_release_order_mismatch",
+      "state": "refresh-in-progress"
     },
     {
       "component": "epg",
-      "due": "2026-12-12T12:00:00+04:00",
-      "state": "fresh"
+      "due": "2026-12-12T18:00:00+04:00",
+      "state": "catch-up-dispatched"
     }
   ],
   "errors": [
     "media: independent public verification failed: backdrops: HTTP Error 520: <none>; reels: independent public verification failed",
-    "addon: public catalog health degraded: dobins_ta_series=catalog_release_order_mismatch, dobins_hi_series=catalog_release_order_mismatch"
+    "addon: public catalog health degraded: dobins_ml_series=catalog_release_order_mismatch, dobins_ta_series=catalog_release_order_mismatch"
   ],
-  "warnings": [
-    "addon: overdue; recent attempt has not produced a valid current cycle"
-  ]
+  "warnings": []
 }
