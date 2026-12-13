@@ -1,19 +1,19 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-13T13:23:28.043948+04:00 (Oman time)
-**Overall stored outputs:** 3/4 passed
-**This run's scope:** backdrops, reels — 1/2 passed
+**Checked:** 2026-12-14T01:44:27.254534+04:00 (Oman time)
+**Overall stored outputs:** 2/4 passed
+**This run's scope:** addon, epg, backdrops, reels — 2/4 passed
 
 | Output | Result |
 |---|---|
-| Addon | PASS |
+| Addon | FAIL |
 | Epg | PASS |
 | Backdrops | FAIL |
 | Reels | PASS |
 
-## Addon — PASS
+## Addon — FAIL
 - **PASS** public manifest: {"name": "The Great Indian Addon", "catalogs": 8}
-- **PASS** all eight public catalog endpoints: {"catalogs": 8, "entries": {"dobins_ml_movie": 136, "dobins_ml_series": 64, "dobins_ta_movie": 137, "dobins_ta_series": 154, "dobins_te_movie": 155, "dobins_te_series": 136, "dobins_hi_movie": 174, "dobins_hi_series": 561}, "source_commit": "dd407d287c763cd1a490baee43fdcadfae498cc5", "order_checks": {"dobins_ml_movie": {"entries": 136, "order": "canonical-newest-to-oldest-order-match", "newest": "2027-01-29", "oldest": "1959-11-09"}, "dobins_ml_series": {"entries": 64, "order": "canonical-newest-to-oldest-order-match", "newest": "2026-12-14", "oldest": "2011-01-31"}, "dobins_ta_movie": {"entries": 137, "order": "canonical-newest-to-oldest-order-match", "newest": "2026-12-12", "oldest": "1965
+- **FAIL** all eight public catalog endpoints: "catalog release-order verification failed: [{\"catalog\": \"dobins_hi_series\", \"error\": \"dobins_hi_series public order differs from canonical newest-to-oldest order at index 0: expected tt1281973, got tt38195069\"}]"
 - **PASS** public health endpoint: {"checkout": {"ready": false, "configured": false, "provider": "Bank Muscat", "amountMode": "provider-entered"}}
 
 ## Epg — PASS
@@ -27,7 +27,7 @@
 
 ## Backdrops — FAIL
 {
-  "day": "2026-12-13",
+  "day": "2026-12-14",
   "statuses": 160,
   "images": 16,
   "states": {
@@ -44,11 +44,11 @@
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
-      "status": "tamil/movies/spotlight",
+      "status": "tamil/movies/filmstrip",
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
-      "status": "tamil/movies/filmstrip",
+      "status": "tamil/movies/spotlight",
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
