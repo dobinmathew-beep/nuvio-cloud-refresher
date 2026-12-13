@@ -1,19 +1,19 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-13T08:39:28.559137+04:00 (Oman time)
-**Overall stored outputs:** 2/4 passed
-**This run's scope:** epg — 1/1 passed
+**Checked:** 2026-12-13T09:00:06.723151+04:00 (Oman time)
+**Overall stored outputs:** 3/4 passed
+**This run's scope:** addon — 1/1 passed
 
 | Output | Result |
 |---|---|
-| Addon | FAIL |
+| Addon | PASS |
 | Epg | PASS |
 | Backdrops | FAIL |
 | Reels | PASS |
 
-## Addon — FAIL
+## Addon — PASS
 - **PASS** public manifest: {"name": "The Great Indian Addon", "catalogs": 8}
-- **FAIL** all eight public catalog endpoints: "catalog release-order verification failed: [{\"catalog\": \"dobins_hi_series\", \"error\": \"dobins_hi_series public order differs from canonical newest-to-oldest order at index 0: expected tt30003786, got tt1281973\"}]"
+- **PASS** all eight public catalog endpoints: {"catalogs": 8, "entries": {"dobins_ml_movie": 136, "dobins_ml_series": 64, "dobins_ta_movie": 137, "dobins_ta_series": 154, "dobins_te_movie": 155, "dobins_te_series": 136, "dobins_hi_movie": 174, "dobins_hi_series": 561}, "source_commit": "3d61aac6248fc502c95a6740cf9284ef898b6e1d", "order_checks": {"dobins_ml_movie": {"entries": 136, "order": "canonical-newest-to-oldest-order-match", "newest": "2027-01-29", "oldest": "1959-11-09"}, "dobins_ml_series": {"entries": 64, "order": "canonical-newest-to-oldest-order-match", "newest": "2026-12-14", "oldest": "2011-01-31"}, "dobins_ta_movie": {"entries": 137, "order": "canonical-newest-to-oldest-order-match", "newest": "2026-12-12", "oldest": "1965
 - **PASS** public health endpoint: {"checkout": {"ready": false, "configured": false, "provider": "Bank Muscat", "amountMode": "provider-entered"}}
 
 ## Epg — PASS

@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-13T08:39:28.559137+04:00",
+  "checked_at": "2026-12-13T09:00:06.723151+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
     "addon": {
-      "status": "fail",
-      "checked_at": "2026-12-13T08:32:22.105332+04:00",
+      "status": "pass",
+      "checked_at": "2026-12-13T09:00:06.723151+04:00",
       "public_url": "https://the-great-indian-addon.vercel.app",
       "checks": [
         {
@@ -19,8 +19,71 @@
         },
         {
           "name": "all eight public catalog endpoints",
-          "status": "fail",
-          "error": "catalog release-order verification failed: [{\"catalog\": \"dobins_hi_series\", \"error\": \"dobins_hi_series public order differs from canonical newest-to-oldest order at index 0: expected tt30003786, got tt1281973\"}]"
+          "status": "pass",
+          "details": {
+            "catalogs": 8,
+            "entries": {
+              "dobins_ml_movie": 136,
+              "dobins_ml_series": 64,
+              "dobins_ta_movie": 137,
+              "dobins_ta_series": 154,
+              "dobins_te_movie": 155,
+              "dobins_te_series": 136,
+              "dobins_hi_movie": 174,
+              "dobins_hi_series": 561
+            },
+            "source_commit": "3d61aac6248fc502c95a6740cf9284ef898b6e1d",
+            "order_checks": {
+              "dobins_ml_movie": {
+                "entries": 136,
+                "order": "canonical-newest-to-oldest-order-match",
+                "newest": "2027-01-29",
+                "oldest": "1959-11-09"
+              },
+              "dobins_ml_series": {
+                "entries": 64,
+                "order": "canonical-newest-to-oldest-order-match",
+                "newest": "2026-12-14",
+                "oldest": "2011-01-31"
+              },
+              "dobins_ta_movie": {
+                "entries": 137,
+                "order": "canonical-newest-to-oldest-order-match",
+                "newest": "2026-12-12",
+                "oldest": "1965-01-01"
+              },
+              "dobins_ta_series": {
+                "entries": 154,
+                "order": "canonical-newest-to-oldest-order-match",
+                "newest": "2026-12-14",
+                "oldest": "2000-04-01"
+              },
+              "dobins_te_movie": {
+                "entries": 155,
+                "order": "canonical-newest-to-oldest-order-match",
+                "newest": "2026-12-18",
+                "oldest": "2004-07-05"
+              },
+              "dobins_te_series": {
+                "entries": 136,
+                "order": "canonical-newest-to-oldest-order-match",
+                "newest": "2026-12-18",
+                "oldest": "2001-11-18"
+              },
+              "dobins_hi_movie": {
+                "entries": 174,
+                "order": "canonical-newest-to-oldest-order-match",
+                "newest": "2026-12-24",
+                "oldest": "1959-06-11"
+              },
+              "dobins_hi_series": {
+                "entries": 561,
+                "order": "canonical-newest-to-oldest-order-match",
+                "newest": "2026-12-13",
+                "oldest": "2021-03-08"
+              }
+            }
+          }
         },
         {
           "name": "public health endpoint",
@@ -672,13 +735,13 @@
     }
   },
   "summary": {
-    "passed": 2,
+    "passed": 3,
     "total": 4,
     "status": "fail"
   },
   "scope": {
     "outputs": [
-      "epg"
+      "addon"
     ],
     "passed": 1,
     "total": 1,
