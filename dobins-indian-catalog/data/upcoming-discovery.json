@@ -1,85 +1,34 @@
 {
-  "generatedAt": "2026-12-13T12:03:59.715376+04:00",
+  "generatedAt": "2026-12-14T01:49:55.918573+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
     "total": 15,
     "byLanguage": {
-      "malayalam": 3,
-      "tamil": 1,
+      "malayalam": 2,
+      "tamil": 2,
       "hindi": 8,
       "telugu": 3
     },
     "byType": {
-      "series": 6,
-      "movie": 9
+      "series": 5,
+      "movie": 10
     },
     "byMatchState": {
-      "published": 15
+      "published": 14,
+      "unmatched": 1
     },
     "bySource": {
-      "https://www.myvi.in/blog/ott-releases-this-month": 3,
       "https://ottasia.com/ott-releases-this-week?country=IN": 7,
-      "https://cinebuds.com/ott-releases-this-week/": 4,
+      "https://cinebuds.com/ott-releases-this-week/": 5,
       "https://www.themoviedb.org/movie/656908/releases": 1,
+      "https://www.myvi.in/blog/ott-releases-this-month": 2,
       "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json": 2,
       "https://v3-cinemeta.strem.io/": 2,
-      "https://api.tvmaze.com/schedule/web": 1,
-      "https://www.dailyott.in/": 1
+      "https://www.dailyott.in/": 1,
+      "https://api.tvmaze.com/schedule/web": 1
     }
   },
   "items": [
-    {
-      "title": "Kireedam: Vilkappetta Swapnangal",
-      "language": "malayalam",
-      "type": "series",
-      "releaseDate": "2026-12-14",
-      "platforms": [
-        "JioHotstar",
-        "Hotstar"
-      ],
-      "sources": [
-        "https://www.myvi.in/blog/ott-releases-this-month"
-      ],
-      "confirmed": true,
-      "releaseDateBasis": "Vi dated OTT release calendar",
-      "detail": "https://www.myvi.in/blog/ott-releases-this-month",
-      "matchId": "tmdb:341964",
-      "matchState": "published",
-      "matchReason": "https://www.themoviedb.org/tv/341964",
-      "metadataComplete": true,
-      "metadataSource": "https://www.themoviedb.org/tv/341964",
-      "resolverDiagnostics": {
-        "stage": "published",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": 341964,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": "https://www.myvi.in/blog/ott-releases-this-month",
-        "nextAction": "none"
-      },
-      "metadataFields": {
-        "poster": true,
-        "description": true,
-        "genres": false,
-        "releaseInfo": true
-      },
-      "catalog": "dobins_ml_series"
-    },
     {
       "title": "Kireedam: Vilkkappetta Swapnangal",
       "language": "malayalam",
@@ -110,7 +59,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:341964"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -630,6 +585,94 @@
       "catalog": "dobins_ml_movie"
     },
     {
+      "title": "Sathyavan Savithiri",
+      "language": "tamil",
+      "type": "movie",
+      "releaseDate": "2026-12-18",
+      "platforms": [
+        "ZEE5"
+      ],
+      "sources": [
+        "https://cinebuds.com/ott-releases-this-week/"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "confirmed announcement",
+      "detail": "https://cinebuds.com/movies/sathyavan-savithiri/",
+      "matchId": null,
+      "matchState": "unmatched",
+      "matchReason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+      "metadataComplete": false,
+      "metadataSource": null,
+      "resolverDiagnostics": {
+        "stage": "ambiguous_candidate_match",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "ambiguous",
+            "candidateIds": [
+              "tt38123579",
+              "tt6272978",
+              "tt0187486",
+              "tt14288528"
+            ]
+          }
+        ],
+        "ambiguousProviderCandidates": {
+          "provider": "IMDb suggestion index",
+          "candidateIds": [
+            "tt38123579",
+            "tt6272978",
+            "tt0187486",
+            "tt14288528"
+          ],
+          "scores": [
+            100.0,
+            97.2972972972973,
+            97.14285714285714,
+            97.14285714285714
+          ]
+        },
+        "ambiguousCandidateMatch": true,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://cinebuds.com/movies/sathyavan-savithiri/",
+        "nextAction": "retry_provider_metadata"
+      },
+      "metadataFields": {
+        "poster": false,
+        "description": false,
+        "genres": false,
+        "releaseInfo": false
+      },
+      "catalog": null
+    },
+    {
       "title": "AOT – Aakasamlo Oka Tara",
       "language": "telugu",
       "type": "movie",
@@ -760,8 +803,8 @@
         "Netflix"
       ],
       "sources": [
-        "https://api.tvmaze.com/schedule/web",
         "https://www.dailyott.in/",
+        "https://api.tvmaze.com/schedule/web",
         "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json",
         "https://v3-cinemeta.strem.io/"
       ],
@@ -1187,6 +1230,60 @@
       },
       "catalog": null,
       "previousReleaseDate": "2026-12-17",
+      "replacementReleaseDate": null
+    },
+    {
+      "title": "Kireedam: Vilkappetta Swapnangal",
+      "language": "malayalam",
+      "type": "series",
+      "releaseDate": "2026-12-14",
+      "platforms": [
+        "JioHotstar",
+        "Hotstar"
+      ],
+      "sources": [
+        "https://www.myvi.in/blog/ott-releases-this-month"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "Vi dated OTT release calendar",
+      "detail": "https://www.myvi.in/blog/ott-releases-this-month",
+      "matchId": "tmdb:341964",
+      "matchState": "source_no_longer_listed",
+      "matchReason": "https://www.themoviedb.org/tv/341964",
+      "metadataComplete": true,
+      "metadataSource": "https://www.themoviedb.org/tv/341964",
+      "resolverDiagnostics": {
+        "stage": "source_no_longer_listed",
+        "sourceDetection": "previously_detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": 341964,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://www.myvi.in/blog/ott-releases-this-month",
+        "nextAction": "retain_history_only"
+      },
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": false,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_ml_series",
+      "previousReleaseDate": "2026-12-14",
       "replacementReleaseDate": null
     },
     {
@@ -6567,15 +6664,15 @@
   ],
   "retiredCounts": {
     "source_date_changed": 5,
-    "source_no_longer_listed": 81,
+    "source_no_longer_listed": 82,
     "release_date_elapsed": 9
   },
   "malayalamReview": {
     "policy": "Unmatched Malayalam source detections are held out until an unambiguous IMDb or TMDB identity and complete metadata are verified.",
     "counts": {
-      "total": 19,
+      "total": 18,
       "byType": {
-        "movie": 9,
+        "movie": 8,
         "series": 10
       }
     },
@@ -6747,70 +6844,6 @@
             "TVmaze series title search"
           ],
           "sourceDetail": "https://mollywoodmovieclub.com/movie/1757/ruby",
-          "nextAction": "retry_provider_metadata"
-        }
-      },
-      {
-        "name": "Pozhi",
-        "language": "malayalam",
-        "type": "movie",
-        "ottDate": "2026-11-30",
-        "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-        "sources": [
-          "https://www.keralatv.in/channel/ott/"
-        ],
-        "platforms": [
-          "ManoramaMAX"
-        ],
-        "detail": "https://www.keralatv.in/pozhi-movie-ott-release-date-manoramamax/",
-        "sourceRecord": {
-          "title": "Pozhi",
-          "releaseDate": "2026-11-30",
-          "source": "https://www.keralatv.in/channel/ott/",
-          "headline": "Pozhi Malayalam Movie OTT Release Date and Platform – ManoramaMAX Started the Online Streaming Of this Title"
-        },
-        "resolverDiagnostics": {
-          "stage": "no_source_id_title_search_unresolved",
-          "sourceDetection": "detected",
-          "dateState": "confirmed_date",
-          "sourceIds": {
-            "tmdb": null,
-            "imdb": null,
-            "tvmaze": null
-          },
-          "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "Pozhi"
-              ]
-            }
-          ],
-          "ambiguousProviderCandidates": null,
-          "ambiguousCandidateMatch": false,
-          "providersAttempted": [
-            "IMDb suggestion index",
-            "TMDB source ID/detail lookup",
-            "TMDB IMDb external-ID lookup",
-            "TMDB multi-query title search",
-            "TVmaze direct IMDb/TVmaze-ID lookup",
-            "TVmaze series title search"
-          ],
-          "sourceDetail": "https://www.keralatv.in/pozhi-movie-ott-release-date-manoramamax/",
           "nextAction": "retry_provider_metadata"
         }
       },
@@ -8191,13 +8224,13 @@
       "source": "Cinebuds",
       "url": "https://cinebuds.com/ott-release-dates/",
       "state": "live",
-      "records": 36
+      "records": 34
     },
     {
       "source": "Cinebuds upcoming calendar",
       "url": "https://cinebuds.com/ott-releases-this-week/",
       "state": "live",
-      "records": 4
+      "records": 5
     },
     {
       "source": "OTTASIA confirmed calendar",
@@ -8223,7 +8256,7 @@
       "source": "Vi monthly OTT calendar",
       "url": "https://www.myvi.in/blog/ott-releases-this-month",
       "state": "live",
-      "records": 4
+      "records": 3
     },
     {
       "source": "Simply Mollywood Malayalam OTT calendar",
@@ -8280,8 +8313,9 @@
     {
       "source": "Kerala TV multi-language OTT releases",
       "url": "https://www.keralatv.in/channel/ott/",
-      "state": "live",
-      "records": 9
+      "state": "failed",
+      "records": 0,
+      "error": "Source unavailable: https://www.keralatv.in/channel/ott/"
     },
     {
       "source": "Filmibeat Malayalam theatrical calendar",
@@ -8348,20 +8382,19 @@
       "source": "Per-language source coverage",
       "url": "internal://source-coverage",
       "state": "partial",
-      "records": 127,
+      "records": 116,
       "languageCoverage": {
         "malayalam": {
           "checkedFeeds": 17,
           "checkedSources": 14,
-          "healthySources": 13,
-          "failedSources": 1,
+          "healthySources": 12,
+          "failedSources": 2,
           "healthySourceDomains": [
             "api.tvmaze.com",
             "cinebuds.com",
             "dailyott.in",
             "filmibeat.com",
             "indianmoviereviews.com",
-            "keralatv.in",
             "malayalammoviehub.com",
             "mollywoodmovieclub.com",
             "myvi.in",
@@ -8371,23 +8404,20 @@
             "ottclock.com"
           ],
           "failedSourceDomains": [
+            "keralatv.in",
             "simplymollywood.com"
           ],
-          "sourcesWithRecords": 6,
+          "sourcesWithRecords": 4,
           "sourceDomainsWithRecords": [
             "cinebuds.com",
-            "keralatv.in",
             "mollywoodmovieclub.com",
-            "myvi.in",
             "ottasia.com",
             "ottchecker.com"
           ],
-          "sourcesWithMovieRecords": 6,
+          "sourcesWithMovieRecords": 4,
           "sourceDomainsWithMovieRecords": [
             "cinebuds.com",
-            "keralatv.in",
             "mollywoodmovieclub.com",
-            "myvi.in",
             "ottasia.com",
             "ottchecker.com"
           ],
@@ -8396,7 +8426,7 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 52,
+          "detectedRecords": 48,
           "coverageStatus": "partial",
           "sources": [
             {
@@ -8439,9 +8469,9 @@
               "source": "Vi monthly OTT calendar",
               "url": "https://www.myvi.in/blog/ott-releases-this-month",
               "state": "live",
-              "languageState": "records_found",
-              "records": 1,
-              "movieRecords": 1,
+              "languageState": "checked_no_records",
+              "records": 0,
+              "movieRecords": 0,
               "seriesRecords": 0
             },
             {
@@ -8492,10 +8522,10 @@
             {
               "source": "Kerala TV multi-language OTT releases",
               "url": "https://www.keralatv.in/channel/ott/",
-              "state": "live",
-              "languageState": "records_found",
-              "records": 3,
-              "movieRecords": 3,
+              "state": "failed",
+              "languageState": "failed",
+              "records": 0,
+              "movieRecords": 0,
               "seriesRecords": 0
             },
             {
@@ -8557,15 +8587,14 @@
         "tamil": {
           "checkedFeeds": 14,
           "checkedSources": 12,
-          "healthySources": 12,
-          "failedSources": 0,
+          "healthySources": 11,
+          "failedSources": 1,
           "healthySourceDomains": [
             "api.tvmaze.com",
             "cinebuds.com",
             "dailyott.in",
             "filmibeat.com",
             "indianmoviereviews.com",
-            "keralatv.in",
             "mollywoodmovieclub.com",
             "myvi.in",
             "newindianmovies.com",
@@ -8573,34 +8602,35 @@
             "ottchecker.com",
             "ottclock.com"
           ],
-          "failedSourceDomains": [],
+          "failedSourceDomains": [
+            "keralatv.in"
+          ],
           "sourcesWithRecords": 3,
           "sourceDomainsWithRecords": [
-            "keralatv.in",
+            "cinebuds.com",
             "ottasia.com",
             "ottchecker.com"
           ],
           "sourcesWithMovieRecords": 2,
           "sourceDomainsWithMovieRecords": [
-            "keralatv.in",
+            "cinebuds.com",
             "ottchecker.com"
           ],
-          "sourcesWithSeriesRecords": 3,
+          "sourcesWithSeriesRecords": 2,
           "sourceDomainsWithSeriesRecords": [
-            "keralatv.in",
             "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 21,
-          "coverageStatus": "ok",
+          "detectedRecords": 20,
+          "coverageStatus": "partial",
           "sources": [
             {
               "source": "Cinebuds upcoming calendar",
               "url": "https://cinebuds.com/ott-releases-this-week/",
               "state": "live",
-              "languageState": "checked_no_records",
-              "records": 0,
-              "movieRecords": 0,
+              "languageState": "records_found",
+              "records": 1,
+              "movieRecords": 1,
               "seriesRecords": 0
             },
             {
@@ -8669,11 +8699,11 @@
             {
               "source": "Kerala TV multi-language OTT releases",
               "url": "https://www.keralatv.in/channel/ott/",
-              "state": "live",
-              "languageState": "records_found",
-              "records": 2,
-              "movieRecords": 1,
-              "seriesRecords": 1
+              "state": "failed",
+              "languageState": "failed",
+              "records": 0,
+              "movieRecords": 0,
+              "seriesRecords": 0
             },
             {
               "source": "Filmibeat Tamil theatrical calendar",
@@ -8725,15 +8755,14 @@
         "telugu": {
           "checkedFeeds": 14,
           "checkedSources": 12,
-          "healthySources": 12,
-          "failedSources": 0,
+          "healthySources": 11,
+          "failedSources": 1,
           "healthySourceDomains": [
             "api.tvmaze.com",
             "cinebuds.com",
             "dailyott.in",
             "filmibeat.com",
             "indianmoviereviews.com",
-            "keralatv.in",
             "mollywoodmovieclub.com",
             "myvi.in",
             "newindianmovies.com",
@@ -8741,28 +8770,27 @@
             "ottchecker.com",
             "ottclock.com"
           ],
-          "failedSourceDomains": [],
-          "sourcesWithRecords": 4,
+          "failedSourceDomains": [
+            "keralatv.in"
+          ],
+          "sourcesWithRecords": 3,
           "sourceDomainsWithRecords": [
             "cinebuds.com",
-            "keralatv.in",
             "ottasia.com",
             "ottchecker.com"
           ],
-          "sourcesWithMovieRecords": 3,
+          "sourcesWithMovieRecords": 2,
           "sourceDomainsWithMovieRecords": [
             "cinebuds.com",
-            "keralatv.in",
             "ottchecker.com"
           ],
-          "sourcesWithSeriesRecords": 3,
+          "sourcesWithSeriesRecords": 2,
           "sourceDomainsWithSeriesRecords": [
-            "keralatv.in",
             "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 27,
-          "coverageStatus": "ok",
+          "detectedRecords": 22,
+          "coverageStatus": "partial",
           "sources": [
             {
               "source": "Cinebuds upcoming calendar",
@@ -8839,11 +8867,11 @@
             {
               "source": "Kerala TV multi-language OTT releases",
               "url": "https://www.keralatv.in/channel/ott/",
-              "state": "live",
-              "languageState": "records_found",
-              "records": 5,
-              "movieRecords": 3,
-              "seriesRecords": 2
+              "state": "failed",
+              "languageState": "failed",
+              "records": 0,
+              "movieRecords": 0,
+              "seriesRecords": 0
             },
             {
               "source": "Filmibeat Telugu theatrical calendar",
@@ -8895,14 +8923,13 @@
         "hindi": {
           "checkedFeeds": 14,
           "checkedSources": 12,
-          "healthySources": 11,
-          "failedSources": 1,
+          "healthySources": 10,
+          "failedSources": 2,
           "healthySourceDomains": [
             "api.tvmaze.com",
             "cinebuds.com",
             "dailyott.in",
             "indianmoviereviews.com",
-            "keralatv.in",
             "mollywoodmovieclub.com",
             "myvi.in",
             "newindianmovies.com",
@@ -8911,13 +8938,13 @@
             "ottclock.com"
           ],
           "failedSourceDomains": [
-            "filmibeat.com"
+            "filmibeat.com",
+            "keralatv.in"
           ],
-          "sourcesWithRecords": 6,
+          "sourcesWithRecords": 5,
           "sourceDomainsWithRecords": [
             "api.tvmaze.com",
             "cinebuds.com",
-            "keralatv.in",
             "myvi.in",
             "ottasia.com",
             "ottchecker.com"
@@ -8929,14 +8956,13 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "sourcesWithSeriesRecords": 4,
+          "sourcesWithSeriesRecords": 3,
           "sourceDomainsWithSeriesRecords": [
             "api.tvmaze.com",
-            "keralatv.in",
             "myvi.in",
             "ottchecker.com"
           ],
-          "detectedRecords": 27,
+          "detectedRecords": 26,
           "coverageStatus": "partial",
           "sources": [
             {
@@ -9014,11 +9040,11 @@
             {
               "source": "Kerala TV multi-language OTT releases",
               "url": "https://www.keralatv.in/channel/ott/",
-              "state": "live",
-              "languageState": "records_found",
-              "records": 1,
+              "state": "failed",
+              "languageState": "failed",
+              "records": 0,
               "movieRecords": 0,
-              "seriesRecords": 1
+              "seriesRecords": 0
             },
             {
               "source": "Filmibeat Hindi theatrical calendar",
@@ -9140,7 +9166,7 @@
       "language": "hindi",
       "url": "https://83e20802dcf1-indian-streams.baby-beamup.club",
       "state": "live",
-      "records": 500
+      "records": 497
     },
     {
       "source": "TMDB streaming-series discovery",
@@ -9166,12 +9192,12 @@
     {
       "source": "Verified multi-source series backfill",
       "policy": "multi-source-series-v2-complete-metadata",
-      "records": 993,
+      "records": 995,
       "counts": {
         "malayalam": 60,
         "tamil": 176,
         "telugu": 163,
-        "hindi": 594
+        "hindi": 596
       },
       "state": "live"
     },
@@ -9212,15 +9238,14 @@
     "malayalam": {
       "checkedFeeds": 17,
       "checkedSources": 14,
-      "healthySources": 13,
-      "failedSources": 1,
+      "healthySources": 12,
+      "failedSources": 2,
       "healthySourceDomains": [
         "api.tvmaze.com",
         "cinebuds.com",
         "dailyott.in",
         "filmibeat.com",
         "indianmoviereviews.com",
-        "keralatv.in",
         "malayalammoviehub.com",
         "mollywoodmovieclub.com",
         "myvi.in",
@@ -9230,23 +9255,20 @@
         "ottclock.com"
       ],
       "failedSourceDomains": [
+        "keralatv.in",
         "simplymollywood.com"
       ],
-      "sourcesWithRecords": 6,
+      "sourcesWithRecords": 4,
       "sourceDomainsWithRecords": [
         "cinebuds.com",
-        "keralatv.in",
         "mollywoodmovieclub.com",
-        "myvi.in",
         "ottasia.com",
         "ottchecker.com"
       ],
-      "sourcesWithMovieRecords": 6,
+      "sourcesWithMovieRecords": 4,
       "sourceDomainsWithMovieRecords": [
         "cinebuds.com",
-        "keralatv.in",
         "mollywoodmovieclub.com",
-        "myvi.in",
         "ottasia.com",
         "ottchecker.com"
       ],
@@ -9255,7 +9277,7 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 52,
+      "detectedRecords": 48,
       "coverageStatus": "partial",
       "sources": [
         {
@@ -9298,9 +9320,9 @@
           "source": "Vi monthly OTT calendar",
           "url": "https://www.myvi.in/blog/ott-releases-this-month",
           "state": "live",
-          "languageState": "records_found",
-          "records": 1,
-          "movieRecords": 1,
+          "languageState": "checked_no_records",
+          "records": 0,
+          "movieRecords": 0,
           "seriesRecords": 0
         },
         {
@@ -9351,10 +9373,10 @@
         {
           "source": "Kerala TV multi-language OTT releases",
           "url": "https://www.keralatv.in/channel/ott/",
-          "state": "live",
-          "languageState": "records_found",
-          "records": 3,
-          "movieRecords": 3,
+          "state": "failed",
+          "languageState": "failed",
+          "records": 0,
+          "movieRecords": 0,
           "seriesRecords": 0
         },
         {
@@ -9416,15 +9438,14 @@
     "tamil": {
       "checkedFeeds": 14,
       "checkedSources": 12,
-      "healthySources": 12,
-      "failedSources": 0,
+      "healthySources": 11,
+      "failedSources": 1,
       "healthySourceDomains": [
         "api.tvmaze.com",
         "cinebuds.com",
         "dailyott.in",
         "filmibeat.com",
         "indianmoviereviews.com",
-        "keralatv.in",
         "mollywoodmovieclub.com",
         "myvi.in",
         "newindianmovies.com",
@@ -9432,34 +9453,35 @@
         "ottchecker.com",
         "ottclock.com"
       ],
-      "failedSourceDomains": [],
+      "failedSourceDomains": [
+        "keralatv.in"
+      ],
       "sourcesWithRecords": 3,
       "sourceDomainsWithRecords": [
-        "keralatv.in",
+        "cinebuds.com",
         "ottasia.com",
         "ottchecker.com"
       ],
       "sourcesWithMovieRecords": 2,
       "sourceDomainsWithMovieRecords": [
-        "keralatv.in",
+        "cinebuds.com",
         "ottchecker.com"
       ],
-      "sourcesWithSeriesRecords": 3,
+      "sourcesWithSeriesRecords": 2,
       "sourceDomainsWithSeriesRecords": [
-        "keralatv.in",
         "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 21,
-      "coverageStatus": "ok",
+      "detectedRecords": 20,
+      "coverageStatus": "partial",
       "sources": [
         {
           "source": "Cinebuds upcoming calendar",
           "url": "https://cinebuds.com/ott-releases-this-week/",
           "state": "live",
-          "languageState": "checked_no_records",
-          "records": 0,
-          "movieRecords": 0,
+          "languageState": "records_found",
+          "records": 1,
+          "movieRecords": 1,
           "seriesRecords": 0
         },
         {
@@ -9528,11 +9550,11 @@
         {
           "source": "Kerala TV multi-language OTT releases",
           "url": "https://www.keralatv.in/channel/ott/",
-          "state": "live",
-          "languageState": "records_found",
-          "records": 2,
-          "movieRecords": 1,
-          "seriesRecords": 1
+          "state": "failed",
+          "languageState": "failed",
+          "records": 0,
+          "movieRecords": 0,
+          "seriesRecords": 0
         },
         {
           "source": "Filmibeat Tamil theatrical calendar",
@@ -9584,15 +9606,14 @@
     "telugu": {
       "checkedFeeds": 14,
       "checkedSources": 12,
-      "healthySources": 12,
-      "failedSources": 0,
+      "healthySources": 11,
+      "failedSources": 1,
       "healthySourceDomains": [
         "api.tvmaze.com",
         "cinebuds.com",
         "dailyott.in",
         "filmibeat.com",
         "indianmoviereviews.com",
-        "keralatv.in",
         "mollywoodmovieclub.com",
         "myvi.in",
         "newindianmovies.com",
@@ -9600,28 +9621,27 @@
         "ottchecker.com",
         "ottclock.com"
       ],
-      "failedSourceDomains": [],
-      "sourcesWithRecords": 4,
+      "failedSourceDomains": [
+        "keralatv.in"
+      ],
+      "sourcesWithRecords": 3,
       "sourceDomainsWithRecords": [
         "cinebuds.com",
-        "keralatv.in",
         "ottasia.com",
         "ottchecker.com"
       ],
-      "sourcesWithMovieRecords": 3,
+      "sourcesWithMovieRecords": 2,
       "sourceDomainsWithMovieRecords": [
         "cinebuds.com",
-        "keralatv.in",
         "ottchecker.com"
       ],
-      "sourcesWithSeriesRecords": 3,
+      "sourcesWithSeriesRecords": 2,
       "sourceDomainsWithSeriesRecords": [
-        "keralatv.in",
         "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 27,
-      "coverageStatus": "ok",
+      "detectedRecords": 22,
+      "coverageStatus": "partial",
       "sources": [
         {
           "source": "Cinebuds upcoming calendar",
@@ -9698,11 +9718,11 @@
         {
           "source": "Kerala TV multi-language OTT releases",
           "url": "https://www.keralatv.in/channel/ott/",
-          "state": "live",
-          "languageState": "records_found",
-          "records": 5,
-          "movieRecords": 3,
-          "seriesRecords": 2
+          "state": "failed",
+          "languageState": "failed",
+          "records": 0,
+          "movieRecords": 0,
+          "seriesRecords": 0
         },
         {
           "source": "Filmibeat Telugu theatrical calendar",
@@ -9754,14 +9774,13 @@
     "hindi": {
       "checkedFeeds": 14,
       "checkedSources": 12,
-      "healthySources": 11,
-      "failedSources": 1,
+      "healthySources": 10,
+      "failedSources": 2,
       "healthySourceDomains": [
         "api.tvmaze.com",
         "cinebuds.com",
         "dailyott.in",
         "indianmoviereviews.com",
-        "keralatv.in",
         "mollywoodmovieclub.com",
         "myvi.in",
         "newindianmovies.com",
@@ -9770,13 +9789,13 @@
         "ottclock.com"
       ],
       "failedSourceDomains": [
-        "filmibeat.com"
+        "filmibeat.com",
+        "keralatv.in"
       ],
-      "sourcesWithRecords": 6,
+      "sourcesWithRecords": 5,
       "sourceDomainsWithRecords": [
         "api.tvmaze.com",
         "cinebuds.com",
-        "keralatv.in",
         "myvi.in",
         "ottasia.com",
         "ottchecker.com"
@@ -9788,14 +9807,13 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "sourcesWithSeriesRecords": 4,
+      "sourcesWithSeriesRecords": 3,
       "sourceDomainsWithSeriesRecords": [
         "api.tvmaze.com",
-        "keralatv.in",
         "myvi.in",
         "ottchecker.com"
       ],
-      "detectedRecords": 27,
+      "detectedRecords": 26,
       "coverageStatus": "partial",
       "sources": [
         {
@@ -9873,11 +9891,11 @@
         {
           "source": "Kerala TV multi-language OTT releases",
           "url": "https://www.keralatv.in/channel/ott/",
-          "state": "live",
-          "languageState": "records_found",
-          "records": 1,
+          "state": "failed",
+          "languageState": "failed",
+          "records": 0,
           "movieRecords": 0,
-          "seriesRecords": 1
+          "seriesRecords": 0
         },
         {
           "source": "Filmibeat Hindi theatrical calendar",
