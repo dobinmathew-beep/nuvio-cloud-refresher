@@ -1,8 +1,8 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-13T12:28:43.133539+04:00 (Oman time)
+**Checked:** 2026-12-13T12:30:41.198232+04:00 (Oman time)
 **Overall stored outputs:** 3/4 passed
-**This run's scope:** addon — 1/1 passed
+**This run's scope:** epg — 1/1 passed
 
 | Output | Result |
 |---|---|
@@ -17,13 +17,13 @@
 - **PASS** public health endpoint: {"checkout": {"ready": false, "configured": false, "provider": "Bank Muscat", "amountMode": "provider-entered"}}
 
 ## Epg — PASS
-- **PASS** public status and freshness: {"revision": "cdf0fcd7-eee6-4211-8260-1e512ac34a77", "checked_utc": "2026-12-13T04:38:00.828658+00:00", "matched_ids": 594, "playlist_channel_ids": 820, "unresolved_ids": 226, "programmes": 68857}
-- **PASS** published XMLTV: {"bytes": 2139992, "channels": 594, "programmes": 68857}
+- **PASS** public status and freshness: {"revision": "da493888-f1c0-47f8-b3fc-5029c6baa775", "checked_utc": "2026-12-13T08:28:31.306542+00:00", "matched_ids": 594, "playlist_channel_ids": 820, "unresolved_ids": 226, "programmes": 71438}
+- **PASS** published XMLTV: {"bytes": 2143986, "channels": 594, "programmes": 71438}
 - **PASS** Channel_Matching_Report.csv: {"rows": 820}
 - **PASS** Unresolved_Channels.csv: {"rows": 226}
-- **PASS** Source_Crosscheck_Report.csv: {"rows": 4459}
+- **PASS** Source_Crosscheck_Report.csv: {"rows": 4284}
 - **PASS** Validation_Summary.json: {"keys": ["checked_utc", "playlist_url", "playlist_sha256", "playlist_channel_ids", "matched_ids", "unresolved_ids", "programmes", "sources_with_parsed_guides", "selected_source_counts", "programme_source_counts"]}
-- **PASS** Source_Health_Report.json: {"keys": ["airtel.xml", "ca.xml", "dishtv.xml", "free-epg.xml", "guide.xml", "jiotv.xml", "m3u-dishtv.xml", "open-india.xml", "pw.xml", "samsung-in.xml"]}
+- **PASS** Source_Health_Report.json: {"keys": ["airtel.xml", "ca.xml", "dishtv.xml", "free-epg.xml", "guide.xml", "jiotv.xml", "open-india.xml", "pw.xml", "samsung-in.xml", "sundirectgo.xml"]}
 
 ## Backdrops — FAIL
 {
