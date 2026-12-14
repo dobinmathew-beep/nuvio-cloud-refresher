@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-14T21:04:50.048954+04:00",
+  "checked_at": "2026-12-14T21:13:09.737857+04:00",
   "results": [
     {
       "component": "media",
       "due": "2026-12-14T20:00:00+04:00",
       "verification_error": "independent public verification failed: backdrops: independent public verification failed",
-      "state": "catch-up-dispatched"
+      "state": "stale-retry-cooldown"
     },
     {
       "component": "addon",
@@ -21,5 +21,7 @@
   "errors": [
     "media: independent public verification failed: backdrops: independent public verification failed"
   ],
-  "warnings": []
+  "warnings": [
+    "media: overdue; recent attempt has not produced a valid current cycle"
+  ]
 }
