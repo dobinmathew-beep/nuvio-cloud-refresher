@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-15T17:37:18.244568+04:00",
+  "checked_at": "2026-12-15T17:40:33.394917+04:00",
   "results": [
     {
       "component": "media",
       "due": "2026-12-15T16:00:00+04:00",
       "verification_error": "independent public verification failed: backdrops: independent public verification failed",
-      "state": "refresh-in-progress"
+      "state": "stale-retry-cooldown"
     },
     {
       "component": "addon",
@@ -24,6 +24,7 @@
     "addon: public catalog health degraded: dobins_ta_series=catalog_release_order_mismatch"
   ],
   "warnings": [
+    "media: overdue; recent attempt has not produced a valid current cycle",
     "addon: overdue; recent attempt has not produced a valid current cycle"
   ]
 }
