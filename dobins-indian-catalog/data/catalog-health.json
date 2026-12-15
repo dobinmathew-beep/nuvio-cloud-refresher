@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-14T17:04:32.711906+00:00",
+  "checkedAt": "2026-12-15T11:22:35.997163+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
   "workerUrl": "https://dobins-indian-catalog.quickfield138.chatgpt.site",
-  "state": "ok",
+  "state": "degraded",
   "checks": [
     {
       "path": "/data-health.json",
@@ -50,7 +50,7 @@
     {
       "path": "Worker /catalog/movie/dobins_te_movie.json",
       "state": "ok",
-      "workerCount": 155,
+      "workerCount": 153,
       "error": null,
       "catalogState": "ok"
     },
@@ -64,7 +64,7 @@
     {
       "path": "Worker /catalog/movie/dobins_hi_movie.json",
       "state": "ok",
-      "workerCount": 177,
+      "workerCount": 176,
       "error": null,
       "catalogState": "ok"
     },
@@ -78,10 +78,10 @@
     {
       "path": "/meta/* (all regional catalog audits)",
       "state": "ok",
-      "checked": 1521,
-      "passed": 1521,
+      "checked": 1518,
+      "passed": 1518,
       "failed": 0,
-      "missingOriginalLanguageField": 526
+      "missingOriginalLanguageField": 525
     },
     {
       "path": "/art/poster/Pantham",
@@ -265,8 +265,8 @@
       "missingIds": [],
       "extraIds": [],
       "endpointLatestEntry": {
-        "id": "tmdb:339001",
-        "name": "Madam Police",
+        "id": "tt7084920",
+        "name": "Bigg Boss Tamil",
         "releaseDate": "2026-12-14"
       },
       "localLatestEntry": {
@@ -281,11 +281,11 @@
       "displayReleaseInfoMatchesSortDates": true,
       "displayDateMismatchCount": 0,
       "displayDateMismatchSample": [],
-      "sortedNewestToOldest": true,
-      "endpointOrderMatchesLocal": true,
+      "sortedNewestToOldest": false,
+      "endpointOrderMatchesLocal": false,
       "missingReleaseDates": 0,
       "latestEntryMatches": true,
-      "state": "ok",
+      "state": "catalog_release_order_mismatch",
       "check": "ok"
     },
     {
@@ -293,33 +293,33 @@
       "language": "te",
       "type": "movie",
       "path": "/install/ff/catalog/movie/dobins_te_movie.json",
-      "localPublishedCount": 155,
-      "localUniqueIdCount": 155,
+      "localPublishedCount": 153,
+      "localUniqueIdCount": 153,
       "localDuplicateIdCount": 0,
       "localInvalidIdCount": 0,
       "localDuplicateIds": [],
-      "endpointRawCount": 155,
-      "endpointUniqueIdCount": 155,
+      "endpointRawCount": 153,
+      "endpointUniqueIdCount": 153,
       "endpointDuplicateIdCount": 0,
       "endpointInvalidIdCount": 0,
       "endpointPageCounts": [
         50,
         50,
         50,
-        5
+        3
       ],
       "endpointPageSize": 50,
       "missingIds": [],
       "extraIds": [],
       "endpointLatestEntry": {
-        "id": "tmdb:1322273",
-        "name": "Aakasamlo Oka Tara",
-        "releaseDate": "2026-12-18"
+        "id": "tmdb:303313",
+        "name": "Rayavalasa",
+        "releaseDate": "2026-12-11"
       },
       "localLatestEntry": {
-        "id": "tmdb:1322273",
-        "name": "Aakasamlo Oka Tara",
-        "releaseDate": "2026-12-18"
+        "id": "tmdb:303313",
+        "name": "Rayavalasa",
+        "releaseDate": "2026-12-11"
       },
       "endpointReleaseInfoMatchesSortDates": true,
       "endpointReleaseInfoMismatchCount": 0,
@@ -386,20 +386,20 @@
       "language": "hi",
       "type": "movie",
       "path": "/install/ff/catalog/movie/dobins_hi_movie.json",
-      "localPublishedCount": 177,
-      "localUniqueIdCount": 177,
+      "localPublishedCount": 176,
+      "localUniqueIdCount": 176,
       "localDuplicateIdCount": 0,
       "localInvalidIdCount": 0,
       "localDuplicateIds": [],
-      "endpointRawCount": 177,
-      "endpointUniqueIdCount": 177,
+      "endpointRawCount": 176,
+      "endpointUniqueIdCount": 176,
       "endpointDuplicateIdCount": 0,
       "endpointInvalidIdCount": 0,
       "endpointPageCounts": [
         50,
         50,
         50,
-        27
+        26
       ],
       "endpointPageSize": 50,
       "missingIds": [],
@@ -460,14 +460,14 @@
       "missingIds": [],
       "extraIds": [],
       "endpointLatestEntry": {
-        "id": "tt38195069",
-        "name": "Tumm Se Tumm Tak",
-        "releaseDate": "2026-12-14"
+        "id": "tt1281973",
+        "name": "Bigg Boss",
+        "releaseDate": "2026-12-15"
       },
       "localLatestEntry": {
-        "id": "tt38195069",
-        "name": "Tumm Se Tumm Tak",
-        "releaseDate": "2026-12-14"
+        "id": "tt1281973",
+        "name": "Bigg Boss",
+        "releaseDate": "2026-12-15"
       },
       "endpointReleaseInfoMatchesSortDates": true,
       "endpointReleaseInfoMismatchCount": 0,
@@ -536,9 +536,9 @@
     {
       "catalogId": "dobins_te_movie",
       "path": "/catalog/movie/dobins_te_movie.json",
-      "localCount": 155,
+      "localCount": 153,
       "state": "ok",
-      "workerCount": 155,
+      "workerCount": 153,
       "missingIds": [],
       "extraIds": [],
       "sortedNewestToOldest": true,
@@ -560,9 +560,9 @@
     {
       "catalogId": "dobins_hi_movie",
       "path": "/catalog/movie/dobins_hi_movie.json",
-      "localCount": 177,
+      "localCount": 176,
       "state": "ok",
-      "workerCount": 177,
+      "workerCount": 176,
       "missingIds": [],
       "extraIds": [],
       "sortedNewestToOldest": true,
@@ -588,10 +588,10 @@
   },
   "regionalMetadataAudit": {
     "state": "ok",
-    "checked": 1521,
-    "passed": 1521,
+    "checked": 1518,
+    "passed": 1518,
     "failed": 0,
-    "missingOriginalLanguageField": 526,
+    "missingOriginalLanguageField": 525,
     "languageMetadataConflicts": 0,
     "failures": [],
     "languagesChecked": [
@@ -607,10 +607,10 @@
   },
   "malayalamMetadataAudit": {
     "state": "ok",
-    "checked": 1521,
-    "passed": 1521,
+    "checked": 1518,
+    "passed": 1518,
     "failed": 0,
-    "missingOriginalLanguageField": 526,
+    "missingOriginalLanguageField": 525,
     "languageMetadataConflicts": 0,
     "failures": [],
     "languagesChecked": [
@@ -628,7 +628,7 @@
     "checked": 8,
     "failed": 0,
     "possibleTruncationOrLag": 0,
-    "countMismatches": 0,
+    "countMismatches": 1,
     "firstPageSize50": [
       "dobins_ml_movie",
       "dobins_ml_series",
