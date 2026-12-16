@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-16T18:48:34.166700+00:00",
+  "checkedAt": "2026-12-16T21:35:40.950995+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
   "workerUrl": "https://dobins-indian-catalog.quickfield138.chatgpt.site",
-  "state": "ok",
+  "state": "degraded",
   "checks": [
     {
       "path": "/data-health.json",
@@ -50,7 +50,7 @@
     {
       "path": "Worker /catalog/movie/dobins_te_movie.json",
       "state": "ok",
-      "workerCount": 153,
+      "workerCount": 155,
       "error": null,
       "catalogState": "ok"
     },
@@ -64,7 +64,7 @@
     {
       "path": "Worker /catalog/movie/dobins_hi_movie.json",
       "state": "ok",
-      "workerCount": 179,
+      "workerCount": 180,
       "error": null,
       "catalogState": "ok"
     },
@@ -78,10 +78,10 @@
     {
       "path": "/meta/* (all regional catalog audits)",
       "state": "ok",
-      "checked": 1528,
-      "passed": 1528,
+      "checked": 1531,
+      "passed": 1531,
       "failed": 0,
-      "missingOriginalLanguageField": 536
+      "missingOriginalLanguageField": 529
     },
     {
       "path": "/art/poster/Pantham",
@@ -265,14 +265,14 @@
       "missingIds": [],
       "extraIds": [],
       "endpointLatestEntry": {
-        "id": "tt7084920",
-        "name": "Bigg Boss Tamil",
-        "releaseDate": "2026-12-15"
+        "id": "tt31862809",
+        "name": "Heart Beat",
+        "releaseDate": "2026-12-17"
       },
       "localLatestEntry": {
-        "id": "tt7084920",
-        "name": "Bigg Boss Tamil",
-        "releaseDate": "2026-12-15"
+        "id": "tt31862809",
+        "name": "Heart Beat",
+        "releaseDate": "2026-12-17"
       },
       "endpointReleaseInfoMatchesSortDates": true,
       "endpointReleaseInfoMismatchCount": 0,
@@ -293,33 +293,33 @@
       "language": "te",
       "type": "movie",
       "path": "/install/ff/catalog/movie/dobins_te_movie.json",
-      "localPublishedCount": 153,
-      "localUniqueIdCount": 153,
+      "localPublishedCount": 155,
+      "localUniqueIdCount": 155,
       "localDuplicateIdCount": 0,
       "localInvalidIdCount": 0,
       "localDuplicateIds": [],
-      "endpointRawCount": 153,
-      "endpointUniqueIdCount": 153,
+      "endpointRawCount": 155,
+      "endpointUniqueIdCount": 155,
       "endpointDuplicateIdCount": 0,
       "endpointInvalidIdCount": 0,
       "endpointPageCounts": [
         50,
         50,
         50,
-        3
+        5
       ],
       "endpointPageSize": 50,
       "missingIds": [],
       "extraIds": [],
       "endpointLatestEntry": {
-        "id": "tmdb:303313",
-        "name": "Rayavalasa",
-        "releaseDate": "2026-12-11"
+        "id": "tmdb:1322273",
+        "name": "Aakasamlo Oka Tara",
+        "releaseDate": "2026-12-18"
       },
       "localLatestEntry": {
-        "id": "tmdb:303313",
-        "name": "Rayavalasa",
-        "releaseDate": "2026-12-11"
+        "id": "tmdb:1322273",
+        "name": "Aakasamlo Oka Tara",
+        "releaseDate": "2026-12-18"
       },
       "endpointReleaseInfoMatchesSortDates": true,
       "endpointReleaseInfoMismatchCount": 0,
@@ -386,20 +386,20 @@
       "language": "hi",
       "type": "movie",
       "path": "/install/ff/catalog/movie/dobins_hi_movie.json",
-      "localPublishedCount": 179,
-      "localUniqueIdCount": 179,
+      "localPublishedCount": 180,
+      "localUniqueIdCount": 180,
       "localDuplicateIdCount": 0,
       "localInvalidIdCount": 0,
       "localDuplicateIds": [],
-      "endpointRawCount": 179,
-      "endpointUniqueIdCount": 179,
+      "endpointRawCount": 180,
+      "endpointUniqueIdCount": 180,
       "endpointDuplicateIdCount": 0,
       "endpointInvalidIdCount": 0,
       "endpointPageCounts": [
         50,
         50,
         50,
-        29
+        30
       ],
       "endpointPageSize": 50,
       "missingIds": [],
@@ -476,11 +476,11 @@
       "displayReleaseInfoMatchesSortDates": true,
       "displayDateMismatchCount": 0,
       "displayDateMismatchSample": [],
-      "sortedNewestToOldest": true,
-      "endpointOrderMatchesLocal": true,
+      "sortedNewestToOldest": false,
+      "endpointOrderMatchesLocal": false,
       "missingReleaseDates": 0,
       "latestEntryMatches": true,
-      "state": "ok",
+      "state": "catalog_release_order_mismatch",
       "check": "ok"
     }
   ],
@@ -536,9 +536,9 @@
     {
       "catalogId": "dobins_te_movie",
       "path": "/catalog/movie/dobins_te_movie.json",
-      "localCount": 153,
+      "localCount": 155,
       "state": "ok",
-      "workerCount": 153,
+      "workerCount": 155,
       "missingIds": [],
       "extraIds": [],
       "sortedNewestToOldest": true,
@@ -560,9 +560,9 @@
     {
       "catalogId": "dobins_hi_movie",
       "path": "/catalog/movie/dobins_hi_movie.json",
-      "localCount": 179,
+      "localCount": 180,
       "state": "ok",
-      "workerCount": 179,
+      "workerCount": 180,
       "missingIds": [],
       "extraIds": [],
       "sortedNewestToOldest": true,
@@ -588,10 +588,10 @@
   },
   "regionalMetadataAudit": {
     "state": "ok",
-    "checked": 1528,
-    "passed": 1528,
+    "checked": 1531,
+    "passed": 1531,
     "failed": 0,
-    "missingOriginalLanguageField": 536,
+    "missingOriginalLanguageField": 529,
     "languageMetadataConflicts": 0,
     "failures": [],
     "languagesChecked": [
@@ -607,10 +607,10 @@
   },
   "malayalamMetadataAudit": {
     "state": "ok",
-    "checked": 1528,
-    "passed": 1528,
+    "checked": 1531,
+    "passed": 1531,
     "failed": 0,
-    "missingOriginalLanguageField": 536,
+    "missingOriginalLanguageField": 529,
     "languageMetadataConflicts": 0,
     "failures": [],
     "languagesChecked": [
@@ -628,7 +628,7 @@
     "checked": 8,
     "failed": 0,
     "possibleTruncationOrLag": 0,
-    "countMismatches": 0,
+    "countMismatches": 1,
     "firstPageSize50": [
       "dobins_ml_movie",
       "dobins_ml_series",
