@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-16T10:47:49.815193+04:00",
+  "checked_at": "2026-12-16T10:53:13.224252+04:00",
   "results": [
     {
       "component": "media",
       "due": "2026-12-16T10:00:00+04:00",
       "verification_error": "independent public verification failed: backdrops: independent public verification failed",
-      "state": "refresh-in-progress"
+      "state": "stale-retry-cooldown"
     },
     {
       "component": "addon",
@@ -23,5 +23,7 @@
     "media: independent public verification failed: backdrops: independent public verification failed",
     "addon: public catalog health report is stale for the current cycle"
   ],
-  "warnings": []
+  "warnings": [
+    "media: overdue; recent attempt has not produced a valid current cycle"
+  ]
 }
