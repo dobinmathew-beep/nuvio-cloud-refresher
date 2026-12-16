@@ -1,8 +1,8 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-16T10:47:56.935730+04:00 (Oman time)
+**Checked:** 2026-12-16T10:53:28.977451+04:00 (Oman time)
 **Overall stored outputs:** 3/4 passed
-**This run's scope:** epg — 1/1 passed
+**This run's scope:** backdrops, reels — 1/2 passed
 
 | Output | Result |
 |---|---|
@@ -27,7 +27,7 @@
 
 ## Backdrops — FAIL
 {
-  "day": "2026-12-15",
+  "day": "2026-12-16",
   "statuses": 160,
   "images": 16,
   "states": {
@@ -64,8 +64,8 @@
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
-      "status": "tamil/movies/neon",
-      "error": "incorrect current cat
+      "status": "tamil/movies/polaroid",
+      "error": "incorrect current
 
 ## Reels — PASS
 - **PASS** hindi: 50.0
