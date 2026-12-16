@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T12:43:26.004173+04:00",
+  "generatedAt": "2026-12-16T19:46:33.331462+04:00",
   "policy": "Complete source-detected exclusion ledger; only explicitly conflicting original-language evidence is classified as a language conflict. Missing language remains recoverable/diagnostic.",
   "count": 98,
   "byLanguage": {
@@ -340,7 +340,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -474,7 +475,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -679,7 +681,8 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -1354,28 +1357,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "no_verified_candidate",
-            "queries": [
-              "Bridgerton Season 4 Part 2",
-              "Bridgerton Part"
-            ]
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -2141,7 +2123,8 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -2290,7 +2273,8 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -2373,7 +2357,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB direct source ID",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TMDB title search",
@@ -2936,7 +2921,7 @@
       "releaseDate": "2026-04-28",
       "id": "tt9885436",
       "reasonCategory": "metadata_incomplete",
-      "reason": "Provider identity found but metadata is incomplete: poster, description",
+      "reason": "Provider identity found but metadata is incomplete: poster, description, structured_metadata",
       "expectedOriginalLanguage": "ml",
       "providerOriginalLanguage": null,
       "metadataSource": "Verified IMDb title/year match",
@@ -3707,8 +3692,8 @@
       "metadataMissingFields": [],
       "matchState": "ambiguous_candidate_match",
       "sources": [
-        "https://cinebuds.com/ott-release-dates/",
-        "https://www.ottchecker.com/ott-releases/tamil"
+        "https://www.ottchecker.com/ott-releases/tamil",
+        "https://cinebuds.com/ott-release-dates/"
       ],
       "platforms": [
         "Amazon Prime Video",
@@ -4999,7 +4984,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",

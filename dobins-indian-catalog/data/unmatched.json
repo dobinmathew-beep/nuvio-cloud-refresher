@@ -328,8 +328,8 @@
     "ottDate": "2026-12-11",
     "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
     "sources": [
-      "https://cinebuds.com/ott-release-dates/",
-      "https://www.ottchecker.com/ott-releases/tamil"
+      "https://www.ottchecker.com/ott-releases/tamil",
+      "https://cinebuds.com/ott-release-dates/"
     ],
     "platforms": [
       "Amazon Prime Video",
@@ -1133,7 +1133,7 @@
     "language": "malayalam",
     "type": "series",
     "ottDate": "2026-04-28",
-    "reason": "Provider identity found but metadata is incomplete: poster, description",
+    "reason": "Provider identity found but metadata is incomplete: poster, description, structured_metadata",
     "sources": [
       "https://www.dailyott.in/"
     ],
@@ -2811,11 +2811,11 @@
     }
   },
   {
-    "name": "Roadies Rebirth",
-    "language": "hindi",
+    "name": "Malli",
+    "language": "tamil",
     "type": "series",
-    "ottDate": "2026-10-16",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "ottDate": "2026-04-09",
+    "reason": "Provider identity found but metadata is incomplete: poster",
     "sources": [
       "https://www.dailyott.in/"
     ],
@@ -2824,24 +2824,23 @@
     ],
     "detail": null,
     "sourceRecord": {
-      "_id": "6ad1898c3249ff69efda9cee",
+      "_id": "69d71ed2eb1fc7a84cb42f9b",
       "platform": "JioHotStar",
-      "title": "Roadies Rebirth",
-      "createdAt": "2026-10-16T02:18:52.613Z",
-      "genre": "Reality, Adventure",
+      "title": "Malli",
+      "createdAt": "2026-04-09T03:36:49.924Z",
+      "genre": "Drama",
       "imdbRating": null,
       "languages": [
-        "Hindi"
+        "Tamil"
       ],
-      "original_language": "Hindi",
-      "releaseDate": "2026-10-16",
+      "releaseDate": "2026-04-09",
       "source_verified": true,
       "type": "Series",
-      "updatedAt": "2026-10-16T02:18:52.613Z",
+      "updatedAt": "2026-04-09T03:36:49.924Z",
       "verified": true
     },
     "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
+      "stage": "ambiguous_candidate_match",
       "sourceDetection": "detected",
       "dateState": "confirmed_date",
       "sourceIds": {
@@ -2862,17 +2861,22 @@
         {
           "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Roadies Rebirth"
-          ]
         }
       ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
+      "ambiguousProviderCandidates": {
+        "provider": "TMDB title search",
+        "candidates": [
+          {
+            "id": "105264",
+            "score": 88.88888888888889
+          },
+          {
+            "id": "42198",
+            "score": 88.88888888888889
+          }
+        ]
+      },
+      "ambiguousCandidateMatch": true,
       "providersAttempted": [
         "IMDb suggestion index",
         "TMDB source ID/detail lookup",
@@ -2962,11 +2966,11 @@
     }
   },
   {
-    "name": "Malli",
-    "language": "tamil",
+    "name": "Roadies Rebirth",
+    "language": "hindi",
     "type": "series",
-    "ottDate": "2026-04-09",
-    "reason": "Provider identity found but metadata is incomplete: poster",
+    "ottDate": "2026-10-16",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
     "sources": [
       "https://www.dailyott.in/"
     ],
@@ -2975,23 +2979,24 @@
     ],
     "detail": null,
     "sourceRecord": {
-      "_id": "69d71ed2eb1fc7a84cb42f9b",
+      "_id": "6ad1898c3249ff69efda9cee",
       "platform": "JioHotStar",
-      "title": "Malli",
-      "createdAt": "2026-04-09T03:36:49.924Z",
-      "genre": "Drama",
+      "title": "Roadies Rebirth",
+      "createdAt": "2026-10-16T02:18:52.613Z",
+      "genre": "Reality, Adventure",
       "imdbRating": null,
       "languages": [
-        "Tamil"
+        "Hindi"
       ],
-      "releaseDate": "2026-04-09",
+      "original_language": "Hindi",
+      "releaseDate": "2026-10-16",
       "source_verified": true,
       "type": "Series",
-      "updatedAt": "2026-04-09T03:36:49.924Z",
+      "updatedAt": "2026-10-16T02:18:52.613Z",
       "verified": true
     },
     "resolverDiagnostics": {
-      "stage": "ambiguous_candidate_match",
+      "stage": "no_source_id_title_search_unresolved",
       "sourceDetection": "detected",
       "dateState": "confirmed_date",
       "sourceIds": {
@@ -3012,22 +3017,17 @@
         {
           "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Roadies Rebirth"
+          ]
         }
       ],
-      "ambiguousProviderCandidates": {
-        "provider": "TMDB title search",
-        "candidates": [
-          {
-            "id": "105264",
-            "score": 88.88888888888889
-          },
-          {
-            "id": "42198",
-            "score": 88.88888888888889
-          }
-        ]
-      },
-      "ambiguousCandidateMatch": true,
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
       "providersAttempted": [
         "IMDb suggestion index",
         "TMDB source ID/detail lookup",
@@ -3726,7 +3726,8 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -3840,162 +3841,6 @@
       ],
       "ambiguousProviderCandidates": null,
       "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
-    "name": "Breakfast",
-    "language": "tamil",
-    "type": "movie",
-    "ottDate": "2026-06-24",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "Prime Video"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6a3b4fedebd6d70e6bcc716b",
-      "platform": "Prime Video",
-      "title": "Breakfast",
-      "createdAt": "2026-06-24T03:33:01.300Z",
-      "genre": "Romance, Drama",
-      "imdbRating": null,
-      "languages": [
-        "Tamil"
-      ],
-      "original_language": "Tamil",
-      "releaseDate": "2026-06-24",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-06-24T03:33:12.377Z",
-      "posterUrl": "https://image.tmdb.org/t/p/w300/wUoVWmajZYcRqhLfRhicxitz7eo.jpg",
-      "tmdbDetails": {
-        "tmdbId": 2108,
-        "director": "John Hughes",
-        "cast": [
-          {
-            "name": "Emilio Estevez",
-            "character": "Andrew Clark"
-          },
-          {
-            "name": "Judd Nelson",
-            "character": "John Bender"
-          },
-          {
-            "name": "Molly Ringwald",
-            "character": "Claire Standish"
-          },
-          {
-            "name": "Anthony Michael Hall",
-            "character": "Brian Johnson"
-          },
-          {
-            "name": "Ally Sheedy",
-            "character": "Allison Reynolds"
-          },
-          {
-            "name": "Paul Gleason",
-            "character": "Richard Vernon"
-          },
-          {
-            "name": "John Kapelos",
-            "character": "Carl"
-          },
-          {
-            "name": "Perry Crawford",
-            "character": "Allison's Father"
-          }
-        ],
-        "overview": "Five high school students from different walks of life endure a Saturday detention under a power-hungry principal. The disparate group includes rebel John, princess Claire, outcast Allison, brainy Brian and Andrew, the jock. Each has a chance to tell his or her story, making the others see them a little differently -- and when the day ends, they question whether school will ever be the same.",
-        "runtime": 98,
-        "genres": [
-          "Comedy",
-          "Drama"
-        ],
-        "originalLanguage": "en",
-        "spokenLanguages": [
-          "English"
-        ],
-        "releaseDate": "1985-02-15",
-        "voteAverage": 7.721,
-        "fetchedAt": "2026-07-11T15:30:13.532Z"
-      },
-      "tmdbId": 2108,
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "ambiguous_candidate_match",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": 2108,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB direct source ID",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Breakfast"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": {
-        "provider": "TMDB title search",
-        "candidates": [
-          {
-            "id": "1417247",
-            "score": 100.0
-          },
-          {
-            "id": "1720375",
-            "score": 100.0
-          },
-          {
-            "id": "679221",
-            "score": 100.0
-          },
-          {
-            "id": "1382381",
-            "score": 100.0
-          },
-          {
-            "id": "1372963",
-            "score": 100.0
-          }
-        ]
-      },
-      "ambiguousCandidateMatch": true,
       "providersAttempted": [
         "IMDb suggestion index",
         "TMDB source ID/detail lookup",
@@ -4220,6 +4065,162 @@
     }
   },
   {
+    "name": "Breakfast",
+    "language": "tamil",
+    "type": "movie",
+    "ottDate": "2026-06-24",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "Prime Video"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "6a3b4fedebd6d70e6bcc716b",
+      "platform": "Prime Video",
+      "title": "Breakfast",
+      "createdAt": "2026-06-24T03:33:01.300Z",
+      "genre": "Romance, Drama",
+      "imdbRating": null,
+      "languages": [
+        "Tamil"
+      ],
+      "original_language": "Tamil",
+      "releaseDate": "2026-06-24",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-06-24T03:33:12.377Z",
+      "posterUrl": "https://image.tmdb.org/t/p/w300/wUoVWmajZYcRqhLfRhicxitz7eo.jpg",
+      "tmdbDetails": {
+        "tmdbId": 2108,
+        "director": "John Hughes",
+        "cast": [
+          {
+            "name": "Emilio Estevez",
+            "character": "Andrew Clark"
+          },
+          {
+            "name": "Judd Nelson",
+            "character": "John Bender"
+          },
+          {
+            "name": "Molly Ringwald",
+            "character": "Claire Standish"
+          },
+          {
+            "name": "Anthony Michael Hall",
+            "character": "Brian Johnson"
+          },
+          {
+            "name": "Ally Sheedy",
+            "character": "Allison Reynolds"
+          },
+          {
+            "name": "Paul Gleason",
+            "character": "Richard Vernon"
+          },
+          {
+            "name": "John Kapelos",
+            "character": "Carl"
+          },
+          {
+            "name": "Perry Crawford",
+            "character": "Allison's Father"
+          }
+        ],
+        "overview": "Five high school students from different walks of life endure a Saturday detention under a power-hungry principal. The disparate group includes rebel John, princess Claire, outcast Allison, brainy Brian and Andrew, the jock. Each has a chance to tell his or her story, making the others see them a little differently -- and when the day ends, they question whether school will ever be the same.",
+        "runtime": 98,
+        "genres": [
+          "Comedy",
+          "Drama"
+        ],
+        "originalLanguage": "en",
+        "spokenLanguages": [
+          "English"
+        ],
+        "releaseDate": "1985-02-15",
+        "voteAverage": 7.721,
+        "fetchedAt": "2026-07-11T15:30:13.532Z"
+      },
+      "tmdbId": 2108,
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "ambiguous_candidate_match",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": 2108,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB direct source ID",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Breakfast"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": {
+        "provider": "TMDB title search",
+        "candidates": [
+          {
+            "id": "1417247",
+            "score": 100.0
+          },
+          {
+            "id": "1720375",
+            "score": 100.0
+          },
+          {
+            "id": "679221",
+            "score": 100.0
+          },
+          {
+            "id": "1382381",
+            "score": 100.0
+          },
+          {
+            "id": "1372963",
+            "score": 100.0
+          }
+        ]
+      },
+      "ambiguousCandidateMatch": true,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
     "name": "Gu",
     "language": "malayalam",
     "type": "movie",
@@ -4284,7 +4285,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB direct source ID",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TMDB title search",
@@ -4572,7 +4574,8 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4665,7 +4668,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4848,6 +4852,81 @@
     }
   },
   {
+    "name": "Vani Na Rani",
+    "language": "telugu",
+    "type": "movie",
+    "ottDate": "2026-05-16",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "ETV Win"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "6a07e9279dcddba08328ec63",
+      "platform": "ETV Win",
+      "title": "Vani Na Rani",
+      "createdAt": "2026-05-16T03:48:55.554Z",
+      "genre": "Family Drama",
+      "imdbRating": null,
+      "languages": [
+        "Telugu"
+      ],
+      "releaseDate": "2026-05-16",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-05-16T03:48:55.554Z",
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "provider_error",
+          "error": "RuntimeError"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Vani Na Rani"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
     "name": "Varumaiyil Thaal",
     "language": "tamil",
     "type": "movie",
@@ -4922,80 +5001,6 @@
     }
   },
   {
-    "name": "Vani Na Rani",
-    "language": "telugu",
-    "type": "movie",
-    "ottDate": "2026-05-16",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "ETV Win"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6a07e9279dcddba08328ec63",
-      "platform": "ETV Win",
-      "title": "Vani Na Rani",
-      "createdAt": "2026-05-16T03:48:55.554Z",
-      "genre": "Family Drama",
-      "imdbRating": null,
-      "languages": [
-        "Telugu"
-      ],
-      "releaseDate": "2026-05-16",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-05-16T03:48:55.554Z",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Vani Na Rani"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Manipur Files",
     "language": "hindi",
     "type": "movie",
@@ -5038,7 +5043,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -5220,7 +5226,8 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -5817,6 +5824,80 @@
     }
   },
   {
+    "name": "Ranga Ranga Panduranga",
+    "language": "telugu",
+    "type": "movie",
+    "ottDate": "2026-03-25",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "SunNXT"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "69c4167f991033953144f105",
+      "platform": "SunNXT",
+      "title": "Ranga Ranga Panduranga",
+      "createdAt": "2026-03-25T17:08:15.211Z",
+      "genre": "Family Drama, Romance, Comedy",
+      "imdbRating": null,
+      "languages": [
+        "Telugu"
+      ],
+      "releaseDate": "2026-03-25",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-03-25T17:08:15.211Z",
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Ranga Ranga Panduranga"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
     "name": "Vasudha (Episode 565)",
     "language": "hindi",
     "type": "series",
@@ -5889,80 +5970,6 @@
         ]
       },
       "ambiguousCandidateMatch": true,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
-    "name": "Ranga Ranga Panduranga",
-    "language": "telugu",
-    "type": "movie",
-    "ottDate": "2026-03-25",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "SunNXT"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "69c4167f991033953144f105",
-      "platform": "SunNXT",
-      "title": "Ranga Ranga Panduranga",
-      "createdAt": "2026-03-25T17:08:15.211Z",
-      "genre": "Family Drama, Romance, Comedy",
-      "imdbRating": null,
-      "languages": [
-        "Telugu"
-      ],
-      "releaseDate": "2026-03-25",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-03-25T17:08:15.211Z",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Ranga Ranga Panduranga"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
       "providersAttempted": [
         "IMDb suggestion index",
         "TMDB source ID/detail lookup",
@@ -6240,28 +6247,7 @@
         "tvmaze": null
       },
       "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Bridgerton Season 4 Part 2",
-            "Bridgerton Part"
-          ]
-        }
-      ],
+      "providerAttempts": [],
       "ambiguousProviderCandidates": null,
       "ambiguousCandidateMatch": false,
       "providersAttempted": [
