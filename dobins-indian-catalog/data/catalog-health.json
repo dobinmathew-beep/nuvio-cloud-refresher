@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-15T15:02:59.747146+00:00",
+  "checkedAt": "2026-12-16T05:19:26.452550+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
   "workerUrl": "https://dobins-indian-catalog.quickfield138.chatgpt.site",
-  "state": "degraded",
+  "state": "ok",
   "checks": [
     {
       "path": "/data-health.json",
@@ -15,7 +15,7 @@
       "statusTimestampMatches": true,
       "catalogCountsMatch": true,
       "catalogIdsMatch": true,
-      "metadataRecords": 2146,
+      "metadataRecords": 2148,
       "warning": null,
       "error": null
     },
@@ -64,7 +64,7 @@
     {
       "path": "Worker /catalog/movie/dobins_hi_movie.json",
       "state": "ok",
-      "workerCount": 177,
+      "workerCount": 179,
       "error": null,
       "catalogState": "ok"
     },
@@ -78,10 +78,10 @@
     {
       "path": "/meta/* (all regional catalog audits)",
       "state": "ok",
-      "checked": 1524,
-      "passed": 1524,
+      "checked": 1526,
+      "passed": 1526,
       "failed": 0,
-      "missingOriginalLanguageField": 529
+      "missingOriginalLanguageField": 528
     },
     {
       "path": "/art/poster/Pantham",
@@ -267,12 +267,12 @@
       "endpointLatestEntry": {
         "id": "tt7084920",
         "name": "Bigg Boss Tamil",
-        "releaseDate": "2026-12-14"
+        "releaseDate": "2026-12-15"
       },
       "localLatestEntry": {
-        "id": "tmdb:339001",
-        "name": "Madam Police",
-        "releaseDate": "2026-12-14"
+        "id": "tt7084920",
+        "name": "Bigg Boss Tamil",
+        "releaseDate": "2026-12-15"
       },
       "endpointReleaseInfoMatchesSortDates": true,
       "endpointReleaseInfoMismatchCount": 0,
@@ -281,11 +281,11 @@
       "displayReleaseInfoMatchesSortDates": true,
       "displayDateMismatchCount": 0,
       "displayDateMismatchSample": [],
-      "sortedNewestToOldest": false,
-      "endpointOrderMatchesLocal": false,
+      "sortedNewestToOldest": true,
+      "endpointOrderMatchesLocal": true,
       "missingReleaseDates": 0,
       "latestEntryMatches": true,
-      "state": "catalog_release_order_mismatch",
+      "state": "ok",
       "check": "ok"
     },
     {
@@ -386,20 +386,20 @@
       "language": "hi",
       "type": "movie",
       "path": "/install/ff/catalog/movie/dobins_hi_movie.json",
-      "localPublishedCount": 177,
-      "localUniqueIdCount": 177,
+      "localPublishedCount": 179,
+      "localUniqueIdCount": 179,
       "localDuplicateIdCount": 0,
       "localInvalidIdCount": 0,
       "localDuplicateIds": [],
-      "endpointRawCount": 177,
-      "endpointUniqueIdCount": 177,
+      "endpointRawCount": 179,
+      "endpointUniqueIdCount": 179,
       "endpointDuplicateIdCount": 0,
       "endpointInvalidIdCount": 0,
       "endpointPageCounts": [
         50,
         50,
         50,
-        27
+        29
       ],
       "endpointPageSize": 50,
       "missingIds": [],
@@ -462,12 +462,12 @@
       "endpointLatestEntry": {
         "id": "tt1281973",
         "name": "Bigg Boss",
-        "releaseDate": "2026-12-15"
+        "releaseDate": "2026-12-16"
       },
       "localLatestEntry": {
         "id": "tt1281973",
         "name": "Bigg Boss",
-        "releaseDate": "2026-12-15"
+        "releaseDate": "2026-12-16"
       },
       "endpointReleaseInfoMatchesSortDates": true,
       "endpointReleaseInfoMismatchCount": 0,
@@ -560,9 +560,9 @@
     {
       "catalogId": "dobins_hi_movie",
       "path": "/catalog/movie/dobins_hi_movie.json",
-      "localCount": 177,
+      "localCount": 179,
       "state": "ok",
-      "workerCount": 177,
+      "workerCount": 179,
       "missingIds": [],
       "extraIds": [],
       "sortedNewestToOldest": true,
@@ -588,10 +588,10 @@
   },
   "regionalMetadataAudit": {
     "state": "ok",
-    "checked": 1524,
-    "passed": 1524,
+    "checked": 1526,
+    "passed": 1526,
     "failed": 0,
-    "missingOriginalLanguageField": 529,
+    "missingOriginalLanguageField": 528,
     "languageMetadataConflicts": 0,
     "failures": [],
     "languagesChecked": [
@@ -607,10 +607,10 @@
   },
   "malayalamMetadataAudit": {
     "state": "ok",
-    "checked": 1524,
-    "passed": 1524,
+    "checked": 1526,
+    "passed": 1526,
     "failed": 0,
-    "missingOriginalLanguageField": 529,
+    "missingOriginalLanguageField": 528,
     "languageMetadataConflicts": 0,
     "failures": [],
     "languagesChecked": [
@@ -628,7 +628,7 @@
     "checked": 8,
     "failed": 0,
     "possibleTruncationOrLag": 0,
-    "countMismatches": 1,
+    "countMismatches": 0,
     "firstPageSize50": [
       "dobins_ml_movie",
       "dobins_ml_series",
