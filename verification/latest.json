@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T01:27:26.977268+04:00",
+  "checked_at": "2026-12-17T01:36:13.101848+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
     "addon": {
       "status": "fail",
-      "checked_at": "2026-12-17T01:07:54.595999+04:00",
+      "checked_at": "2026-12-17T01:36:13.101848+04:00",
       "public_url": "https://the-great-indian-addon.vercel.app",
       "checks": [
         {
@@ -20,7 +20,7 @@
         {
           "name": "all eight public catalog endpoints",
           "status": "fail",
-          "error": "catalog release-order verification failed: [{\"catalog\": \"dobins_hi_series\", \"error\": \"dobins_hi_series public order differs from canonical newest-to-oldest order at index 2: expected tmdb:345917, got tmdb:238108\"}]"
+          "error": "catalog release-order verification failed: [{\"catalog\": \"dobins_hi_series\", \"error\": \"dobins_hi_series public order differs from canonical newest-to-oldest order at index 1: expected tmdb:238108, got tt20872936\"}]"
         },
         {
           "name": "public health endpoint",
@@ -678,10 +678,10 @@
   },
   "scope": {
     "outputs": [
-      "epg"
+      "addon"
     ],
-    "passed": 1,
+    "passed": 0,
     "total": 1,
-    "status": "pass"
+    "status": "fail"
   }
 }
