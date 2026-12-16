@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T22:53:49.706124+04:00",
+  "checked_at": "2026-12-17T01:07:54.595999+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
     "addon": {
-      "status": "pass",
-      "checked_at": "2026-12-16T22:53:49.706124+04:00",
+      "status": "fail",
+      "checked_at": "2026-12-17T01:07:54.595999+04:00",
       "public_url": "https://the-great-indian-addon.vercel.app",
       "checks": [
         {
@@ -19,71 +19,8 @@
         },
         {
           "name": "all eight public catalog endpoints",
-          "status": "pass",
-          "details": {
-            "catalogs": 8,
-            "entries": {
-              "dobins_ml_movie": 137,
-              "dobins_ml_series": 64,
-              "dobins_ta_movie": 138,
-              "dobins_ta_series": 154,
-              "dobins_te_movie": 153,
-              "dobins_te_series": 137,
-              "dobins_hi_movie": 179,
-              "dobins_hi_series": 566
-            },
-            "source_commit": "849bfb0d00bf0daaf04a27c63165bcaae60d04be",
-            "order_checks": {
-              "dobins_ml_movie": {
-                "entries": 137,
-                "order": "canonical-newest-to-oldest-order-match",
-                "newest": "2027-01-29",
-                "oldest": "1959-11-09"
-              },
-              "dobins_ml_series": {
-                "entries": 64,
-                "order": "canonical-newest-to-oldest-order-match",
-                "newest": "2026-12-14",
-                "oldest": "2011-01-31"
-              },
-              "dobins_ta_movie": {
-                "entries": 138,
-                "order": "canonical-newest-to-oldest-order-match",
-                "newest": "2026-12-18",
-                "oldest": "1965-01-01"
-              },
-              "dobins_ta_series": {
-                "entries": 154,
-                "order": "canonical-newest-to-oldest-order-match",
-                "newest": "2026-12-15",
-                "oldest": "2000-04-01"
-              },
-              "dobins_te_movie": {
-                "entries": 153,
-                "order": "canonical-newest-to-oldest-order-match",
-                "newest": "2026-12-11",
-                "oldest": "2004-07-05"
-              },
-              "dobins_te_series": {
-                "entries": 137,
-                "order": "canonical-newest-to-oldest-order-match",
-                "newest": "2026-12-18",
-                "oldest": "2001-11-18"
-              },
-              "dobins_hi_movie": {
-                "entries": 179,
-                "order": "canonical-newest-to-oldest-order-match",
-                "newest": "2026-12-28",
-                "oldest": "1959-06-11"
-              },
-              "dobins_hi_series": {
-                "entries": 566,
-                "order": "canonical-newest-to-oldest-order-match",
-                "newest": "2026-12-18",
-                "oldest": "2021-03-08"
-              }
-            }
-          }
+          "status": "fail",
+          "error": "catalog release-order verification failed: [{\"catalog\": \"dobins_hi_series\", \"error\": \"dobins_hi_series public order differs from canonical newest-to-oldest order at index 2: expected tmdb:345917, got tmdb:238108\"}]"
         },
         {
           "name": "public health endpoint",
@@ -101,7 +38,7 @@
     },
     "epg": {
       "status": "pass",
-      "checked_at": "2026-12-16T22:53:15.327656+04:00",
+      "checked_at": "2026-12-17T01:07:54.595999+04:00",
       "public_url": "https://dobin-india-epg-feed.quickfield138.chatgpt.site",
       "checks": [
         {
@@ -186,10 +123,10 @@
     },
     "backdrops": {
       "status": "fail",
-      "checked_at": "2026-12-16T22:38:15.259174+04:00",
+      "checked_at": "2026-12-17T01:07:54.595999+04:00",
       "public_url": "https://dobin-nuvio-live-backdrops.quickfield138.chatgpt.site",
       "details": {
-        "day": "2026-12-16",
+        "day": "2026-12-17",
         "statuses": 160,
         "images": 16,
         "states": {
@@ -198,15 +135,11 @@
         },
         "errors": [
           {
-            "status": "tamil/movies/cascade",
-            "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-          },
-          {
             "status": "tamil/movies/wall",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "tamil/movies/spotlight",
+            "status": "tamil/movies/cascade",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
@@ -218,7 +151,11 @@
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "tamil/movies/duo",
+            "status": "tamil/movies/spotlight",
+            "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+          },
+          {
+            "status": "tamil/movies/polaroid",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
@@ -226,7 +163,7 @@
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "tamil/movies/polaroid",
+            "status": "tamil/movies/duo",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
@@ -254,11 +191,11 @@
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "tamil/combined/ribbon",
+            "status": "tamil/combined/gallery",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "tamil/combined/gallery",
+            "status": "tamil/combined/ribbon",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
@@ -270,11 +207,11 @@
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "tamil/combined/neon",
+            "status": "tamil/combined/towers",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "tamil/combined/towers",
+            "status": "tamil/combined/neon",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
@@ -286,6 +223,10 @@
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
+            "status": "tamil/combined/cinema",
+            "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+          },
+          {
             "status": "tamil/combined/orbit",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
@@ -294,11 +235,7 @@
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "tamil/combined/steps",
-            "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-          },
-          {
-            "status": "tamil/combined/cinema",
+            "status": "tamil/combined/shelf",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
@@ -306,37 +243,33 @@
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "tamil/combined/diamond",
-            "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-          },
-          {
             "status": "tamil/combined/widescreen",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "tamil/combined/shelf",
+            "status": "tamil/combined/steps",
+            "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+          },
+          {
+            "status": "tamil/combined/diamond",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           }
         ],
         "catalogHeads": {
           "tamil": "tmdb:1822586",
           "hindi": "tt37200939",
-          "telugu": "tt33044571",
-          "malayalam": "tt41296534"
+          "malayalam": "tt41296534",
+          "telugu": "tt33044571"
         }
       },
       "base_verification_returncode": 0,
       "base_errors": [
         {
-          "status": "tamil/movies/cascade",
-          "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
           "status": "tamil/movies/wall",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "tamil/movies/spotlight",
+          "status": "tamil/movies/cascade",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
@@ -348,7 +281,11 @@
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "tamil/movies/duo",
+          "status": "tamil/movies/spotlight",
+          "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+        },
+        {
+          "status": "tamil/movies/polaroid",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
@@ -356,7 +293,7 @@
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "tamil/movies/polaroid",
+          "status": "tamil/movies/duo",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
@@ -384,11 +321,11 @@
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "tamil/combined/ribbon",
+          "status": "tamil/combined/gallery",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "tamil/combined/gallery",
+          "status": "tamil/combined/ribbon",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
@@ -400,11 +337,11 @@
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "tamil/combined/neon",
+          "status": "tamil/combined/towers",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "tamil/combined/towers",
+          "status": "tamil/combined/neon",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
@@ -416,6 +353,10 @@
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
+          "status": "tamil/combined/cinema",
+          "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+        },
+        {
           "status": "tamil/combined/orbit",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
@@ -424,11 +365,7 @@
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "tamil/combined/steps",
-          "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "status": "tamil/combined/cinema",
+          "status": "tamil/combined/shelf",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
@@ -436,15 +373,15 @@
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "tamil/combined/diamond",
-          "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
           "status": "tamil/combined/widescreen",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "tamil/combined/shelf",
+          "status": "tamil/combined/steps",
+          "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+        },
+        {
+          "status": "tamil/combined/diamond",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         }
       ],
@@ -623,7 +560,7 @@
     },
     "reels": {
       "status": "pass",
-      "checked_at": "2026-12-16T22:38:15.259174+04:00",
+      "checked_at": "2026-12-17T01:07:54.595999+04:00",
       "public_url": "https://dobin-nuvio-star-cards.quickfield138.chatgpt.site",
       "reels": [
         {
@@ -735,16 +672,19 @@
     }
   },
   "summary": {
-    "passed": 3,
+    "passed": 2,
     "total": 4,
     "status": "fail"
   },
   "scope": {
     "outputs": [
-      "addon"
+      "addon",
+      "epg",
+      "backdrops",
+      "reels"
     ],
-    "passed": 1,
-    "total": 1,
-    "status": "pass"
+    "passed": 2,
+    "total": 4,
+    "status": "fail"
   }
 }
