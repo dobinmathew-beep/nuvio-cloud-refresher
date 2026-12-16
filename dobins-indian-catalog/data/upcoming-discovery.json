@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T10:46:28.069072+04:00",
+  "generatedAt": "2026-12-16T12:43:26.004173+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
     "total": 20,
@@ -25,8 +25,8 @@
       "https://www.myvi.in/blog/ott-releases-this-week": 2,
       "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json": 2,
       "https://v3-cinemeta.strem.io/": 2,
-      "https://api.tvmaze.com/schedule/web": 1,
-      "https://www.dailyott.in/": 1
+      "https://www.dailyott.in/": 1,
+      "https://api.tvmaze.com/schedule/web": 1
     }
   },
   "items": [
@@ -110,7 +110,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1417487"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -214,7 +220,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:656908"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -371,7 +383,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1425798"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -475,7 +493,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1434462"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -666,7 +690,21 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "matched",
+            "id": "tmdb:1322273"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -717,7 +755,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:340391"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -748,8 +792,8 @@
         "Netflix"
       ],
       "sources": [
-        "https://api.tvmaze.com/schedule/web",
         "https://www.dailyott.in/",
+        "https://api.tvmaze.com/schedule/web",
         "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json",
         "https://v3-cinemeta.strem.io/"
       ],
@@ -820,7 +864,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1395907"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -869,7 +919,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1779591"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -921,9 +977,35 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
+        "providerAttempts": [
+          {
+            "provider": "TMDB IMDb external-ID lookup",
+            "status": "provider_error",
+            "error": "RuntimeError"
+          },
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          }
+        ],
+        "ambiguousProviderCandidates": {
+          "provider": "IMDb title suggestion",
+          "candidateIds": [
+            "tt44090225",
+            "tt0089366",
+            "tt11125634",
+            "tt6788512"
+          ]
+        },
+        "ambiguousCandidateMatch": true,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -1107,7 +1189,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1789518"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -7690,7 +7778,7 @@
                 "score": 100.0
               },
               {
-                "id": "1816829",
+                "id": "636297",
                 "score": 100.0
               }
             ]
@@ -8139,7 +8227,7 @@
         "language": "malayalam",
         "type": "series",
         "ottDate": "2026-04-28",
-        "reason": "Provider identity found but metadata is incomplete: poster, description, structured_metadata",
+        "reason": "Provider identity found but metadata is incomplete: poster, description",
         "sources": [
           "https://www.dailyott.in/"
         ],
@@ -9066,7 +9154,7 @@
       "source": "Kerala TV multi-language OTT releases",
       "url": "https://www.keralatv.in/channel/ott/",
       "state": "live",
-      "records": 7
+      "records": 4
     },
     {
       "source": "Filmibeat Malayalam theatrical calendar",
@@ -9133,7 +9221,7 @@
       "source": "Per-language source coverage",
       "url": "internal://source-coverage",
       "state": "partial",
-      "records": 127,
+      "records": 124,
       "languageCoverage": {
         "malayalam": {
           "checkedFeeds": 17,
@@ -9370,13 +9458,12 @@
             "keralatv.in",
             "ottchecker.com"
           ],
-          "sourcesWithSeriesRecords": 2,
+          "sourcesWithSeriesRecords": 1,
           "sourceDomainsWithSeriesRecords": [
-            "keralatv.in",
             "ottchecker.com"
           ],
-          "detectedRecords": 21,
-          "coverageStatus": "ok",
+          "detectedRecords": 20,
+          "coverageStatus": "partial",
           "sources": [
             {
               "source": "Cinebuds upcoming calendar",
@@ -9455,9 +9542,9 @@
               "url": "https://www.keralatv.in/channel/ott/",
               "state": "live",
               "languageState": "records_found",
-              "records": 2,
+              "records": 1,
               "movieRecords": 1,
-              "seriesRecords": 1
+              "seriesRecords": 0
             },
             {
               "source": "Filmibeat Tamil theatrical calendar",
@@ -9541,14 +9628,13 @@
             "keralatv.in",
             "ottchecker.com"
           ],
-          "sourcesWithSeriesRecords": 4,
+          "sourcesWithSeriesRecords": 3,
           "sourceDomainsWithSeriesRecords": [
             "api.tvmaze.com",
-            "keralatv.in",
             "myvi.in",
             "ottasia.com"
           ],
-          "detectedRecords": 22,
+          "detectedRecords": 21,
           "coverageStatus": "ok",
           "sources": [
             {
@@ -9628,9 +9714,9 @@
               "url": "https://www.keralatv.in/channel/ott/",
               "state": "live",
               "languageState": "records_found",
-              "records": 3,
+              "records": 2,
               "movieRecords": 2,
-              "seriesRecords": 1
+              "seriesRecords": 0
             },
             {
               "source": "Filmibeat Telugu theatrical calendar",
@@ -9717,14 +9803,13 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "sourcesWithSeriesRecords": 4,
+          "sourcesWithSeriesRecords": 3,
           "sourceDomainsWithSeriesRecords": [
             "api.tvmaze.com",
-            "keralatv.in",
             "myvi.in",
             "ottchecker.com"
           ],
-          "detectedRecords": 33,
+          "detectedRecords": 32,
           "coverageStatus": "partial",
           "sources": [
             {
@@ -9804,9 +9889,9 @@
               "url": "https://www.keralatv.in/channel/ott/",
               "state": "live",
               "languageState": "records_found",
-              "records": 2,
+              "records": 1,
               "movieRecords": 1,
-              "seriesRecords": 1
+              "seriesRecords": 0
             },
             {
               "source": "Filmibeat Hindi theatrical calendar",
@@ -10000,7 +10085,7 @@
       "url": "internal://source-coverage-gate",
       "state": "partial",
       "records": 0,
-      "error": "Fewer than two healthy independent publisher domains with actual title detections for: malayalam"
+      "error": "Fewer than two healthy independent publisher domains with actual title detections for: malayalam, tamil"
     }
   ],
   "sourceCoverage": {
@@ -10239,13 +10324,12 @@
         "keralatv.in",
         "ottchecker.com"
       ],
-      "sourcesWithSeriesRecords": 2,
+      "sourcesWithSeriesRecords": 1,
       "sourceDomainsWithSeriesRecords": [
-        "keralatv.in",
         "ottchecker.com"
       ],
-      "detectedRecords": 21,
-      "coverageStatus": "ok",
+      "detectedRecords": 20,
+      "coverageStatus": "partial",
       "sources": [
         {
           "source": "Cinebuds upcoming calendar",
@@ -10324,9 +10408,9 @@
           "url": "https://www.keralatv.in/channel/ott/",
           "state": "live",
           "languageState": "records_found",
-          "records": 2,
+          "records": 1,
           "movieRecords": 1,
-          "seriesRecords": 1
+          "seriesRecords": 0
         },
         {
           "source": "Filmibeat Tamil theatrical calendar",
@@ -10410,14 +10494,13 @@
         "keralatv.in",
         "ottchecker.com"
       ],
-      "sourcesWithSeriesRecords": 4,
+      "sourcesWithSeriesRecords": 3,
       "sourceDomainsWithSeriesRecords": [
         "api.tvmaze.com",
-        "keralatv.in",
         "myvi.in",
         "ottasia.com"
       ],
-      "detectedRecords": 22,
+      "detectedRecords": 21,
       "coverageStatus": "ok",
       "sources": [
         {
@@ -10497,9 +10580,9 @@
           "url": "https://www.keralatv.in/channel/ott/",
           "state": "live",
           "languageState": "records_found",
-          "records": 3,
+          "records": 2,
           "movieRecords": 2,
-          "seriesRecords": 1
+          "seriesRecords": 0
         },
         {
           "source": "Filmibeat Telugu theatrical calendar",
@@ -10586,14 +10669,13 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "sourcesWithSeriesRecords": 4,
+      "sourcesWithSeriesRecords": 3,
       "sourceDomainsWithSeriesRecords": [
         "api.tvmaze.com",
-        "keralatv.in",
         "myvi.in",
         "ottchecker.com"
       ],
-      "detectedRecords": 33,
+      "detectedRecords": 32,
       "coverageStatus": "partial",
       "sources": [
         {
@@ -10673,9 +10755,9 @@
           "url": "https://www.keralatv.in/channel/ott/",
           "state": "live",
           "languageState": "records_found",
-          "records": 2,
+          "records": 1,
           "movieRecords": 1,
-          "seriesRecords": 1
+          "seriesRecords": 0
         },
         {
           "source": "Filmibeat Hindi theatrical calendar",
