@@ -1,8 +1,8 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-18T02:08:47.347351+04:00 (Oman time)
+**Checked:** 2026-12-18T02:17:18.243935+04:00 (Oman time)
 **Overall stored outputs:** 2/4 passed
-**This run's scope:** addon, epg, backdrops, reels — 2/4 passed
+**This run's scope:** epg — 1/1 passed
 
 | Output | Result |
 |---|---|
@@ -17,13 +17,13 @@
 - **PASS** public health endpoint: {"checkout": {"ready": false, "configured": false, "provider": "Bank Muscat", "amountMode": "provider-entered"}}
 
 ## Epg — PASS
-- **PASS** public status and freshness: {"revision": "4f413fd5-9807-45c7-809b-a467c554a17c", "checked_utc": "2026-12-17T20:13:11.309189+00:00", "matched_ids": 599, "playlist_channel_ids": 820, "unresolved_ids": 221, "programmes": 67975}
-- **PASS** published XMLTV: {"bytes": 2074383, "channels": 599, "programmes": 67975}
+- **PASS** public status and freshness: {"revision": "9410b200-1d98-4c76-9816-5cb2efec5dc0", "checked_utc": "2026-12-17T22:15:34.581782+00:00", "matched_ids": 599, "playlist_channel_ids": 820, "unresolved_ids": 221, "programmes": 66389}
+- **PASS** published XMLTV: {"bytes": 2036354, "channels": 599, "programmes": 66389}
 - **PASS** Channel_Matching_Report.csv: {"rows": 820}
 - **PASS** Unresolved_Channels.csv: {"rows": 221}
-- **PASS** Source_Crosscheck_Report.csv: {"rows": 4306}
+- **PASS** Source_Crosscheck_Report.csv: {"rows": 4481}
 - **PASS** Validation_Summary.json: {"keys": ["checked_utc", "playlist_url", "playlist_sha256", "playlist_channel_ids", "matched_ids", "unresolved_ids", "programmes", "sources_with_parsed_guides", "selected_source_counts", "programme_source_counts"]}
-- **PASS** Source_Health_Report.json: {"keys": ["airtel.xml", "ca.xml", "dishtv.xml", "free-epg.xml", "guide.xml", "jiotv.xml", "open-india.xml", "pw.xml", "samsung-in.xml", "sundirectgo.xml"]}
+- **PASS** Source_Health_Report.json: {"keys": ["airtel.xml", "ca.xml", "dishtv.xml", "free-epg.xml", "guide.xml", "jiotv.xml", "m3u-dishtv.xml", "open-india.xml", "pw.xml", "samsung-in.xml"]}
 
 ## Backdrops — FAIL
 {
