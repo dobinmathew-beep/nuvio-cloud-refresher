@@ -2,7 +2,7 @@
 
 **Backdrops · Reels · Addon · India EPG**
 
-Last checked: **17 Dec 2026, 07:06 Oman time**. [This check’s logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/49964763636)
+Last checked: **17 Dec 2026, 07:06 Oman time**. [This check’s logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/49964853784)
 
 **Refresh checks:** every 30 minutes. Outputs refresh when their two-hour cycle is due. **Dashboard:** refreshed immediately when a media, addon, or EPG workflow completes, plus the 30-minute watchdog check.
 
@@ -13,7 +13,7 @@ Last checked: **17 Dec 2026, 07:06 Oman time**. [This check’s logs](https://gi
 | Backdrops | ❌ Public verification failed | Not recorded | 17 Dec 2026, 05:22 | ? layouts; ? image checks | in_progress · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/49964628239) |
 | Reels | ⚠️ Public verification is stale | Not recorded | 17 Dec 2026, 05:22 | 4 languages; 20 films per reel; this part verified, combined media cycle still pending | in_progress · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/49964628239) |
 | Addon | ✅ Updated | 17 Dec 2026, 07:04 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/49963591096) | 17 Dec 2026, 06:00 | 1531 catalog entries; 74 pending matches | success · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/49963591096) |
-| EPG | 🔄 Refresh running / queued | 17 Dec 2026, 04:06 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/49937835219) | 17 Dec 2026, 04:05 | 595 / 820 channel IDs with listings; 225 unresolved; 65777 programmes. | in_progress · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/49964643400) |
+| EPG | ✅ Updated | Not recorded | 17 Dec 2026, 07:05 | 595 / 820 channel IDs with listings; 225 unresolved; 64845 programmes. | unknown · No run recorded |
 
 ✅ Updated = verified for the current two-hour cycle. 🔄 Running / retry requested = work is pending. ⚠️ / ❌ = attention or retry needed. The two media outputs share one workflow and both must pass before the combined cycle is complete.
 
@@ -28,6 +28,7 @@ A successful check can keep the same movies or listings when the source has not 
 ## Issues at this check
 
 - media: independent public verification failed: backdrops: independent public verification failed
+- epg: latest run lookup failed: HTTPError
 
 ## Useful links
 
