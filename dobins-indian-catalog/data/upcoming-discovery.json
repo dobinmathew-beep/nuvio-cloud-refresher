@@ -1,30 +1,30 @@
 {
-  "generatedAt": "2026-12-17T05:22:34.751962+04:00",
+  "generatedAt": "2026-12-17T06:57:51.317751+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
-    "total": 23,
+    "total": 24,
     "byLanguage": {
-      "hindi": 11,
+      "hindi": 12,
       "tamil": 5,
       "telugu": 4,
       "malayalam": 3
     },
     "byType": {
       "movie": 18,
-      "series": 5
+      "series": 6
     },
     "byMatchState": {
       "published": 21,
+      "matched_not_published": 1,
       "unmatched": 2
     },
     "bySource": {
-      "https://ottasia.com/ott-releases-this-week?country=IN": 10,
+      "https://www.dailyott.in/": 7,
+      "https://ottasia.com/ott-releases-this-week?country=IN": 9,
       "https://cinebuds.com/ott-releases-this-week/": 9,
-      "https://www.themoviedb.org/movie/656908/releases": 1,
       "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json": 2,
       "https://v3-cinemeta.strem.io/": 3,
       "https://www.tvmaze.com/shows/75469/call-me-bae": 1,
-      "https://www.dailyott.in/": 2,
       "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/ta_series.json": 1,
       "https://www.themoviedb.org/tv/248064": 1,
       "https://www.tvmaze.com/shows/81804/heart-beat": 1,
@@ -38,12 +38,15 @@
       "language": "hindi",
       "type": "movie",
       "releaseDate": "2026-12-17",
-      "platforms": [],
+      "platforms": [
+        "Netflix"
+      ],
       "sources": [
+        "https://www.dailyott.in/",
         "https://ottasia.com/ott-releases-this-week?country=IN"
       ],
       "confirmed": true,
-      "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
+      "releaseDateBasis": null,
       "detail": "https://ottasia.com/title/movie/1417487/chor-nikal-ke-bhaga-2?country=IN",
       "matchId": "tmdb:1417487",
       "matchState": "published",
@@ -60,13 +63,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1417487"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -141,40 +138,46 @@
       "catalog": "dobins_hi_movie"
     },
     {
-      "title": "Ramayana: Rise of a Legend",
+      "title": "Ramayana: Part One (Extended Edition)",
       "language": "hindi",
       "type": "movie",
       "releaseDate": "2026-12-17",
       "platforms": [
-        "Theatrical · India"
+        "JioHotStar"
       ],
       "sources": [
-        "https://ottasia.com/ott-releases-this-week?country=IN",
-        "https://www.themoviedb.org/movie/656908/releases"
+        "https://www.dailyott.in/"
       ],
       "confirmed": true,
-      "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
-      "detail": "https://ottasia.com/title/movie/656908/ramayana-rise-of-a-legend?country=IN",
-      "matchId": "tmdb:656908",
+      "releaseDateBasis": null,
+      "detail": null,
+      "matchId": "tt27988879",
       "matchState": "published",
-      "matchReason": "https://www.themoviedb.org/movie/656908",
+      "matchReason": "IMDb/TMDB/TVmaze verified metadata",
       "metadataComplete": true,
-      "metadataSource": "https://www.themoviedb.org/movie/656908",
+      "metadataSource": "IMDb/TMDB/TVmaze verified metadata",
       "resolverDiagnostics": {
         "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
-          "tmdb": 656908,
+          "tmdb": null,
           "imdb": null,
           "tvmaze": null
         },
-        "candidateMatchesAtOrAbove85": 1,
+        "candidateMatchesAtOrAbove85": 0,
         "providerAttempts": [
           {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:656908"
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
           }
         ],
         "ambiguousProviderCandidates": null,
@@ -187,7 +190,7 @@
           "TVmaze direct IMDb/TVmaze-ID lookup",
           "TVmaze series title search"
         ],
-        "sourceDetail": "https://ottasia.com/title/movie/656908/ramayana-rise-of-a-legend?country=IN",
+        "sourceDetail": null,
         "nextAction": "none"
       },
       "metadataFields": {
@@ -199,7 +202,7 @@
       "catalog": "dobins_hi_movie"
     },
     {
-      "title": "Call Me Bae",
+      "title": "Call Me Bae Season 2",
       "language": "hindi",
       "type": "series",
       "releaseDate": "2026-12-17",
@@ -207,12 +210,13 @@
         "Prime Video"
       ],
       "sources": [
+        "https://www.dailyott.in/",
         "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json",
         "https://v3-cinemeta.strem.io/",
         "https://www.tvmaze.com/shows/75469/call-me-bae"
       ],
       "confirmed": true,
-      "releaseDateBasis": "episode",
+      "releaseDateBasis": null,
       "detail": null,
       "matchId": "tmdb:238108",
       "matchState": "published",
@@ -250,6 +254,72 @@
         "releaseInfo": true
       },
       "catalog": "dobins_hi_series"
+    },
+    {
+      "title": "Unaccustomed Earth",
+      "language": "hindi",
+      "type": "series",
+      "releaseDate": "2026-12-17",
+      "platforms": [
+        "Netflix"
+      ],
+      "sources": [
+        "https://www.dailyott.in/"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": null,
+      "detail": null,
+      "matchId": "tt36634761",
+      "matchState": "matched_not_published",
+      "matchReason": "https://www.tvmaze.com/shows/84274/unaccustomed-earth",
+      "metadataComplete": true,
+      "metadataSource": "https://www.tvmaze.com/shows/84274/unaccustomed-earth",
+      "resolverDiagnostics": {
+        "stage": "metadata_complete",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "matched",
+            "id": "tt36634761"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "matched",
+            "id": "tt36634761"
+          }
+        ],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": null,
+        "nextAction": "none"
+      },
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
+      },
+      "catalog": null
     },
     {
       "title": "Heart Beat",
@@ -316,10 +386,11 @@
         "Netflix"
       ],
       "sources": [
+        "https://www.dailyott.in/",
         "https://cinebuds.com/ott-releases-this-week/"
       ],
       "confirmed": true,
-      "releaseDateBasis": "confirmed announcement",
+      "releaseDateBasis": null,
       "detail": "https://ottasia.com/title/movie/1505644/ene-repeat?country=IN",
       "matchId": "tmdb:1505644",
       "matchState": "published",
@@ -336,13 +407,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1505644"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -394,13 +459,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1425798"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -500,13 +559,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:345921"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -559,13 +612,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1434462"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -666,13 +713,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1384528"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -811,7 +852,21 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "matched",
+            "id": "tmdb:1322273"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -860,7 +915,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1322273"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -911,13 +972,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:340391"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -948,8 +1003,8 @@
         "Netflix"
       ],
       "sources": [
-        "https://api.tvmaze.com/schedule/web",
         "https://www.dailyott.in/",
+        "https://api.tvmaze.com/schedule/web",
         "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json",
         "https://v3-cinemeta.strem.io/"
       ],
@@ -1020,13 +1075,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1395907"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1075,13 +1124,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1779591"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1133,35 +1176,9 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB IMDb external-ID lookup",
-            "status": "provider_error",
-            "error": "RuntimeError"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
-        "ambiguousProviderCandidates": {
-          "provider": "IMDb title suggestion",
-          "candidateIds": [
-            "tt44090225",
-            "tt0089366",
-            "tt6788512",
-            "tt11125634"
-          ]
-        },
-        "ambiguousCandidateMatch": true,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -1345,13 +1362,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1789518"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1914,6 +1925,66 @@
         "releaseInfo": true
       },
       "catalog": "dobins_te_movie",
+      "previousReleaseDate": "2026-12-17",
+      "replacementReleaseDate": null
+    },
+    {
+      "title": "Ramayana: Rise of a Legend",
+      "language": "hindi",
+      "type": "movie",
+      "releaseDate": "2026-12-17",
+      "platforms": [
+        "Theatrical · India"
+      ],
+      "sources": [
+        "https://ottasia.com/ott-releases-this-week?country=IN",
+        "https://www.themoviedb.org/movie/656908/releases"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
+      "detail": "https://ottasia.com/title/movie/656908/ramayana-rise-of-a-legend?country=IN",
+      "matchId": "tmdb:656908",
+      "matchState": "source_no_longer_listed",
+      "matchReason": "https://www.themoviedb.org/movie/656908",
+      "metadataComplete": true,
+      "metadataSource": "https://www.themoviedb.org/movie/656908",
+      "resolverDiagnostics": {
+        "stage": "source_no_longer_listed",
+        "sourceDetection": "previously_detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": 656908,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 1,
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:656908"
+          }
+        ],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://ottasia.com/title/movie/656908/ramayana-rise-of-a-legend?country=IN",
+        "nextAction": "retain_history_only"
+      },
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_hi_movie",
       "previousReleaseDate": "2026-12-17",
       "replacementReleaseDate": null
     },
@@ -7785,7 +7856,7 @@
   ],
   "retiredCounts": {
     "source_date_changed": 5,
-    "source_no_longer_listed": 94,
+    "source_no_longer_listed": 95,
     "release_date_elapsed": 9
   },
   "malayalamReview": {
@@ -8034,7 +8105,7 @@
                 "score": 100.0
               },
               {
-                "id": "636297",
+                "id": "1816829",
                 "score": 100.0
               }
             ]
@@ -9316,7 +9387,7 @@
       "source": "DailyOTT",
       "url": "https://www.dailyott.in/",
       "state": "live",
-      "records": 1023
+      "records": 1028
     },
     {
       "source": "Cinebuds",
@@ -9404,7 +9475,7 @@
       "source": "OTTChecker Hindi recent releases",
       "url": "https://www.ottchecker.com/ott-releases/hindi",
       "state": "live",
-      "records": 11
+      "records": 12
     },
     {
       "source": "Kerala TV multi-language OTT releases",
@@ -9456,9 +9527,8 @@
     {
       "source": "DailyOTT upcoming dates",
       "url": "https://www.dailyott.in/api/movies?limit=200&page=1",
-      "state": "no_confirmed_upcoming",
-      "records": 0,
-      "note": "DailyOTT is live; no verified future dates were present in the returned API pages."
+      "state": "live",
+      "records": 5
     },
     {
       "source": "Cinebuds recent OTT dates",
@@ -9477,7 +9547,7 @@
       "source": "Per-language source coverage",
       "url": "internal://source-coverage",
       "state": "partial",
-      "records": 120,
+      "records": 122,
       "languageCoverage": {
         "malayalam": {
           "checkedFeeds": 17,
@@ -9656,7 +9726,7 @@
             {
               "source": "DailyOTT upcoming dates",
               "url": "https://www.dailyott.in/api/movies?limit=200&page=1",
-              "state": "no_confirmed_upcoming",
+              "state": "live",
               "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
@@ -9825,7 +9895,7 @@
             {
               "source": "DailyOTT upcoming dates",
               "url": "https://www.dailyott.in/api/movies?limit=200&page=1",
-              "state": "no_confirmed_upcoming",
+              "state": "live",
               "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
@@ -9998,7 +10068,7 @@
             {
               "source": "DailyOTT upcoming dates",
               "url": "https://www.dailyott.in/api/movies?limit=200&page=1",
-              "state": "no_confirmed_upcoming",
+              "state": "live",
               "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
@@ -10068,7 +10138,7 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 24,
+          "detectedRecords": 26,
           "coverageStatus": "partial",
           "sources": [
             {
@@ -10139,8 +10209,8 @@
               "url": "https://www.ottchecker.com/ott-releases/hindi",
               "state": "live",
               "languageState": "records_found",
-              "records": 11,
-              "movieRecords": 9,
+              "records": 13,
+              "movieRecords": 11,
               "seriesRecords": 2
             },
             {
@@ -10173,7 +10243,7 @@
             {
               "source": "DailyOTT upcoming dates",
               "url": "https://www.dailyott.in/api/movies?limit=200&page=1",
-              "state": "no_confirmed_upcoming",
+              "state": "live",
               "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
@@ -10525,7 +10595,7 @@
         {
           "source": "DailyOTT upcoming dates",
           "url": "https://www.dailyott.in/api/movies?limit=200&page=1",
-          "state": "no_confirmed_upcoming",
+          "state": "live",
           "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
@@ -10694,7 +10764,7 @@
         {
           "source": "DailyOTT upcoming dates",
           "url": "https://www.dailyott.in/api/movies?limit=200&page=1",
-          "state": "no_confirmed_upcoming",
+          "state": "live",
           "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
@@ -10867,7 +10937,7 @@
         {
           "source": "DailyOTT upcoming dates",
           "url": "https://www.dailyott.in/api/movies?limit=200&page=1",
-          "state": "no_confirmed_upcoming",
+          "state": "live",
           "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
@@ -10937,7 +11007,7 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 24,
+      "detectedRecords": 26,
       "coverageStatus": "partial",
       "sources": [
         {
@@ -11008,8 +11078,8 @@
           "url": "https://www.ottchecker.com/ott-releases/hindi",
           "state": "live",
           "languageState": "records_found",
-          "records": 11,
-          "movieRecords": 9,
+          "records": 13,
+          "movieRecords": 11,
           "seriesRecords": 2
         },
         {
@@ -11042,7 +11112,7 @@
         {
           "source": "DailyOTT upcoming dates",
           "url": "https://www.dailyott.in/api/movies?limit=200&page=1",
-          "state": "no_confirmed_upcoming",
+          "state": "live",
           "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,

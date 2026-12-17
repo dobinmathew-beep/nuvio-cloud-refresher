@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-17T05:22:34.751962+04:00",
+  "generatedAt": "2026-12-17T06:57:51.317751+04:00",
   "policy": "Complete source-detected exclusion ledger; only explicitly conflicting original-language evidence is classified as a language conflict. Missing language remains recoverable/diagnostic.",
-  "count": 97,
+  "count": 98,
   "byLanguage": {
     "malayalam": 19,
     "tamil": 20,
     "telugu": 28,
-    "hindi": 30
+    "hindi": 31
   },
   "byReasonCategory": {
     "metadata_incomplete": 13,
     "identity_unresolved": 61,
-    "explicit_language_conflict": 23
+    "explicit_language_conflict": 24
   },
   "items": [
     {
@@ -830,7 +830,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -1290,7 +1291,28 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "no_verified_candidate",
+            "queries": [
+              "Bridgerton Season 4 Part 2",
+              "Bridgerton Part"
+            ]
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1728,21 +1750,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "matched",
-            "id": "tt35051210"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1903,12 +1911,54 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": null,
+        "nextAction": "none"
+      }
+    },
+    {
+      "catalog": "dobins_hi_series",
+      "language": "hindi",
+      "type": "series",
+      "title": "Unaccustomed Earth",
+      "releaseDate": "2026-12-17",
+      "id": "tt36634761",
+      "reasonCategory": "explicit_language_conflict",
+      "reason": "Excluded from publication: provider metadata explicitly identifies a different original language",
+      "expectedOriginalLanguage": "hi",
+      "providerOriginalLanguage": "english",
+      "metadataSource": "https://www.tvmaze.com/shows/84274/unaccustomed-earth",
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "unresolved",
+      "sources": [
+        "https://www.dailyott.in/"
+      ],
+      "platforms": [
+        "Netflix"
+      ],
+      "detail": null,
+      "resolverDiagnostics": {
+        "stage": "metadata_complete",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
         "providerAttempts": [
-          {
-            "provider": "TMDB IMDb external-ID lookup",
-            "status": "provider_error",
-            "error": "RuntimeError"
-          },
           {
             "provider": "TMDB title search",
             "status": "no_verified_candidate"
@@ -1916,12 +1966,12 @@
           {
             "provider": "TVmaze title search",
             "status": "matched",
-            "id": "tt0445883"
+            "id": "tt36634761"
           },
           {
             "provider": "IMDb title suggestion search",
             "status": "matched",
-            "id": "tt0445883"
+            "id": "tt36634761"
           }
         ],
         "ambiguousProviderCandidates": null,
@@ -2409,7 +2459,7 @@
               "score": 100.0
             },
             {
-              "id": "636297",
+              "id": "1816829",
               "score": 100.0
             }
           ]
@@ -3496,7 +3546,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -3626,8 +3677,8 @@
         "https://cinebuds.com/ott-release-dates/"
       ],
       "platforms": [
-        "Prime Video",
-        "Amazon Prime Video"
+        "Amazon Prime Video",
+        "Prime Video"
       ],
       "detail": "https://cinebuds.com/movies/niram/",
       "resolverDiagnostics": {
@@ -5415,7 +5466,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -5823,7 +5875,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -6224,21 +6277,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "matched",
-            "id": "tvmaze:95269"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
