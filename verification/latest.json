@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T05:22:29.213051+04:00",
+  "checked_at": "2026-12-17T05:43:05.034067+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
     "addon": {
-      "status": "fail",
-      "checked_at": "2026-12-17T04:05:07.551683+04:00",
+      "status": "pass",
+      "checked_at": "2026-12-17T05:43:05.034067+04:00",
       "public_url": "https://the-great-indian-addon.vercel.app",
       "checks": [
         {
@@ -19,8 +19,71 @@
         },
         {
           "name": "all eight public catalog endpoints",
-          "status": "fail",
-          "error": "catalog release-order verification failed: [{\"catalog\": \"dobins_hi_series\", \"error\": \"dobins_hi_series public order differs from canonical newest-to-oldest order at index 2: expected tmdb:345917, got tt1281973\"}]"
+          "status": "pass",
+          "details": {
+            "catalogs": 8,
+            "entries": {
+              "dobins_ml_movie": 137,
+              "dobins_ml_series": 64,
+              "dobins_ta_movie": 138,
+              "dobins_ta_series": 154,
+              "dobins_te_movie": 155,
+              "dobins_te_series": 137,
+              "dobins_hi_movie": 180,
+              "dobins_hi_series": 566
+            },
+            "source_commit": "22123e0a5a700e8e60dea7063a06ac90911c155c",
+            "order_checks": {
+              "dobins_ml_movie": {
+                "entries": 137,
+                "order": "canonical-newest-to-oldest-order-match",
+                "newest": "2027-01-29",
+                "oldest": "1959-11-09"
+              },
+              "dobins_ml_series": {
+                "entries": 64,
+                "order": "canonical-newest-to-oldest-order-match",
+                "newest": "2026-12-14",
+                "oldest": "2011-01-31"
+              },
+              "dobins_ta_movie": {
+                "entries": 138,
+                "order": "canonical-newest-to-oldest-order-match",
+                "newest": "2026-12-18",
+                "oldest": "1965-01-01"
+              },
+              "dobins_ta_series": {
+                "entries": 154,
+                "order": "canonical-newest-to-oldest-order-match",
+                "newest": "2026-12-17",
+                "oldest": "2000-04-01"
+              },
+              "dobins_te_movie": {
+                "entries": 155,
+                "order": "canonical-newest-to-oldest-order-match",
+                "newest": "2026-12-18",
+                "oldest": "2004-07-05"
+              },
+              "dobins_te_series": {
+                "entries": 137,
+                "order": "canonical-newest-to-oldest-order-match",
+                "newest": "2026-12-18",
+                "oldest": "2001-11-18"
+              },
+              "dobins_hi_movie": {
+                "entries": 180,
+                "order": "canonical-newest-to-oldest-order-match",
+                "newest": "2026-12-28",
+                "oldest": "1959-06-11"
+              },
+              "dobins_hi_series": {
+                "entries": 566,
+                "order": "canonical-newest-to-oldest-order-match",
+                "newest": "2026-12-18",
+                "oldest": "2021-03-08"
+              }
+            }
+          }
         },
         {
           "name": "public health endpoint",
@@ -672,17 +735,16 @@
     }
   },
   "summary": {
-    "passed": 2,
+    "passed": 3,
     "total": 4,
     "status": "fail"
   },
   "scope": {
     "outputs": [
-      "backdrops",
-      "reels"
+      "addon"
     ],
     "passed": 1,
-    "total": 2,
-    "status": "fail"
+    "total": 1,
+    "status": "pass"
   }
 }
