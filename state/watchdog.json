@@ -1,27 +1,29 @@
 {
-  "checked_at": "2026-12-18T23:42:26.541131+04:00",
+  "checked_at": "2026-12-19T00:23:50.855613+04:00",
   "results": [
     {
       "component": "media",
-      "due": "2026-12-18T22:00:00+04:00",
+      "due": "2026-12-19T00:00:00+04:00",
       "verification_error": "independent public verification failed: backdrops: independent public verification failed; reels: independent public verification failed",
-      "state": "refresh-in-progress"
+      "state": "stale-retry-cooldown"
     },
     {
       "component": "addon",
-      "due": "2026-12-18T22:00:00+04:00",
-      "verification_error": "public catalog health report is stale for the current cycle",
-      "state": "refresh-in-progress"
+      "due": "2026-12-19T00:00:00+04:00",
+      "verification_error": "public catalog health degraded: dobins_ta_series=catalog_release_order_mismatch, dobins_hi_series=catalog_release_order_mismatch",
+      "state": "catch-up-dispatched"
     },
     {
       "component": "epg",
-      "due": "2026-12-18T22:00:00+04:00",
-      "state": "fresh"
+      "due": "2026-12-19T00:00:00+04:00",
+      "state": "catch-up-dispatched"
     }
   ],
   "errors": [
     "media: independent public verification failed: backdrops: independent public verification failed; reels: independent public verification failed",
-    "addon: public catalog health report is stale for the current cycle"
+    "addon: public catalog health degraded: dobins_ta_series=catalog_release_order_mismatch, dobins_hi_series=catalog_release_order_mismatch"
   ],
-  "warnings": []
+  "warnings": [
+    "media: overdue; recent attempt has not produced a valid current cycle"
+  ]
 }
