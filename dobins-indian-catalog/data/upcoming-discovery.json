@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T05:07:40.191389+04:00",
+  "generatedAt": "2026-12-18T05:43:05.427852+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
     "total": 15,
@@ -361,7 +361,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1882910"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -9247,7 +9253,7 @@
           "verified": true
         },
         "resolverDiagnostics": {
-          "stage": "source_id_found_provider_verification_failed",
+          "stage": "ambiguous_candidate_match",
           "sourceDetection": "detected",
           "dateState": "confirmed_date",
           "sourceIds": {
@@ -9263,8 +9269,7 @@
             },
             {
               "provider": "TMDB title search",
-              "status": "provider_error",
-              "error": "RuntimeError"
+              "status": "no_verified_candidate"
             },
             {
               "provider": "TVmaze title search",
@@ -9282,8 +9287,24 @@
               ]
             }
           ],
-          "ambiguousProviderCandidates": null,
-          "ambiguousCandidateMatch": false,
+          "ambiguousProviderCandidates": {
+            "provider": "TMDB title search",
+            "candidates": [
+              {
+                "id": "1586776",
+                "score": 100.0
+              },
+              {
+                "id": "1277970",
+                "score": 100.0
+              },
+              {
+                "id": "570479",
+                "score": 100.0
+              }
+            ]
+          },
+          "ambiguousCandidateMatch": true,
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
@@ -9339,7 +9360,8 @@
           "providerAttempts": [
             {
               "provider": "TMDB title search",
-              "status": "no_verified_candidate"
+              "status": "provider_error",
+              "error": "RuntimeError"
             },
             {
               "provider": "TVmaze title search",
