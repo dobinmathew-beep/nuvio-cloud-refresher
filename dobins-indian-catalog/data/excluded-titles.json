@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-18T14:16:19.264444+04:00",
+  "generatedAt": "2026-12-18T16:57:04.165570+04:00",
   "policy": "Complete source-detected exclusion ledger; only explicitly conflicting original-language evidence is classified as a language conflict. Missing language remains recoverable/diagnostic.",
-  "count": 99,
+  "count": 98,
   "byLanguage": {
     "malayalam": 19,
     "tamil": 19,
     "telugu": 28,
-    "hindi": 33
+    "hindi": 32
   },
   "byReasonCategory": {
-    "metadata_incomplete": 14,
+    "metadata_incomplete": 13,
     "identity_unresolved": 62,
     "explicit_language_conflict": 23
   },
@@ -51,20 +51,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -763,8 +750,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -831,8 +817,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -1360,28 +1345,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "no_verified_candidate",
-            "queries": [
-              "Bridgerton Season 4 Part 2",
-              "Bridgerton Part"
-            ]
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1819,7 +1783,21 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "matched",
+            "id": "tt35051210"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1980,7 +1958,27 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB IMDb external-ID lookup",
+            "status": "provider_error",
+            "error": "RuntimeError"
+          },
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "matched",
+            "id": "tt0445883"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "matched",
+            "id": "tt0445883"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -2073,71 +2071,6 @@
           "TVmaze series title search"
         ],
         "sourceDetail": null,
-        "nextAction": "retry_provider_metadata"
-      }
-    },
-    {
-      "catalog": "dobins_hi_series",
-      "language": "hindi",
-      "type": "series",
-      "title": "Depth",
-      "releaseDate": "2027-01-01",
-      "id": "tt51226723",
-      "reasonCategory": "metadata_incomplete",
-      "reason": "Provider identity found but metadata is incomplete: description, structured_metadata",
-      "expectedOriginalLanguage": "hi",
-      "providerOriginalLanguage": null,
-      "metadataSource": null,
-      "languageVerificationSource": null,
-      "metadataMissingFields": [],
-      "matchState": "source_id_found_provider_verification_failed",
-      "sources": [
-        "https://ottasia.com/ott-releases-this-week?country=IN"
-      ],
-      "platforms": [
-        "Aha",
-        "aha"
-      ],
-      "detail": "https://ottasia.com/title/tv/345144/depth?country=IN",
-      "resolverDiagnostics": {
-        "stage": "source_id_found_provider_verification_failed",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": 345144,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": "https://ottasia.com/title/tv/345144/depth?country=IN",
         "nextAction": "retry_provider_metadata"
       }
     },
@@ -2259,8 +2192,7 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -2384,7 +2316,7 @@
       "metadataSource": null,
       "languageVerificationSource": null,
       "metadataMissingFields": [],
-      "matchState": "source_id_found_provider_verification_failed",
+      "matchState": "ambiguous_candidate_match",
       "sources": [
         "https://www.dailyott.in/"
       ],
@@ -2393,7 +2325,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "source_id_found_provider_verification_failed",
+        "stage": "ambiguous_candidate_match",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2409,8 +2341,7 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -2428,8 +2359,24 @@
             ]
           }
         ],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
+        "ambiguousProviderCandidates": {
+          "provider": "TMDB title search",
+          "candidates": [
+            {
+              "id": "1586776",
+              "score": 100.0
+            },
+            {
+              "id": "1277970",
+              "score": 100.0
+            },
+            {
+              "id": "570479",
+              "score": 100.0
+            }
+          ]
+        },
+        "ambiguousCandidateMatch": true,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -3811,12 +3758,12 @@
       "metadataMissingFields": [],
       "matchState": "ambiguous_candidate_match",
       "sources": [
-        "https://www.ottchecker.com/ott-releases/tamil",
-        "https://cinebuds.com/ott-release-dates/"
+        "https://cinebuds.com/ott-release-dates/",
+        "https://www.ottchecker.com/ott-releases/tamil"
       ],
       "platforms": [
-        "Amazon Prime Video",
-        "Prime Video"
+        "Prime Video",
+        "Amazon Prime Video"
       ],
       "detail": "https://cinebuds.com/movies/niram/",
       "resolverDiagnostics": {
@@ -4157,7 +4104,7 @@
       "releaseDate": "2026-04-09",
       "id": "tt33525859",
       "reasonCategory": "metadata_incomplete",
-      "reason": "Provider identity found but metadata is incomplete: poster, description, structured_metadata",
+      "reason": "Provider identity found but metadata is incomplete: poster",
       "expectedOriginalLanguage": "ta",
       "providerOriginalLanguage": null,
       "metadataSource": "Verified IMDb title/year match",
@@ -5019,8 +4966,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -5245,8 +5191,7 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -6331,7 +6276,21 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "matched",
+            "id": "tvmaze:95269"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
