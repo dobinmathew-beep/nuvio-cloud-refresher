@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T00:23:50.765353+04:00",
+  "checked_at": "2026-12-19T00:29:37.111139+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
@@ -38,28 +38,28 @@
     },
     "epg": {
       "status": "pass",
-      "checked_at": "2026-12-18T23:42:41.651336+04:00",
+      "checked_at": "2026-12-19T00:29:37.111139+04:00",
       "public_url": "https://dobin-india-epg-feed.quickfield138.chatgpt.site",
       "checks": [
         {
           "name": "public status and freshness",
           "status": "pass",
           "details": {
-            "revision": "83d50223-ba42-4b58-9ab5-ee799dd2a908",
-            "checked_utc": "2026-12-18T19:41:04.295095+00:00",
-            "matched_ids": 597,
+            "revision": "cad8398f-0167-49da-a0a7-73551dde2ce1",
+            "checked_utc": "2026-12-18T20:24:25.790478+00:00",
+            "matched_ids": 586,
             "playlist_channel_ids": 820,
-            "unresolved_ids": 223,
-            "programmes": 64991
+            "unresolved_ids": 234,
+            "programmes": 64566
           }
         },
         {
           "name": "published XMLTV",
           "status": "pass",
           "details": {
-            "bytes": 1786197,
-            "channels": 597,
-            "programmes": 64991
+            "bytes": 1770473,
+            "channels": 586,
+            "programmes": 64566
           }
         },
         {
@@ -73,14 +73,14 @@
           "name": "Unresolved_Channels.csv",
           "status": "pass",
           "details": {
-            "rows": 223
+            "rows": 234
           }
         },
         {
           "name": "Source_Crosscheck_Report.csv",
           "status": "pass",
           "details": {
-            "rows": 4470
+            "rows": 4373
           }
         },
         {
@@ -115,7 +115,7 @@
               "m3u-dishtv.xml",
               "open-india.xml",
               "pw.xml",
-              "samsung-in.xml"
+              "sundirectgo.xml"
             ]
           }
         }
@@ -285,11 +285,10 @@
   },
   "scope": {
     "outputs": [
-      "backdrops",
-      "reels"
+      "epg"
     ],
-    "passed": 2,
-    "total": 2,
+    "passed": 1,
+    "total": 1,
     "status": "pass"
   }
 }
