@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-17T22:24:08.906756+00:00",
+  "checkedAt": "2026-12-18T00:05:37.284748+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
   "workerUrl": "https://dobins-indian-catalog.quickfield138.chatgpt.site",
   "state": "degraded",
@@ -15,14 +15,14 @@
       "statusTimestampMatches": true,
       "catalogCountsMatch": true,
       "catalogIdsMatch": true,
-      "metadataRecords": 2156,
+      "metadataRecords": 2158,
       "warning": null,
       "error": null
     },
     {
       "path": "Worker /catalog/movie/dobins_ml_movie.json",
       "state": "ok",
-      "workerCount": 137,
+      "workerCount": 138,
       "error": null,
       "catalogState": "ok"
     },
@@ -36,7 +36,7 @@
     {
       "path": "Worker /catalog/movie/dobins_ta_movie.json",
       "state": "ok",
-      "workerCount": 138,
+      "workerCount": 139,
       "error": null,
       "catalogState": "ok"
     },
@@ -77,11 +77,11 @@
     },
     {
       "path": "/meta/* (all regional catalog audits)",
-      "state": "ok",
-      "checked": 1533,
-      "passed": 1533,
-      "failed": 0,
-      "missingOriginalLanguageField": 529
+      "state": "failed",
+      "checked": 1535,
+      "passed": 1534,
+      "failed": 1,
+      "missingOriginalLanguageField": 530
     },
     {
       "path": "/art/poster/Pantham",
@@ -109,19 +109,19 @@
       "language": "ml",
       "type": "movie",
       "path": "/install/ff/catalog/movie/dobins_ml_movie.json",
-      "localPublishedCount": 137,
-      "localUniqueIdCount": 137,
+      "localPublishedCount": 138,
+      "localUniqueIdCount": 138,
       "localDuplicateIdCount": 0,
       "localInvalidIdCount": 0,
       "localDuplicateIds": [],
-      "endpointRawCount": 137,
-      "endpointUniqueIdCount": 137,
+      "endpointRawCount": 138,
+      "endpointUniqueIdCount": 138,
       "endpointDuplicateIdCount": 0,
       "endpointInvalidIdCount": 0,
       "endpointPageCounts": [
         50,
         50,
-        37
+        38
       ],
       "endpointPageSize": 50,
       "missingIds": [],
@@ -200,19 +200,19 @@
       "language": "ta",
       "type": "movie",
       "path": "/install/ff/catalog/movie/dobins_ta_movie.json",
-      "localPublishedCount": 138,
-      "localUniqueIdCount": 138,
+      "localPublishedCount": 139,
+      "localUniqueIdCount": 139,
       "localDuplicateIdCount": 0,
       "localInvalidIdCount": 0,
       "localDuplicateIds": [],
-      "endpointRawCount": 138,
-      "endpointUniqueIdCount": 138,
+      "endpointRawCount": 139,
+      "endpointUniqueIdCount": 139,
       "endpointDuplicateIdCount": 0,
       "endpointInvalidIdCount": 0,
       "endpointPageCounts": [
         50,
         50,
-        38
+        39
       ],
       "endpointPageSize": 50,
       "missingIds": [],
@@ -220,12 +220,12 @@
       "endpointLatestEntry": {
         "id": "tmdb:1384528",
         "name": "O.M: Operation Mole",
-        "releaseDate": "2026-12-18"
+        "releaseDate": "2026-12-17"
       },
       "localLatestEntry": {
         "id": "tmdb:1384528",
         "name": "O.M: Operation Mole",
-        "releaseDate": "2026-12-18"
+        "releaseDate": "2026-12-17"
       },
       "endpointReleaseInfoMatchesSortDates": true,
       "endpointReleaseInfoMismatchCount": 0,
@@ -488,9 +488,9 @@
     {
       "catalogId": "dobins_ml_movie",
       "path": "/catalog/movie/dobins_ml_movie.json",
-      "localCount": 137,
+      "localCount": 138,
       "state": "ok",
-      "workerCount": 137,
+      "workerCount": 138,
       "missingIds": [],
       "extraIds": [],
       "sortedNewestToOldest": true,
@@ -512,9 +512,9 @@
     {
       "catalogId": "dobins_ta_movie",
       "path": "/catalog/movie/dobins_ta_movie.json",
-      "localCount": 138,
+      "localCount": 139,
       "state": "ok",
-      "workerCount": 138,
+      "workerCount": 139,
       "missingIds": [],
       "extraIds": [],
       "sortedNewestToOldest": true,
@@ -587,13 +587,21 @@
     "failed": 0
   },
   "regionalMetadataAudit": {
-    "state": "ok",
-    "checked": 1533,
-    "passed": 1533,
-    "failed": 0,
-    "missingOriginalLanguageField": 529,
+    "state": "failed",
+    "checked": 1535,
+    "passed": 1534,
+    "failed": 1,
+    "missingOriginalLanguageField": 530,
     "languageMetadataConflicts": 0,
-    "failures": [],
+    "failures": [
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tmdb:1826744",
+        "name": "Thevar",
+        "error": "Public metadata endpoint returned no metadata"
+      }
+    ],
     "languagesChecked": [
       "ml",
       "ta",
@@ -606,13 +614,21 @@
     ]
   },
   "malayalamMetadataAudit": {
-    "state": "ok",
-    "checked": 1533,
-    "passed": 1533,
-    "failed": 0,
-    "missingOriginalLanguageField": 529,
+    "state": "failed",
+    "checked": 1535,
+    "passed": 1534,
+    "failed": 1,
+    "missingOriginalLanguageField": 530,
     "languageMetadataConflicts": 0,
-    "failures": [],
+    "failures": [
+      {
+        "language": "ml",
+        "type": "movie",
+        "id": "tmdb:1826744",
+        "name": "Thevar",
+        "error": "Public metadata endpoint returned no metadata"
+      }
+    ],
     "languagesChecked": [
       "ml",
       "ta",
