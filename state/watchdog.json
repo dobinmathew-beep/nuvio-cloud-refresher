@@ -1,27 +1,25 @@
 {
-  "checked_at": "2026-12-19T00:50:04.840987+04:00",
+  "checked_at": "2026-12-19T02:09:44.907545+04:00",
   "results": [
     {
       "component": "media",
-      "due": "2026-12-19T00:00:00+04:00",
-      "state": "fresh"
+      "due": "2026-12-19T02:00:00+04:00",
+      "state": "catch-up-dispatched"
     },
     {
       "component": "addon",
-      "due": "2026-12-19T00:00:00+04:00",
-      "verification_error": "public catalog health degraded: dobins_ml_movie=catalog_release_order_mismatch, dobins_ta_series=catalog_release_order_mismatch, dobins_hi_series=catalog_release_order_mismatch",
-      "state": "stale-retry-cooldown"
+      "due": "2026-12-19T02:00:00+04:00",
+      "verification_error": "public catalog health report is stale for the current cycle",
+      "state": "catch-up-dispatched"
     },
     {
       "component": "epg",
-      "due": "2026-12-19T00:00:00+04:00",
-      "state": "fresh"
+      "due": "2026-12-19T02:00:00+04:00",
+      "state": "catch-up-dispatched"
     }
   ],
   "errors": [
-    "addon: public catalog health degraded: dobins_ml_movie=catalog_release_order_mismatch, dobins_ta_series=catalog_release_order_mismatch, dobins_hi_series=catalog_release_order_mismatch"
+    "addon: public catalog health report is stale for the current cycle"
   ],
-  "warnings": [
-    "addon: overdue; recent attempt has not produced a valid current cycle"
-  ]
+  "warnings": []
 }
