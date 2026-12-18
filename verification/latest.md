@@ -1,14 +1,14 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-18T08:07:08.138556+04:00 (Oman time)
-**Overall stored outputs:** 2/4 passed
-**This run's scope:** epg — 1/1 passed
+**Checked:** 2026-12-18T09:28:52.619797+04:00 (Oman time)
+**Overall stored outputs:** 3/4 passed
+**This run's scope:** addon, epg, backdrops, reels — 3/4 passed
 
 | Output | Result |
 |---|---|
 | Addon | FAIL |
 | Epg | PASS |
-| Backdrops | FAIL |
+| Backdrops | PASS |
 | Reels | PASS |
 
 ## Addon — FAIL
@@ -25,47 +25,23 @@
 - **PASS** Validation_Summary.json: {"keys": ["checked_utc", "playlist_url", "playlist_sha256", "playlist_channel_ids", "matched_ids", "unresolved_ids", "programmes", "sources_with_parsed_guides", "selected_source_counts", "programme_source_counts"]}
 - **PASS** Source_Health_Report.json: {"keys": ["airtel.xml", "ca.xml", "dishtv.xml", "free-epg.xml", "guide.xml", "jiotv.xml", "m3u-dishtv.xml", "open-india.xml", "pw.xml", "samsung-in.xml"]}
 
-## Backdrops — FAIL
+## Backdrops — PASS
 {
   "day": "2026-12-18",
   "statuses": 160,
   "images": 16,
   "states": {
-    "live": 130,
+    "live": 160,
     "cached": 0
   },
-  "errors": [
-    {
-      "status": "tamil/movies/wall",
-      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-    },
-    {
-      "status": "tamil/movies/filmstrip",
-      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-    },
-    {
-      "status": "tamil/movies/cascade",
-      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-    },
-    {
-      "status": "tamil/movies/spotlight",
-      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-    },
-    {
-      "status": "tamil/movies/ribbon",
-      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-    },
-    {
-      "status": "tamil/movies/gallery",
-      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-    },
-    {
-      "status": "tamil/movies/towers",
-      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1822586\", \"actual_center\": {\"id\": \"tt49855692\", \"name\": \"John Doe\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-    },
-    {
-      "status": "tamil/movies/duo",
-      "error": "incorrect current c
+  "errors": [],
+  "catalogHeads": {
+    "tamil": "tt34515768",
+    "hindi": "tt37200939",
+    "malayalam": "tt41296534",
+    "telugu": "tt33044571"
+  }
+}
 
 ## Reels — PASS
 - **PASS** hindi: 50.0
