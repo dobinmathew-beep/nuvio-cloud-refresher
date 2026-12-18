@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-18T16:46:33.029967+00:00",
+  "checkedAt": "2026-12-18T20:01:32.486641+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
   "workerUrl": "https://dobins-indian-catalog.quickfield138.chatgpt.site",
   "state": "degraded",
@@ -70,10 +70,10 @@
     },
     {
       "path": "Worker /catalog/series/dobins_hi_series.json",
-      "state": "ok",
+      "state": "failed",
       "workerCount": 569,
       "error": null,
-      "catalogState": "ok"
+      "catalogState": "worker_catalog_order_mismatch"
     },
     {
       "path": "/meta/* (all regional catalog audits)",
@@ -87,8 +87,8 @@
       "path": "/art/poster/Pantham",
       "state": "ok",
       "id": "tt32729408",
-      "contentType": "image/webp",
-      "bytes": 62970
+      "contentType": "image/jpeg",
+      "bytes": 221109
     },
     {
       "path": "/manifest.json",
@@ -476,11 +476,11 @@
       "displayReleaseInfoMatchesSortDates": true,
       "displayDateMismatchCount": 0,
       "displayDateMismatchSample": [],
-      "sortedNewestToOldest": true,
-      "endpointOrderMatchesLocal": true,
+      "sortedNewestToOldest": false,
+      "endpointOrderMatchesLocal": false,
       "missingReleaseDates": 0,
       "latestEntryMatches": true,
-      "state": "ok",
+      "state": "catalog_release_order_mismatch",
       "check": "ok"
     }
   ],
@@ -573,18 +573,18 @@
       "catalogId": "dobins_hi_series",
       "path": "/catalog/series/dobins_hi_series.json",
       "localCount": 569,
-      "state": "ok",
+      "state": "worker_catalog_order_mismatch",
       "workerCount": 569,
       "missingIds": [],
       "extraIds": [],
-      "sortedNewestToOldest": true,
+      "sortedNewestToOldest": false,
       "dateMismatchCount": 0,
       "dateMismatchSample": []
     }
   ],
   "workerCatalogSummary": {
     "checked": 8,
-    "failed": 0
+    "failed": 1
   },
   "regionalMetadataAudit": {
     "state": "ok",
@@ -628,7 +628,7 @@
     "checked": 8,
     "failed": 0,
     "possibleTruncationOrLag": 0,
-    "countMismatches": 1,
+    "countMismatches": 2,
     "firstPageSize50": [
       "dobins_ml_movie",
       "dobins_ml_series",
