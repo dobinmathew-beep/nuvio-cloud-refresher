@@ -1,17 +1,16 @@
 {
-  "checked_at": "2026-12-18T08:07:05.874664+04:00",
+  "checked_at": "2026-12-18T09:33:31.299397+04:00",
   "results": [
     {
       "component": "media",
       "due": "2026-12-18T08:00:00+04:00",
-      "verification_error": "independent public verification failed: backdrops: independent public verification failed",
-      "state": "refresh-in-progress"
+      "state": "fresh"
     },
     {
       "component": "addon",
       "due": "2026-12-18T08:00:00+04:00",
       "verification_error": "public catalog health degraded: dobins_ta_series=catalog_release_order_mismatch",
-      "state": "stale-retry-cooldown"
+      "state": "catch-up-dispatched"
     },
     {
       "component": "epg",
@@ -20,10 +19,7 @@
     }
   ],
   "errors": [
-    "media: independent public verification failed: backdrops: independent public verification failed",
     "addon: public catalog health degraded: dobins_ta_series=catalog_release_order_mismatch"
   ],
-  "warnings": [
-    "addon: overdue; recent attempt has not produced a valid current cycle"
-  ]
+  "warnings": []
 }
