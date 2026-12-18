@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-18T00:05:37.284748+00:00",
+  "checkedAt": "2026-12-18T01:14:39.863042+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
   "workerUrl": "https://dobins-indian-catalog.quickfield138.chatgpt.site",
   "state": "degraded",
@@ -77,10 +77,10 @@
     },
     {
       "path": "/meta/* (all regional catalog audits)",
-      "state": "failed",
+      "state": "ok",
       "checked": 1535,
-      "passed": 1534,
-      "failed": 1,
+      "passed": 1535,
+      "failed": 0,
       "missingOriginalLanguageField": 530
     },
     {
@@ -476,11 +476,11 @@
       "displayReleaseInfoMatchesSortDates": true,
       "displayDateMismatchCount": 0,
       "displayDateMismatchSample": [],
-      "sortedNewestToOldest": false,
-      "endpointOrderMatchesLocal": false,
+      "sortedNewestToOldest": true,
+      "endpointOrderMatchesLocal": true,
       "missingReleaseDates": 0,
       "latestEntryMatches": true,
-      "state": "catalog_release_order_mismatch",
+      "state": "ok",
       "check": "ok"
     }
   ],
@@ -587,21 +587,13 @@
     "failed": 0
   },
   "regionalMetadataAudit": {
-    "state": "failed",
+    "state": "ok",
     "checked": 1535,
-    "passed": 1534,
-    "failed": 1,
+    "passed": 1535,
+    "failed": 0,
     "missingOriginalLanguageField": 530,
     "languageMetadataConflicts": 0,
-    "failures": [
-      {
-        "language": "ml",
-        "type": "movie",
-        "id": "tmdb:1826744",
-        "name": "Thevar",
-        "error": "Public metadata endpoint returned no metadata"
-      }
-    ],
+    "failures": [],
     "languagesChecked": [
       "ml",
       "ta",
@@ -614,21 +606,13 @@
     ]
   },
   "malayalamMetadataAudit": {
-    "state": "failed",
+    "state": "ok",
     "checked": 1535,
-    "passed": 1534,
-    "failed": 1,
+    "passed": 1535,
+    "failed": 0,
     "missingOriginalLanguageField": 530,
     "languageMetadataConflicts": 0,
-    "failures": [
-      {
-        "language": "ml",
-        "type": "movie",
-        "id": "tmdb:1826744",
-        "name": "Thevar",
-        "error": "Public metadata endpoint returned no metadata"
-      }
-    ],
+    "failures": [],
     "languagesChecked": [
       "ml",
       "ta",
@@ -644,7 +628,7 @@
     "checked": 8,
     "failed": 0,
     "possibleTruncationOrLag": 0,
-    "countMismatches": 2,
+    "countMismatches": 1,
     "firstPageSize50": [
       "dobins_ml_movie",
       "dobins_ml_series",
