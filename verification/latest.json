@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T00:49:25.245431+04:00",
+  "checked_at": "2026-12-19T02:03:12.102177+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
     "addon": {
       "status": "fail",
-      "checked_at": "2026-12-19T00:49:25.245431+04:00",
+      "checked_at": "2026-12-19T02:03:12.102177+04:00",
       "public_url": "https://the-great-indian-addon.vercel.app",
       "checks": [
         {
@@ -38,7 +38,7 @@
     },
     "epg": {
       "status": "pass",
-      "checked_at": "2026-12-19T00:29:37.111139+04:00",
+      "checked_at": "2026-12-19T02:03:12.102177+04:00",
       "public_url": "https://dobin-india-epg-feed.quickfield138.chatgpt.site",
       "checks": [
         {
@@ -123,7 +123,7 @@
     },
     "backdrops": {
       "status": "pass",
-      "checked_at": "2026-12-19T00:23:50.765353+04:00",
+      "checked_at": "2026-12-19T02:03:12.102177+04:00",
       "public_url": "https://dobin-nuvio-live-backdrops.quickfield138.chatgpt.site",
       "details": {
         "day": "2026-12-19",
@@ -135,8 +135,8 @@
         },
         "errors": [],
         "catalogHeads": {
-          "tamil": "tt41687980",
           "hindi": "tt38354266",
+          "tamil": "tt41687980",
           "malayalam": "tt41296534",
           "telugu": "tt33044571"
         }
@@ -167,7 +167,7 @@
     },
     "reels": {
       "status": "pass",
-      "checked_at": "2026-12-19T00:23:50.765353+04:00",
+      "checked_at": "2026-12-19T02:03:12.102177+04:00",
       "public_url": "https://dobin-nuvio-star-cards.quickfield138.chatgpt.site",
       "reels": [
         {
@@ -285,10 +285,13 @@
   },
   "scope": {
     "outputs": [
-      "addon"
+      "addon",
+      "epg",
+      "backdrops",
+      "reels"
     ],
-    "passed": 0,
-    "total": 1,
+    "passed": 3,
+    "total": 4,
     "status": "fail"
   }
 }
