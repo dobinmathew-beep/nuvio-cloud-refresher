@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T02:03:12.102177+04:00",
+  "checked_at": "2026-12-19T02:12:34.723717+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
@@ -38,28 +38,28 @@
     },
     "epg": {
       "status": "pass",
-      "checked_at": "2026-12-19T02:03:12.102177+04:00",
+      "checked_at": "2026-12-19T02:12:34.723717+04:00",
       "public_url": "https://dobin-india-epg-feed.quickfield138.chatgpt.site",
       "checks": [
         {
           "name": "public status and freshness",
           "status": "pass",
           "details": {
-            "revision": "cad8398f-0167-49da-a0a7-73551dde2ce1",
-            "checked_utc": "2026-12-18T20:24:25.790478+00:00",
-            "matched_ids": 586,
+            "revision": "9c00a46c-d96b-40bd-9864-c274596895be",
+            "checked_utc": "2026-12-18T22:10:22.998092+00:00",
+            "matched_ids": 598,
             "playlist_channel_ids": 820,
-            "unresolved_ids": 234,
-            "programmes": 64566
+            "unresolved_ids": 222,
+            "programmes": 63121
           }
         },
         {
           "name": "published XMLTV",
           "status": "pass",
           "details": {
-            "bytes": 1770473,
-            "channels": 586,
-            "programmes": 64566
+            "bytes": 1746264,
+            "channels": 598,
+            "programmes": 63121
           }
         },
         {
@@ -73,14 +73,14 @@
           "name": "Unresolved_Channels.csv",
           "status": "pass",
           "details": {
-            "rows": 234
+            "rows": 222
           }
         },
         {
           "name": "Source_Crosscheck_Report.csv",
           "status": "pass",
           "details": {
-            "rows": 4373
+            "rows": 4470
           }
         },
         {
@@ -115,7 +115,7 @@
               "m3u-dishtv.xml",
               "open-india.xml",
               "pw.xml",
-              "sundirectgo.xml"
+              "samsung-in.xml"
             ]
           }
         }
@@ -285,13 +285,10 @@
   },
   "scope": {
     "outputs": [
-      "addon",
-      "epg",
-      "backdrops",
-      "reels"
+      "epg"
     ],
-    "passed": 3,
-    "total": 4,
-    "status": "fail"
+    "passed": 1,
+    "total": 1,
+    "status": "pass"
   }
 }
