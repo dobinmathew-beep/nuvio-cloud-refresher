@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-18T20:01:32.486641+00:00",
+  "checkedAt": "2026-12-18T20:31:28.136825+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
   "workerUrl": "https://dobins-indian-catalog.quickfield138.chatgpt.site",
   "state": "degraded",
@@ -15,14 +15,14 @@
       "statusTimestampMatches": true,
       "catalogCountsMatch": true,
       "catalogIdsMatch": true,
-      "metadataRecords": 2161,
+      "metadataRecords": 2163,
       "warning": null,
       "error": null
     },
     {
       "path": "Worker /catalog/movie/dobins_ml_movie.json",
       "state": "ok",
-      "workerCount": 138,
+      "workerCount": 139,
       "error": null,
       "catalogState": "ok"
     },
@@ -36,7 +36,7 @@
     {
       "path": "Worker /catalog/movie/dobins_ta_movie.json",
       "state": "ok",
-      "workerCount": 139,
+      "workerCount": 140,
       "error": null,
       "catalogState": "ok"
     },
@@ -70,18 +70,18 @@
     },
     {
       "path": "Worker /catalog/series/dobins_hi_series.json",
-      "state": "failed",
+      "state": "ok",
       "workerCount": 569,
       "error": null,
-      "catalogState": "worker_catalog_order_mismatch"
+      "catalogState": "ok"
     },
     {
       "path": "/meta/* (all regional catalog audits)",
       "state": "ok",
-      "checked": 1538,
-      "passed": 1538,
+      "checked": 1540,
+      "passed": 1540,
       "failed": 0,
-      "missingOriginalLanguageField": 531
+      "missingOriginalLanguageField": 532
     },
     {
       "path": "/art/poster/Pantham",
@@ -109,19 +109,19 @@
       "language": "ml",
       "type": "movie",
       "path": "/install/ff/catalog/movie/dobins_ml_movie.json",
-      "localPublishedCount": 138,
-      "localUniqueIdCount": 138,
+      "localPublishedCount": 139,
+      "localUniqueIdCount": 139,
       "localDuplicateIdCount": 0,
       "localInvalidIdCount": 0,
       "localDuplicateIds": [],
-      "endpointRawCount": 138,
-      "endpointUniqueIdCount": 138,
+      "endpointRawCount": 139,
+      "endpointUniqueIdCount": 139,
       "endpointDuplicateIdCount": 0,
       "endpointInvalidIdCount": 0,
       "endpointPageCounts": [
         50,
         50,
-        38
+        39
       ],
       "endpointPageSize": 50,
       "missingIds": [],
@@ -200,32 +200,32 @@
       "language": "ta",
       "type": "movie",
       "path": "/install/ff/catalog/movie/dobins_ta_movie.json",
-      "localPublishedCount": 139,
-      "localUniqueIdCount": 139,
+      "localPublishedCount": 140,
+      "localUniqueIdCount": 140,
       "localDuplicateIdCount": 0,
       "localInvalidIdCount": 0,
       "localDuplicateIds": [],
-      "endpointRawCount": 139,
-      "endpointUniqueIdCount": 139,
+      "endpointRawCount": 140,
+      "endpointUniqueIdCount": 140,
       "endpointDuplicateIdCount": 0,
       "endpointInvalidIdCount": 0,
       "endpointPageCounts": [
         50,
         50,
-        39
+        40
       ],
       "endpointPageSize": 50,
       "missingIds": [],
       "extraIds": [],
       "endpointLatestEntry": {
-        "id": "tmdb:1384528",
-        "name": "O.M: Operation Mole",
-        "releaseDate": "2026-12-17"
+        "id": "tmdb:1860672",
+        "name": "Kallum kadavulum",
+        "releaseDate": "2026-12-20"
       },
       "localLatestEntry": {
-        "id": "tmdb:1384528",
-        "name": "O.M: Operation Mole",
-        "releaseDate": "2026-12-17"
+        "id": "tmdb:1860672",
+        "name": "Kallum kadavulum",
+        "releaseDate": "2026-12-20"
       },
       "endpointReleaseInfoMatchesSortDates": true,
       "endpointReleaseInfoMismatchCount": 0,
@@ -488,9 +488,9 @@
     {
       "catalogId": "dobins_ml_movie",
       "path": "/catalog/movie/dobins_ml_movie.json",
-      "localCount": 138,
+      "localCount": 139,
       "state": "ok",
-      "workerCount": 138,
+      "workerCount": 139,
       "missingIds": [],
       "extraIds": [],
       "sortedNewestToOldest": true,
@@ -512,9 +512,9 @@
     {
       "catalogId": "dobins_ta_movie",
       "path": "/catalog/movie/dobins_ta_movie.json",
-      "localCount": 139,
+      "localCount": 140,
       "state": "ok",
-      "workerCount": 139,
+      "workerCount": 140,
       "missingIds": [],
       "extraIds": [],
       "sortedNewestToOldest": true,
@@ -573,25 +573,25 @@
       "catalogId": "dobins_hi_series",
       "path": "/catalog/series/dobins_hi_series.json",
       "localCount": 569,
-      "state": "worker_catalog_order_mismatch",
+      "state": "ok",
       "workerCount": 569,
       "missingIds": [],
       "extraIds": [],
-      "sortedNewestToOldest": false,
+      "sortedNewestToOldest": true,
       "dateMismatchCount": 0,
       "dateMismatchSample": []
     }
   ],
   "workerCatalogSummary": {
     "checked": 8,
-    "failed": 1
+    "failed": 0
   },
   "regionalMetadataAudit": {
     "state": "ok",
-    "checked": 1538,
-    "passed": 1538,
+    "checked": 1540,
+    "passed": 1540,
     "failed": 0,
-    "missingOriginalLanguageField": 531,
+    "missingOriginalLanguageField": 532,
     "languageMetadataConflicts": 0,
     "failures": [],
     "languagesChecked": [
@@ -607,10 +607,10 @@
   },
   "malayalamMetadataAudit": {
     "state": "ok",
-    "checked": 1538,
-    "passed": 1538,
+    "checked": 1540,
+    "passed": 1540,
     "failed": 0,
-    "missingOriginalLanguageField": 531,
+    "missingOriginalLanguageField": 532,
     "languageMetadataConflicts": 0,
     "failures": [],
     "languagesChecked": [
