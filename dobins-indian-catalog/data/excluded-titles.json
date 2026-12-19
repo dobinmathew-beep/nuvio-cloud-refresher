@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T23:39:50.804466+04:00",
+  "generatedAt": "2026-12-20T00:55:36.697322+04:00",
   "policy": "Complete source-detected exclusion ledger; only explicitly conflicting original-language evidence is classified as a language conflict. Missing language remains recoverable/diagnostic.",
   "count": 99,
   "byLanguage": {
@@ -54,7 +54,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -192,8 +193,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -831,7 +831,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -878,7 +879,7 @@
       "metadataSource": null,
       "languageVerificationSource": null,
       "metadataMissingFields": [],
-      "matchState": "ambiguous_candidate_match",
+      "matchState": "source_id_found_provider_verification_failed",
       "sources": [
         "https://www.dailyott.in/"
       ],
@@ -887,7 +888,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "ambiguous_candidate_match",
+        "stage": "source_id_found_provider_verification_failed",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -903,7 +904,8 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -921,32 +923,8 @@
             ]
           }
         ],
-        "ambiguousProviderCandidates": {
-          "provider": "TMDB title search",
-          "candidates": [
-            {
-              "id": "7445",
-              "score": 100.0
-            },
-            {
-              "id": "616446",
-              "score": 100.0
-            },
-            {
-              "id": "820925",
-              "score": 100.0
-            },
-            {
-              "id": "748806",
-              "score": 100.0
-            },
-            {
-              "id": "91025",
-              "score": 100.0
-            }
-          ]
-        },
-        "ambiguousCandidateMatch": true,
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -3542,7 +3520,8 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -3759,12 +3738,12 @@
       "metadataMissingFields": [],
       "matchState": "ambiguous_candidate_match",
       "sources": [
-        "https://cinebuds.com/ott-release-dates/",
-        "https://www.ottchecker.com/ott-releases/tamil"
+        "https://www.ottchecker.com/ott-releases/tamil",
+        "https://cinebuds.com/ott-release-dates/"
       ],
       "platforms": [
-        "Prime Video",
-        "Amazon Prime Video"
+        "Amazon Prime Video",
+        "Prime Video"
       ],
       "detail": "https://cinebuds.com/movies/niram/",
       "resolverDiagnostics": {
@@ -4964,25 +4943,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "matched",
-            "id": "tt28666886"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -5170,7 +5131,8 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
