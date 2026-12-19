@@ -1,15 +1,15 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-19T09:18:23.627830+04:00 (Oman time)
-**Overall stored outputs:** 2/4 passed
-**This run's scope:** addon — 0/1 passed
+**Checked:** 2026-12-19T09:19:08.737552+04:00 (Oman time)
+**Overall stored outputs:** 3/4 passed
+**This run's scope:** addon, epg, backdrops, reels — 3/4 passed
 
 | Output | Result |
 |---|---|
 | Addon | FAIL |
 | Epg | PASS |
 | Backdrops | PASS |
-| Reels | FAIL |
+| Reels | PASS |
 
 ## Addon — FAIL
 - **PASS** public manifest: {"name": "The Great Indian Addon", "catalogs": 8}
@@ -37,14 +37,14 @@
   "errors": [],
   "catalogHeads": {
     "hindi": "tt38354266",
-    "malayalam": "tt38781186",
     "tamil": "tt41687980",
+    "malayalam": "tt38781186",
     "telugu": "tt33044571"
   }
 }
 
-## Reels — FAIL
-- **FAIL** hindi: "HTTP Error 503: Service Unavailable"
+## Reels — PASS
+- **PASS** hindi: 50.0
 - **PASS** tamil: 50.0
 - **PASS** malayalam: 50.0
 - **PASS** telugu: 50.0

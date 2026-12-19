@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T09:18:23.627830+04:00",
+  "checked_at": "2026-12-19T09:19:08.737552+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
     "addon": {
       "status": "fail",
-      "checked_at": "2026-12-19T09:18:23.627830+04:00",
+      "checked_at": "2026-12-19T09:19:08.737552+04:00",
       "public_url": "https://the-great-indian-addon.vercel.app",
       "checks": [
         {
@@ -38,7 +38,7 @@
     },
     "epg": {
       "status": "pass",
-      "checked_at": "2026-12-19T08:57:38.847095+04:00",
+      "checked_at": "2026-12-19T09:19:08.737552+04:00",
       "public_url": "https://dobin-india-epg-feed.quickfield138.chatgpt.site",
       "checks": [
         {
@@ -123,7 +123,7 @@
     },
     "backdrops": {
       "status": "pass",
-      "checked_at": "2026-12-19T05:01:35.580529+04:00",
+      "checked_at": "2026-12-19T09:19:08.737552+04:00",
       "public_url": "https://dobin-nuvio-live-backdrops.quickfield138.chatgpt.site",
       "details": {
         "day": "2026-12-19",
@@ -136,8 +136,8 @@
         "errors": [],
         "catalogHeads": {
           "hindi": "tt38354266",
-          "malayalam": "tt38781186",
           "tamil": "tt41687980",
+          "malayalam": "tt38781186",
           "telugu": "tt33044571"
         }
       },
@@ -166,20 +166,41 @@
       "method": "160 public layout/status checks, 16 JPEG checks, plus an unconditional independent raw-catalog first-movie comparison across all 120 movie and combined centre layouts"
     },
     "reels": {
-      "status": "fail",
-      "checked_at": "2026-12-19T05:01:35.580529+04:00",
+      "status": "pass",
+      "checked_at": "2026-12-19T09:19:08.737552+04:00",
       "public_url": "https://dobin-nuvio-star-cards.quickfield138.chatgpt.site",
       "reels": [
         {
           "language": "hindi",
-          "status": "fail",
-          "error": "HTTP Error 503: Service Unavailable"
+          "status": "pass",
+          "bytes": 6903719,
+          "sha256": "76f682dc6ec042c9cec1d3853a7fb956a62300a675ecd55251ea2f18b278745c",
+          "duration_seconds": 50.0,
+          "streams": [
+            {
+              "codec_name": "h264",
+              "codec_type": "video",
+              "width": 1280,
+              "height": 720
+            },
+            {
+              "codec_name": "aac",
+              "codec_type": "audio",
+              "sample_rate": "44100",
+              "channels": 2
+            }
+          ],
+          "opening_movie_id": "tt38354266",
+          "opening_movie_name": "Chor Nikal Ke Bhaga 2",
+          "expected_catalog_head_id": "tt38354266",
+          "expected_catalog_head_name": "Chor Nikal Ke Bhaga 2",
+          "film_count": 20
         },
         {
           "language": "tamil",
           "status": "pass",
-          "bytes": 6904913,
-          "sha256": "fe7c03a977874bc279b5048b900499c67fb64dfee5daf2004e0bb0a9dfe7b7e3",
+          "bytes": 6904611,
+          "sha256": "2520be009cdeb29e586e1454831eceec3508e2142c945759dd37e5048a8839b7",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -204,8 +225,8 @@
         {
           "language": "malayalam",
           "status": "pass",
-          "bytes": 6899951,
-          "sha256": "11d847d8552a8b566737dc69d183098cb602946999ddff5d8ed1883111b0be25",
+          "bytes": 6900727,
+          "sha256": "8a445223bf2c66132c686b9c30a106d2265b5fcd082055b21c1b5d1aea3d0525",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -230,8 +251,8 @@
         {
           "language": "telugu",
           "status": "pass",
-          "bytes": 6898226,
-          "sha256": "fd1b22b6de05999b072795f7e539035f2e642e8390b9cc96b3ece2d19998154a",
+          "bytes": 6898159,
+          "sha256": "929cae950f2802244db743a8c04d9d8af6c3bfaff82fc44553f3fae0a3e8ebe3",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -258,16 +279,19 @@
     }
   },
   "summary": {
-    "passed": 2,
+    "passed": 3,
     "total": 4,
     "status": "fail"
   },
   "scope": {
     "outputs": [
-      "addon"
+      "addon",
+      "epg",
+      "backdrops",
+      "reels"
     ],
-    "passed": 0,
-    "total": 1,
+    "passed": 3,
+    "total": 4,
     "status": "fail"
   }
 }
