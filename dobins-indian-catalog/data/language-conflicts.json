@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-19T15:25:06.722363+04:00",
+  "generatedAt": "2026-12-19T16:22:55.131521+04:00",
   "policy": "exclude only when provider metadata explicitly confirms a conflicting original language; retain missing-language titles for diagnostic review",
-  "count": 22,
+  "count": 23,
   "byCatalog": {
     "dobins_ml_movie": 0,
     "dobins_ml_series": 1,
     "dobins_ta_movie": 0,
     "dobins_ta_series": 7,
-    "dobins_te_movie": 0,
+    "dobins_te_movie": 1,
     "dobins_te_series": 5,
     "dobins_hi_movie": 0,
     "dobins_hi_series": 9
@@ -75,6 +75,14 @@
       "id": "tt9856052",
       "expectedLanguage": "tamil",
       "providerOriginalLanguage": "hindi",
+      "reason": "Excluded from publication: provider metadata explicitly identifies a different original language"
+    },
+    {
+      "catalog": "dobins_te_movie",
+      "name": "Vrushakarma",
+      "id": "tmdb:1395627",
+      "expectedLanguage": "telugu",
+      "providerOriginalLanguage": "hi",
       "reason": "Excluded from publication: provider metadata explicitly identifies a different original language"
     },
     {
