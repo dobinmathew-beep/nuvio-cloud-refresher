@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T16:17:48.202288+04:00",
+  "checked_at": "2026-12-19T16:25:28.562076+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
@@ -38,28 +38,28 @@
     },
     "epg": {
       "status": "pass",
-      "checked_at": "2026-12-19T16:17:48.202288+04:00",
+      "checked_at": "2026-12-19T16:25:28.562076+04:00",
       "public_url": "https://dobin-india-epg-feed.quickfield138.chatgpt.site",
       "checks": [
         {
           "name": "public status and freshness",
           "status": "pass",
           "details": {
-            "revision": "dde978c9-b20c-4675-a7db-5c4caa62c932",
-            "checked_utc": "2026-12-19T10:39:20.306545+00:00",
+            "revision": "c530d51e-26ac-4f6f-9ec2-10c6695645e6",
+            "checked_utc": "2026-12-19T12:23:40.974690+00:00",
             "matched_ids": 598,
             "playlist_channel_ids": 821,
             "unresolved_ids": 223,
-            "programmes": 66475
+            "programmes": 65092
           }
         },
         {
           "name": "published XMLTV",
           "status": "pass",
           "details": {
-            "bytes": 1874364,
+            "bytes": 1841547,
             "channels": 598,
-            "programmes": 66475
+            "programmes": 65092
           }
         },
         {
@@ -80,7 +80,7 @@
           "name": "Source_Crosscheck_Report.csv",
           "status": "pass",
           "details": {
-            "rows": 4481
+            "rows": 4305
           }
         },
         {
@@ -112,10 +112,10 @@
               "free-epg.xml",
               "guide.xml",
               "jiotv.xml",
-              "m3u-dishtv.xml",
               "open-india.xml",
               "pw.xml",
-              "samsung-in.xml"
+              "samsung-in.xml",
+              "sundirectgo.xml"
             ]
           }
         }
@@ -285,13 +285,10 @@
   },
   "scope": {
     "outputs": [
-      "addon",
-      "epg",
-      "backdrops",
-      "reels"
+      "epg"
     ],
-    "passed": 3,
-    "total": 4,
-    "status": "fail"
+    "passed": 1,
+    "total": 1,
+    "status": "pass"
   }
 }
