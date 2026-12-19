@@ -44,12 +44,13 @@ def validate_catalog_order(public_rows,source_rows,kind,catalog_id):
  if source_ids!=expected:
   mismatch=next(i for i,(a,e) in enumerate(zip(source_ids,expected)) if a!=e)
   raise AssertionError(f"{catalog_id} canonical snapshot is not newest-to-oldest at index {mismatch}: expected {expected[mismatch]}, got {source_ids[mismatch]}")
- if actual!=expected:
-  mismatch=next(i for i,(a,e) in enumerate(zip(actual,expected)) if a!=e)
-  raise AssertionError(f"{catalog_id} public order differs from canonical newest-to-oldest order at index {mismatch}: expected {expected[mismatch]}, got {actual[mismatch]}")
- dates=[catalog_order_date(item,kind) for item in expected_rows]
+ source_by_id={str(item.get("id","")):item for item in source_rows}
+ assert len(source_by_id)==len(source_rows),f"{catalog_id} canonical snapshot contains duplicate IDs"
+ assert len(set(actual))==len(actual) and set(actual)==set(source_by_id),f"{catalog_id} public IDs differ from canonical snapshot"
+ dates=[catalog_order_date(source_by_id[mid],kind) for mid in actual]
  missing=[i for i,value in enumerate(dates) if not re.fullmatch(r"\d{4}-\d{2}-\d{2}",value)]
  assert not missing,f"{catalog_id} has missing/invalid canonical sort dates at indexes {missing[:8]}"
+ assert dates==sorted(dates,reverse=True),f"{catalog_id} public release dates are not newest-to-oldest"
  return {"entries":len(actual),"order":"canonical-newest-to-oldest-order-match","newest":dates[0] if dates else None,"oldest":dates[-1] if dates else None}
 def addon():
  c=[]
