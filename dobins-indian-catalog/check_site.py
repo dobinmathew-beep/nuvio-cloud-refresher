@@ -184,10 +184,11 @@ for lang in ('ml', 'ta', 'te', 'hi'):
             # release date. Validate canonical date order for every public ID;
             # tie ordering is intentionally not significant.
             endpoint_items = [local_by_id[mid] for mid in endpoint_order if mid in local_by_id]
-            endpoint_sort_keys = [catalog_sort_key(item) for item in endpoint_items]
+            endpoint_dates = [catalog_sort_date(item, typ) for item in endpoint_items]
             endpoint_order_ok = (
                 len(endpoint_items) == len(endpoint_order)
-                and endpoint_sort_keys == sorted(endpoint_sort_keys, reverse=True)
+                and len(set(endpoint_order)) == len(endpoint_order)
+                and endpoint_dates == sorted(endpoint_dates, reverse=True)
                 and not endpoint_release_info_mismatches
             )
             sort_order_ok = local_sort_ok and endpoint_order_ok
@@ -250,7 +251,7 @@ for lang in ('ml', 'ta', 'te', 'hi'):
             local_ids = [str(x.get('id') or '') for x in rows]
             worker_ids = [str(x.get('id') or '') for x in metas]
             local_by_id = {str(x.get('id') or ''): x for x in rows}
-            worker_keys = [catalog_sort_key(local_by_id[mid]) for mid in worker_ids if mid in local_by_id]
+            worker_dates = [catalog_sort_date(local_by_id[mid], typ) for mid in worker_ids if mid in local_by_id]
             missing = sorted(set(local_ids) - set(worker_ids))
             extra = sorted(set(worker_ids) - set(local_ids))
             date_mismatches = [
@@ -261,7 +262,9 @@ for lang in ('ml', 'ta', 'te', 'hi'):
                 if str(x.get('releaseDate') or '')[:10] != catalog_sort_date(local_by_id.get(str(x.get('id') or ''), {}), typ)
                 or str(x.get('releaseInfo') or '')[:10] != catalog_sort_date(local_by_id.get(str(x.get('id') or ''), {}), typ)
             ]
-            ordered = len(worker_keys) == len(worker_ids) and worker_keys == sorted(worker_keys, reverse=True)
+            ordered = (len(worker_dates) == len(worker_ids)
+                       and len(set(worker_ids)) == len(worker_ids)
+                       and worker_dates == sorted(worker_dates, reverse=True))
             ok = (len(metas) == len(rows) and not missing and not extra and ordered and not date_mismatches)
             item.update({
                 'state': 'ok' if ok else 'worker_catalog_order_mismatch',
