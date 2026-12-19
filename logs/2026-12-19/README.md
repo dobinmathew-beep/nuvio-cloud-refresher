@@ -6,6 +6,7 @@ All times are Asia/Muscat (Oman). Records begin when this dashboard was installe
 
 | Check time | Backdrops + reels | Addon | EPG | Check run |
 |---|---|---|---|---|
+| 19 Dec 2026, 17:46 | ✅ Updated | 🔄 Refresh running / queued | ✅ Updated | [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50494831088) |
 | 19 Dec 2026, 17:41 | ✅ Updated | 🔄 Retry requested | ✅ Updated | [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50494368483) |
 | 19 Dec 2026, 16:28 | 🔄 Refresh running / queued | ⚠️ Waiting for retry | ✅ Updated | [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50487393170) |
 | 19 Dec 2026, 16:24 | 🔄 Refresh running / queued | 🔄 Refresh running / queued | ✅ Updated | [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50487039185) |
@@ -49,6 +50,24 @@ All times are Asia/Muscat (Oman). Records begin when this dashboard was installe
 
 ## Details for each check
 
+### 19 Dec 2026, 17:46
+
+Trigger: workflow_run. Due cycle: 19 Dec 2026, 16:00.
+
+| Output | Result | Last successful refresh run (Oman) | Last verified cycle / check | Details | Logs |
+|---|---|---|---|---|---|
+| Backdrops | ✅ Updated | 19 Dec 2026, 17:41 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50494300067) | 19 Dec 2026, 17:41 | 160 layouts; 16 image checks | success · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50494300067) |
+| Reels | ✅ Updated | 19 Dec 2026, 17:41 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50494300067) | 19 Dec 2026, 17:41 | 4 languages; 20 films per reel | success · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50494300067) |
+| Addon | 🔄 Refresh running / queued | 17 Dec 2026, 22:27 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50124532994) | 19 Dec 2026, 16:00 | 1545 catalog entries; 76 pending matches | in_progress · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50494395362) |
+| EPG | ✅ Updated | 19 Dec 2026, 16:24 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50486844492) | 19 Dec 2026, 16:23 | 598 / 821 channel IDs with listings; 223 unresolved; 65092 programmes. | success · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50486844492) |
+
+**Issue:** addon: public catalog health degraded: dobins_ta_series=catalog_release_order_mismatch
+
+Addon attempt: **in_progress**; started 19 Dec 2026, 17:41. [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50494395362).
+
+Media attempt: **success**; started 19 Dec 2026, 17:40. [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50494300067).
+
+Epg attempt: **success**; started 19 Dec 2026, 16:22. [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50486844492).
 ### 19 Dec 2026, 17:41
 
 Trigger: workflow_run. Due cycle: 19 Dec 2026, 16:00.
