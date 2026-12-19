@@ -50,7 +50,7 @@ class IndependentAddonOrderingTests(unittest.TestCase):
             {"id": "first", "name": "First", "releaseDate": "2026-12-03", "catalogSortDate": "2026-12-03"},
             {"id": "second", "name": "Second", "releaseDate": "2026-11-30", "catalogSortDate": "2026-11-30"},
         ]
-        with self.assertRaisesRegex(AssertionError, "public order differs from canonical"):
+        with self.assertRaisesRegex(AssertionError, "public release dates are not newest-to-oldest"):
             validate_catalog_order(list(reversed(source)), source, "series", "dobins_ta_series")
 
     def test_unsorted_canonical_snapshot_fails_closed(self):
