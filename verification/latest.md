@@ -1,8 +1,8 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-19T18:03:54.660766+04:00 (Oman time)
+**Checked:** 2026-12-19T18:05:20.519621+04:00 (Oman time)
 **Overall stored outputs:** 3/4 passed
-**This run's scope:** addon — 0/1 passed
+**This run's scope:** epg — 1/1 passed
 
 | Output | Result |
 |---|---|
@@ -17,13 +17,13 @@
 - **PASS** public health endpoint: {"checkout": {"ready": false, "configured": false, "provider": "Bank Muscat", "amountMode": "provider-entered"}}
 
 ## Epg — PASS
-- **PASS** public status and freshness: {"revision": "c530d51e-26ac-4f6f-9ec2-10c6695645e6", "checked_utc": "2026-12-19T12:23:40.974690+00:00", "matched_ids": 598, "playlist_channel_ids": 821, "unresolved_ids": 223, "programmes": 65092}
-- **PASS** published XMLTV: {"bytes": 1841547, "channels": 598, "programmes": 65092}
+- **PASS** public status and freshness: {"revision": "9f7f38b5-bbba-4f30-9b50-654867d34685", "checked_utc": "2026-12-19T14:03:53.917422+00:00", "matched_ids": 598, "playlist_channel_ids": 821, "unresolved_ids": 223, "programmes": 63194}
+- **PASS** published XMLTV: {"bytes": 1796138, "channels": 598, "programmes": 63194}
 - **PASS** Channel_Matching_Report.csv: {"rows": 821}
 - **PASS** Unresolved_Channels.csv: {"rows": 223}
-- **PASS** Source_Crosscheck_Report.csv: {"rows": 4305}
+- **PASS** Source_Crosscheck_Report.csv: {"rows": 4481}
 - **PASS** Validation_Summary.json: {"keys": ["checked_utc", "playlist_url", "playlist_sha256", "playlist_channel_ids", "matched_ids", "unresolved_ids", "programmes", "sources_with_parsed_guides", "selected_source_counts", "programme_source_counts"]}
-- **PASS** Source_Health_Report.json: {"keys": ["airtel.xml", "ca.xml", "dishtv.xml", "free-epg.xml", "guide.xml", "jiotv.xml", "open-india.xml", "pw.xml", "samsung-in.xml", "sundirectgo.xml"]}
+- **PASS** Source_Health_Report.json: {"keys": ["airtel.xml", "ca.xml", "dishtv.xml", "free-epg.xml", "guide.xml", "jiotv.xml", "m3u-dishtv.xml", "open-india.xml", "pw.xml", "samsung-in.xml"]}
 
 ## Backdrops — PASS
 {
