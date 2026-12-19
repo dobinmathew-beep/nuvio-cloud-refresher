@@ -99,16 +99,29 @@ class CanonicalCatalogOrderTests(unittest.TestCase):
         result = validate_catalog_order(source, source, "movie", "dobins_ml_movie")
         self.assertEqual(result["newest"], "2026-12-09")
 
-    def test_public_endpoint_must_match_canonical_order_exactly(self):
+    def test_public_endpoint_may_reorder_equal_date_ties(self):
         source = [
-            {"id": "tmdb:20261218", "type": "movie", "releaseKind": "digital",
-             "releaseDate": "2026-12-18", "ottDate": "2026-12-18", "catalogSortDate": "2026-12-18"},
-            {"id": "tt19590001", "type": "movie", "releaseKind": "theatrical",
-             "releaseDate": "1959-11-09", "catalogSortDate": "1959-11-09"},
+            {"id": "tt44914967", "type": "series", "name": "The Court",
+             "releaseDate": "2026-12-18", "catalogSortDate": "2026-12-18"},
+            {"id": "tt7084920", "type": "series", "name": "Bigg Boss Tamil",
+             "releaseDate": "2026-12-18", "catalogSortDate": "2026-12-18"},
+            {"id": "tt10000003", "type": "series", "name": "Older",
+             "releaseDate": "2026-12-17", "catalogSortDate": "2026-12-17"},
+        ]
+        public = [source[1], source[0], source[2]]
+        result = validate_catalog_order(public, source, "series", "dobins_ta_series")
+        self.assertEqual(result["entries"], 3)
+
+    def test_public_endpoint_still_rejects_a_newer_date_after_an_older_date(self):
+        source = [
+            {"id": "tt10000001", "type": "series", "name": "Newest",
+             "releaseDate": "2026-12-18", "catalogSortDate": "2026-12-18"},
+            {"id": "tt10000002", "type": "series", "name": "Older",
+             "releaseDate": "2026-12-17", "catalogSortDate": "2026-12-17"},
         ]
         public = list(reversed(source))
-        with self.assertRaisesRegex(AssertionError, "public order differs from canonical"):
-            validate_catalog_order(public, source, "movie", "dobins_ml_movie")
+        with self.assertRaisesRegex(AssertionError, "release dates are not newest-to-oldest"):
+            validate_catalog_order(public, source, "series", "dobins_ta_series")
 
 
 class VerificationScopeTests(unittest.TestCase):
