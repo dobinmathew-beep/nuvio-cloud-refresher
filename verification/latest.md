@@ -1,19 +1,19 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-19T18:05:20.519621+04:00 (Oman time)
-**Overall stored outputs:** 3/4 passed
-**This run's scope:** epg — 1/1 passed
+**Checked:** 2026-12-19T18:15:46.237584+04:00 (Oman time)
+**Overall stored outputs:** 4/4 passed
+**This run's scope:** addon, epg, backdrops, reels — 4/4 passed
 
 | Output | Result |
 |---|---|
-| Addon | FAIL |
+| Addon | PASS |
 | Epg | PASS |
 | Backdrops | PASS |
 | Reels | PASS |
 
-## Addon — FAIL
+## Addon — PASS
 - **PASS** public manifest: {"name": "The Great Indian Addon", "catalogs": 8}
-- **FAIL** all eight public catalog endpoints: "catalog release-order verification failed: [{\"catalog\": \"dobins_ta_series\", \"error\": \"dobins_ta_series public order differs from canonical newest-to-oldest order at index 0: expected tt44914967, got tt7084920\"}]"
+- **PASS** all eight public catalog endpoints: {"catalogs": 8, "entries": {"dobins_ml_movie": 139, "dobins_ml_series": 66, "dobins_ta_movie": 140, "dobins_ta_series": 154, "dobins_te_movie": 156, "dobins_te_series": 137, "dobins_hi_movie": 183, "dobins_hi_series": 569}, "source_commit": "a5000a9ee8c6d48ec29a31272e41d8a5b746d916", "order_checks": {"dobins_ml_movie": {"entries": 139, "order": "canonical-newest-to-oldest-order-match", "newest": "2027-01-29", "oldest": "1959-11-09"}, "dobins_ml_series": {"entries": 66, "order": "canonical-newest-to-oldest-order-match", "newest": "2027-01-02", "oldest": "1970-01-01"}, "dobins_ta_movie": {"entries": 140, "order": "canonical-newest-to-oldest-order-match", "newest": "2026-12-20", "oldest": "1965
 - **PASS** public health endpoint: {"checkout": {"ready": false, "configured": false, "provider": "Bank Muscat", "amountMode": "provider-entered"}}
 
 ## Epg — PASS
@@ -36,10 +36,10 @@
   },
   "errors": [],
   "catalogHeads": {
-    "hindi": "tt38354266",
     "tamil": "tt41687980",
-    "malayalam": "tt38781186",
-    "telugu": "tt33044571"
+    "hindi": "tt38354266",
+    "telugu": "tt33044571",
+    "malayalam": "tt38781186"
   }
 }
 

@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T18:05:20.519621+04:00",
+  "checked_at": "2026-12-19T18:15:46.237584+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
     "addon": {
-      "status": "fail",
-      "checked_at": "2026-12-19T18:03:54.660766+04:00",
+      "status": "pass",
+      "checked_at": "2026-12-19T18:15:46.237584+04:00",
       "public_url": "https://the-great-indian-addon.vercel.app",
       "checks": [
         {
@@ -19,8 +19,71 @@
         },
         {
           "name": "all eight public catalog endpoints",
-          "status": "fail",
-          "error": "catalog release-order verification failed: [{\"catalog\": \"dobins_ta_series\", \"error\": \"dobins_ta_series public order differs from canonical newest-to-oldest order at index 0: expected tt44914967, got tt7084920\"}]"
+          "status": "pass",
+          "details": {
+            "catalogs": 8,
+            "entries": {
+              "dobins_ml_movie": 139,
+              "dobins_ml_series": 66,
+              "dobins_ta_movie": 140,
+              "dobins_ta_series": 154,
+              "dobins_te_movie": 156,
+              "dobins_te_series": 137,
+              "dobins_hi_movie": 183,
+              "dobins_hi_series": 569
+            },
+            "source_commit": "a5000a9ee8c6d48ec29a31272e41d8a5b746d916",
+            "order_checks": {
+              "dobins_ml_movie": {
+                "entries": 139,
+                "order": "canonical-newest-to-oldest-order-match",
+                "newest": "2027-01-29",
+                "oldest": "1959-11-09"
+              },
+              "dobins_ml_series": {
+                "entries": 66,
+                "order": "canonical-newest-to-oldest-order-match",
+                "newest": "2027-01-02",
+                "oldest": "1970-01-01"
+              },
+              "dobins_ta_movie": {
+                "entries": 140,
+                "order": "canonical-newest-to-oldest-order-match",
+                "newest": "2026-12-20",
+                "oldest": "1965-01-01"
+              },
+              "dobins_ta_series": {
+                "entries": 154,
+                "order": "canonical-newest-to-oldest-order-match",
+                "newest": "2026-12-18",
+                "oldest": "2000-04-01"
+              },
+              "dobins_te_movie": {
+                "entries": 156,
+                "order": "canonical-newest-to-oldest-order-match",
+                "newest": "2026-12-19",
+                "oldest": "2004-07-05"
+              },
+              "dobins_te_series": {
+                "entries": 137,
+                "order": "canonical-newest-to-oldest-order-match",
+                "newest": "2026-12-18",
+                "oldest": "2001-11-18"
+              },
+              "dobins_hi_movie": {
+                "entries": 183,
+                "order": "canonical-newest-to-oldest-order-match",
+                "newest": "2027-01-01",
+                "oldest": "1959-06-11"
+              },
+              "dobins_hi_series": {
+                "entries": 569,
+                "order": "canonical-newest-to-oldest-order-match",
+                "newest": "2027-01-01",
+                "oldest": "2021-03-08"
+              }
+            }
+          }
         },
         {
           "name": "public health endpoint",
@@ -38,7 +101,7 @@
     },
     "epg": {
       "status": "pass",
-      "checked_at": "2026-12-19T18:05:20.519621+04:00",
+      "checked_at": "2026-12-19T18:15:46.237584+04:00",
       "public_url": "https://dobin-india-epg-feed.quickfield138.chatgpt.site",
       "checks": [
         {
@@ -123,7 +186,7 @@
     },
     "backdrops": {
       "status": "pass",
-      "checked_at": "2026-12-19T17:41:49.098396+04:00",
+      "checked_at": "2026-12-19T18:15:46.237584+04:00",
       "public_url": "https://dobin-nuvio-live-backdrops.quickfield138.chatgpt.site",
       "details": {
         "day": "2026-12-19",
@@ -135,10 +198,10 @@
         },
         "errors": [],
         "catalogHeads": {
-          "hindi": "tt38354266",
           "tamil": "tt41687980",
-          "malayalam": "tt38781186",
-          "telugu": "tt33044571"
+          "hindi": "tt38354266",
+          "telugu": "tt33044571",
+          "malayalam": "tt38781186"
         }
       },
       "base_verification_returncode": 0,
@@ -167,14 +230,14 @@
     },
     "reels": {
       "status": "pass",
-      "checked_at": "2026-12-19T17:41:49.098396+04:00",
+      "checked_at": "2026-12-19T18:15:46.237584+04:00",
       "public_url": "https://dobin-nuvio-star-cards.quickfield138.chatgpt.site",
       "reels": [
         {
           "language": "hindi",
           "status": "pass",
-          "bytes": 6903764,
-          "sha256": "4617a1d0f5c45604b3c8cd25de08ea91e151bb07df45910478a1699a53e677dd",
+          "bytes": 6903990,
+          "sha256": "37fb88c8221afe36a00bcb622176f36f2a5daab3fa6e12177e181a311c1a0a06",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -199,8 +262,8 @@
         {
           "language": "tamil",
           "status": "pass",
-          "bytes": 6904514,
-          "sha256": "f6bd52baa3c46eb4e2a367acb66c9e647df4d1a18ab7e92b5002b3f265332466",
+          "bytes": 6904586,
+          "sha256": "13f3527a63facb01855981235d676b18425b62fdc9c31f0ba280ca40f30fe4f3",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -251,8 +314,8 @@
         {
           "language": "telugu",
           "status": "pass",
-          "bytes": 6898030,
-          "sha256": "326100d90eb3c0408971ef3f6546ebf0ac10eb55bad4988fcc8750ea350f0962",
+          "bytes": 6898210,
+          "sha256": "7b1b6573a1002544c92ee89e5c7ceb5c907020ab3ebdd085102bc0f0a2e9857e",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -279,16 +342,19 @@
     }
   },
   "summary": {
-    "passed": 3,
+    "passed": 4,
     "total": 4,
-    "status": "fail"
+    "status": "pass"
   },
   "scope": {
     "outputs": [
-      "epg"
+      "addon",
+      "epg",
+      "backdrops",
+      "reels"
     ],
-    "passed": 1,
-    "total": 1,
+    "passed": 4,
+    "total": 4,
     "status": "pass"
   }
 }
