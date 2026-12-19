@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-19T09:34:00.850610+04:00",
+  "generatedAt": "2026-12-19T11:19:36.709191+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
-    "total": 19,
+    "total": 20,
     "byLanguage": {
       "hindi": 9,
-      "telugu": 1,
+      "telugu": 2,
       "tamil": 2,
       "malayalam": 7
     },
     "byType": {
-      "movie": 13,
+      "movie": 14,
       "series": 6
     },
     "byMatchState": {
-      "published": 17,
+      "published": 18,
       "unmatched": 2
     },
     "bySource": {
       "https://www.dailyott.in/": 2,
       "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json": 2,
       "https://v3-cinemeta.strem.io/": 2,
-      "https://www.ottchecker.com/ott-releases/telugu": 1,
+      "https://www.ottchecker.com/ott-releases/telugu": 2,
       "https://ottasia.com/ott-releases-this-week?country=IN": 11,
       "https://cinebuds.com/ott-releases-this-week/": 3,
       "https://www.keralatv.in/channel/ott/": 1
@@ -181,6 +181,72 @@
         "releaseInfo": true
       },
       "catalog": "dobins_hi_series"
+    },
+    {
+      "title": "Court: State vs. A Nobody",
+      "language": "telugu",
+      "type": "movie",
+      "releaseDate": "2026-12-19",
+      "platforms": [
+        "Netflix"
+      ],
+      "sources": [
+        "https://www.ottchecker.com/ott-releases/telugu"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "OTTChecker explicit streaming-since date",
+      "detail": "https://www.ottchecker.com/movie/court-state-vs-a-nobody-2025",
+      "matchId": "tt33307144",
+      "matchState": "published",
+      "matchReason": "IMDb title suggestion + verified Cinemeta IMDb record",
+      "metadataComplete": true,
+      "metadataSource": "IMDb title suggestion + verified Cinemeta IMDb record",
+      "resolverDiagnostics": {
+        "stage": "published",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 1,
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "matched",
+            "id": "tmdb:1424217"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "matched",
+            "id": "tt33307144"
+          }
+        ],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://www.ottchecker.com/movie/court-state-vs-a-nobody-2025",
+        "nextAction": "none"
+      },
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_te_movie"
     },
     {
       "title": "KillR",
@@ -9188,7 +9254,7 @@
                 "score": 100.0
               },
               {
-                "id": "1405296",
+                "id": "636297",
                 "score": 100.0
               }
             ]
@@ -9833,8 +9899,7 @@
           "providerAttempts": [
             {
               "provider": "TMDB title search",
-              "status": "provider_error",
-              "error": "RuntimeError"
+              "status": "no_verified_candidate"
             },
             {
               "provider": "TVmaze title search",
@@ -10003,8 +10068,7 @@
             },
             {
               "provider": "TMDB title search",
-              "status": "provider_error",
-              "error": "RuntimeError"
+              "status": "no_verified_candidate"
             },
             {
               "provider": "TVmaze title search",
@@ -10240,8 +10304,7 @@
           "providerAttempts": [
             {
               "provider": "TMDB title search",
-              "status": "provider_error",
-              "error": "RuntimeError"
+              "status": "no_verified_candidate"
             },
             {
               "provider": "TVmaze title search",
@@ -10546,7 +10609,7 @@
       "source": "OTTChecker Malayalam recent releases",
       "url": "https://www.ottchecker.com/ott-releases/malayalam",
       "state": "live",
-      "records": 13
+      "records": 12
     },
     {
       "source": "OTTChecker Tamil recent releases",
@@ -10558,7 +10621,7 @@
       "source": "OTTChecker Telugu recent releases",
       "url": "https://www.ottchecker.com/ott-releases/telugu",
       "state": "live",
-      "records": 15
+      "records": 16
     },
     {
       "source": "OTTChecker Hindi recent releases",
@@ -10682,7 +10745,7 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 49,
+          "detectedRecords": 48,
           "coverageStatus": "partial",
           "sources": [
             {
@@ -10771,8 +10834,8 @@
               "url": "https://www.ottchecker.com/ott-releases/malayalam",
               "state": "live",
               "languageState": "records_found",
-              "records": 13,
-              "movieRecords": 12,
+              "records": 12,
+              "movieRecords": 11,
               "seriesRecords": 1
             },
             {
@@ -11041,7 +11104,7 @@
           ],
           "sourcesWithSeriesRecords": 0,
           "sourceDomainsWithSeriesRecords": [],
-          "detectedRecords": 17,
+          "detectedRecords": 18,
           "coverageStatus": "partial",
           "sources": [
             {
@@ -11112,8 +11175,8 @@
               "url": "https://www.ottchecker.com/ott-releases/telugu",
               "state": "live",
               "languageState": "records_found",
-              "records": 15,
-              "movieRecords": 15,
+              "records": 16,
+              "movieRecords": 16,
               "seriesRecords": 0
             },
             {
@@ -11534,7 +11597,7 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 49,
+      "detectedRecords": 48,
       "coverageStatus": "partial",
       "sources": [
         {
@@ -11623,8 +11686,8 @@
           "url": "https://www.ottchecker.com/ott-releases/malayalam",
           "state": "live",
           "languageState": "records_found",
-          "records": 13,
-          "movieRecords": 12,
+          "records": 12,
+          "movieRecords": 11,
           "seriesRecords": 1
         },
         {
@@ -11893,7 +11956,7 @@
       ],
       "sourcesWithSeriesRecords": 0,
       "sourceDomainsWithSeriesRecords": [],
-      "detectedRecords": 17,
+      "detectedRecords": 18,
       "coverageStatus": "partial",
       "sources": [
         {
@@ -11964,8 +12027,8 @@
           "url": "https://www.ottchecker.com/ott-releases/telugu",
           "state": "live",
           "languageState": "records_found",
-          "records": 15,
-          "movieRecords": 15,
+          "records": 16,
+          "movieRecords": 16,
           "seriesRecords": 0
         },
         {
