@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T04:12:35.943138+04:00",
+  "checked_at": "2026-12-19T05:01:35.580529+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
@@ -123,7 +123,7 @@
     },
     "backdrops": {
       "status": "pass",
-      "checked_at": "2026-12-19T02:03:12.102177+04:00",
+      "checked_at": "2026-12-19T05:01:35.580529+04:00",
       "public_url": "https://dobin-nuvio-live-backdrops.quickfield138.chatgpt.site",
       "details": {
         "day": "2026-12-19",
@@ -136,8 +136,8 @@
         "errors": [],
         "catalogHeads": {
           "hindi": "tt38354266",
+          "malayalam": "tt38781186",
           "tamil": "tt41687980",
-          "malayalam": "tt41296534",
           "telugu": "tt33044571"
         }
       },
@@ -153,8 +153,8 @@
           "name": "Appa Kutty"
         },
         "malayalam": {
-          "id": "tt41296534",
-          "name": "Melcow Pondicherry"
+          "id": "tt38781186",
+          "name": "Aghosham"
         },
         "telugu": {
           "id": "tt33044571",
@@ -166,41 +166,20 @@
       "method": "160 public layout/status checks, 16 JPEG checks, plus an unconditional independent raw-catalog first-movie comparison across all 120 movie and combined centre layouts"
     },
     "reels": {
-      "status": "pass",
-      "checked_at": "2026-12-19T02:03:12.102177+04:00",
+      "status": "fail",
+      "checked_at": "2026-12-19T05:01:35.580529+04:00",
       "public_url": "https://dobin-nuvio-star-cards.quickfield138.chatgpt.site",
       "reels": [
         {
           "language": "hindi",
-          "status": "pass",
-          "bytes": 6903828,
-          "sha256": "4abdfea7653ae7b3eba2f4fbeda854f0a9fea92f2b6bf1b2cc14ba50da7a486e",
-          "duration_seconds": 50.0,
-          "streams": [
-            {
-              "codec_name": "h264",
-              "codec_type": "video",
-              "width": 1280,
-              "height": 720
-            },
-            {
-              "codec_name": "aac",
-              "codec_type": "audio",
-              "sample_rate": "44100",
-              "channels": 2
-            }
-          ],
-          "opening_movie_id": "tt38354266",
-          "opening_movie_name": "Chor Nikal Ke Bhaga 2",
-          "expected_catalog_head_id": "tt38354266",
-          "expected_catalog_head_name": "Chor Nikal Ke Bhaga 2",
-          "film_count": 20
+          "status": "fail",
+          "error": "HTTP Error 503: Service Unavailable"
         },
         {
           "language": "tamil",
           "status": "pass",
-          "bytes": 6904789,
-          "sha256": "88044829e707baa9e0532511005e487745d87039fe46d5dc9f5159ed4a32290d",
+          "bytes": 6904913,
+          "sha256": "fe7c03a977874bc279b5048b900499c67fb64dfee5daf2004e0bb0a9dfe7b7e3",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -225,8 +204,8 @@
         {
           "language": "malayalam",
           "status": "pass",
-          "bytes": 6898230,
-          "sha256": "c49bc2acdc106dc36125dfa2eafc38c6efa5dadc49fbf89c35f581a7c7fd9a4d",
+          "bytes": 6899951,
+          "sha256": "11d847d8552a8b566737dc69d183098cb602946999ddff5d8ed1883111b0be25",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -242,17 +221,17 @@
               "channels": 2
             }
           ],
-          "opening_movie_id": "tt41296534",
-          "opening_movie_name": "Melcow Pondicherry",
-          "expected_catalog_head_id": "tt41296534",
-          "expected_catalog_head_name": "Melcow Pondicherry",
+          "opening_movie_id": "tt38781186",
+          "opening_movie_name": "Aghosham",
+          "expected_catalog_head_id": "tt38781186",
+          "expected_catalog_head_name": "Aghosham",
           "film_count": 20
         },
         {
           "language": "telugu",
           "status": "pass",
-          "bytes": 6898201,
-          "sha256": "20d4660469976821c125de0d47f220b9ad2cad49274b1fc9e90ec6796832aac0",
+          "bytes": 6898226,
+          "sha256": "fd1b22b6de05999b072795f7e539035f2e642e8390b9cc96b3ece2d19998154a",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -279,16 +258,17 @@
     }
   },
   "summary": {
-    "passed": 3,
+    "passed": 2,
     "total": 4,
     "status": "fail"
   },
   "scope": {
     "outputs": [
-      "epg"
+      "backdrops",
+      "reels"
     ],
     "passed": 1,
-    "total": 1,
-    "status": "pass"
+    "total": 2,
+    "status": "fail"
   }
 }
