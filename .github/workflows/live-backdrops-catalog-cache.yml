@@ -1,0 +1,47 @@
+name: Live Backdrops catalogue cache
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'rebuild/live-backdrops-preview-20261129'
+    paths:
+      - 'live-backdrops/scripts/refresh_catalog_cache.py'
+      - 'live-backdrops/public/catalog-cache.json'
+      - '.github/workflows/live-backdrops-catalog-cache.yml'
+  schedule:
+    - cron: '0 1 * * *' # 05:00 Asia/Muscat
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-backdrops-catalog-cache-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  refresh-cache:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Refresh all eight catalogues without discarding last-good data
+        run: python live-backdrops/scripts/refresh_catalog_cache.py
+      - name: Validate snapshot JSON
+        run: python -m json.tool live-backdrops/public/catalog-cache.json >/dev/null
+      - name: Commit changed cache to the selected branch
+        run: |
+          git config user.name 'Nuvio Live Backdrops'
+          git config user.email 'nuvio-live-backdrops@users.noreply.github.com'
+          git add live-backdrops/public/catalog-cache.json
+          if git diff --cached --quiet; then
+            echo 'Catalogue snapshot unchanged.'
+            exit 0
+          fi
+          git commit -m 'Refresh Live Backdrops last-good catalogue cache'
+          git push origin "HEAD:${GITHUB_REF_NAME}"

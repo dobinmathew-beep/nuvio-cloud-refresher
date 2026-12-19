@@ -1,0 +1,84 @@
+name: Live Backdrops independent preview audit
+
+on:
+  push:
+    branches:
+      - 'rebuild/live-backdrops-preview-20261129'
+    paths:
+      - 'live-backdrops/**'
+      - '.github/workflows/live-backdrops-independent-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-backdrops-independent-audit
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      BASE_URL: https://nuvio-live-backdrops-preview-git-rebuil-968836-dobinmathew-3454.vercel.app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resolve the deployed preview commit for this audit
+        id: preview
+        env:
+          PUSH_BEFORE: ${{ github.event.before || '' }}
+        run: |
+          set -euo pipefail
+          requires_deploy=false
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            if [[ -z "$PUSH_BEFORE" || "$PUSH_BEFORE" == "0000000000000000000000000000000000000000" ]]; then
+              requires_deploy=true
+            else
+              git fetch --no-tags --depth=1 origin "$PUSH_BEFORE"
+              changed="$(git diff --name-only "$PUSH_BEFORE" "$GITHUB_SHA")"
+              printf '%s\\n' "$changed"
+              while IFS= read -r file; do
+                case "$file" in
+                  live-backdrops/lib/*|live-backdrops/public/*|live-backdrops/scripts/build-static.js|live-backdrops/package*.json|live-backdrops/vercel.json|live-backdrops/.vercelignore)
+                    requires_deploy=true
+                    ;;
+                esac
+              done <<< "$changed"
+            fi
+          fi
+
+          expected=""
+          if [ "$requires_deploy" = true ]; then
+            echo "Renderer/build inputs changed; waiting for preview deployment $GITHUB_SHA."
+            for attempt in $(seq 1 60); do
+              body="$(curl --fail --silent "$BASE_URL/status/hindi/movies/spotlight.json" || true)"
+              deployed="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("deploymentSha",""))' <<< "$body" 2>/dev/null || true)"
+              echo "Preview deployment SHA: ${deployed:-unavailable}"
+              if [ "$deployed" = "$GITHUB_SHA" ]; then
+                expected="$deployed"
+                break
+              fi
+              sleep 10
+            done
+            if [ "$expected" != "$GITHUB_SHA" ]; then
+              echo "The preview did not serve the exact renderer commit $GITHUB_SHA."
+              exit 1
+            fi
+          else
+            echo "No renderer/build inputs changed; auditing the currently deployed preview."
+            body="$(curl --fail --silent "$BASE_URL/status/hindi/movies/spotlight.json")"
+            expected="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("deploymentSha",""))' <<< "$body")"
+            if [ -z "$expected" ]; then
+              echo "The preview did not report a deployment SHA."
+              exit 1
+            fi
+          fi
+
+          echo "EXPECTED_DEPLOYMENT_SHA=$expected" >> "$GITHUB_ENV"
+          echo "Auditing deployed preview commit $expected (workflow commit $GITHUB_SHA)."
+      - name: Verify all 160 status routes and 160 JPEG routes
+        run: python live-backdrops/scripts/audit_preview.py
