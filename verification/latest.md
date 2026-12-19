@@ -1,8 +1,8 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-19T11:26:55.996426+04:00 (Oman time)
+**Checked:** 2026-12-19T14:41:27.096572+04:00 (Oman time)
 **Overall stored outputs:** 3/4 passed
-**This run's scope:** addon — 0/1 passed
+**This run's scope:** epg — 1/1 passed
 
 | Output | Result |
 |---|---|
@@ -17,8 +17,8 @@
 - **PASS** public health endpoint: {"checkout": {"ready": false, "configured": false, "provider": "Bank Muscat", "amountMode": "provider-entered"}}
 
 ## Epg — PASS
-- **PASS** public status and freshness: {"revision": "269e7a79-1454-436b-a435-6b62a150ed1c", "checked_utc": "2026-12-19T07:19:42.759047+00:00", "matched_ids": 598, "playlist_channel_ids": 821, "unresolved_ids": 223, "programmes": 69558}
-- **PASS** published XMLTV: {"bytes": 2630996, "channels": 598, "programmes": 69558}
+- **PASS** public status and freshness: {"revision": "dde978c9-b20c-4675-a7db-5c4caa62c932", "checked_utc": "2026-12-19T10:39:20.306545+00:00", "matched_ids": 598, "playlist_channel_ids": 821, "unresolved_ids": 223, "programmes": 66475}
+- **PASS** published XMLTV: {"bytes": 1874364, "channels": 598, "programmes": 66475}
 - **PASS** Channel_Matching_Report.csv: {"rows": 821}
 - **PASS** Unresolved_Channels.csv: {"rows": 223}
 - **PASS** Source_Crosscheck_Report.csv: {"rows": 4481}
