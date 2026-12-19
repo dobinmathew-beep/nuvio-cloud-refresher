@@ -78,3 +78,15 @@ test('normalization is applied before pagination by returning the entire sorted 
   rows[59].availability=[{kind:'digital',date:'2026-12-01'}];
   assert.equal(sortCatalogMetas(rows,now)[0].name,'Series 59');
 });
+
+test('equal release-date ties may follow the public endpoint order',()=>{
+  const rows=[
+    {type:'series',name:'The Court',releaseDate:'2026-12-18',latestEpisodeReleasedAt:'2026-12-18'},
+    {type:'series',name:'Bigg Boss Tamil',releaseDate:'2026-12-18',latestEpisodeReleasedAt:'2026-12-18'},
+    {type:'series',name:'Older',releaseDate:'2026-12-17',latestEpisodeReleasedAt:'2026-12-17'},
+  ];
+  const ordered=sortCatalogMetas(rows,now);
+  assert.deepEqual(ordered.map(x=>x.name).sort(),rows.map(x=>x.name).sort());
+  const dates=ordered.map(x=>x.latestEpisodeReleasedAt.slice(0,10));
+  assert.deepEqual(dates,[...dates].sort().reverse());
+});
