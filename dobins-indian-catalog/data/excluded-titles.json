@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-19T17:41:58.388349+04:00",
+  "generatedAt": "2026-12-19T18:15:40.497883+04:00",
   "policy": "Complete source-detected exclusion ledger; only explicitly conflicting original-language evidence is classified as a language conflict. Missing language remains recoverable/diagnostic.",
-  "count": 101,
+  "count": 100,
   "byLanguage": {
     "malayalam": 20,
     "tamil": 19,
-    "telugu": 30,
+    "telugu": 29,
     "hindi": 32
   },
   "byReasonCategory": {
     "metadata_incomplete": 13,
-    "identity_unresolved": 64,
+    "identity_unresolved": 63,
     "explicit_language_conflict": 24
   },
   "items": [
@@ -51,7 +51,20 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1345,7 +1358,28 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "no_verified_candidate",
+            "queries": [
+              "Bridgerton Season 4 Part 2",
+              "Bridgerton Part"
+            ]
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1783,21 +1817,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "matched",
-            "id": "tt35051210"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1958,27 +1978,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB IMDb external-ID lookup",
-            "status": "provider_error",
-            "error": "RuntimeError"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "matched",
-            "id": "tt0445883"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "matched",
-            "id": "tt0445883"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -3432,7 +3432,13 @@
           "tvmaze": 92924
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:326794"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -3842,8 +3848,8 @@
         "https://cinebuds.com/ott-release-dates/"
       ],
       "platforms": [
-        "Prime Video",
-        "Amazon Prime Video"
+        "Amazon Prime Video",
+        "Prime Video"
       ],
       "detail": "https://cinebuds.com/movies/niram/",
       "resolverDiagnostics": {
@@ -5628,74 +5634,6 @@
       }
     },
     {
-      "catalog": "dobins_te_movie",
-      "language": "telugu",
-      "type": "movie",
-      "title": "DNK",
-      "releaseDate": "2026-12-06",
-      "id": null,
-      "reasonCategory": "identity_unresolved",
-      "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-      "expectedOriginalLanguage": "te",
-      "providerOriginalLanguage": null,
-      "metadataSource": null,
-      "languageVerificationSource": null,
-      "metadataMissingFields": [],
-      "matchState": "no_source_id_title_search_unresolved",
-      "sources": [
-        "https://www.ottchecker.com/ott-releases/telugu"
-      ],
-      "platforms": [
-        "Netflix"
-      ],
-      "detail": "https://www.ottchecker.com/movie/dnk-2026",
-      "resolverDiagnostics": {
-        "stage": "no_source_id_title_search_unresolved",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": null,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "no_verified_candidate",
-            "queries": [
-              "DNK"
-            ]
-          }
-        ],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": "https://www.ottchecker.com/movie/dnk-2026",
-        "nextAction": "retry_provider_metadata"
-      }
-    },
-    {
       "catalog": "dobins_te_series",
       "language": "telugu",
       "type": "series",
@@ -6471,21 +6409,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "matched",
-            "id": "tvmaze:95269"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
