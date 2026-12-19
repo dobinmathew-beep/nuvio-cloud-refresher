@@ -1,16 +1,16 @@
 {
-  "checked_at": "2026-12-19T04:11:44.344717+04:00",
+  "checked_at": "2026-12-19T05:01:24.948646+04:00",
   "results": [
     {
       "component": "media",
       "due": "2026-12-19T04:00:00+04:00",
-      "state": "refresh-in-progress"
+      "state": "stale-retry-cooldown"
     },
     {
       "component": "addon",
       "due": "2026-12-19T04:00:00+04:00",
       "verification_error": "public catalog health degraded: dobins_ta_series=catalog_release_order_mismatch",
-      "state": "stale-retry-cooldown"
+      "state": "catch-up-dispatched"
     },
     {
       "component": "epg",
@@ -22,6 +22,6 @@
     "addon: public catalog health degraded: dobins_ta_series=catalog_release_order_mismatch"
   ],
   "warnings": [
-    "addon: overdue; recent attempt has not produced a valid current cycle"
+    "media: overdue; recent attempt has not produced a valid current cycle"
   ]
 }
