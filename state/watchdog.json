@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-19T23:43:49.178269+04:00",
+  "checked_at": "2026-12-19T23:48:20.499345+04:00",
   "results": [
     {
       "component": "media",
       "due": "2026-12-19T22:00:00+04:00",
-      "state": "catch-up-dispatched"
+      "state": "stale-retry-cooldown"
     },
     {
       "component": "addon",
@@ -18,5 +18,7 @@
     }
   ],
   "errors": [],
-  "warnings": []
+  "warnings": [
+    "media: overdue; recent attempt has not produced a valid current cycle"
+  ]
 }
