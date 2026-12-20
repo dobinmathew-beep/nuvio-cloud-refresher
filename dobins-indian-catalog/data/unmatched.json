@@ -1,5 +1,82 @@
 [
   {
+    "name": "Once More",
+    "language": "tamil",
+    "type": "movie",
+    "ottDate": "2026-12-24",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://cinebuds.com/ott-releases-this-week/"
+    ],
+    "platforms": [
+      "SonyLIV"
+    ],
+    "detail": "https://cinebuds.com/movies/once-more/",
+    "sourceRecord": {
+      "title": "Once More",
+      "releaseDate": "2026-12-24",
+      "source": "https://cinebuds.com/ott-releases-this-week/"
+    },
+    "resolverDiagnostics": {
+      "stage": "ambiguous_candidate_match",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "ambiguous",
+          "candidateIds": [
+            "tt32758159",
+            "tt0095097",
+            "tt0364571"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": {
+        "provider": "IMDb suggestion index",
+        "candidateIds": [
+          "tt32758159",
+          "tt0095097",
+          "tt0364571"
+        ],
+        "scores": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "ambiguousCandidateMatch": true,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": "https://cinebuds.com/movies/once-more/",
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
     "name": "Kireedam: Vilkkappetta Swapnangal",
     "language": "malayalam",
     "type": "series",
@@ -166,89 +243,6 @@
     }
   },
   {
-    "name": "Niram",
-    "language": "tamil",
-    "type": "movie",
-    "ottDate": "2026-12-11",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.ottchecker.com/ott-releases/tamil",
-      "https://cinebuds.com/ott-release-dates/"
-    ],
-    "platforms": [
-      "Prime Video",
-      "Amazon Prime Video"
-    ],
-    "detail": "https://cinebuds.com/movies/niram/",
-    "sourceRecord": {
-      "title": "Niram",
-      "releaseDate": "2026-12-11",
-      "language": "tamil",
-      "platforms": [
-        "Amazon Prime Video"
-      ],
-      "source": "https://www.ottchecker.com/ott-releases/tamil"
-    },
-    "resolverDiagnostics": {
-      "stage": "ambiguous_candidate_match",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "ambiguous",
-          "candidateIds": [
-            "tt38677070",
-            "tt0255426",
-            "tt13667402"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": {
-        "provider": "IMDb suggestion index",
-        "candidateIds": [
-          "tt38677070",
-          "tt0255426",
-          "tt13667402"
-        ],
-        "scores": [
-          100.0,
-          100.0,
-          100.0
-        ]
-      },
-      "ambiguousCandidateMatch": true,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": "https://cinebuds.com/movies/niram/",
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Rangbaaz: Khauf Ka Khel",
     "language": "hindi",
     "type": "series",
@@ -334,6 +328,89 @@
         "TVmaze series title search"
       ],
       "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
+    "name": "Niram",
+    "language": "tamil",
+    "type": "movie",
+    "ottDate": "2026-12-11",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.ottchecker.com/ott-releases/tamil",
+      "https://cinebuds.com/ott-release-dates/"
+    ],
+    "platforms": [
+      "Amazon Prime Video",
+      "Prime Video"
+    ],
+    "detail": "https://cinebuds.com/movies/niram/",
+    "sourceRecord": {
+      "title": "Niram",
+      "releaseDate": "2026-12-11",
+      "language": "tamil",
+      "platforms": [
+        "Amazon Prime Video"
+      ],
+      "source": "https://www.ottchecker.com/ott-releases/tamil"
+    },
+    "resolverDiagnostics": {
+      "stage": "ambiguous_candidate_match",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "ambiguous",
+          "candidateIds": [
+            "tt38677070",
+            "tt0255426",
+            "tt13667402"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": {
+        "provider": "IMDb suggestion index",
+        "candidateIds": [
+          "tt38677070",
+          "tt0255426",
+          "tt13667402"
+        ],
+        "scores": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "ambiguousCandidateMatch": true,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": "https://cinebuds.com/movies/niram/",
       "nextAction": "retry_provider_metadata"
     }
   },
@@ -560,7 +637,7 @@
             "score": 100.0
           },
           {
-            "id": "1405296",
+            "id": "636297",
             "score": 100.0
           }
         ]
@@ -2799,82 +2876,6 @@
     }
   },
   {
-    "name": "Avalaga Irunthal",
-    "language": "tamil",
-    "type": "movie",
-    "ottDate": "2026-10-14",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "ZEE5"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6acee68b3249ff69efda4163",
-      "platform": "ZEE5",
-      "title": "Avalaga Irunthal",
-      "createdAt": "2026-10-14T02:18:51.600Z",
-      "genre": "Drama, Romance",
-      "imdbRating": null,
-      "languages": [
-        "Tamil"
-      ],
-      "original_language": "Tamil",
-      "releaseDate": "2026-10-14",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-10-14T02:18:51.600Z",
-      "votes": 0,
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Avalaga Irunthal"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Malli",
     "language": "tamil",
     "type": "series",
@@ -2941,6 +2942,82 @@
         ]
       },
       "ambiguousCandidateMatch": true,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
+    "name": "Avalaga Irunthal",
+    "language": "tamil",
+    "type": "movie",
+    "ottDate": "2026-10-14",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "ZEE5"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "6acee68b3249ff69efda4163",
+      "platform": "ZEE5",
+      "title": "Avalaga Irunthal",
+      "createdAt": "2026-10-14T02:18:51.600Z",
+      "genre": "Drama, Romance",
+      "imdbRating": null,
+      "languages": [
+        "Tamil"
+      ],
+      "original_language": "Tamil",
+      "releaseDate": "2026-10-14",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-10-14T02:18:51.600Z",
+      "votes": 0,
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Avalaga Irunthal"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
       "providersAttempted": [
         "IMDb suggestion index",
         "TMDB source ID/detail lookup",
@@ -3764,6 +3841,83 @@
     }
   },
   {
+    "name": "Clean Up Company",
+    "language": "hindi",
+    "type": "movie",
+    "ottDate": "2026-08-21",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "Amazon MX Player"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "6a87b3073fab9691478c8bf7",
+      "title": "Clean Up Company",
+      "platform": "Amazon MX Player",
+      "createdAt": "2026-08-21T02:08:07.046Z",
+      "genre": "Dark-Comedy, Crime, Thriller",
+      "imdbRating": null,
+      "languages": [
+        "Hindi"
+      ],
+      "original_language": "Hindi",
+      "releaseDate": "2026-08-21",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-08-21T02:09:08.752Z",
+      "posterUrl": "https://image.tmdb.org/t/p/w300/sVMcco0EdfDvFpyPlHU9n6RPrQj.jpg",
+      "instagramPostedAt": "2026-08-21T02:09:49Z",
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Clean Up Company"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
     "name": "Breakfast",
     "language": "tamil",
     "type": "movie",
@@ -3920,83 +4074,6 @@
     }
   },
   {
-    "name": "Clean Up Company",
-    "language": "hindi",
-    "type": "movie",
-    "ottDate": "2026-08-21",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "Amazon MX Player"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6a87b3073fab9691478c8bf7",
-      "title": "Clean Up Company",
-      "platform": "Amazon MX Player",
-      "createdAt": "2026-08-21T02:08:07.046Z",
-      "genre": "Dark-Comedy, Crime, Thriller",
-      "imdbRating": null,
-      "languages": [
-        "Hindi"
-      ],
-      "original_language": "Hindi",
-      "releaseDate": "2026-08-21",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-08-21T02:09:08.752Z",
-      "posterUrl": "https://image.tmdb.org/t/p/w300/sVMcco0EdfDvFpyPlHU9n6RPrQj.jpg",
-      "instagramPostedAt": "2026-08-21T02:09:49Z",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Clean Up Company"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Danger Devil",
     "language": "telugu",
     "type": "movie",
@@ -4098,7 +4175,8 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4276,7 +4354,8 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4727,7 +4806,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4803,7 +4883,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -5601,7 +5682,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -6090,7 +6172,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -6162,7 +6245,20 @@
         "tvmaze": null
       },
       "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [],
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        }
+      ],
       "ambiguousProviderCandidates": null,
       "ambiguousCandidateMatch": false,
       "providersAttempted": [
@@ -6215,7 +6311,28 @@
         "tvmaze": null
       },
       "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [],
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Bridgerton Season 4 Part 2",
+            "Bridgerton Part"
+          ]
+        }
+      ],
       "ambiguousProviderCandidates": null,
       "ambiguousCandidateMatch": false,
       "providersAttempted": [
