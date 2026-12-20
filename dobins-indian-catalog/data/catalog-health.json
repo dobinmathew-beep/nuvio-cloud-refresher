@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-20T18:49:57.434968+00:00",
+  "checkedAt": "2026-12-20T22:07:26.723980+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
   "workerUrl": "https://dobins-indian-catalog.quickfield138.chatgpt.site",
-  "state": "ok",
+  "state": "degraded",
   "checks": [
     {
       "path": "/data-health.json",
@@ -50,7 +50,7 @@
     {
       "path": "Worker /catalog/movie/dobins_te_movie.json",
       "state": "ok",
-      "workerCount": 160,
+      "workerCount": 159,
       "error": null,
       "catalogState": "ok"
     },
@@ -78,10 +78,10 @@
     {
       "path": "/meta/* (all regional catalog audits)",
       "state": "ok",
-      "checked": 1550,
-      "passed": 1550,
+      "checked": 1549,
+      "passed": 1549,
       "failed": 0,
-      "missingOriginalLanguageField": 535
+      "missingOriginalLanguageField": 534
     },
     {
       "path": "/art/poster/Pantham",
@@ -172,14 +172,14 @@
       "missingIds": [],
       "extraIds": [],
       "endpointLatestEntry": {
-        "id": "tmdb:343961",
-        "name": "Manichitrathazhu",
-        "releaseDate": "2027-01-02"
+        "id": "tt35852251",
+        "name": "Anali",
+        "releaseDate": "2027-01-12"
       },
       "localLatestEntry": {
-        "id": "tmdb:343961",
-        "name": "Manichitrathazhu",
-        "releaseDate": "2027-01-02"
+        "id": "tt35852251",
+        "name": "Anali",
+        "releaseDate": "2027-01-12"
       },
       "endpointReleaseInfoMatchesSortDates": true,
       "endpointReleaseInfoMismatchCount": 0,
@@ -293,32 +293,32 @@
       "language": "te",
       "type": "movie",
       "path": "/install/ff/catalog/movie/dobins_te_movie.json",
-      "localPublishedCount": 160,
-      "localUniqueIdCount": 160,
+      "localPublishedCount": 159,
+      "localUniqueIdCount": 159,
       "localDuplicateIdCount": 0,
       "localInvalidIdCount": 0,
       "localDuplicateIds": [],
-      "endpointRawCount": 160,
-      "endpointUniqueIdCount": 160,
+      "endpointRawCount": 159,
+      "endpointUniqueIdCount": 159,
       "endpointDuplicateIdCount": 0,
       "endpointInvalidIdCount": 0,
       "endpointPageCounts": [
         50,
         50,
         50,
-        10
+        9
       ],
       "endpointPageSize": 50,
       "missingIds": [],
       "extraIds": [],
       "endpointLatestEntry": {
-        "id": "tt0087414",
-        "name": "The Hit",
+        "id": "tt1647985",
+        "name": "After You",
         "releaseDate": "2026-12-25"
       },
       "localLatestEntry": {
-        "id": "tt0087414",
-        "name": "The Hit",
+        "id": "tt1647985",
+        "name": "After You",
         "releaseDate": "2026-12-25"
       },
       "endpointReleaseInfoMatchesSortDates": true,
@@ -476,11 +476,11 @@
       "displayReleaseInfoMatchesSortDates": true,
       "displayDateMismatchCount": 0,
       "displayDateMismatchSample": [],
-      "sortedNewestToOldest": true,
-      "endpointOrderMatchesLocal": true,
+      "sortedNewestToOldest": false,
+      "endpointOrderMatchesLocal": false,
       "missingReleaseDates": 0,
       "latestEntryMatches": true,
-      "state": "ok",
+      "state": "catalog_release_order_mismatch",
       "check": "ok"
     }
   ],
@@ -536,9 +536,9 @@
     {
       "catalogId": "dobins_te_movie",
       "path": "/catalog/movie/dobins_te_movie.json",
-      "localCount": 160,
+      "localCount": 159,
       "state": "ok",
-      "workerCount": 160,
+      "workerCount": 159,
       "missingIds": [],
       "extraIds": [],
       "sortedNewestToOldest": true,
@@ -588,10 +588,10 @@
   },
   "regionalMetadataAudit": {
     "state": "ok",
-    "checked": 1550,
-    "passed": 1550,
+    "checked": 1549,
+    "passed": 1549,
     "failed": 0,
-    "missingOriginalLanguageField": 535,
+    "missingOriginalLanguageField": 534,
     "languageMetadataConflicts": 0,
     "failures": [],
     "languagesChecked": [
@@ -607,10 +607,10 @@
   },
   "malayalamMetadataAudit": {
     "state": "ok",
-    "checked": 1550,
-    "passed": 1550,
+    "checked": 1549,
+    "passed": 1549,
     "failed": 0,
-    "missingOriginalLanguageField": 535,
+    "missingOriginalLanguageField": 534,
     "languageMetadataConflicts": 0,
     "failures": [],
     "languagesChecked": [
@@ -628,7 +628,7 @@
     "checked": 8,
     "failed": 0,
     "possibleTruncationOrLag": 0,
-    "countMismatches": 0,
+    "countMismatches": 1,
     "firstPageSize50": [
       "dobins_ml_movie",
       "dobins_ml_series",
