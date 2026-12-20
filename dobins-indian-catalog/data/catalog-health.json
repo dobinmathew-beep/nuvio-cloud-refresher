@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-20T22:07:26.723980+00:00",
+  "checkedAt": "2026-12-20T22:15:18.023877+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
   "workerUrl": "https://dobins-indian-catalog.quickfield138.chatgpt.site",
   "state": "degraded",
@@ -77,11 +77,11 @@
     },
     {
       "path": "/meta/* (all regional catalog audits)",
-      "state": "ok",
+      "state": "failed",
       "checked": 1549,
-      "passed": 1549,
-      "failed": 0,
-      "missingOriginalLanguageField": 534
+      "passed": 1517,
+      "failed": 32,
+      "missingOriginalLanguageField": 530
     },
     {
       "path": "/art/poster/Pantham",
@@ -587,13 +587,238 @@
     "failed": 0
   },
   "regionalMetadataAudit": {
-    "state": "ok",
+    "state": "failed",
     "checked": 1549,
-    "passed": 1549,
-    "failed": 0,
-    "missingOriginalLanguageField": 534,
+    "passed": 1517,
+    "failed": 32,
+    "missingOriginalLanguageField": 530,
     "languageMetadataConflicts": 0,
-    "failures": [],
+    "failures": [
+      {
+        "language": "te",
+        "type": "movie",
+        "id": "tt33307144",
+        "name": "Court - State Vs. A Nobody",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "te",
+        "type": "movie",
+        "id": "tmdb:1505644",
+        "name": "ENE Repeat",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "te",
+        "type": "movie",
+        "id": "tmdb:1450342",
+        "name": "Bhogi",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "te",
+        "type": "movie",
+        "id": "tmdb:1848093",
+        "name": "The Breaking News",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "te",
+        "type": "movie",
+        "id": "tmdb:1848483",
+        "name": "Imka Em Anukoledhu",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "te",
+        "type": "series",
+        "id": "tt50276390",
+        "name": "Chiranjeevi's Megaverse",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "te",
+        "type": "series",
+        "id": "tmdb:256056",
+        "name": "Paruvu",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "te",
+        "type": "series",
+        "id": "tmdb:212259",
+        "name": "Jhansi",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "te",
+        "type": "series",
+        "id": "tmdb:195485",
+        "name": "Gaalivaana",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "movie",
+        "id": "tmdb:1837082",
+        "name": "NO MERCY",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "movie",
+        "id": "tmdb:1395907",
+        "name": "Adhure Hum Adhure Tum",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "movie",
+        "id": "tt32432654",
+        "name": "Girls Like Girls",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "movie",
+        "id": "tt27988879",
+        "name": "Ramayana",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "movie",
+        "id": "tmdb:1081010",
+        "name": "Prahaar: The Untold Story of Ujjwal Nikam",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "movie",
+        "id": "tmdb:1881364",
+        "name": "Shyam Sharan Me Aaja Re",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "movie",
+        "id": "tmdb:1827344",
+        "name": "Pyaade",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "movie",
+        "id": "tmdb:1815854",
+        "name": "Mr & Mrs Grey",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "movie",
+        "id": "tmdb:1860560",
+        "name": "Ganesh: Dust to Stardust",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "movie",
+        "id": "tt53288354",
+        "name": "The Last Treatment",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tmdb:297206",
+        "name": "Bakaiti",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tmdb:271489",
+        "name": "The Traitors",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tmdb:297171",
+        "name": "Made in India: A Titan Story",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tmdb:249760",
+        "name": "Bandwaale",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tmdb:311632",
+        "name": "Space Gen: Chandrayaan",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tmdb:301547",
+        "name": "Janaawar - The Beast Within",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tmdb:295719",
+        "name": "Mitti \u2013 Ek Nayi Pehchaan",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tmdb:294187",
+        "name": "The Hunt: The Rajiv Gandhi Assassination Case",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tmdb:294409",
+        "name": "Mistry",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tmdb:293267",
+        "name": "Lafangey - Sapne, Dosti, Duniya",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tmdb:290802",
+        "name": "Pyar Paisa Profit",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tmdb:261545",
+        "name": "The Royals",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tt20449048",
+        "name": "Feels Like Home",
+        "error": "Public metadata endpoint returned no metadata"
+      }
+    ],
     "languagesChecked": [
       "ml",
       "ta",
@@ -606,13 +831,238 @@
     ]
   },
   "malayalamMetadataAudit": {
-    "state": "ok",
+    "state": "failed",
     "checked": 1549,
-    "passed": 1549,
-    "failed": 0,
-    "missingOriginalLanguageField": 534,
+    "passed": 1517,
+    "failed": 32,
+    "missingOriginalLanguageField": 530,
     "languageMetadataConflicts": 0,
-    "failures": [],
+    "failures": [
+      {
+        "language": "te",
+        "type": "movie",
+        "id": "tt33307144",
+        "name": "Court - State Vs. A Nobody",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "te",
+        "type": "movie",
+        "id": "tmdb:1505644",
+        "name": "ENE Repeat",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "te",
+        "type": "movie",
+        "id": "tmdb:1450342",
+        "name": "Bhogi",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "te",
+        "type": "movie",
+        "id": "tmdb:1848093",
+        "name": "The Breaking News",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "te",
+        "type": "movie",
+        "id": "tmdb:1848483",
+        "name": "Imka Em Anukoledhu",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "te",
+        "type": "series",
+        "id": "tt50276390",
+        "name": "Chiranjeevi's Megaverse",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "te",
+        "type": "series",
+        "id": "tmdb:256056",
+        "name": "Paruvu",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "te",
+        "type": "series",
+        "id": "tmdb:212259",
+        "name": "Jhansi",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "te",
+        "type": "series",
+        "id": "tmdb:195485",
+        "name": "Gaalivaana",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "movie",
+        "id": "tmdb:1837082",
+        "name": "NO MERCY",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "movie",
+        "id": "tmdb:1395907",
+        "name": "Adhure Hum Adhure Tum",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "movie",
+        "id": "tt32432654",
+        "name": "Girls Like Girls",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "movie",
+        "id": "tt27988879",
+        "name": "Ramayana",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "movie",
+        "id": "tmdb:1081010",
+        "name": "Prahaar: The Untold Story of Ujjwal Nikam",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "movie",
+        "id": "tmdb:1881364",
+        "name": "Shyam Sharan Me Aaja Re",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "movie",
+        "id": "tmdb:1827344",
+        "name": "Pyaade",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "movie",
+        "id": "tmdb:1815854",
+        "name": "Mr & Mrs Grey",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "movie",
+        "id": "tmdb:1860560",
+        "name": "Ganesh: Dust to Stardust",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "movie",
+        "id": "tt53288354",
+        "name": "The Last Treatment",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tmdb:297206",
+        "name": "Bakaiti",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tmdb:271489",
+        "name": "The Traitors",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tmdb:297171",
+        "name": "Made in India: A Titan Story",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tmdb:249760",
+        "name": "Bandwaale",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tmdb:311632",
+        "name": "Space Gen: Chandrayaan",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tmdb:301547",
+        "name": "Janaawar - The Beast Within",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tmdb:295719",
+        "name": "Mitti \u2013 Ek Nayi Pehchaan",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tmdb:294187",
+        "name": "The Hunt: The Rajiv Gandhi Assassination Case",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tmdb:294409",
+        "name": "Mistry",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tmdb:293267",
+        "name": "Lafangey - Sapne, Dosti, Duniya",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tmdb:290802",
+        "name": "Pyar Paisa Profit",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tmdb:261545",
+        "name": "The Royals",
+        "error": "Public metadata endpoint returned no metadata"
+      },
+      {
+        "language": "hi",
+        "type": "series",
+        "id": "tt20449048",
+        "name": "Feels Like Home",
+        "error": "Public metadata endpoint returned no metadata"
+      }
+    ],
     "languagesChecked": [
       "ml",
       "ta",
