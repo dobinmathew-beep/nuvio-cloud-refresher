@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-20T22:08:55.087521+04:00",
+  "generatedAt": "2026-12-20T22:41:34.947887+04:00",
   "policy": "Complete source-detected exclusion ledger; only explicitly conflicting original-language evidence is classified as a language conflict. Missing language remains recoverable/diagnostic.",
   "count": 102,
   "byLanguage": {
     "malayalam": 19,
-    "tamil": 19,
-    "telugu": 31,
+    "tamil": 20,
+    "telugu": 30,
     "hindi": 33
   },
   "byReasonCategory": {
@@ -51,7 +51,20 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -889,7 +902,8 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -1345,7 +1359,28 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "no_verified_candidate",
+            "queries": [
+              "Bridgerton Season 4 Part 2",
+              "Bridgerton Part"
+            ]
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1783,21 +1818,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "matched",
-            "id": "tt35051210"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1958,27 +1979,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB IMDb external-ID lookup",
-            "status": "provider_error",
-            "error": "RuntimeError"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "matched",
-            "id": "tt0445883"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "matched",
-            "id": "tt0445883"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -3831,8 +3832,8 @@
         "https://cinebuds.com/ott-release-dates/"
       ],
       "platforms": [
-        "Prime Video",
-        "Amazon Prime Video"
+        "Amazon Prime Video",
+        "Prime Video"
       ],
       "detail": "https://cinebuds.com/movies/niram/",
       "resolverDiagnostics": {
@@ -3891,6 +3892,74 @@
           "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/movies/niram/",
+        "nextAction": "retry_provider_metadata"
+      }
+    },
+    {
+      "catalog": "dobins_ta_movie",
+      "language": "tamil",
+      "type": "movie",
+      "title": "Middle Class Maaran",
+      "releaseDate": "2026-12-21",
+      "id": null,
+      "reasonCategory": "identity_unresolved",
+      "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+      "expectedOriginalLanguage": "ta",
+      "providerOriginalLanguage": null,
+      "metadataSource": null,
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "no_source_id_title_search_unresolved",
+      "sources": [
+        "https://www.myvi.in/blog/ott-releases-this-week"
+      ],
+      "platforms": [
+        "JioHotstar",
+        "Hotstar"
+      ],
+      "detail": "https://www.myvi.in/blog/ott-releases-this-week",
+      "resolverDiagnostics": {
+        "stage": "no_source_id_title_search_unresolved",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "no_verified_candidate",
+            "queries": [
+              "Middle Class Maaran"
+            ]
+          }
+        ],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://www.myvi.in/blog/ott-releases-this-week",
         "nextAction": "retry_provider_metadata"
       }
     },
@@ -5032,25 +5101,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "matched",
-            "id": "tt28666886"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -5601,7 +5652,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -5723,86 +5775,6 @@
           "TVmaze series title search"
         ],
         "sourceDetail": "https://www.ottchecker.com/movie/killer-2026",
-        "nextAction": "retry_provider_metadata"
-      }
-    },
-    {
-      "catalog": "dobins_te_movie",
-      "language": "telugu",
-      "type": "movie",
-      "title": "Hit-Man Eve",
-      "releaseDate": "2026-12-25",
-      "id": null,
-      "reasonCategory": "identity_unresolved",
-      "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-      "expectedOriginalLanguage": "te",
-      "providerOriginalLanguage": null,
-      "metadataSource": null,
-      "languageVerificationSource": null,
-      "metadataMissingFields": [],
-      "matchState": "ambiguous_candidate_match",
-      "sources": [
-        "https://ottasia.com/ott-releases-this-week?country=IN"
-      ],
-      "platforms": [],
-      "detail": "https://ottasia.com/title/movie/1841308/hit-man-eve?country=IN",
-      "resolverDiagnostics": {
-        "stage": "ambiguous_candidate_match",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": 1841308,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "ambiguous",
-            "candidateIds": [
-              "tt0087414",
-              "tt0070183"
-            ]
-          }
-        ],
-        "ambiguousProviderCandidates": {
-          "provider": "IMDb suggestion index",
-          "candidateIds": [
-            "tt0087414",
-            "tt0070183"
-          ],
-          "scores": [
-            100.0,
-            100.0
-          ]
-        },
-        "ambiguousCandidateMatch": true,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": "https://ottasia.com/title/movie/1841308/hit-man-eve?country=IN",
         "nextAction": "retry_provider_metadata"
       }
     },
@@ -6181,7 +6153,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -6389,7 +6362,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -6582,21 +6556,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "matched",
-            "id": "tvmaze:95269"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [

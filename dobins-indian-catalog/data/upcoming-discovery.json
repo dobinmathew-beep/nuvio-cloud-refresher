@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-12-20T22:08:55.087521+04:00",
+  "generatedAt": "2026-12-20T22:41:34.947887+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
-    "total": 24,
+    "total": 28,
     "byLanguage": {
-      "tamil": 4,
-      "telugu": 6,
-      "hindi": 7,
-      "malayalam": 7
+      "tamil": 6,
+      "telugu": 7,
+      "malayalam": 8,
+      "hindi": 7
     },
     "byType": {
-      "movie": 18,
-      "series": 6
+      "movie": 20,
+      "series": 8
     },
     "byMatchState": {
-      "published": 20,
+      "published": 24,
       "unmatched": 4
     },
     "bySource": {
@@ -22,6 +22,11 @@
       "https://www.ottchecker.com/ott-releases/tamil": 1,
       "https://www.themoviedb.org/tv/339001": 1,
       "https://www.ottchecker.com/ott-releases/telugu": 2,
+      "https://www.myvi.in/blog/ott-releases-this-week": 3,
+      "https://www.myvi.in/blog/malayalam-ott-releases-this-week": 1,
+      "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/ta_series.json": 1,
+      "https://v3-cinemeta.strem.io/": 1,
+      "https://www.themoviedb.org/tv/301070": 1,
       "https://cinebuds.com/ott-releases-this-week/": 6,
       "https://www.keralatv.in/channel/ott/": 4
     }
@@ -54,13 +59,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1860672"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -282,11 +281,273 @@
       "catalog": null
     },
     {
+      "title": "Middle Class Maaran",
+      "language": "tamil",
+      "type": "movie",
+      "releaseDate": "2026-12-21",
+      "platforms": [
+        "JioHotstar",
+        "Hotstar"
+      ],
+      "sources": [
+        "https://www.myvi.in/blog/ott-releases-this-week"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "Vi dated OTT release calendar",
+      "detail": "https://www.myvi.in/blog/ott-releases-this-week",
+      "matchId": null,
+      "matchState": "unmatched",
+      "matchReason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+      "metadataComplete": false,
+      "metadataSource": null,
+      "resolverDiagnostics": {
+        "stage": "no_source_id_title_search_unresolved",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "no_verified_candidate",
+            "queries": [
+              "Middle Class Maaran"
+            ]
+          }
+        ],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://www.myvi.in/blog/ott-releases-this-week",
+        "nextAction": "retry_provider_metadata"
+      },
+      "metadataFields": {
+        "poster": false,
+        "description": false,
+        "genres": false,
+        "releaseInfo": false
+      },
+      "catalog": null
+    },
+    {
+      "title": "Simharaasi",
+      "language": "telugu",
+      "type": "movie",
+      "releaseDate": "2026-12-21",
+      "platforms": [
+        "JioHotstar",
+        "Hotstar"
+      ],
+      "sources": [
+        "https://www.myvi.in/blog/ott-releases-this-week"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "Vi dated OTT release calendar",
+      "detail": "https://www.myvi.in/blog/ott-releases-this-week",
+      "matchId": "tt1575679",
+      "matchState": "published",
+      "matchReason": "IMDb title suggestion + verified Cinemeta IMDb record",
+      "metadataComplete": true,
+      "metadataSource": "IMDb title suggestion + verified Cinemeta IMDb record",
+      "resolverDiagnostics": {
+        "stage": "published",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "matched",
+            "id": "tmdb:1230900"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "matched",
+            "id": "tt1575679"
+          }
+        ],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://www.myvi.in/blog/ott-releases-this-week",
+        "nextAction": "none"
+      },
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": false,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_te_movie"
+    },
+    {
+      "title": "Police Police Season 2",
+      "language": "malayalam",
+      "type": "series",
+      "releaseDate": "2026-12-22",
+      "platforms": [
+        "JioHotstar",
+        "Hotstar"
+      ],
+      "sources": [
+        "https://www.myvi.in/blog/malayalam-ott-releases-this-week"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "Vi dated OTT release calendar",
+      "detail": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
+      "matchId": "tt37803840",
+      "matchState": "published",
+      "matchReason": "IMDb title suggestion + verified Cinemeta IMDb record",
+      "metadataComplete": true,
+      "metadataSource": "IMDb title suggestion + verified Cinemeta IMDb record",
+      "resolverDiagnostics": {
+        "stage": "published",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 1,
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "matched",
+            "id": "tt37803840"
+          }
+        ],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
+        "nextAction": "none"
+      },
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_ml_series"
+    },
+    {
+      "title": "Police Police Season 2",
+      "language": "tamil",
+      "type": "series",
+      "releaseDate": "2026-12-22",
+      "platforms": [
+        "JioHotstar",
+        "Hotstar"
+      ],
+      "sources": [
+        "https://www.myvi.in/blog/ott-releases-this-week",
+        "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/ta_series.json",
+        "https://v3-cinemeta.strem.io/",
+        "https://www.themoviedb.org/tv/301070"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "Vi dated OTT release calendar",
+      "detail": "https://www.myvi.in/blog/ott-releases-this-week",
+      "matchId": "tt37803840",
+      "matchState": "published",
+      "matchReason": "https://v3-cinemeta.strem.io/",
+      "metadataComplete": true,
+      "metadataSource": "IMDb title suggestion + verified Cinemeta IMDb record",
+      "resolverDiagnostics": {
+        "stage": "published",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": 301070,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 1,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://www.myvi.in/blog/ott-releases-this-week",
+        "nextAction": "none"
+      },
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_ta_series"
+    },
+    {
       "title": "Adhure Hum Adhure Tum",
       "language": "hindi",
       "type": "movie",
       "releaseDate": "2026-12-24",
-      "platforms": [],
+      "platforms": [
+        "Netflix"
+      ],
       "sources": [
         "https://ottasia.com/ott-releases-this-week?country=IN"
       ],
@@ -308,13 +569,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1395907"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -363,13 +618,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1779591"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -421,13 +670,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tt44090225"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -478,13 +721,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1244547"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -621,13 +858,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1533928"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -679,13 +910,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1179380"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -736,21 +961,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "matched",
-            "id": "tmdb:1322273"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -799,13 +1010,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1322273"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -854,51 +1059,9 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "matched",
-            "id": "tt1647985"
-          }
-        ],
-        "ambiguousProviderCandidates": {
-          "provider": "TMDB title search",
-          "candidates": [
-            {
-              "id": "16932",
-              "score": 100.0
-            },
-            {
-              "id": "1378473",
-              "score": 100.0
-            },
-            {
-              "id": "1358462",
-              "score": 100.0
-            },
-            {
-              "id": "1770129",
-              "score": 100.0
-            },
-            {
-              "id": "1371782",
-              "score": 100.0
-            }
-          ]
-        },
-        "ambiguousCandidateMatch": true,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -930,13 +1093,13 @@
       "confirmed": true,
       "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
       "detail": "https://ottasia.com/title/movie/1841308/hit-man-eve?country=IN",
-      "matchId": null,
-      "matchState": "unmatched",
-      "matchReason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-      "metadataComplete": false,
-      "metadataSource": null,
+      "matchId": "tt0087414",
+      "matchState": "published",
+      "matchReason": "IMDb/TMDB/TVmaze verified metadata",
+      "metadataComplete": true,
+      "metadataSource": "IMDb/TMDB/TVmaze verified metadata",
       "resolverDiagnostics": {
-        "stage": "ambiguous_candidate_match",
+        "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -961,28 +1124,10 @@
           {
             "provider": "IMDb title suggestion search",
             "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "ambiguous",
-            "candidateIds": [
-              "tt0087414",
-              "tt0070183"
-            ]
           }
         ],
-        "ambiguousProviderCandidates": {
-          "provider": "IMDb suggestion index",
-          "candidateIds": [
-            "tt0087414",
-            "tt0070183"
-          ],
-          "scores": [
-            100.0,
-            100.0
-          ]
-        },
-        "ambiguousCandidateMatch": true,
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -992,15 +1137,15 @@
           "TVmaze series title search"
         ],
         "sourceDetail": "https://ottasia.com/title/movie/1841308/hit-man-eve?country=IN",
-        "nextAction": "retry_provider_metadata"
+        "nextAction": "none"
       },
       "metadataFields": {
-        "poster": false,
-        "description": false,
-        "genres": false,
-        "releaseInfo": false
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
       },
-      "catalog": null
+      "catalog": "dobins_te_movie"
     },
     {
       "title": "The Conjunction",
@@ -1029,13 +1174,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1789518"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1084,13 +1223,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1837082"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1142,24 +1275,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1211,13 +1327,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:345606"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1268,13 +1378,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:343961"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1449,29 +1553,9 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "matched",
-            "id": "tmdb:1544033"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
-        "ambiguousProviderCandidates": {
-          "provider": "IMDb title suggestion",
-          "candidateIds": [
-            "tt38226479",
-            "tt4000582"
-          ]
-        },
-        "ambiguousCandidateMatch": true,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -9881,89 +9965,11 @@
     "counts": {
       "total": 18,
       "byType": {
-        "series": 11,
-        "movie": 7
+        "movie": 7,
+        "series": 11
       }
     },
     "items": [
-      {
-        "name": "Kireedam: Vilkkappetta Swapnangal",
-        "language": "malayalam",
-        "type": "series",
-        "ottDate": "2026-12-14",
-        "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-        "sources": [
-          "https://www.dailyott.in/"
-        ],
-        "platforms": [
-          "JioHotStar"
-        ],
-        "detail": null,
-        "sourceRecord": {
-          "_id": "6b1f520c151767eec2202818",
-          "title": "Kireedam: Vilkkappetta Swapnangal",
-          "platform": "JioHotStar",
-          "createdAt": "2026-12-14T02:18:52.713Z",
-          "genre": "Family, Drama",
-          "imdbRating": null,
-          "languages": [
-            "Malayalam"
-          ],
-          "original_language": "Malayalam",
-          "releaseDate": "2026-12-14",
-          "source_verified": true,
-          "type": "Series",
-          "updatedAt": "2026-12-14T02:19:53.048Z",
-          "posterUrl": "https://image.tmdb.org/t/p/w300/u4PzCIWiuGk8sKDVavJhZIaOwcE.jpg",
-          "votes": 1,
-          "verified": true
-        },
-        "resolverDiagnostics": {
-          "stage": "no_source_id_title_search_unresolved",
-          "sourceDetection": "detected",
-          "dateState": "confirmed_date",
-          "sourceIds": {
-            "tmdb": null,
-            "imdb": null,
-            "tvmaze": null
-          },
-          "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "Kireedam: Vilkkappetta Swapnangal",
-                "Kireedam"
-              ]
-            }
-          ],
-          "ambiguousProviderCandidates": null,
-          "ambiguousCandidateMatch": false,
-          "providersAttempted": [
-            "IMDb suggestion index",
-            "TMDB source ID/detail lookup",
-            "TMDB IMDb external-ID lookup",
-            "TMDB multi-query title search",
-            "TVmaze direct IMDb/TVmaze-ID lookup",
-            "TVmaze series title search"
-          ],
-          "sourceDetail": null,
-          "nextAction": "retry_provider_metadata"
-        }
-      },
       {
         "name": "Picnic",
         "language": "malayalam",
@@ -10049,6 +10055,84 @@
             "TVmaze series title search"
           ],
           "sourceDetail": "https://mollywoodmovieclub.com/movie/1604/picnic",
+          "nextAction": "retry_provider_metadata"
+        }
+      },
+      {
+        "name": "Kireedam: Vilkkappetta Swapnangal",
+        "language": "malayalam",
+        "type": "series",
+        "ottDate": "2026-12-14",
+        "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+        "sources": [
+          "https://www.dailyott.in/"
+        ],
+        "platforms": [
+          "JioHotStar"
+        ],
+        "detail": null,
+        "sourceRecord": {
+          "_id": "6b1f520c151767eec2202818",
+          "title": "Kireedam: Vilkkappetta Swapnangal",
+          "platform": "JioHotStar",
+          "createdAt": "2026-12-14T02:18:52.713Z",
+          "genre": "Family, Drama",
+          "imdbRating": null,
+          "languages": [
+            "Malayalam"
+          ],
+          "original_language": "Malayalam",
+          "releaseDate": "2026-12-14",
+          "source_verified": true,
+          "type": "Series",
+          "updatedAt": "2026-12-14T02:19:53.048Z",
+          "posterUrl": "https://image.tmdb.org/t/p/w300/u4PzCIWiuGk8sKDVavJhZIaOwcE.jpg",
+          "votes": 1,
+          "verified": true
+        },
+        "resolverDiagnostics": {
+          "stage": "no_source_id_title_search_unresolved",
+          "sourceDetection": "detected",
+          "dateState": "confirmed_date",
+          "sourceIds": {
+            "tmdb": null,
+            "imdb": null,
+            "tvmaze": null
+          },
+          "candidateMatchesAtOrAbove85": 0,
+          "providerAttempts": [
+            {
+              "provider": "TMDB title search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "TVmaze title search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "IMDb title suggestion search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "IMDb suggestion index",
+              "status": "no_verified_candidate",
+              "queries": [
+                "Kireedam: Vilkkappetta Swapnangal",
+                "Kireedam"
+              ]
+            }
+          ],
+          "ambiguousProviderCandidates": null,
+          "ambiguousCandidateMatch": false,
+          "providersAttempted": [
+            "IMDb suggestion index",
+            "TMDB source ID/detail lookup",
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
+          ],
+          "sourceDetail": null,
           "nextAction": "retry_provider_metadata"
         }
       },
@@ -11427,16 +11511,14 @@
     {
       "source": "Vi weekly OTT calendar",
       "url": "https://www.myvi.in/blog/ott-releases-this-week",
-      "state": "no_confirmed_upcoming",
-      "records": 0,
-      "note": "Calendar section is present; no eligible future releases for the four tracked languages were found."
+      "state": "live",
+      "records": 4
     },
     {
       "source": "Vi Malayalam weekly OTT calendar",
       "url": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
-      "state": "no_confirmed_upcoming",
-      "records": 0,
-      "note": "Calendar section is present; no eligible future releases for the four tracked languages were found."
+      "state": "live",
+      "records": 1
     },
     {
       "source": "Vi monthly OTT calendar",
@@ -11568,7 +11650,7 @@
       "source": "Per-language source coverage",
       "url": "internal://source-coverage",
       "state": "partial",
-      "records": 124,
+      "records": 130,
       "languageCoverage": {
         "malayalam": {
           "checkedFeeds": 17,
@@ -11593,11 +11675,12 @@
           "failedSourceDomains": [
             "simplymollywood.com"
           ],
-          "sourcesWithRecords": 5,
+          "sourcesWithRecords": 6,
           "sourceDomainsWithRecords": [
             "cinebuds.com",
             "keralatv.in",
             "mollywoodmovieclub.com",
+            "myvi.in",
             "ottasia.com",
             "ottchecker.com"
           ],
@@ -11609,13 +11692,14 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "sourcesWithSeriesRecords": 3,
+          "sourcesWithSeriesRecords": 4,
           "sourceDomainsWithSeriesRecords": [
             "keralatv.in",
+            "myvi.in",
             "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 56,
+          "detectedRecords": 57,
           "coverageStatus": "partial",
           "sources": [
             {
@@ -11639,7 +11723,7 @@
             {
               "source": "Vi weekly OTT calendar",
               "url": "https://www.myvi.in/blog/ott-releases-this-week",
-              "state": "no_confirmed_upcoming",
+              "state": "live",
               "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
@@ -11648,11 +11732,11 @@
             {
               "source": "Vi Malayalam weekly OTT calendar",
               "url": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
-              "state": "no_confirmed_upcoming",
-              "languageState": "checked_no_records",
-              "records": 0,
+              "state": "live",
+              "languageState": "records_found",
+              "records": 1,
               "movieRecords": 0,
-              "seriesRecords": 0
+              "seriesRecords": 1
             },
             {
               "source": "Vi monthly OTT calendar",
@@ -11793,26 +11877,29 @@
             "ottclock.com"
           ],
           "failedSourceDomains": [],
-          "sourcesWithRecords": 4,
+          "sourcesWithRecords": 5,
           "sourceDomainsWithRecords": [
             "cinebuds.com",
             "keralatv.in",
+            "myvi.in",
             "ottasia.com",
             "ottchecker.com"
           ],
-          "sourcesWithMovieRecords": 4,
+          "sourcesWithMovieRecords": 5,
           "sourceDomainsWithMovieRecords": [
             "cinebuds.com",
             "keralatv.in",
+            "myvi.in",
             "ottasia.com",
             "ottchecker.com"
           ],
-          "sourcesWithSeriesRecords": 1,
+          "sourcesWithSeriesRecords": 2,
           "sourceDomainsWithSeriesRecords": [
+            "myvi.in",
             "ottchecker.com"
           ],
-          "detectedRecords": 22,
-          "coverageStatus": "partial",
+          "detectedRecords": 24,
+          "coverageStatus": "ok",
           "sources": [
             {
               "source": "Cinebuds upcoming calendar",
@@ -11835,11 +11922,11 @@
             {
               "source": "Vi weekly OTT calendar",
               "url": "https://www.myvi.in/blog/ott-releases-this-week",
-              "state": "no_confirmed_upcoming",
-              "languageState": "checked_no_records",
-              "records": 0,
-              "movieRecords": 0,
-              "seriesRecords": 0
+              "state": "live",
+              "languageState": "records_found",
+              "records": 2,
+              "movieRecords": 1,
+              "seriesRecords": 1
             },
             {
               "source": "Vi monthly OTT calendar",
@@ -11962,23 +12049,25 @@
             "ottclock.com"
           ],
           "failedSourceDomains": [],
-          "sourcesWithRecords": 4,
+          "sourcesWithRecords": 5,
           "sourceDomainsWithRecords": [
             "cinebuds.com",
             "keralatv.in",
+            "myvi.in",
             "ottasia.com",
             "ottchecker.com"
           ],
-          "sourcesWithMovieRecords": 4,
+          "sourcesWithMovieRecords": 5,
           "sourceDomainsWithMovieRecords": [
             "cinebuds.com",
             "keralatv.in",
+            "myvi.in",
             "ottasia.com",
             "ottchecker.com"
           ],
           "sourcesWithSeriesRecords": 0,
           "sourceDomainsWithSeriesRecords": [],
-          "detectedRecords": 24,
+          "detectedRecords": 25,
           "coverageStatus": "partial",
           "sources": [
             {
@@ -12002,10 +12091,10 @@
             {
               "source": "Vi weekly OTT calendar",
               "url": "https://www.myvi.in/blog/ott-releases-this-week",
-              "state": "no_confirmed_upcoming",
-              "languageState": "checked_no_records",
-              "records": 0,
-              "movieRecords": 0,
+              "state": "live",
+              "languageState": "records_found",
+              "records": 1,
+              "movieRecords": 1,
               "seriesRecords": 0
             },
             {
@@ -12130,15 +12219,17 @@
           "failedSourceDomains": [
             "filmibeat.com"
           ],
-          "sourcesWithRecords": 3,
+          "sourcesWithRecords": 4,
           "sourceDomainsWithRecords": [
             "keralatv.in",
+            "myvi.in",
             "ottasia.com",
             "ottchecker.com"
           ],
-          "sourcesWithMovieRecords": 3,
+          "sourcesWithMovieRecords": 4,
           "sourceDomainsWithMovieRecords": [
             "keralatv.in",
+            "myvi.in",
             "ottasia.com",
             "ottchecker.com"
           ],
@@ -12148,7 +12239,7 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 22,
+          "detectedRecords": 24,
           "coverageStatus": "partial",
           "sources": [
             {
@@ -12172,10 +12263,10 @@
             {
               "source": "Vi weekly OTT calendar",
               "url": "https://www.myvi.in/blog/ott-releases-this-week",
-              "state": "no_confirmed_upcoming",
-              "languageState": "checked_no_records",
-              "records": 0,
-              "movieRecords": 0,
+              "state": "live",
+              "languageState": "records_found",
+              "records": 2,
+              "movieRecords": 2,
               "seriesRecords": 0
             },
             {
@@ -12424,7 +12515,7 @@
       "url": "internal://source-coverage-gate",
       "state": "partial",
       "records": 0,
-      "error": "Fewer than two healthy independent publisher domains with actual title detections for: tamil, telugu"
+      "error": "Fewer than two healthy independent publisher domains with actual title detections for: telugu"
     }
   ],
   "sourceCoverage": {
@@ -12451,11 +12542,12 @@
       "failedSourceDomains": [
         "simplymollywood.com"
       ],
-      "sourcesWithRecords": 5,
+      "sourcesWithRecords": 6,
       "sourceDomainsWithRecords": [
         "cinebuds.com",
         "keralatv.in",
         "mollywoodmovieclub.com",
+        "myvi.in",
         "ottasia.com",
         "ottchecker.com"
       ],
@@ -12467,13 +12559,14 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "sourcesWithSeriesRecords": 3,
+      "sourcesWithSeriesRecords": 4,
       "sourceDomainsWithSeriesRecords": [
         "keralatv.in",
+        "myvi.in",
         "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 56,
+      "detectedRecords": 57,
       "coverageStatus": "partial",
       "sources": [
         {
@@ -12497,7 +12590,7 @@
         {
           "source": "Vi weekly OTT calendar",
           "url": "https://www.myvi.in/blog/ott-releases-this-week",
-          "state": "no_confirmed_upcoming",
+          "state": "live",
           "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
@@ -12506,11 +12599,11 @@
         {
           "source": "Vi Malayalam weekly OTT calendar",
           "url": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
-          "state": "no_confirmed_upcoming",
-          "languageState": "checked_no_records",
-          "records": 0,
+          "state": "live",
+          "languageState": "records_found",
+          "records": 1,
           "movieRecords": 0,
-          "seriesRecords": 0
+          "seriesRecords": 1
         },
         {
           "source": "Vi monthly OTT calendar",
@@ -12651,26 +12744,29 @@
         "ottclock.com"
       ],
       "failedSourceDomains": [],
-      "sourcesWithRecords": 4,
+      "sourcesWithRecords": 5,
       "sourceDomainsWithRecords": [
         "cinebuds.com",
         "keralatv.in",
+        "myvi.in",
         "ottasia.com",
         "ottchecker.com"
       ],
-      "sourcesWithMovieRecords": 4,
+      "sourcesWithMovieRecords": 5,
       "sourceDomainsWithMovieRecords": [
         "cinebuds.com",
         "keralatv.in",
+        "myvi.in",
         "ottasia.com",
         "ottchecker.com"
       ],
-      "sourcesWithSeriesRecords": 1,
+      "sourcesWithSeriesRecords": 2,
       "sourceDomainsWithSeriesRecords": [
+        "myvi.in",
         "ottchecker.com"
       ],
-      "detectedRecords": 22,
-      "coverageStatus": "partial",
+      "detectedRecords": 24,
+      "coverageStatus": "ok",
       "sources": [
         {
           "source": "Cinebuds upcoming calendar",
@@ -12693,11 +12789,11 @@
         {
           "source": "Vi weekly OTT calendar",
           "url": "https://www.myvi.in/blog/ott-releases-this-week",
-          "state": "no_confirmed_upcoming",
-          "languageState": "checked_no_records",
-          "records": 0,
-          "movieRecords": 0,
-          "seriesRecords": 0
+          "state": "live",
+          "languageState": "records_found",
+          "records": 2,
+          "movieRecords": 1,
+          "seriesRecords": 1
         },
         {
           "source": "Vi monthly OTT calendar",
@@ -12820,23 +12916,25 @@
         "ottclock.com"
       ],
       "failedSourceDomains": [],
-      "sourcesWithRecords": 4,
+      "sourcesWithRecords": 5,
       "sourceDomainsWithRecords": [
         "cinebuds.com",
         "keralatv.in",
+        "myvi.in",
         "ottasia.com",
         "ottchecker.com"
       ],
-      "sourcesWithMovieRecords": 4,
+      "sourcesWithMovieRecords": 5,
       "sourceDomainsWithMovieRecords": [
         "cinebuds.com",
         "keralatv.in",
+        "myvi.in",
         "ottasia.com",
         "ottchecker.com"
       ],
       "sourcesWithSeriesRecords": 0,
       "sourceDomainsWithSeriesRecords": [],
-      "detectedRecords": 24,
+      "detectedRecords": 25,
       "coverageStatus": "partial",
       "sources": [
         {
@@ -12860,10 +12958,10 @@
         {
           "source": "Vi weekly OTT calendar",
           "url": "https://www.myvi.in/blog/ott-releases-this-week",
-          "state": "no_confirmed_upcoming",
-          "languageState": "checked_no_records",
-          "records": 0,
-          "movieRecords": 0,
+          "state": "live",
+          "languageState": "records_found",
+          "records": 1,
+          "movieRecords": 1,
           "seriesRecords": 0
         },
         {
@@ -12988,15 +13086,17 @@
       "failedSourceDomains": [
         "filmibeat.com"
       ],
-      "sourcesWithRecords": 3,
+      "sourcesWithRecords": 4,
       "sourceDomainsWithRecords": [
         "keralatv.in",
+        "myvi.in",
         "ottasia.com",
         "ottchecker.com"
       ],
-      "sourcesWithMovieRecords": 3,
+      "sourcesWithMovieRecords": 4,
       "sourceDomainsWithMovieRecords": [
         "keralatv.in",
+        "myvi.in",
         "ottasia.com",
         "ottchecker.com"
       ],
@@ -13006,7 +13106,7 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 22,
+      "detectedRecords": 24,
       "coverageStatus": "partial",
       "sources": [
         {
@@ -13030,10 +13130,10 @@
         {
           "source": "Vi weekly OTT calendar",
           "url": "https://www.myvi.in/blog/ott-releases-this-week",
-          "state": "no_confirmed_upcoming",
-          "languageState": "checked_no_records",
-          "records": 0,
-          "movieRecords": 0,
+          "state": "live",
+          "languageState": "records_found",
+          "records": 2,
+          "movieRecords": 2,
           "seriesRecords": 0
         },
         {
