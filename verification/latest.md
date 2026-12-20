@@ -1,8 +1,8 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-21T02:17:07.539856+04:00 (Oman time)
+**Checked:** 2026-12-21T02:21:17.483607+04:00 (Oman time)
 **Overall stored outputs:** 3/4 passed
-**This run's scope:** addon — 0/1 passed
+**This run's scope:** epg — 1/1 passed
 
 | Output | Result |
 |---|---|
@@ -17,13 +17,13 @@
 - **PASS** public health endpoint: {"checkout": {"ready": false, "configured": false, "provider": "Bank Muscat", "amountMode": "provider-entered"}}
 
 ## Epg — PASS
-- **PASS** public status and freshness: {"revision": "4d8c5da7-00d5-4bbc-a679-7196d8d48016", "checked_utc": "2026-12-20T18:08:59.787771+00:00", "matched_ids": 601, "playlist_channel_ids": 822, "unresolved_ids": 221, "programmes": 67085}
-- **PASS** published XMLTV: {"bytes": 1775284, "channels": 601, "programmes": 67085}
+- **PASS** public status and freshness: {"revision": "49f0f2e7-38f4-4f40-b036-e699bff565c0", "checked_utc": "2026-12-20T22:19:50.801728+00:00", "matched_ids": 600, "playlist_channel_ids": 822, "unresolved_ids": 222, "programmes": 63900}
+- **PASS** published XMLTV: {"bytes": 1703004, "channels": 600, "programmes": 63900}
 - **PASS** Channel_Matching_Report.csv: {"rows": 822}
-- **PASS** Unresolved_Channels.csv: {"rows": 221}
-- **PASS** Source_Crosscheck_Report.csv: {"rows": 4445}
+- **PASS** Unresolved_Channels.csv: {"rows": 222}
+- **PASS** Source_Crosscheck_Report.csv: {"rows": 4262}
 - **PASS** Validation_Summary.json: {"keys": ["checked_utc", "playlist_url", "playlist_sha256", "playlist_channel_ids", "matched_ids", "unresolved_ids", "programmes", "sources_with_parsed_guides", "selected_source_counts", "programme_source_counts"]}
-- **PASS** Source_Health_Report.json: {"keys": ["airtel.xml", "ca.xml", "dishtv.xml", "free-epg.xml", "guide.xml", "jiotv.xml", "m3u-dishtv.xml", "open-india.xml", "pw.xml", "samsung-in.xml"]}
+- **PASS** Source_Health_Report.json: {"keys": ["airtel.xml", "ca.xml", "dishtv.xml", "free-epg.xml", "guide.xml", "jiotv.xml", "open-india.xml", "pw.xml", "samsung-in.xml", "sundirectgo.xml"]}
 
 ## Backdrops — PASS
 {
