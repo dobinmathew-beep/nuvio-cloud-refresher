@@ -1,8 +1,8 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-20T16:54:12.507212+04:00 (Oman time)
+**Checked:** 2026-12-20T17:54:19.587599+04:00 (Oman time)
 **Overall stored outputs:** 4/4 passed
-**This run's scope:** addon — 1/1 passed
+**This run's scope:** backdrops, reels — 2/2 passed
 
 | Output | Result |
 |---|---|
@@ -37,9 +37,9 @@
   "errors": [],
   "catalogHeads": {
     "hindi": "tt38354266",
+    "tamil": "tt41687980",
     "malayalam": "tt38781186",
-    "telugu": "tt33044571",
-    "tamil": "tt41687980"
+    "telugu": "tt33044571"
   }
 }
 
