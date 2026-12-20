@@ -1,27 +1,25 @@
 {
-  "checked_at": "2026-12-20T22:52:23.905380+04:00",
+  "checked_at": "2026-12-21T01:44:20.394706+04:00",
   "results": [
     {
       "component": "media",
-      "due": "2026-12-20T22:00:00+04:00",
-      "verification_error": "independent public verification failed: backdrops: HTTP Error 520: <none>",
-      "state": "stale-retry-cooldown"
+      "due": "2026-12-21T00:00:00+04:00",
+      "state": "catch-up-dispatched"
     },
     {
       "component": "addon",
-      "due": "2026-12-20T22:00:00+04:00",
-      "state": "fresh"
+      "due": "2026-12-21T00:00:00+04:00",
+      "verification_error": "public catalog health report is stale for the current cycle",
+      "state": "catch-up-dispatched"
     },
     {
       "component": "epg",
-      "due": "2026-12-20T22:00:00+04:00",
-      "state": "fresh"
+      "due": "2026-12-21T00:00:00+04:00",
+      "state": "catch-up-dispatched"
     }
   ],
   "errors": [
-    "media: independent public verification failed: backdrops: HTTP Error 520: <none>"
+    "addon: public catalog health report is stale for the current cycle"
   ],
-  "warnings": [
-    "media: overdue; recent attempt has not produced a valid current cycle"
-  ]
+  "warnings": []
 }
