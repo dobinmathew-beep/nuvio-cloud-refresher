@@ -1,14 +1,14 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-20T18:10:24.397798+04:00 (Oman time)
-**Overall stored outputs:** 4/4 passed
-**This run's scope:** epg — 1/1 passed
+**Checked:** 2026-12-20T22:08:39.074955+04:00 (Oman time)
+**Overall stored outputs:** 3/4 passed
+**This run's scope:** backdrops, reels — 1/2 passed
 
 | Output | Result |
 |---|---|
 | Addon | PASS |
 | Epg | PASS |
-| Backdrops | PASS |
+| Backdrops | FAIL |
 | Reels | PASS |
 
 ## Addon — PASS
@@ -25,23 +25,8 @@
 - **PASS** Validation_Summary.json: {"keys": ["checked_utc", "playlist_url", "playlist_sha256", "playlist_channel_ids", "matched_ids", "unresolved_ids", "programmes", "sources_with_parsed_guides", "selected_source_counts", "programme_source_counts"]}
 - **PASS** Source_Health_Report.json: {"keys": ["airtel.xml", "ca.xml", "dishtv.xml", "free-epg.xml", "guide.xml", "jiotv.xml", "m3u-dishtv.xml", "open-india.xml", "pw.xml", "samsung-in.xml"]}
 
-## Backdrops — PASS
-{
-  "day": "2026-12-20",
-  "statuses": 160,
-  "images": 16,
-  "states": {
-    "live": 160,
-    "cached": 0
-  },
-  "errors": [],
-  "catalogHeads": {
-    "hindi": "tt38354266",
-    "tamil": "tt41687980",
-    "malayalam": "tt38781186",
-    "telugu": "tt33044571"
-  }
-}
+## Backdrops — FAIL
+"HTTP Error 520: <none>"
 
 ## Reels — PASS
 - **PASS** hindi: 50.0

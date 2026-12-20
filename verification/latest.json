@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T18:10:24.397798+04:00",
+  "checked_at": "2026-12-20T22:08:39.074955+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
@@ -185,59 +185,21 @@
       ]
     },
     "backdrops": {
-      "status": "pass",
-      "checked_at": "2026-12-20T17:54:19.587599+04:00",
+      "status": "fail",
+      "checked_at": "2026-12-20T22:08:39.074955+04:00",
       "public_url": "https://dobin-nuvio-live-backdrops.quickfield138.chatgpt.site",
-      "details": {
-        "day": "2026-12-20",
-        "statuses": 160,
-        "images": 16,
-        "states": {
-          "live": 160,
-          "cached": 0
-        },
-        "errors": [],
-        "catalogHeads": {
-          "hindi": "tt38354266",
-          "tamil": "tt41687980",
-          "malayalam": "tt38781186",
-          "telugu": "tt33044571"
-        }
-      },
-      "base_verification_returncode": 0,
-      "base_errors": [],
-      "raw_catalog_heads": {
-        "hindi": {
-          "id": "tt38354266",
-          "name": "Chor Nikal Ke Bhaga 2"
-        },
-        "tamil": {
-          "id": "tt41687980",
-          "name": "Appa Kutty"
-        },
-        "malayalam": {
-          "id": "tt38781186",
-          "name": "Aghosham"
-        },
-        "telugu": {
-          "id": "tt33044571",
-          "name": "Aakasamlo Oka Tara"
-        }
-      },
-      "centre_layouts_checked": 120,
-      "centre_failures": [],
-      "method": "160 public layout/status checks, 16 JPEG checks, plus an unconditional independent raw-catalog first-movie comparison across all 120 movie and combined centre layouts"
+      "error": "HTTP Error 520: <none>"
     },
     "reels": {
       "status": "pass",
-      "checked_at": "2026-12-20T17:54:19.587599+04:00",
+      "checked_at": "2026-12-20T22:08:39.074955+04:00",
       "public_url": "https://dobin-nuvio-star-cards.quickfield138.chatgpt.site",
       "reels": [
         {
           "language": "hindi",
           "status": "pass",
-          "bytes": 6903682,
-          "sha256": "9a138dc310a1359df093aeff8d6c3c3b4d1c5dd27da1efc95d1541b538747a67",
+          "bytes": 6903699,
+          "sha256": "ed7f42fdd72af94743d4bbacd26a29d1f1ccbc3a02ded344a5f5a742b9e1a1ce",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -262,8 +224,8 @@
         {
           "language": "tamil",
           "status": "pass",
-          "bytes": 6904528,
-          "sha256": "9b4e4b2bb0ad7159b1647e10ee2ff3491a3f398d2b535f1c6c7f324acc532b1f",
+          "bytes": 6905051,
+          "sha256": "16fed70ab63811ba41639cd0982ff64847535c4c414ddb8aa09ef5cec1a1a4ad",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -288,8 +250,8 @@
         {
           "language": "malayalam",
           "status": "pass",
-          "bytes": 6900008,
-          "sha256": "a9e6c7742bdd448cc1a37422d03f787eb0bcc022b97905822b47602caa30a582",
+          "bytes": 6899745,
+          "sha256": "40b1f77333e3432f53883faccf6d2d6d2e0a50e339ed83d6b92d2984692e8102",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -314,8 +276,8 @@
         {
           "language": "telugu",
           "status": "pass",
-          "bytes": 6898234,
-          "sha256": "d9642be8eea2bcd3cf42b4b5307143df072150c7434817fdce2fc209ee40eed8",
+          "bytes": 6898052,
+          "sha256": "31e2b22a3475b732c09fa12ad88fd612382794f7951a7ff1a7b843770bdef904",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -342,16 +304,17 @@
     }
   },
   "summary": {
-    "passed": 4,
+    "passed": 3,
     "total": 4,
-    "status": "pass"
+    "status": "fail"
   },
   "scope": {
     "outputs": [
-      "epg"
+      "backdrops",
+      "reels"
     ],
     "passed": 1,
-    "total": 1,
-    "status": "pass"
+    "total": 2,
+    "status": "fail"
   }
 }
