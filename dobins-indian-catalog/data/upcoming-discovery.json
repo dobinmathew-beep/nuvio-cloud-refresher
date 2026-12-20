@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-21T01:45:00.385799+04:00",
+  "generatedAt": "2026-12-21T02:08:15.972701+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
-    "total": 20,
+    "total": 22,
     "byLanguage": {
       "malayalam": 8,
-      "tamil": 2,
+      "tamil": 3,
       "hindi": 7,
-      "telugu": 3
+      "telugu": 4
     },
     "byType": {
       "series": 7,
-      "movie": 13
+      "movie": 15
     },
     "byMatchState": {
-      "published": 18,
-      "unmatched": 2
+      "published": 19,
+      "unmatched": 3
     },
     "bySource": {
       "https://www.myvi.in/blog/malayalam-ott-releases-this-week": 1,
@@ -23,7 +23,8 @@
       "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/ta_series.json": 1,
       "https://v3-cinemeta.strem.io/": 1,
       "https://www.themoviedb.org/tv/301070": 1,
-      "https://ottasia.com/ott-releases-this-week?country=IN": 14,
+      "https://ottasia.com/ott-releases-this-week?country=IN": 10,
+      "https://cinebuds.com/ott-releases-this-week/": 6,
       "https://www.keralatv.in/channel/ott/": 4
     }
   },
@@ -164,13 +165,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1395907"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -219,13 +214,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1779591"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -253,13 +242,14 @@
       "type": "movie",
       "releaseDate": "2026-12-24",
       "platforms": [
+        "Netflix",
         "Theatrical"
       ],
       "sources": [
-        "https://ottasia.com/ott-releases-this-week?country=IN"
+        "https://cinebuds.com/ott-releases-this-week/"
       ],
       "confirmed": true,
-      "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
+      "releaseDateBasis": "confirmed announcement",
       "detail": "https://ottasia.com/title/movie/1704200/hail-mary?country=IN",
       "matchId": "tt44090225",
       "matchState": "published",
@@ -276,13 +266,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tt44090225"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -309,12 +293,14 @@
       "language": "malayalam",
       "type": "movie",
       "releaseDate": "2026-12-24",
-      "platforms": [],
+      "platforms": [
+        "Sun NXT"
+      ],
       "sources": [
-        "https://ottasia.com/ott-releases-this-week?country=IN"
+        "https://cinebuds.com/ott-releases-this-week/"
       ],
       "confirmed": true,
-      "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
+      "releaseDateBasis": "confirmed announcement",
       "detail": "https://ottasia.com/title/movie/1244547/udumbanchola-vision?country=IN",
       "matchId": "tmdb:1244547",
       "matchState": "published",
@@ -331,13 +317,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1244547"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -360,18 +340,104 @@
       "catalog": "dobins_ml_movie"
     },
     {
+      "title": "Once More",
+      "language": "tamil",
+      "type": "movie",
+      "releaseDate": "2026-12-24",
+      "platforms": [
+        "SonyLIV"
+      ],
+      "sources": [
+        "https://cinebuds.com/ott-releases-this-week/"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "confirmed announcement",
+      "detail": "https://cinebuds.com/movies/once-more/",
+      "matchId": null,
+      "matchState": "unmatched",
+      "matchReason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+      "metadataComplete": false,
+      "metadataSource": null,
+      "resolverDiagnostics": {
+        "stage": "ambiguous_candidate_match",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "ambiguous",
+            "candidateIds": [
+              "tt32758159",
+              "tt0095097",
+              "tt0364571"
+            ]
+          }
+        ],
+        "ambiguousProviderCandidates": {
+          "provider": "IMDb suggestion index",
+          "candidateIds": [
+            "tt32758159",
+            "tt0095097",
+            "tt0364571"
+          ],
+          "scores": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "ambiguousCandidateMatch": true,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://cinebuds.com/movies/once-more/",
+        "nextAction": "retry_provider_metadata"
+      },
+      "metadataFields": {
+        "poster": false,
+        "description": false,
+        "genres": false,
+        "releaseInfo": false
+      },
+      "catalog": null
+    },
+    {
       "title": "Bachelor Party D'eux",
       "language": "malayalam",
       "type": "movie",
       "releaseDate": "2026-12-25",
       "platforms": [
+        "ZEE5",
         "Theatrical"
       ],
       "sources": [
-        "https://ottasia.com/ott-releases-this-week?country=IN"
+        "https://cinebuds.com/ott-releases-this-week/"
       ],
       "confirmed": true,
-      "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
+      "releaseDateBasis": "confirmed announcement",
       "detail": "https://ottasia.com/title/movie/1533928/bachelor-party-deux?country=IN",
       "matchId": "tmdb:1533928",
       "matchState": "published",
@@ -388,13 +454,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1533928"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -422,13 +482,14 @@
       "type": "movie",
       "releaseDate": "2026-12-25",
       "platforms": [
+        "Netflix",
         "Theatrical"
       ],
       "sources": [
-        "https://ottasia.com/ott-releases-this-week?country=IN"
+        "https://cinebuds.com/ott-releases-this-week/"
       ],
       "confirmed": true,
-      "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
+      "releaseDateBasis": "confirmed announcement",
       "detail": "https://ottasia.com/title/movie/1179380/cosmic-samson?country=IN",
       "matchId": "tmdb:1179380",
       "matchState": "published",
@@ -445,13 +506,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1179380"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -472,6 +527,57 @@
         "releaseInfo": true
       },
       "catalog": "dobins_ml_movie"
+    },
+    {
+      "title": "AOT – Aakasamlo Oka Tara",
+      "language": "telugu",
+      "type": "movie",
+      "releaseDate": "2026-12-25",
+      "platforms": [
+        "Netflix"
+      ],
+      "sources": [
+        "https://cinebuds.com/ott-releases-this-week/"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "confirmed announcement",
+      "detail": "https://cinebuds.com/movies/aot-aakasamlo-oka-tara/",
+      "matchId": "tmdb:1322273",
+      "matchState": "published",
+      "matchReason": "TMDB multi-query title search + verified detail page",
+      "metadataComplete": true,
+      "metadataSource": "https://www.themoviedb.org/movie/1322273",
+      "resolverDiagnostics": {
+        "stage": "published",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 1,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://cinebuds.com/movies/aot-aakasamlo-oka-tara/",
+        "nextAction": "none"
+      },
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_te_movie"
     },
     {
       "title": "Aakasamlo Oka Tara",
@@ -500,13 +606,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1322273"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -555,51 +655,9 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "matched",
-            "id": "tt1647985"
-          }
-        ],
-        "ambiguousProviderCandidates": {
-          "provider": "TMDB title search",
-          "candidates": [
-            {
-              "id": "16932",
-              "score": 100.0
-            },
-            {
-              "id": "1378473",
-              "score": 100.0
-            },
-            {
-              "id": "1358462",
-              "score": 100.0
-            },
-            {
-              "id": "1770129",
-              "score": 100.0
-            },
-            {
-              "id": "1371782",
-              "score": 100.0
-            }
-          ]
-        },
-        "ambiguousCandidateMatch": true,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -637,7 +695,7 @@
       "metadataComplete": false,
       "metadataSource": null,
       "resolverDiagnostics": {
-        "stage": "ambiguous_candidate_match",
+        "stage": "source_id_found_provider_verification_failed",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -646,44 +704,9 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "ambiguous",
-            "candidateIds": [
-              "tt0087414",
-              "tt0070183"
-            ]
-          }
-        ],
-        "ambiguousProviderCandidates": {
-          "provider": "IMDb suggestion index",
-          "candidateIds": [
-            "tt0087414",
-            "tt0070183"
-          ],
-          "scores": [
-            100.0,
-            100.0
-          ]
-        },
-        "ambiguousCandidateMatch": true,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -730,13 +753,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1789518"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -785,13 +802,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1837082"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -843,25 +854,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "matched",
-            "id": "tt51226723"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -913,13 +906,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:345606"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -970,13 +957,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:343961"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1027,29 +1008,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "no_verified_candidate",
-            "queries": [
-              "From Brown to Bandar: 7 Hindi Crime Thrillers and Series That Defined Zee 5 in 2026",
-              "From Brown to Bandar",
-              "From Brown to Bandar: 7 Hindi Crime Thrillers and Series That Defined Zee 5 in"
-            ]
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1151,29 +1110,9 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "matched",
-            "id": "tmdb:1544033"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
-        "ambiguousProviderCandidates": {
-          "provider": "IMDb title suggestion",
-          "candidateIds": [
-            "tt38226479",
-            "tt4000582"
-          ]
-        },
-        "ambiguousCandidateMatch": true,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -10007,7 +9946,7 @@
           "source": "https://mollywoodmovieclub.com/theatre"
         },
         "resolverDiagnostics": {
-          "stage": "ambiguous_candidate_match",
+          "stage": "no_source_id_title_search_unresolved",
           "sourceDetection": "detected",
           "dateState": "confirmed_date",
           "sourceIds": {
@@ -10016,53 +9955,9 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "Picnic"
-              ]
-            }
-          ],
-          "ambiguousProviderCandidates": {
-            "provider": "TMDB title search",
-            "candidates": [
-              {
-                "id": "40886",
-                "score": 100.0
-              },
-              {
-                "id": "39940",
-                "score": 100.0
-              },
-              {
-                "id": "318602",
-                "score": 100.0
-              },
-              {
-                "id": "666700",
-                "score": 100.0
-              },
-              {
-                "id": "556958",
-                "score": 100.0
-              }
-            ]
-          },
-          "ambiguousCandidateMatch": true,
+          "providerAttempts": [],
+          "ambiguousProviderCandidates": null,
+          "ambiguousCandidateMatch": false,
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
@@ -10117,28 +10012,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "Kireedam: Vilkkappetta Swapnangal",
-                "Kireedam"
-              ]
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -10173,7 +10047,7 @@
           "source": "https://mollywoodmovieclub.com/theatre"
         },
         "resolverDiagnostics": {
-          "stage": "ambiguous_candidate_match",
+          "stage": "no_source_id_title_search_unresolved",
           "sourceDetection": "detected",
           "dateState": "confirmed_date",
           "sourceIds": {
@@ -10182,53 +10056,9 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "Ruby"
-              ]
-            }
-          ],
-          "ambiguousProviderCandidates": {
-            "provider": "TMDB title search",
-            "candidates": [
-              {
-                "id": "70709",
-                "score": 100.0
-              },
-              {
-                "id": "1816829",
-                "score": 100.0
-              },
-              {
-                "id": "85695",
-                "score": 100.0
-              },
-              {
-                "id": "687273",
-                "score": 100.0
-              },
-              {
-                "id": "1405296",
-                "score": 100.0
-              }
-            ]
-          },
-          "ambiguousCandidateMatch": true,
+          "providerAttempts": [],
+          "ambiguousProviderCandidates": null,
+          "ambiguousCandidateMatch": false,
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
@@ -10281,27 +10111,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "Cyber"
-              ]
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -10355,27 +10165,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "KrishnaGadha"
-              ]
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -10430,27 +10220,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "Durga"
-              ]
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -10504,20 +10274,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -10572,20 +10329,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -10639,20 +10383,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -10706,20 +10437,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -10865,20 +10583,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -10933,27 +10638,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "Shadow Play"
-              ]
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -11021,7 +10706,7 @@
           "verified": true
         },
         "resolverDiagnostics": {
-          "stage": "ambiguous_candidate_match",
+          "stage": "source_id_found_provider_verification_failed",
           "sourceDetection": "detected",
           "dateState": "confirmed_date",
           "sourceIds": {
@@ -11030,45 +10715,9 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "Gu"
-              ]
-            }
-          ],
-          "ambiguousProviderCandidates": {
-            "provider": "TMDB title search",
-            "candidates": [
-              {
-                "id": "1288349",
-                "score": 100.0
-              },
-              {
-                "id": "612685",
-                "score": 100.0
-              }
-            ]
-          },
-          "ambiguousCandidateMatch": true,
+          "providerAttempts": [],
+          "ambiguousProviderCandidates": null,
+          "ambiguousCandidateMatch": false,
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
@@ -11166,7 +10815,7 @@
           "verified": true
         },
         "resolverDiagnostics": {
-          "stage": "ambiguous_candidate_match",
+          "stage": "source_id_found_provider_verification_failed",
           "sourceDetection": "detected",
           "dateState": "confirmed_date",
           "sourceIds": {
@@ -11175,49 +10824,9 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "Spa"
-              ]
-            }
-          ],
-          "ambiguousProviderCandidates": {
-            "provider": "TMDB title search",
-            "candidates": [
-              {
-                "id": "1586776",
-                "score": 100.0
-              },
-              {
-                "id": "1277970",
-                "score": 100.0
-              },
-              {
-                "id": "570479",
-                "score": 100.0
-              }
-            ]
-          },
-          "ambiguousCandidateMatch": true,
+          "providerAttempts": [],
+          "ambiguousProviderCandidates": null,
+          "ambiguousCandidateMatch": false,
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
@@ -11261,7 +10870,7 @@
           "verified": true
         },
         "resolverDiagnostics": {
-          "stage": "ambiguous_candidate_match",
+          "stage": "no_source_id_title_search_unresolved",
           "sourceDetection": "detected",
           "dateState": "confirmed_date",
           "sourceIds": {
@@ -11270,40 +10879,9 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "ambiguous",
-              "candidateIds": [
-                "tt40430802",
-                "tt0112846"
-              ]
-            }
-          ],
-          "ambiguousProviderCandidates": {
-            "provider": "IMDb suggestion index",
-            "candidateIds": [
-              "tt40430802",
-              "tt0112846"
-            ],
-            "scores": [
-              100.0,
-              100.0
-            ]
-          },
-          "ambiguousCandidateMatch": true,
+          "providerAttempts": [],
+          "ambiguousProviderCandidates": null,
+          "ambiguousCandidateMatch": false,
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
@@ -11372,32 +10950,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched_missing_poster",
-              "id": "tmdb:1686468"
-            },
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "Iruniram"
-              ]
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -11443,7 +10996,7 @@
           "verified": true
         },
         "resolverDiagnostics": {
-          "stage": "ambiguous_candidate_match",
+          "stage": "no_source_id_title_search_unresolved",
           "sourceDetection": "detected",
           "dateState": "confirmed_date",
           "sourceIds": {
@@ -11452,40 +11005,9 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "ambiguous",
-              "candidateIds": [
-                "tt34733903",
-                "tt0953605"
-              ]
-            }
-          ],
-          "ambiguousProviderCandidates": {
-            "provider": "IMDb suggestion index",
-            "candidateIds": [
-              "tt34733903",
-              "tt0953605"
-            ],
-            "scores": [
-              100.0,
-              100.0
-            ]
-          },
-          "ambiguousCandidateMatch": true,
+          "providerAttempts": [],
+          "ambiguousProviderCandidates": null,
+          "ambiguousCandidateMatch": false,
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
@@ -11509,15 +11031,15 @@
     },
     {
       "source": "Cinebuds",
-      "state": "cached",
-      "error": "Source unavailable: https://cinebuds.com/ott-release-dates/"
+      "url": "https://cinebuds.com/ott-release-dates/",
+      "state": "live",
+      "records": 38
     },
     {
       "source": "Cinebuds upcoming calendar",
       "url": "https://cinebuds.com/ott-releases-this-week/",
-      "state": "failed",
-      "records": 0,
-      "error": "Source unavailable: https://cinebuds.com/ott-releases-this-week/"
+      "state": "live",
+      "records": 6
     },
     {
       "source": "OTTASIA confirmed calendar",
@@ -11561,9 +11083,9 @@
     {
       "source": "Indian Movie Reviews OTT calendar",
       "url": "https://indianmoviereviews.com/ott-releases/",
-      "state": "failed",
+      "state": "no_confirmed_upcoming",
       "records": 0,
-      "error": "Source unavailable: https://indianmoviereviews.com/ott-releases/"
+      "note": "Calendar section is present; no eligible future releases for the four tracked languages were found."
     },
     {
       "source": "OTTClock confirmed upcoming calendar",
@@ -11633,9 +11155,9 @@
     {
       "source": "Malayalam Movie Hub theatrical calendar",
       "url": "https://malayalammoviehub.com/upcoming",
-      "state": "failed",
+      "state": "no_confirmed_upcoming",
       "records": 0,
-      "error": "Source unavailable: https://malayalammoviehub.com/upcoming"
+      "note": "Calendar section is present; no eligible future releases for the four tracked languages were found."
     },
     {
       "source": "Mollywood Movie Club theatrical calendar",
@@ -11667,19 +11189,21 @@
       "source": "Per-language source coverage",
       "url": "internal://source-coverage",
       "state": "partial",
-      "records": 117,
+      "records": 127,
       "languageCoverage": {
         "malayalam": {
           "checkedFeeds": 17,
           "checkedSources": 14,
-          "healthySources": 11,
-          "failedSources": 3,
+          "healthySources": 13,
+          "failedSources": 1,
           "healthySourceDomains": [
             "api.tvmaze.com",
             "cinebuds.com",
             "dailyott.in",
             "filmibeat.com",
+            "indianmoviereviews.com",
             "keralatv.in",
+            "malayalammoviehub.com",
             "mollywoodmovieclub.com",
             "myvi.in",
             "newindianmovies.com",
@@ -11688,20 +11212,20 @@
             "ottclock.com"
           ],
           "failedSourceDomains": [
-            "indianmoviereviews.com",
-            "malayalammoviehub.com",
             "simplymollywood.com"
           ],
-          "sourcesWithRecords": 5,
+          "sourcesWithRecords": 6,
           "sourceDomainsWithRecords": [
+            "cinebuds.com",
             "keralatv.in",
             "mollywoodmovieclub.com",
             "myvi.in",
             "ottasia.com",
             "ottchecker.com"
           ],
-          "sourcesWithMovieRecords": 4,
+          "sourcesWithMovieRecords": 5,
           "sourceDomainsWithMovieRecords": [
+            "cinebuds.com",
             "keralatv.in",
             "mollywoodmovieclub.com",
             "ottasia.com",
@@ -11714,16 +11238,16 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 49,
+          "detectedRecords": 57,
           "coverageStatus": "partial",
           "sources": [
             {
               "source": "Cinebuds upcoming calendar",
               "url": "https://cinebuds.com/ott-releases-this-week/",
-              "state": "failed",
-              "languageState": "failed",
-              "records": 0,
-              "movieRecords": 0,
+              "state": "live",
+              "languageState": "records_found",
+              "records": 4,
+              "movieRecords": 4,
               "seriesRecords": 0
             },
             {
@@ -11731,8 +11255,8 @@
               "url": "https://ottasia.com/ott-releases-this-week?country=IN",
               "state": "live",
               "languageState": "records_found",
-              "records": 5,
-              "movieRecords": 4,
+              "records": 9,
+              "movieRecords": 8,
               "seriesRecords": 1
             },
             {
@@ -11783,8 +11307,8 @@
             {
               "source": "Indian Movie Reviews OTT calendar",
               "url": "https://indianmoviereviews.com/ott-releases/",
-              "state": "failed",
-              "languageState": "failed",
+              "state": "no_confirmed_upcoming",
+              "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
               "seriesRecords": 0
@@ -11828,8 +11352,8 @@
             {
               "source": "Malayalam Movie Hub theatrical calendar",
               "url": "https://malayalammoviehub.com/upcoming",
-              "state": "failed",
-              "languageState": "failed",
+              "state": "no_confirmed_upcoming",
+              "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
               "seriesRecords": 0
@@ -11875,13 +11399,14 @@
         "tamil": {
           "checkedFeeds": 14,
           "checkedSources": 12,
-          "healthySources": 11,
-          "failedSources": 1,
+          "healthySources": 12,
+          "failedSources": 0,
           "healthySourceDomains": [
             "api.tvmaze.com",
             "cinebuds.com",
             "dailyott.in",
             "filmibeat.com",
+            "indianmoviereviews.com",
             "keralatv.in",
             "mollywoodmovieclub.com",
             "myvi.in",
@@ -11890,17 +11415,17 @@
             "ottchecker.com",
             "ottclock.com"
           ],
-          "failedSourceDomains": [
-            "indianmoviereviews.com"
-          ],
-          "sourcesWithRecords": 3,
+          "failedSourceDomains": [],
+          "sourcesWithRecords": 4,
           "sourceDomainsWithRecords": [
+            "cinebuds.com",
             "keralatv.in",
             "myvi.in",
             "ottchecker.com"
           ],
-          "sourcesWithMovieRecords": 2,
+          "sourcesWithMovieRecords": 3,
           "sourceDomainsWithMovieRecords": [
+            "cinebuds.com",
             "keralatv.in",
             "ottchecker.com"
           ],
@@ -11909,16 +11434,16 @@
             "myvi.in",
             "ottchecker.com"
           ],
-          "detectedRecords": 21,
-          "coverageStatus": "partial",
+          "detectedRecords": 22,
+          "coverageStatus": "ok",
           "sources": [
             {
               "source": "Cinebuds upcoming calendar",
               "url": "https://cinebuds.com/ott-releases-this-week/",
-              "state": "failed",
-              "languageState": "failed",
-              "records": 0,
-              "movieRecords": 0,
+              "state": "live",
+              "languageState": "records_found",
+              "records": 1,
+              "movieRecords": 1,
               "seriesRecords": 0
             },
             {
@@ -11960,8 +11485,8 @@
             {
               "source": "Indian Movie Reviews OTT calendar",
               "url": "https://indianmoviereviews.com/ott-releases/",
-              "state": "failed",
-              "languageState": "failed",
+              "state": "no_confirmed_upcoming",
+              "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
               "seriesRecords": 0
@@ -12043,13 +11568,14 @@
         "telugu": {
           "checkedFeeds": 14,
           "checkedSources": 12,
-          "healthySources": 11,
-          "failedSources": 1,
+          "healthySources": 12,
+          "failedSources": 0,
           "healthySourceDomains": [
             "api.tvmaze.com",
             "cinebuds.com",
             "dailyott.in",
             "filmibeat.com",
+            "indianmoviereviews.com",
             "keralatv.in",
             "mollywoodmovieclub.com",
             "myvi.in",
@@ -12058,33 +11584,33 @@
             "ottchecker.com",
             "ottclock.com"
           ],
-          "failedSourceDomains": [
-            "indianmoviereviews.com"
-          ],
-          "sourcesWithRecords": 3,
+          "failedSourceDomains": [],
+          "sourcesWithRecords": 4,
           "sourceDomainsWithRecords": [
+            "cinebuds.com",
             "keralatv.in",
             "ottasia.com",
             "ottchecker.com"
           ],
-          "sourcesWithMovieRecords": 3,
+          "sourcesWithMovieRecords": 4,
           "sourceDomainsWithMovieRecords": [
+            "cinebuds.com",
             "keralatv.in",
             "ottasia.com",
             "ottchecker.com"
           ],
           "sourcesWithSeriesRecords": 0,
           "sourceDomainsWithSeriesRecords": [],
-          "detectedRecords": 23,
+          "detectedRecords": 24,
           "coverageStatus": "partial",
           "sources": [
             {
               "source": "Cinebuds upcoming calendar",
               "url": "https://cinebuds.com/ott-releases-this-week/",
-              "state": "failed",
-              "languageState": "failed",
-              "records": 0,
-              "movieRecords": 0,
+              "state": "live",
+              "languageState": "records_found",
+              "records": 1,
+              "movieRecords": 1,
               "seriesRecords": 0
             },
             {
@@ -12126,8 +11652,8 @@
             {
               "source": "Indian Movie Reviews OTT calendar",
               "url": "https://indianmoviereviews.com/ott-releases/",
-              "state": "failed",
-              "languageState": "failed",
+              "state": "no_confirmed_upcoming",
+              "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
               "seriesRecords": 0
@@ -12209,12 +11735,13 @@
         "hindi": {
           "checkedFeeds": 14,
           "checkedSources": 12,
-          "healthySources": 10,
-          "failedSources": 2,
+          "healthySources": 11,
+          "failedSources": 1,
           "healthySourceDomains": [
             "api.tvmaze.com",
             "cinebuds.com",
             "dailyott.in",
+            "indianmoviereviews.com",
             "keralatv.in",
             "mollywoodmovieclub.com",
             "myvi.in",
@@ -12224,8 +11751,7 @@
             "ottclock.com"
           ],
           "failedSourceDomains": [
-            "filmibeat.com",
-            "indianmoviereviews.com"
+            "filmibeat.com"
           ],
           "sourcesWithRecords": 4,
           "sourceDomainsWithRecords": [
@@ -12253,8 +11779,8 @@
             {
               "source": "Cinebuds upcoming calendar",
               "url": "https://cinebuds.com/ott-releases-this-week/",
-              "state": "failed",
-              "languageState": "failed",
+              "state": "live",
+              "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
               "seriesRecords": 0
@@ -12298,8 +11824,8 @@
             {
               "source": "Indian Movie Reviews OTT calendar",
               "url": "https://indianmoviereviews.com/ott-releases/",
-              "state": "failed",
-              "languageState": "failed",
+              "state": "no_confirmed_upcoming",
+              "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
               "seriesRecords": 0
@@ -12530,14 +12056,16 @@
     "malayalam": {
       "checkedFeeds": 17,
       "checkedSources": 14,
-      "healthySources": 11,
-      "failedSources": 3,
+      "healthySources": 13,
+      "failedSources": 1,
       "healthySourceDomains": [
         "api.tvmaze.com",
         "cinebuds.com",
         "dailyott.in",
         "filmibeat.com",
+        "indianmoviereviews.com",
         "keralatv.in",
+        "malayalammoviehub.com",
         "mollywoodmovieclub.com",
         "myvi.in",
         "newindianmovies.com",
@@ -12546,20 +12074,20 @@
         "ottclock.com"
       ],
       "failedSourceDomains": [
-        "indianmoviereviews.com",
-        "malayalammoviehub.com",
         "simplymollywood.com"
       ],
-      "sourcesWithRecords": 5,
+      "sourcesWithRecords": 6,
       "sourceDomainsWithRecords": [
+        "cinebuds.com",
         "keralatv.in",
         "mollywoodmovieclub.com",
         "myvi.in",
         "ottasia.com",
         "ottchecker.com"
       ],
-      "sourcesWithMovieRecords": 4,
+      "sourcesWithMovieRecords": 5,
       "sourceDomainsWithMovieRecords": [
+        "cinebuds.com",
         "keralatv.in",
         "mollywoodmovieclub.com",
         "ottasia.com",
@@ -12572,16 +12100,16 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 49,
+      "detectedRecords": 57,
       "coverageStatus": "partial",
       "sources": [
         {
           "source": "Cinebuds upcoming calendar",
           "url": "https://cinebuds.com/ott-releases-this-week/",
-          "state": "failed",
-          "languageState": "failed",
-          "records": 0,
-          "movieRecords": 0,
+          "state": "live",
+          "languageState": "records_found",
+          "records": 4,
+          "movieRecords": 4,
           "seriesRecords": 0
         },
         {
@@ -12589,8 +12117,8 @@
           "url": "https://ottasia.com/ott-releases-this-week?country=IN",
           "state": "live",
           "languageState": "records_found",
-          "records": 5,
-          "movieRecords": 4,
+          "records": 9,
+          "movieRecords": 8,
           "seriesRecords": 1
         },
         {
@@ -12641,8 +12169,8 @@
         {
           "source": "Indian Movie Reviews OTT calendar",
           "url": "https://indianmoviereviews.com/ott-releases/",
-          "state": "failed",
-          "languageState": "failed",
+          "state": "no_confirmed_upcoming",
+          "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
           "seriesRecords": 0
@@ -12686,8 +12214,8 @@
         {
           "source": "Malayalam Movie Hub theatrical calendar",
           "url": "https://malayalammoviehub.com/upcoming",
-          "state": "failed",
-          "languageState": "failed",
+          "state": "no_confirmed_upcoming",
+          "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
           "seriesRecords": 0
@@ -12733,13 +12261,14 @@
     "tamil": {
       "checkedFeeds": 14,
       "checkedSources": 12,
-      "healthySources": 11,
-      "failedSources": 1,
+      "healthySources": 12,
+      "failedSources": 0,
       "healthySourceDomains": [
         "api.tvmaze.com",
         "cinebuds.com",
         "dailyott.in",
         "filmibeat.com",
+        "indianmoviereviews.com",
         "keralatv.in",
         "mollywoodmovieclub.com",
         "myvi.in",
@@ -12748,17 +12277,17 @@
         "ottchecker.com",
         "ottclock.com"
       ],
-      "failedSourceDomains": [
-        "indianmoviereviews.com"
-      ],
-      "sourcesWithRecords": 3,
+      "failedSourceDomains": [],
+      "sourcesWithRecords": 4,
       "sourceDomainsWithRecords": [
+        "cinebuds.com",
         "keralatv.in",
         "myvi.in",
         "ottchecker.com"
       ],
-      "sourcesWithMovieRecords": 2,
+      "sourcesWithMovieRecords": 3,
       "sourceDomainsWithMovieRecords": [
+        "cinebuds.com",
         "keralatv.in",
         "ottchecker.com"
       ],
@@ -12767,16 +12296,16 @@
         "myvi.in",
         "ottchecker.com"
       ],
-      "detectedRecords": 21,
-      "coverageStatus": "partial",
+      "detectedRecords": 22,
+      "coverageStatus": "ok",
       "sources": [
         {
           "source": "Cinebuds upcoming calendar",
           "url": "https://cinebuds.com/ott-releases-this-week/",
-          "state": "failed",
-          "languageState": "failed",
-          "records": 0,
-          "movieRecords": 0,
+          "state": "live",
+          "languageState": "records_found",
+          "records": 1,
+          "movieRecords": 1,
           "seriesRecords": 0
         },
         {
@@ -12818,8 +12347,8 @@
         {
           "source": "Indian Movie Reviews OTT calendar",
           "url": "https://indianmoviereviews.com/ott-releases/",
-          "state": "failed",
-          "languageState": "failed",
+          "state": "no_confirmed_upcoming",
+          "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
           "seriesRecords": 0
@@ -12901,13 +12430,14 @@
     "telugu": {
       "checkedFeeds": 14,
       "checkedSources": 12,
-      "healthySources": 11,
-      "failedSources": 1,
+      "healthySources": 12,
+      "failedSources": 0,
       "healthySourceDomains": [
         "api.tvmaze.com",
         "cinebuds.com",
         "dailyott.in",
         "filmibeat.com",
+        "indianmoviereviews.com",
         "keralatv.in",
         "mollywoodmovieclub.com",
         "myvi.in",
@@ -12916,33 +12446,33 @@
         "ottchecker.com",
         "ottclock.com"
       ],
-      "failedSourceDomains": [
-        "indianmoviereviews.com"
-      ],
-      "sourcesWithRecords": 3,
+      "failedSourceDomains": [],
+      "sourcesWithRecords": 4,
       "sourceDomainsWithRecords": [
+        "cinebuds.com",
         "keralatv.in",
         "ottasia.com",
         "ottchecker.com"
       ],
-      "sourcesWithMovieRecords": 3,
+      "sourcesWithMovieRecords": 4,
       "sourceDomainsWithMovieRecords": [
+        "cinebuds.com",
         "keralatv.in",
         "ottasia.com",
         "ottchecker.com"
       ],
       "sourcesWithSeriesRecords": 0,
       "sourceDomainsWithSeriesRecords": [],
-      "detectedRecords": 23,
+      "detectedRecords": 24,
       "coverageStatus": "partial",
       "sources": [
         {
           "source": "Cinebuds upcoming calendar",
           "url": "https://cinebuds.com/ott-releases-this-week/",
-          "state": "failed",
-          "languageState": "failed",
-          "records": 0,
-          "movieRecords": 0,
+          "state": "live",
+          "languageState": "records_found",
+          "records": 1,
+          "movieRecords": 1,
           "seriesRecords": 0
         },
         {
@@ -12984,8 +12514,8 @@
         {
           "source": "Indian Movie Reviews OTT calendar",
           "url": "https://indianmoviereviews.com/ott-releases/",
-          "state": "failed",
-          "languageState": "failed",
+          "state": "no_confirmed_upcoming",
+          "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
           "seriesRecords": 0
@@ -13067,12 +12597,13 @@
     "hindi": {
       "checkedFeeds": 14,
       "checkedSources": 12,
-      "healthySources": 10,
-      "failedSources": 2,
+      "healthySources": 11,
+      "failedSources": 1,
       "healthySourceDomains": [
         "api.tvmaze.com",
         "cinebuds.com",
         "dailyott.in",
+        "indianmoviereviews.com",
         "keralatv.in",
         "mollywoodmovieclub.com",
         "myvi.in",
@@ -13082,8 +12613,7 @@
         "ottclock.com"
       ],
       "failedSourceDomains": [
-        "filmibeat.com",
-        "indianmoviereviews.com"
+        "filmibeat.com"
       ],
       "sourcesWithRecords": 4,
       "sourceDomainsWithRecords": [
@@ -13111,8 +12641,8 @@
         {
           "source": "Cinebuds upcoming calendar",
           "url": "https://cinebuds.com/ott-releases-this-week/",
-          "state": "failed",
-          "languageState": "failed",
+          "state": "live",
+          "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
           "seriesRecords": 0
@@ -13156,8 +12686,8 @@
         {
           "source": "Indian Movie Reviews OTT calendar",
           "url": "https://indianmoviereviews.com/ott-releases/",
-          "state": "failed",
-          "languageState": "failed",
+          "state": "no_confirmed_upcoming",
+          "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
           "seriesRecords": 0
