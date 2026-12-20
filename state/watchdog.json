@@ -1,22 +1,27 @@
 {
-  "checked_at": "2026-12-20T09:34:31.847371+04:00",
+  "checked_at": "2026-12-20T11:26:44.474431+04:00",
   "results": [
     {
       "component": "media",
-      "due": "2026-12-20T08:00:00+04:00",
-      "state": "fresh"
+      "due": "2026-12-20T10:00:00+04:00",
+      "state": "stale-retry-cooldown"
     },
     {
       "component": "addon",
-      "due": "2026-12-20T08:00:00+04:00",
-      "state": "fresh"
+      "due": "2026-12-20T10:00:00+04:00",
+      "verification_error": "public catalog health report is stale for the current cycle",
+      "state": "catch-up-dispatched"
     },
     {
       "component": "epg",
-      "due": "2026-12-20T08:00:00+04:00",
-      "state": "fresh"
+      "due": "2026-12-20T10:00:00+04:00",
+      "state": "catch-up-dispatched"
     }
   ],
-  "errors": [],
-  "warnings": []
+  "errors": [
+    "addon: public catalog health report is stale for the current cycle"
+  ],
+  "warnings": [
+    "media: overdue; recent attempt has not produced a valid current cycle"
+  ]
 }
