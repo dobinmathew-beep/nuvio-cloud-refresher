@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T22:51:52.835546+04:00",
+  "checked_at": "2026-12-21T01:40:03.634346+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
     "addon": {
-      "status": "pass",
-      "checked_at": "2026-12-20T22:51:52.835546+04:00",
+      "status": "fail",
+      "checked_at": "2026-12-21T01:40:03.634346+04:00",
       "public_url": "https://the-great-indian-addon.vercel.app",
       "checks": [
         {
@@ -19,71 +19,8 @@
         },
         {
           "name": "all eight public catalog endpoints",
-          "status": "pass",
-          "details": {
-            "catalogs": 8,
-            "entries": {
-              "dobins_ml_movie": 138,
-              "dobins_ml_series": 67,
-              "dobins_ta_movie": 141,
-              "dobins_ta_series": 154,
-              "dobins_te_movie": 160,
-              "dobins_te_series": 137,
-              "dobins_hi_movie": 183,
-              "dobins_hi_series": 570
-            },
-            "source_commit": "8a041a27b61fd50f5e3a8709fd85fd781d5f6899",
-            "order_checks": {
-              "dobins_ml_movie": {
-                "entries": 138,
-                "order": "canonical-newest-to-oldest-order-match",
-                "newest": "2027-01-29",
-                "oldest": "1959-11-09"
-              },
-              "dobins_ml_series": {
-                "entries": 67,
-                "order": "canonical-newest-to-oldest-order-match",
-                "newest": "2027-01-02",
-                "oldest": "1970-01-01"
-              },
-              "dobins_ta_movie": {
-                "entries": 141,
-                "order": "canonical-newest-to-oldest-order-match",
-                "newest": "2027-01-06",
-                "oldest": "1965-01-01"
-              },
-              "dobins_ta_series": {
-                "entries": 154,
-                "order": "canonical-newest-to-oldest-order-match",
-                "newest": "2026-12-20",
-                "oldest": "2000-04-01"
-              },
-              "dobins_te_movie": {
-                "entries": 160,
-                "order": "canonical-newest-to-oldest-order-match",
-                "newest": "2026-12-25",
-                "oldest": "2004-07-05"
-              },
-              "dobins_te_series": {
-                "entries": 137,
-                "order": "canonical-newest-to-oldest-order-match",
-                "newest": "2026-12-18",
-                "oldest": "2001-11-18"
-              },
-              "dobins_hi_movie": {
-                "entries": 183,
-                "order": "canonical-newest-to-oldest-order-match",
-                "newest": "2027-01-01",
-                "oldest": "1959-06-11"
-              },
-              "dobins_hi_series": {
-                "entries": 570,
-                "order": "canonical-newest-to-oldest-order-match",
-                "newest": "2027-01-01",
-                "oldest": "2021-03-08"
-              }
-            }
-          }
+          "status": "fail",
+          "error": "catalog release-order verification failed: [{\"catalog\": \"dobins_hi_series\", \"error\": \"dobins_hi_series public release dates are not newest-to-oldest\"}]"
         },
         {
           "name": "public health endpoint",
@@ -101,7 +38,7 @@
     },
     "epg": {
       "status": "pass",
-      "checked_at": "2026-12-20T22:12:20.771793+04:00",
+      "checked_at": "2026-12-21T01:40:03.634346+04:00",
       "public_url": "https://dobin-india-epg-feed.quickfield138.chatgpt.site",
       "checks": [
         {
@@ -185,14 +122,52 @@
       ]
     },
     "backdrops": {
-      "status": "fail",
-      "checked_at": "2026-12-20T22:08:39.074955+04:00",
+      "status": "pass",
+      "checked_at": "2026-12-21T01:40:03.634346+04:00",
       "public_url": "https://dobin-nuvio-live-backdrops.quickfield138.chatgpt.site",
-      "error": "HTTP Error 520: <none>"
+      "details": {
+        "day": "2026-12-21",
+        "statuses": 160,
+        "images": 16,
+        "states": {
+          "live": 160,
+          "cached": 0
+        },
+        "errors": [],
+        "catalogHeads": {
+          "tamil": "tt41687980",
+          "hindi": "tt38354266",
+          "malayalam": "tt38781186",
+          "telugu": "tt33044571"
+        }
+      },
+      "base_verification_returncode": 0,
+      "base_errors": [],
+      "raw_catalog_heads": {
+        "hindi": {
+          "id": "tt38354266",
+          "name": "Chor Nikal Ke Bhaga 2"
+        },
+        "tamil": {
+          "id": "tt41687980",
+          "name": "Appa Kutty"
+        },
+        "malayalam": {
+          "id": "tt38781186",
+          "name": "Aghosham"
+        },
+        "telugu": {
+          "id": "tt33044571",
+          "name": "Aakasamlo Oka Tara"
+        }
+      },
+      "centre_layouts_checked": 120,
+      "centre_failures": [],
+      "method": "160 public layout/status checks, 16 JPEG checks, plus an unconditional independent raw-catalog first-movie comparison across all 120 movie and combined centre layouts"
     },
     "reels": {
       "status": "pass",
-      "checked_at": "2026-12-20T22:08:39.074955+04:00",
+      "checked_at": "2026-12-21T01:40:03.634346+04:00",
       "public_url": "https://dobin-nuvio-star-cards.quickfield138.chatgpt.site",
       "reels": [
         {
@@ -310,10 +285,13 @@
   },
   "scope": {
     "outputs": [
-      "addon"
+      "addon",
+      "epg",
+      "backdrops",
+      "reels"
     ],
-    "passed": 1,
-    "total": 1,
-    "status": "pass"
+    "passed": 3,
+    "total": 4,
+    "status": "fail"
   }
 }
