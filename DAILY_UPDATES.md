@@ -2,7 +2,7 @@
 
 **Backdrops · Reels · Addon · India EPG**
 
-Last checked: **21 Dec 2026, 01:44 Oman time**. [This check’s logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50683966734)
+Last checked: **21 Dec 2026, 02:08 Oman time**. [This check’s logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50686450438)
 
 **Refresh checks:** every 30 minutes. Outputs refresh when their two-hour cycle is due. **Dashboard:** refreshed immediately when a media, addon, or EPG workflow completes, plus the 30-minute watchdog check.
 
@@ -10,10 +10,10 @@ Last checked: **21 Dec 2026, 01:44 Oman time**. [This check’s logs](https://gi
 
 | Output | Status at last check | Last successful refresh run (Oman) | Last verified cycle / check (Oman) | Details | Latest attempt |
 |---|---|---|---|---|---|
-| Backdrops | ✅ Updated | 20 Dec 2026, 22:46 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50665143093) | 21 Dec 2026, 01:40 | 160 layouts; 16 image checks; this part verified, combined media cycle still pending | queued · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50683992385) |
-| Reels | ✅ Updated | 20 Dec 2026, 22:46 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50665143093) | 21 Dec 2026, 01:40 | 4 languages; 20 films per reel; this part verified, combined media cycle still pending | queued · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50683992385) |
-| Addon | 🔄 Retry requested | 20 Dec 2026, 22:50 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50664641728) | 20 Dec 2026, 22:00 | 1550 catalog entries; 78 pending matches | queued · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50683999578) |
-| EPG | 🔄 Retry requested | 20 Dec 2026, 22:10 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50661105742) | 20 Dec 2026, 22:08 | 601 / 822 channel IDs with listings; 221 unresolved; 67085 programmes. | queued · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50684007032) |
+| Backdrops | ⚠️ Public verification is stale | 21 Dec 2026, 01:53 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50683992385) | 21 Dec 2026, 01:40 | 160 layouts; 16 image checks; this part verified, combined media cycle still pending | queued · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50686484576) |
+| Reels | ⚠️ Public verification is stale | 21 Dec 2026, 01:53 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50683992385) | 21 Dec 2026, 01:40 | 4 languages; 20 films per reel; this part verified, combined media cycle still pending | queued · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50686484576) |
+| Addon | 🔄 Refresh running / queued | 20 Dec 2026, 22:50 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50664641728) | 21 Dec 2026, 00:00 | 1549 catalog entries; 77 pending matches | in_progress · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50686030148) |
+| EPG | 🔄 Refresh running / queued | 20 Dec 2026, 22:10 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50661105742) | 20 Dec 2026, 22:08 | 601 / 822 channel IDs with listings; 221 unresolved; 67085 programmes. | queued · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/50684007032) |
 
 ✅ Updated = verified for the current two-hour cycle. 🔄 Running / retry requested = work is pending. ⚠️ / ❌ = attention or retry needed. The two media outputs share one workflow and both must pass before the combined cycle is complete.
 
@@ -27,7 +27,7 @@ A successful check can keep the same movies or listings when the source has not 
 
 ## Issues at this check
 
-- addon: public catalog health report is stale for the current cycle
+- addon: public catalog health degraded: dobins_hi_series=catalog_release_order_mismatch
 
 ## Useful links
 
