@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-20T22:45:57.748141+04:00",
+  "checked_at": "2026-12-20T22:50:40.199964+04:00",
   "results": [
     {
       "component": "media",
       "due": "2026-12-20T22:00:00+04:00",
       "verification_error": "independent public verification failed: backdrops: HTTP Error 520: <none>",
-      "state": "catch-up-dispatched"
+      "state": "stale-retry-cooldown"
     },
     {
       "component": "addon",
@@ -21,5 +21,7 @@
   "errors": [
     "media: independent public verification failed: backdrops: HTTP Error 520: <none>"
   ],
-  "warnings": []
+  "warnings": [
+    "media: overdue; recent attempt has not produced a valid current cycle"
+  ]
 }
