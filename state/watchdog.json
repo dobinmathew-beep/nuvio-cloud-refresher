@@ -1,16 +1,15 @@
 {
-  "checked_at": "2026-12-21T18:41:28.601379+04:00",
+  "checked_at": "2026-12-21T19:01:11.520323+04:00",
   "results": [
     {
       "component": "media",
       "due": "2026-12-21T18:00:00+04:00",
-      "state": "refresh-in-progress"
+      "state": "stale-retry-cooldown"
     },
     {
       "component": "addon",
       "due": "2026-12-21T18:00:00+04:00",
-      "verification_error": "public catalog health report is stale for the current cycle",
-      "state": "refresh-in-progress"
+      "state": "fresh"
     },
     {
       "component": "epg",
@@ -18,8 +17,8 @@
       "state": "fresh"
     }
   ],
-  "errors": [
-    "addon: public catalog health report is stale for the current cycle"
-  ],
-  "warnings": []
+  "errors": [],
+  "warnings": [
+    "media: overdue; recent attempt has not produced a valid current cycle"
+  ]
 }
