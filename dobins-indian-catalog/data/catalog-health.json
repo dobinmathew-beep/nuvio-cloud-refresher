@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-21T06:19:38.006308+00:00",
+  "checkedAt": "2026-12-21T07:44:21.873777+00:00",
   "url": "https://the-great-indian-addon.vercel.app",
   "workerUrl": "https://dobins-indian-catalog.quickfield138.chatgpt.site",
-  "state": "ok",
+  "state": "degraded",
   "checks": [
     {
       "path": "/data-health.json",
@@ -392,8 +392,8 @@
       "localInvalidIdCount": 0,
       "localDuplicateIds": [],
       "endpointRawCount": 183,
-      "endpointUniqueIdCount": 183,
-      "endpointDuplicateIdCount": 0,
+      "endpointUniqueIdCount": 166,
+      "endpointDuplicateIdCount": 17,
       "endpointInvalidIdCount": 0,
       "endpointPageCounts": [
         50,
@@ -402,7 +402,25 @@
         33
       ],
       "endpointPageSize": 50,
-      "missingIds": [],
+      "missingIds": [
+        "tmdb:1186823",
+        "tmdb:1220538",
+        "tmdb:1269325",
+        "tmdb:1277236",
+        "tmdb:1303331",
+        "tmdb:1355228",
+        "tmdb:1389172",
+        "tmdb:1451944",
+        "tmdb:1453407",
+        "tmdb:1529372",
+        "tmdb:1564177",
+        "tmdb:1582770",
+        "tmdb:1727563",
+        "tmdb:1792167",
+        "tt0096913",
+        "tt28591762",
+        "tt53288354"
+      ],
       "extraIds": [],
       "endpointLatestEntry": {
         "id": "tmdb:1837082",
@@ -421,11 +439,11 @@
       "displayReleaseInfoMatchesSortDates": true,
       "displayDateMismatchCount": 0,
       "displayDateMismatchSample": [],
-      "sortedNewestToOldest": true,
-      "endpointOrderMatchesLocal": true,
+      "sortedNewestToOldest": false,
+      "endpointOrderMatchesLocal": false,
       "missingReleaseDates": 0,
       "latestEntryMatches": true,
-      "state": "ok",
+      "state": "duplicate_catalog_ids",
       "check": "ok"
     },
     {
@@ -628,7 +646,7 @@
     "checked": 8,
     "failed": 0,
     "possibleTruncationOrLag": 0,
-    "countMismatches": 0,
+    "countMismatches": 1,
     "firstPageSize50": [
       "dobins_ml_movie",
       "dobins_ml_series",
