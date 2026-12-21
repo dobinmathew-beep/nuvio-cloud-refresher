@@ -1,16 +1,17 @@
 {
-  "checked_at": "2026-12-21T10:20:05.010877+04:00",
+  "checked_at": "2026-12-21T11:44:47.392644+04:00",
   "results": [
     {
       "component": "media",
       "due": "2026-12-21T10:00:00+04:00",
       "verification_error": "independent public verification failed: backdrops: independent public verification failed; reels: independent public verification failed",
-      "state": "refresh-in-progress"
+      "state": "catch-up-dispatched"
     },
     {
       "component": "addon",
       "due": "2026-12-21T10:00:00+04:00",
-      "state": "fresh"
+      "verification_error": "public catalog health degraded: dobins_hi_movie=duplicate_catalog_ids",
+      "state": "stale-retry-cooldown"
     },
     {
       "component": "epg",
@@ -19,7 +20,10 @@
     }
   ],
   "errors": [
-    "media: independent public verification failed: backdrops: independent public verification failed; reels: independent public verification failed"
+    "media: independent public verification failed: backdrops: independent public verification failed; reels: independent public verification failed",
+    "addon: public catalog health degraded: dobins_hi_movie=duplicate_catalog_ids"
   ],
-  "warnings": []
+  "warnings": [
+    "addon: overdue; recent attempt has not produced a valid current cycle"
+  ]
 }
