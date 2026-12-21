@@ -1,15 +1,15 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-21T05:48:32.341837+04:00 (Oman time)
-**Overall stored outputs:** 4/4 passed
-**This run's scope:** addon — 1/1 passed
+**Checked:** 2026-12-21T07:11:01.561852+04:00 (Oman time)
+**Overall stored outputs:** 2/4 passed
+**This run's scope:** backdrops, reels — 0/2 passed
 
 | Output | Result |
 |---|---|
 | Addon | PASS |
 | Epg | PASS |
-| Backdrops | PASS |
-| Reels | PASS |
+| Backdrops | FAIL |
+| Reels | FAIL |
 
 ## Addon — PASS
 - **PASS** public manifest: {"name": "The Great Indian Addon", "catalogs": 8}
@@ -25,7 +25,7 @@
 - **PASS** Validation_Summary.json: {"keys": ["checked_utc", "playlist_url", "playlist_sha256", "playlist_channel_ids", "matched_ids", "unresolved_ids", "programmes", "sources_with_parsed_guides", "selected_source_counts", "programme_source_counts"]}
 - **PASS** Source_Health_Report.json: {"keys": ["airtel.xml", "ca.xml", "dishtv.xml", "free-epg.xml", "guide.xml", "jiotv.xml", "m3u-dishtv.xml", "open-india.xml", "pw.xml", "samsung-in.xml"]}
 
-## Backdrops — PASS
+## Backdrops — FAIL
 {
   "day": "2026-12-21",
   "statuses": 160,
@@ -43,8 +43,8 @@
   }
 }
 
-## Reels — PASS
+## Reels — FAIL
 - **PASS** hindi: 50.0
 - **PASS** tamil: 50.0
-- **PASS** malayalam: 50.0
+- **FAIL** malayalam: "stale reel opening: expected tt44090225 (Hail Mary), got tt38781186"
 - **PASS** telugu: 50.0
