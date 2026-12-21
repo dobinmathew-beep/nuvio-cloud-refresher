@@ -147,7 +147,7 @@
     "language": "malayalam",
     "type": "movie",
     "ottDate": "2027-01-14",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "reason": "Provider identity found but metadata is incomplete: description, structured_metadata",
     "sources": [
       "https://mollywoodmovieclub.com/theatre"
     ],
@@ -182,14 +182,8 @@
         },
         {
           "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Picnic"
-          ]
+          "status": "matched",
+          "id": "tt46101282"
         }
       ],
       "ambiguousProviderCandidates": {
@@ -366,8 +360,7 @@
           "status": "ambiguous",
           "candidateIds": [
             "tt9420618",
-            "tt31512543",
-            "tt52794535"
+            "tt31512543"
           ]
         }
       ],
@@ -375,11 +368,9 @@
         "provider": "IMDb suggestion index",
         "candidateIds": [
           "tt9420618",
-          "tt31512543",
-          "tt52794535"
+          "tt31512543"
         ],
         "scores": [
-          100.0,
           100.0,
           100.0
         ]
@@ -398,99 +389,6 @@
     }
   },
   {
-    "name": "Killer",
-    "language": "telugu",
-    "type": "movie",
-    "ottDate": "2026-12-20",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.ottchecker.com/ott-releases/telugu"
-    ],
-    "platforms": [
-      "Amazon Prime Video",
-      "JioHotstar"
-    ],
-    "detail": "https://www.ottchecker.com/movie/killer-2026",
-    "sourceRecord": {
-      "title": "Killer",
-      "releaseDate": "2026-12-20",
-      "language": "telugu",
-      "platforms": [
-        "Amazon Prime Video",
-        "JioHotstar"
-      ],
-      "source": "https://www.ottchecker.com/ott-releases/telugu"
-    },
-    "resolverDiagnostics": {
-      "stage": "ambiguous_candidate_match",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Killer"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": {
-        "provider": "TMDB title search",
-        "candidates": [
-          {
-            "id": "10835",
-            "score": 100.0
-          },
-          {
-            "id": "800158",
-            "score": 100.0
-          },
-          {
-            "id": "970347",
-            "score": 100.0
-          },
-          {
-            "id": "938008",
-            "score": 100.0
-          },
-          {
-            "id": "31132",
-            "score": 100.0
-          }
-        ]
-      },
-      "ambiguousCandidateMatch": true,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": "https://www.ottchecker.com/movie/killer-2026",
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Niram",
     "language": "tamil",
     "type": "movie",
@@ -501,8 +399,8 @@
       "https://www.ottchecker.com/ott-releases/tamil"
     ],
     "platforms": [
-      "Amazon Prime Video",
-      "Prime Video"
+      "Prime Video",
+      "Amazon Prime Video"
     ],
     "detail": "https://cinebuds.com/movies/niram/",
     "sourceRecord": {
@@ -542,8 +440,7 @@
           "status": "ambiguous",
           "candidateIds": [
             "tt38677070",
-            "tt0255426",
-            "tt13667402"
+            "tt0255426"
           ]
         }
       ],
@@ -551,11 +448,9 @@
         "provider": "IMDb suggestion index",
         "candidateIds": [
           "tt38677070",
-          "tt0255426",
-          "tt13667402"
+          "tt0255426"
         ],
         "scores": [
-          100.0,
           100.0,
           100.0
         ]
@@ -1817,7 +1712,7 @@
     "language": "malayalam",
     "type": "series",
     "ottDate": "2026-04-15",
-    "reason": "Provider identity found but metadata is incomplete: description, structured_metadata",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
     "sources": [
       "https://www.dailyott.in/"
     ],
@@ -1863,6 +1758,14 @@
         {
           "provider": "IMDb title suggestion search",
           "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Khushi - The Princess of the Jungle",
+            "Khushi"
+          ]
         }
       ],
       "ambiguousProviderCandidates": null,
@@ -2696,82 +2599,6 @@
     }
   },
   {
-    "name": "Marpu - Not For You, But For The Future",
-    "language": "telugu",
-    "type": "movie",
-    "ottDate": "2026-10-14",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "ZEE5"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6acee68b3249ff69efda4164",
-      "platform": "ZEE5",
-      "title": "Marpu - Not For You, But For The Future",
-      "createdAt": "2026-10-14T02:18:51.826Z",
-      "genre": "Drama",
-      "imdbRating": null,
-      "languages": [
-        "Telugu"
-      ],
-      "original_language": "Telugu",
-      "releaseDate": "2026-10-14",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-10-14T02:18:51.826Z",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Marpu - Not For You, But For The Future",
-            "Marpu"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Mad for Each Other",
     "language": "telugu",
     "type": "series",
@@ -2919,6 +2746,82 @@
           "status": "no_verified_candidate",
           "queries": [
             "Avalaga Irunthal"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
+    "name": "Marpu - Not For You, But For The Future",
+    "language": "telugu",
+    "type": "movie",
+    "ottDate": "2026-10-14",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "ZEE5"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "6acee68b3249ff69efda4164",
+      "platform": "ZEE5",
+      "title": "Marpu - Not For You, But For The Future",
+      "createdAt": "2026-10-14T02:18:51.826Z",
+      "genre": "Drama",
+      "imdbRating": null,
+      "languages": [
+        "Telugu"
+      ],
+      "original_language": "Telugu",
+      "releaseDate": "2026-10-14",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-10-14T02:18:51.826Z",
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Marpu - Not For You, But For The Future",
+            "Marpu"
           ]
         }
       ],
@@ -3616,7 +3519,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -3631,125 +3535,6 @@
           "status": "no_verified_candidate",
           "queries": [
             "Nijame Rujuvainadhi"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
-    "name": "Anaganaga O Sukravaram",
-    "language": "telugu",
-    "type": "movie",
-    "ottDate": "2026-07-19",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "ETV Win"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6a5c69856089cba51a11c572",
-      "platform": "ETV Win",
-      "title": "Anaganaga O Sukravaram",
-      "createdAt": "2026-07-19T06:07:01.506Z",
-      "genre": "Drama, Emotional Thriller",
-      "imdbRating": null,
-      "languages": [
-        "Telugu"
-      ],
-      "original_language": "Telugu",
-      "releaseDate": "2026-07-19",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-07-21T05:36:57.312Z",
-      "posterUrl": "https://image.tmdb.org/t/p/w300/jBU7czdumUn86vkfRJ9qy3aPm5g.jpg",
-      "tmdbDetails": {
-        "tmdbId": 1734432,
-        "director": "Avinash Manchiraju",
-        "cast": [
-          {
-            "name": "Indraja",
-            "character": "Lakshmi"
-          },
-          {
-            "name": "Mohana Sree Suraaga",
-            "character": "Meghana"
-          },
-          {
-            "name": "Sree Saran",
-            "character": "Rahul"
-          },
-          {
-            "name": "Sunitha Manohar",
-            "character": ""
-          }
-        ],
-        "overview": "After the loss of her father, Meghana buries herself in work while her overprotective mother, Lakshmi, tries to control every aspect of her life. But when a mysterious twist swaps their bodies for a day, the mother-daughter duo are forced to live each other's struggles, secrets, and emotions. As chaos turns into understanding, one question remains: what caused the swap in the first place?",
-        "runtime": 34,
-        "genres": [
-          "Family",
-          "Drama",
-          "Comedy"
-        ],
-        "originalLanguage": "en",
-        "spokenLanguages": [
-          "Telugu"
-        ],
-        "releaseDate": "2026-07-19",
-        "voteAverage": null,
-        "trailerKey": "YLOClw5ZZW8",
-        "fetchedAt": "2026-12-14T16:31:31.365Z"
-      },
-      "tmdbId": 1734432,
-      "votes": 1,
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "source_id_found_provider_verification_failed",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": 1734432,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB direct source ID",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Anaganaga O Sukravaram"
           ]
         }
       ],
@@ -3922,83 +3707,6 @@
     }
   },
   {
-    "name": "Clean Up Company",
-    "language": "hindi",
-    "type": "movie",
-    "ottDate": "2026-08-21",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "Amazon MX Player"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6a87b3073fab9691478c8bf7",
-      "title": "Clean Up Company",
-      "platform": "Amazon MX Player",
-      "createdAt": "2026-08-21T02:08:07.046Z",
-      "genre": "Dark-Comedy, Crime, Thriller",
-      "imdbRating": null,
-      "languages": [
-        "Hindi"
-      ],
-      "original_language": "Hindi",
-      "releaseDate": "2026-08-21",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-08-21T02:09:08.752Z",
-      "posterUrl": "https://image.tmdb.org/t/p/w300/sVMcco0EdfDvFpyPlHU9n6RPrQj.jpg",
-      "instagramPostedAt": "2026-08-21T02:09:49Z",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Clean Up Company"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Breakfast",
     "language": "tamil",
     "type": "movie",
@@ -4155,6 +3863,202 @@
     }
   },
   {
+    "name": "Anaganaga O Sukravaram",
+    "language": "telugu",
+    "type": "movie",
+    "ottDate": "2026-07-19",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "ETV Win"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "6a5c69856089cba51a11c572",
+      "platform": "ETV Win",
+      "title": "Anaganaga O Sukravaram",
+      "createdAt": "2026-07-19T06:07:01.506Z",
+      "genre": "Drama, Emotional Thriller",
+      "imdbRating": null,
+      "languages": [
+        "Telugu"
+      ],
+      "original_language": "Telugu",
+      "releaseDate": "2026-07-19",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-07-21T05:36:57.312Z",
+      "posterUrl": "https://image.tmdb.org/t/p/w300/jBU7czdumUn86vkfRJ9qy3aPm5g.jpg",
+      "tmdbDetails": {
+        "tmdbId": 1734432,
+        "director": "Avinash Manchiraju",
+        "cast": [
+          {
+            "name": "Indraja",
+            "character": "Lakshmi"
+          },
+          {
+            "name": "Mohana Sree Suraaga",
+            "character": "Meghana"
+          },
+          {
+            "name": "Sree Saran",
+            "character": "Rahul"
+          },
+          {
+            "name": "Sunitha Manohar",
+            "character": ""
+          }
+        ],
+        "overview": "After the loss of her father, Meghana buries herself in work while her overprotective mother, Lakshmi, tries to control every aspect of her life. But when a mysterious twist swaps their bodies for a day, the mother-daughter duo are forced to live each other's struggles, secrets, and emotions. As chaos turns into understanding, one question remains: what caused the swap in the first place?",
+        "runtime": 34,
+        "genres": [
+          "Family",
+          "Drama",
+          "Comedy"
+        ],
+        "originalLanguage": "en",
+        "spokenLanguages": [
+          "Telugu"
+        ],
+        "releaseDate": "2026-07-19",
+        "voteAverage": null,
+        "trailerKey": "YLOClw5ZZW8",
+        "fetchedAt": "2026-12-14T16:31:31.365Z"
+      },
+      "tmdbId": 1734432,
+      "votes": 1,
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "source_id_found_provider_verification_failed",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": 1734432,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB direct source ID",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Anaganaga O Sukravaram"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
+    "name": "Clean Up Company",
+    "language": "hindi",
+    "type": "movie",
+    "ottDate": "2026-08-21",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "Amazon MX Player"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "6a87b3073fab9691478c8bf7",
+      "title": "Clean Up Company",
+      "platform": "Amazon MX Player",
+      "createdAt": "2026-08-21T02:08:07.046Z",
+      "genre": "Dark-Comedy, Crime, Thriller",
+      "imdbRating": null,
+      "languages": [
+        "Hindi"
+      ],
+      "original_language": "Hindi",
+      "releaseDate": "2026-08-21",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-08-21T02:09:08.752Z",
+      "posterUrl": "https://image.tmdb.org/t/p/w300/sVMcco0EdfDvFpyPlHU9n6RPrQj.jpg",
+      "instagramPostedAt": "2026-08-21T02:09:49Z",
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Clean Up Company"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
     "name": "108 Base Hospital Uri",
     "language": "hindi",
     "type": "movie",
@@ -4199,7 +4103,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4300,7 +4205,8 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4446,7 +4352,8 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4781,6 +4688,80 @@
     }
   },
   {
+    "name": "Varumaiyil Thaal",
+    "language": "tamil",
+    "type": "movie",
+    "ottDate": "2026-05-03",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "Shortfundly"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "69f6c52b36465ddb3f139822",
+      "title": "Varumaiyil Thaal",
+      "platform": "Shortfundly",
+      "createdAt": "2026-05-03T03:46:51.209Z",
+      "genre": "Drama",
+      "imdbRating": null,
+      "languages": [
+        "Tamil"
+      ],
+      "releaseDate": "2026-05-03",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-05-03T03:46:51.209Z",
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Varumaiyil Thaal"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
     "name": "Alcohol",
     "language": "telugu",
     "type": "movie",
@@ -4920,32 +4901,33 @@
     }
   },
   {
-    "name": "Varumaiyil Thaal",
-    "language": "tamil",
+    "name": "Manipur Files",
+    "language": "hindi",
     "type": "movie",
-    "ottDate": "2026-05-03",
+    "ottDate": "2026-07-11",
     "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
     "sources": [
       "https://www.dailyott.in/"
     ],
     "platforms": [
-      "Shortfundly"
+      "YouTube"
     ],
     "detail": null,
     "sourceRecord": {
-      "_id": "69f6c52b36465ddb3f139822",
-      "title": "Varumaiyil Thaal",
-      "platform": "Shortfundly",
-      "createdAt": "2026-05-03T03:46:51.209Z",
-      "genre": "Drama",
+      "_id": "6a51d36fcf19d56322acc442",
+      "platform": "YouTube",
+      "title": "Manipur Files",
+      "createdAt": "2026-07-11T05:23:58.919Z",
+      "genre": "Documentary",
       "imdbRating": null,
       "languages": [
-        "Tamil"
+        "Hindi"
       ],
-      "releaseDate": "2026-05-03",
+      "original_language": "Hindi",
+      "releaseDate": "2026-07-11",
       "source_verified": true,
       "type": "Movie",
-      "updatedAt": "2026-05-03T03:46:51.209Z",
+      "updatedAt": "2026-07-11T05:23:58.919Z",
       "verified": true
     },
     "resolverDiagnostics": {
@@ -4961,7 +4943,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4975,7 +4958,7 @@
           "provider": "IMDb suggestion index",
           "status": "no_verified_candidate",
           "queries": [
-            "Varumaiyil Thaal"
+            "Manipur Files"
           ]
         }
       ],
@@ -5068,81 +5051,6 @@
     }
   },
   {
-    "name": "Manipur Files",
-    "language": "hindi",
-    "type": "movie",
-    "ottDate": "2026-07-11",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "YouTube"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6a51d36fcf19d56322acc442",
-      "platform": "YouTube",
-      "title": "Manipur Files",
-      "createdAt": "2026-07-11T05:23:58.919Z",
-      "genre": "Documentary",
-      "imdbRating": null,
-      "languages": [
-        "Hindi"
-      ],
-      "original_language": "Hindi",
-      "releaseDate": "2026-07-11",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-07-11T05:23:58.919Z",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Manipur Files"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Derby",
     "language": "malayalam",
     "type": "movie",
@@ -5200,7 +5108,8 @@
           "status": "ambiguous",
           "candidateIds": [
             "tt40430802",
-            "tt0112846"
+            "tt0112846",
+            "tt0169756"
           ]
         }
       ],
@@ -5208,9 +5117,11 @@
         "provider": "IMDb suggestion index",
         "candidateIds": [
           "tt40430802",
-          "tt0112846"
+          "tt0112846",
+          "tt0169756"
         ],
         "scores": [
+          100.0,
           100.0,
           100.0
         ]
@@ -5399,73 +5310,6 @@
     }
   },
   {
-    "name": "Chitti Thalli",
-    "language": "telugu",
-    "type": "movie",
-    "ottDate": "2026-04-12",
-    "reason": "Provider identity found but metadata is incomplete: poster, description",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "ETV Win"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "69db1544eb1fc7a84cedc6c7",
-      "title": "Chitti Thalli",
-      "platform": "ETV Win",
-      "createdAt": "2026-04-12T03:45:08.800Z",
-      "genre": "Family, Drama",
-      "imdbRating": null,
-      "languages": [
-        "Telugu"
-      ],
-      "releaseDate": "2026-04-12",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-04-12T03:45:08.800Z",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Demon Hunters",
     "language": "hindi",
     "type": "movie",
@@ -5524,8 +5368,7 @@
           "status": "ambiguous",
           "candidateIds": [
             "tt13917796",
-            "tt31409599",
-            "tt43621864"
+            "tt31409599"
           ]
         }
       ],
@@ -5533,16 +5376,81 @@
         "provider": "IMDb suggestion index",
         "candidateIds": [
           "tt13917796",
-          "tt31409599",
-          "tt43621864"
+          "tt31409599"
         ],
         "scores": [
-          100.0,
           100.0,
           100.0
         ]
       },
       "ambiguousCandidateMatch": true,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
+    "name": "Chitti Thalli",
+    "language": "telugu",
+    "type": "movie",
+    "ottDate": "2026-04-12",
+    "reason": "Provider identity found but metadata is incomplete: poster, description",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "ETV Win"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "69db1544eb1fc7a84cedc6c7",
+      "title": "Chitti Thalli",
+      "platform": "ETV Win",
+      "createdAt": "2026-04-12T03:45:08.800Z",
+      "genre": "Family, Drama",
+      "imdbRating": null,
+      "languages": [
+        "Telugu"
+      ],
+      "releaseDate": "2026-04-12",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-04-12T03:45:08.800Z",
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
       "providersAttempted": [
         "IMDb suggestion index",
         "TMDB source ID/detail lookup",
@@ -5963,91 +5871,6 @@
     }
   },
   {
-    "name": "Vasudha (Episode 565)",
-    "language": "hindi",
-    "type": "series",
-    "ottDate": "2026-05-17",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "ZEE5"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6a093a349dcddba08328ede6",
-      "platform": "ZEE5",
-      "title": "Vasudha (Episode 565)",
-      "createdAt": "2026-05-17T03:47:00.186Z",
-      "genre": "Drama",
-      "imdbRating": null,
-      "languages": [
-        "Hindi"
-      ],
-      "releaseDate": "2026-05-17",
-      "source_verified": true,
-      "type": "Series",
-      "updatedAt": "2026-05-17T03:47:00.186Z",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "ambiguous_candidate_match",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "ambiguous",
-          "candidateIds": [
-            "tt33310356",
-            "tt45776258"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": {
-        "provider": "IMDb suggestion index",
-        "candidateIds": [
-          "tt33310356",
-          "tt45776258"
-        ],
-        "scores": [
-          100.0,
-          100.0
-        ]
-      },
-      "ambiguousCandidateMatch": true,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Ranga Ranga Panduranga",
     "language": "telugu",
     "type": "movie",
@@ -6285,7 +6108,7 @@
     "language": "hindi",
     "type": "movie",
     "ottDate": "2026-02-26",
-    "reason": "Provider identity found but metadata is incomplete: description, structured_metadata",
+    "reason": "Provider identity found but metadata is incomplete: structured_metadata",
     "sources": [
       "https://www.dailyott.in/"
     ],
@@ -6320,7 +6143,20 @@
         "tvmaze": null
       },
       "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [],
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        }
+      ],
       "ambiguousProviderCandidates": null,
       "ambiguousCandidateMatch": false,
       "providersAttempted": [
@@ -6373,7 +6209,28 @@
         "tvmaze": null
       },
       "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [],
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Bridgerton Season 4 Part 2",
+            "Bridgerton Part"
+          ]
+        }
+      ],
       "ambiguousProviderCandidates": null,
       "ambiguousCandidateMatch": false,
       "providersAttempted": [
