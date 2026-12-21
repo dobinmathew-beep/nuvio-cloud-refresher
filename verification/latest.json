@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-21T07:19:31.015069+04:00",
+  "checked_at": "2026-12-21T09:46:09.818656+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
     "addon": {
       "status": "pass",
-      "checked_at": "2026-12-21T07:19:31.015069+04:00",
+      "checked_at": "2026-12-21T09:46:09.818656+04:00",
       "public_url": "https://the-great-indian-addon.vercel.app",
       "checks": [
         {
@@ -32,7 +32,7 @@
               "dobins_hi_movie": 183,
               "dobins_hi_series": 570
             },
-            "source_commit": "6541c38d8bb4228a7f8d02548a7a97d14875cf36",
+            "source_commit": "c618e69b0388167be56d640fda0b0511ccbe42dc",
             "order_checks": {
               "dobins_ml_movie": {
                 "entries": 138,
@@ -101,7 +101,7 @@
     },
     "epg": {
       "status": "pass",
-      "checked_at": "2026-12-21T07:16:36.734879+04:00",
+      "checked_at": "2026-12-21T09:46:09.818656+04:00",
       "public_url": "https://dobin-india-epg-feed.quickfield138.chatgpt.site",
       "checks": [
         {
@@ -186,26 +186,268 @@
     },
     "backdrops": {
       "status": "fail",
-      "checked_at": "2026-12-21T07:11:01.561852+04:00",
+      "checked_at": "2026-12-21T09:46:09.818656+04:00",
       "public_url": "https://dobin-nuvio-live-backdrops.quickfield138.chatgpt.site",
       "details": {
         "day": "2026-12-21",
         "statuses": 160,
         "images": 16,
         "states": {
-          "live": 160,
+          "live": 130,
           "cached": 0
         },
-        "errors": [],
+        "errors": [
+          {
+            "status": "malayalam/movies/wall",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/movies/cascade",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/movies/spotlight",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/movies/filmstrip",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/movies/ribbon",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/movies/gallery",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/movies/duo",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/movies/polaroid",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/movies/neon",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/movies/towers",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/combined/wall",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/combined/cascade",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/combined/spotlight",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/combined/filmstrip",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/combined/gallery",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/combined/ribbon",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/combined/duo",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/combined/polaroid",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/combined/neon",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/combined/towers",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/combined/fan",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/combined/mosaic",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/combined/orbit",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/combined/triptych",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/combined/cinema",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/combined/steps",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/combined/cross",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/combined/widescreen",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/combined/shelf",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          },
+          {
+            "status": "malayalam/combined/diamond",
+            "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+          }
+        ],
         "catalogHeads": {
           "tamil": "tt41687980",
           "hindi": "tt38354266",
-          "malayalam": "tt38781186",
-          "telugu": "tt33044571"
+          "telugu": "tt33044571",
+          "malayalam": "tt44090225"
         }
       },
       "base_verification_returncode": 0,
-      "base_errors": [],
+      "base_errors": [
+        {
+          "status": "malayalam/movies/wall",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/movies/cascade",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/movies/spotlight",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/movies/filmstrip",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/movies/ribbon",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/movies/gallery",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/movies/duo",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/movies/polaroid",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/movies/neon",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/movies/towers",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/combined/wall",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/combined/cascade",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/combined/spotlight",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/combined/filmstrip",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/combined/gallery",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/combined/ribbon",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/combined/duo",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/combined/polaroid",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/combined/neon",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/combined/towers",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/combined/fan",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/combined/mosaic",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/combined/orbit",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/combined/triptych",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/combined/cinema",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/combined/steps",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/combined/cross",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/combined/widescreen",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/combined/shelf",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        },
+        {
+          "status": "malayalam/combined/diamond",
+          "error": "saved featured selection is stale: tt38781186 != current catalog head tt44090225"
+        }
+      ],
       "raw_catalog_heads": {
         "hindi": {
           "id": "tt38354266",
@@ -225,163 +467,12 @@
         }
       },
       "centre_layouts_checked": 120,
-      "centre_failures": [
-        {
-          "layout": "malayalam/movies/wall",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/movies/wall\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/movies/cascade",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/movies/cascade\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/movies/spotlight",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/movies/spotlight\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/movies/filmstrip",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/movies/filmstrip\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/movies/gallery",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/movies/gallery\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/movies/ribbon",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/movies/ribbon\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/movies/duo",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/movies/duo\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/movies/polaroid",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/movies/polaroid\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/movies/neon",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/movies/neon\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/movies/towers",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/movies/towers\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/combined/wall",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/combined/wall\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/combined/cascade",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/combined/cascade\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/combined/spotlight",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/combined/spotlight\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/combined/filmstrip",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/combined/filmstrip\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/combined/gallery",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/combined/gallery\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/combined/ribbon",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/combined/ribbon\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/combined/duo",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/combined/duo\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/combined/polaroid",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/combined/polaroid\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/combined/neon",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/combined/neon\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/combined/towers",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/combined/towers\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/combined/mosaic",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/combined/mosaic\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/combined/fan",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/combined/fan\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/combined/orbit",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/combined/orbit\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/combined/triptych",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/combined/triptych\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/combined/cinema",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/combined/cinema\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/combined/steps",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/combined/steps\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/combined/cross",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/combined/cross\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/combined/shelf",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/combined/shelf\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/combined/widescreen",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/combined/widescreen\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "layout": "malayalam/combined/diamond",
-          "status": "fail",
-          "error": "{\"layout\": \"malayalam/combined/diamond\", \"expected\": {\"id\": \"tt44090225\", \"name\": \"Hail Mary\"}, \"actual\": \"tt38781186\", \"selection\": \"catalog-order\", \"catalogRank\": 0, \"renderVersion\": \"catalog-head-v2\"}"
-        }
-      ],
+      "centre_failures": [],
       "method": "160 public layout/status checks, 16 JPEG checks, plus an unconditional independent raw-catalog first-movie comparison across all 120 movie and combined centre layouts"
     },
     "reels": {
       "status": "fail",
-      "checked_at": "2026-12-21T07:11:01.561852+04:00",
+      "checked_at": "2026-12-21T09:46:09.818656+04:00",
       "public_url": "https://dobin-nuvio-star-cards.quickfield138.chatgpt.site",
       "reels": [
         {
@@ -478,10 +569,13 @@
   },
   "scope": {
     "outputs": [
-      "addon"
+      "addon",
+      "epg",
+      "backdrops",
+      "reels"
     ],
-    "passed": 1,
-    "total": 1,
-    "status": "pass"
+    "passed": 2,
+    "total": 4,
+    "status": "fail"
   }
 }
