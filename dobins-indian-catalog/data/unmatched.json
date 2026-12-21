@@ -371,6 +371,86 @@
     }
   },
   {
+    "name": "Niram",
+    "language": "tamil",
+    "type": "movie",
+    "ottDate": "2026-12-11",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://cinebuds.com/ott-release-dates/",
+      "https://www.ottchecker.com/ott-releases/tamil"
+    ],
+    "platforms": [
+      "Amazon Prime Video",
+      "Prime Video"
+    ],
+    "detail": "https://cinebuds.com/movies/niram/",
+    "sourceRecord": {
+      "title": "Niram",
+      "releaseDate": "2026-12-11",
+      "language": "tamil",
+      "platforms": [
+        "Amazon Prime Video"
+      ],
+      "source": "https://www.ottchecker.com/ott-releases/tamil"
+    },
+    "resolverDiagnostics": {
+      "stage": "ambiguous_candidate_match",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "ambiguous",
+          "candidateIds": [
+            "tt38677070",
+            "tt0255426"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": {
+        "provider": "IMDb suggestion index",
+        "candidateIds": [
+          "tt38677070",
+          "tt0255426"
+        ],
+        "scores": [
+          100.0,
+          100.0
+        ]
+      },
+      "ambiguousCandidateMatch": true,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": "https://cinebuds.com/movies/niram/",
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
     "name": "Rangbaaz: Khauf Ka Khel",
     "language": "hindi",
     "type": "series",
@@ -457,99 +537,19 @@
     }
   },
   {
-    "name": "Niram",
-    "language": "tamil",
-    "type": "movie",
-    "ottDate": "2026-12-11",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.ottchecker.com/ott-releases/tamil",
-      "https://cinebuds.com/ott-release-dates/"
-    ],
-    "platforms": [
-      "Amazon Prime Video",
-      "Prime Video"
-    ],
-    "detail": "https://cinebuds.com/movies/niram/",
-    "sourceRecord": {
-      "title": "Niram",
-      "releaseDate": "2026-12-11",
-      "language": "tamil",
-      "platforms": [
-        "Amazon Prime Video"
-      ],
-      "source": "https://www.ottchecker.com/ott-releases/tamil"
-    },
-    "resolverDiagnostics": {
-      "stage": "ambiguous_candidate_match",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "ambiguous",
-          "candidateIds": [
-            "tt38677070",
-            "tt0255426"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": {
-        "provider": "IMDb suggestion index",
-        "candidateIds": [
-          "tt38677070",
-          "tt0255426"
-        ],
-        "scores": [
-          100.0,
-          100.0
-        ]
-      },
-      "ambiguousCandidateMatch": true,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": "https://cinebuds.com/movies/niram/",
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Black Gold",
     "language": "tamil",
     "type": "movie",
     "ottDate": "2026-12-04",
     "reason": "Provider identity found but metadata is incomplete: structured_metadata",
     "sources": [
+      "https://cinebuds.com/ott-release-dates/",
       "https://www.ottchecker.com/ott-releases/tamil",
-      "https://www.dailyott.in/",
-      "https://cinebuds.com/ott-release-dates/"
+      "https://www.dailyott.in/"
     ],
     "platforms": [
-      "SunNXT",
-      "Sun NXT"
+      "Sun NXT",
+      "SunNXT"
     ],
     "detail": "https://cinebuds.com/movies/black-gold/",
     "sourceRecord": {
@@ -2997,7 +2997,7 @@
     "language": "tamil",
     "type": "series",
     "ottDate": "2026-04-09",
-    "reason": "Provider identity found but metadata is incomplete: poster, description, structured_metadata",
+    "reason": "Provider identity found but metadata is incomplete: poster",
     "sources": [
       "https://www.dailyott.in/"
     ],

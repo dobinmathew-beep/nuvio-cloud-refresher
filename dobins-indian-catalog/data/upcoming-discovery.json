@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T15:27:27.235572+04:00",
+  "generatedAt": "2026-12-21T18:39:23.550255+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
     "total": 26,
@@ -214,9 +214,9 @@
       "detail": "https://cinebuds.com/movies/pehla-pyaar-doosri-baar/",
       "matchId": "tt46065968",
       "matchState": "published",
-      "matchReason": "IMDb title suggestion + verified Cinemeta IMDb record",
+      "matchReason": "IMDb/TMDB/TVmaze verified metadata",
       "metadataComplete": true,
-      "metadataSource": "IMDb title suggestion + verified Cinemeta IMDb record",
+      "metadataSource": "IMDb/TMDB/TVmaze verified metadata",
       "resolverDiagnostics": {
         "stage": "published",
         "sourceDetection": "detected",
@@ -227,22 +227,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "matched",
-            "id": "tmdb:1772549"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "matched",
-            "id": "tt46065968"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1206,7 +1191,8 @@
           },
           {
             "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
+            "status": "matched",
+            "id": "tt51226723"
           }
         ],
         "ambiguousProviderCandidates": null,
