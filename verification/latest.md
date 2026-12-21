@@ -1,8 +1,8 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-21T15:27:18.045948+04:00 (Oman time)
+**Checked:** 2026-12-21T15:32:24.998118+04:00 (Oman time)
 **Overall stored outputs:** 4/4 passed
-**This run's scope:** backdrops, reels — 2/2 passed
+**This run's scope:** epg — 1/1 passed
 
 | Output | Result |
 |---|---|
@@ -17,13 +17,13 @@
 - **PASS** public health endpoint: {"checkout": {"ready": false, "configured": false, "provider": "Bank Muscat", "amountMode": "provider-entered"}}
 
 ## Epg — PASS
-- **PASS** public status and freshness: {"revision": "d6098f69-b387-4cad-9c0d-238f2ad87784", "checked_utc": "2026-12-21T06:14:20.632962+00:00", "matched_ids": 599, "playlist_channel_ids": 823, "unresolved_ids": 224, "programmes": 64560}
-- **PASS** published XMLTV: {"bytes": 1755682, "channels": 599, "programmes": 64560}
+- **PASS** public status and freshness: {"revision": "45de9721-9bf2-476b-8884-c15190d7df2a", "checked_utc": "2026-12-21T11:27:39.795771+00:00", "matched_ids": 599, "playlist_channel_ids": 823, "unresolved_ids": 224, "programmes": 66328}
+- **PASS** published XMLTV: {"bytes": 1795318, "channels": 599, "programmes": 66328}
 - **PASS** Channel_Matching_Report.csv: {"rows": 823}
 - **PASS** Unresolved_Channels.csv: {"rows": 224}
-- **PASS** Source_Crosscheck_Report.csv: {"rows": 4262}
+- **PASS** Source_Crosscheck_Report.csv: {"rows": 4439}
 - **PASS** Validation_Summary.json: {"keys": ["checked_utc", "playlist_url", "playlist_sha256", "playlist_channel_ids", "matched_ids", "unresolved_ids", "programmes", "sources_with_parsed_guides", "selected_source_counts", "programme_source_counts"]}
-- **PASS** Source_Health_Report.json: {"keys": ["airtel.xml", "ca.xml", "dishtv.xml", "free-epg.xml", "guide.xml", "jiotv.xml", "open-india.xml", "pw.xml", "samsung-in.xml", "sundirectgo.xml"]}
+- **PASS** Source_Health_Report.json: {"keys": ["airtel.xml", "ca.xml", "dishtv.xml", "free-epg.xml", "guide.xml", "jiotv.xml", "m3u-dishtv.xml", "open-india.xml", "pw.xml", "samsung-in.xml"]}
 
 ## Backdrops — PASS
 {
