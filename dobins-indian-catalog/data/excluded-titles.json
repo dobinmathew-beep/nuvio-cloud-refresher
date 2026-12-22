@@ -1,17 +1,16 @@
 {
-  "generatedAt": "2026-12-22T00:39:16.650244+04:00",
+  "generatedAt": "2026-12-22T03:46:24.585941+04:00",
   "policy": "Complete source-detected exclusion ledger; only explicitly conflicting original-language evidence is classified as a language conflict. Missing language remains recoverable/diagnostic.",
   "count": 100,
   "byLanguage": {
     "malayalam": 19,
-    "tamil": 18,
+    "tamil": 19,
     "telugu": 30,
-    "hindi": 33
+    "hindi": 32
   },
   "byReasonCategory": {
     "metadata_incomplete": 14,
-    "identity_unresolved": 61,
-    "source_not_rediscovered": 1,
+    "identity_unresolved": 62,
     "explicit_language_conflict": 24
   },
   "items": [
@@ -1080,34 +1079,6 @@
         ],
         "sourceDetail": "https://cinebuds.com/movies/prahaar-the-nikam-story/",
         "nextAction": "retry_provider_metadata"
-      }
-    },
-    {
-      "catalog": "dobins_hi_movie",
-      "language": "hindi",
-      "type": "movie",
-      "title": "Pehla Pyaar Doosri Baar",
-      "releaseDate": "2026-12-24",
-      "id": "tt46065968",
-      "reasonCategory": "source_not_rediscovered",
-      "reason": "Previously published title was not detected by the current active source feeds; it was not carried forward automatically.",
-      "expectedOriginalLanguage": "hi",
-      "providerOriginalLanguage": "hi",
-      "metadataSource": null,
-      "languageVerificationSource": "TMDB multi-query title search + verified detail page",
-      "metadataMissingFields": [],
-      "matchState": "previously_published_not_retained",
-      "origin": "previous_catalog_snapshot",
-      "sources": [
-        "https://cinebuds.com/ott-releases-this-week/"
-      ],
-      "platforms": [
-        "Netflix"
-      ],
-      "detail": null,
-      "resolverDiagnostics": {
-        "stage": "previously_published_not_retained",
-        "nextAction": "review_source_coverage_and_metadata"
       }
     },
     {
@@ -3701,12 +3672,12 @@
       "matchState": "ambiguous_candidate_match",
       "sources": [
         "https://www.dailyott.in/",
-        "https://cinebuds.com/ott-release-dates/",
-        "https://www.ottchecker.com/ott-releases/tamil"
+        "https://www.ottchecker.com/ott-releases/tamil",
+        "https://cinebuds.com/ott-release-dates/"
       ],
       "platforms": [
-        "Sun NXT",
-        "SunNXT"
+        "SunNXT",
+        "Sun NXT"
       ],
       "detail": "https://cinebuds.com/movies/black-gold/",
       "resolverDiagnostics": {
@@ -3792,12 +3763,12 @@
       "metadataMissingFields": [],
       "matchState": "ambiguous_candidate_match",
       "sources": [
-        "https://cinebuds.com/ott-release-dates/",
-        "https://www.ottchecker.com/ott-releases/tamil"
+        "https://www.ottchecker.com/ott-releases/tamil",
+        "https://cinebuds.com/ott-release-dates/"
       ],
       "platforms": [
-        "Amazon Prime Video",
-        "Prime Video"
+        "Prime Video",
+        "Amazon Prime Video"
       ],
       "detail": "https://cinebuds.com/movies/niram/",
       "resolverDiagnostics": {
@@ -3853,6 +3824,87 @@
           "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/movies/niram/",
+        "nextAction": "retry_provider_metadata"
+      }
+    },
+    {
+      "catalog": "dobins_ta_movie",
+      "language": "tamil",
+      "type": "movie",
+      "title": "Once More",
+      "releaseDate": "2026-12-24",
+      "id": null,
+      "reasonCategory": "identity_unresolved",
+      "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+      "expectedOriginalLanguage": "ta",
+      "providerOriginalLanguage": null,
+      "metadataSource": null,
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "ambiguous_candidate_match",
+      "sources": [
+        "https://cinebuds.com/ott-releases-this-week/"
+      ],
+      "platforms": [
+        "SonyLIV"
+      ],
+      "detail": "https://cinebuds.com/movies/once-more/",
+      "resolverDiagnostics": {
+        "stage": "ambiguous_candidate_match",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "ambiguous",
+            "candidateIds": [
+              "tt32758159",
+              "tt0095097",
+              "tt0364571"
+            ]
+          }
+        ],
+        "ambiguousProviderCandidates": {
+          "provider": "IMDb suggestion index",
+          "candidateIds": [
+            "tt32758159",
+            "tt0095097",
+            "tt0364571"
+          ],
+          "scores": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "ambiguousCandidateMatch": true,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://cinebuds.com/movies/once-more/",
         "nextAction": "retry_provider_metadata"
       }
     },
@@ -4885,71 +4937,6 @@
       "catalog": "dobins_te_movie",
       "language": "telugu",
       "type": "movie",
-      "title": "Vrushakarma",
-      "releaseDate": "2026-04-12",
-      "id": "tmdb:1395627",
-      "reasonCategory": "explicit_language_conflict",
-      "reason": "Excluded from publication: provider metadata explicitly identifies a different original language",
-      "expectedOriginalLanguage": "te",
-      "providerOriginalLanguage": "hi",
-      "metadataSource": "https://www.themoviedb.org/movie/1395627",
-      "languageVerificationSource": null,
-      "metadataMissingFields": [],
-      "matchState": "unresolved",
-      "sources": [
-        "https://www.themoviedb.org/movie/1395627/releases"
-      ],
-      "platforms": [
-        "Theatrical · India"
-      ],
-      "detail": null,
-      "resolverDiagnostics": {
-        "stage": "metadata_complete",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": 1395627,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "matched",
-            "id": "tt28666886"
-          }
-        ],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": null,
-        "nextAction": "none"
-      }
-    },
-    {
-      "catalog": "dobins_te_movie",
-      "language": "telugu",
-      "type": "movie",
       "title": "Vani Na Rani",
       "releaseDate": "2026-05-16",
       "id": null,
@@ -5583,6 +5570,73 @@
         ],
         "sourceDetail": "https://ottasia.com/title/movie/1841308/hit-man-eve?country=IN",
         "nextAction": "retry_provider_metadata"
+      }
+    },
+    {
+      "catalog": "dobins_te_movie",
+      "language": "telugu",
+      "type": "movie",
+      "title": "Vrushakarma",
+      "releaseDate": "2026-12-25",
+      "id": "tmdb:1395627",
+      "reasonCategory": "explicit_language_conflict",
+      "reason": "Excluded from publication: provider metadata explicitly identifies a different original language",
+      "expectedOriginalLanguage": "te",
+      "providerOriginalLanguage": "hi",
+      "metadataSource": "https://www.themoviedb.org/movie/1395627",
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "unresolved",
+      "sources": [
+        "https://cinebuds.com/ott-releases-this-week/",
+        "https://www.themoviedb.org/movie/1395627/releases"
+      ],
+      "platforms": [
+        "ZEE5",
+        "Theatrical · India"
+      ],
+      "detail": "https://cinebuds.com/movies/vrushakarma/",
+      "resolverDiagnostics": {
+        "stage": "metadata_complete",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": 1395627,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "matched",
+            "id": "tt28666886"
+          }
+        ],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://cinebuds.com/movies/vrushakarma/",
+        "nextAction": "none"
       }
     },
     {
