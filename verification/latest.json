@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-23T03:11:37.861861+04:00",
+  "checked_at": "2026-12-23T03:19:05.854083+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
@@ -101,28 +101,28 @@
     },
     "epg": {
       "status": "pass",
-      "checked_at": "2026-12-23T03:11:37.861861+04:00",
+      "checked_at": "2026-12-23T03:19:05.854083+04:00",
       "public_url": "https://dobin-india-epg-feed.quickfield138.chatgpt.site",
       "checks": [
         {
           "name": "public status and freshness",
           "status": "pass",
           "details": {
-            "revision": "50d36399-177c-4df7-99f1-73672842f56c",
-            "checked_utc": "2026-12-22T20:48:40.284452+00:00",
+            "revision": "2d663b5f-dd91-48a9-81ae-a7afeb428a39",
+            "checked_utc": "2026-12-22T23:17:22.020709+00:00",
             "matched_ids": 596,
             "playlist_channel_ids": 823,
             "unresolved_ids": 227,
-            "programmes": 65787
+            "programmes": 63846
           }
         },
         {
           "name": "published XMLTV",
           "status": "pass",
           "details": {
-            "bytes": 1658312,
+            "bytes": 1612124,
             "channels": 596,
-            "programmes": 65787
+            "programmes": 63846
           }
         },
         {
@@ -143,7 +143,7 @@
           "name": "Source_Crosscheck_Report.csv",
           "status": "pass",
           "details": {
-            "rows": 4262
+            "rows": 4439
           }
         },
         {
@@ -175,10 +175,10 @@
               "free-epg.xml",
               "guide.xml",
               "jiotv.xml",
+              "m3u-dishtv.xml",
               "open-india.xml",
               "pw.xml",
-              "samsung-in.xml",
-              "sundirectgo.xml"
+              "samsung-in.xml"
             ]
           }
         }
@@ -327,13 +327,10 @@
   },
   "scope": {
     "outputs": [
-      "addon",
-      "epg",
-      "backdrops",
-      "reels"
+      "epg"
     ],
-    "passed": 3,
-    "total": 4,
-    "status": "fail"
+    "passed": 1,
+    "total": 1,
+    "status": "pass"
   }
 }
