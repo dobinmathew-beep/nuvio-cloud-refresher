@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-22T04:15:36.236607+04:00",
+  "checked_at": "2026-12-22T04:40:48.182089+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
     "addon": {
       "status": "pass",
-      "checked_at": "2026-12-22T04:15:36.236607+04:00",
+      "checked_at": "2026-12-22T04:40:48.182089+04:00",
       "public_url": "https://the-great-indian-addon.vercel.app",
       "checks": [
         {
@@ -32,7 +32,7 @@
               "dobins_hi_movie": 184,
               "dobins_hi_series": 570
             },
-            "source_commit": "23509baf921664fe04d46a398668227573a41065",
+            "source_commit": "9a2cb5ed518203e41b3b5b3f0fc2d6d913f2f1a0",
             "order_checks": {
               "dobins_ml_movie": {
                 "entries": 138,
@@ -101,7 +101,7 @@
     },
     "epg": {
       "status": "pass",
-      "checked_at": "2026-12-22T04:09:02.066305+04:00",
+      "checked_at": "2026-12-22T04:40:48.182089+04:00",
       "public_url": "https://dobin-india-epg-feed.quickfield138.chatgpt.site",
       "checks": [
         {
@@ -186,7 +186,7 @@
     },
     "backdrops": {
       "status": "pass",
-      "checked_at": "2026-12-22T00:38:58.045890+04:00",
+      "checked_at": "2026-12-22T04:40:48.182089+04:00",
       "public_url": "https://dobin-nuvio-live-backdrops.quickfield138.chatgpt.site",
       "details": {
         "day": "2026-12-22",
@@ -230,7 +230,7 @@
     },
     "reels": {
       "status": "pass",
-      "checked_at": "2026-12-22T00:38:58.045890+04:00",
+      "checked_at": "2026-12-22T04:40:48.182089+04:00",
       "public_url": "https://dobin-nuvio-star-cards.quickfield138.chatgpt.site",
       "reels": [
         {
@@ -262,8 +262,8 @@
         {
           "language": "tamil",
           "status": "pass",
-          "bytes": 6904888,
-          "sha256": "4f5b2a400e5b28e786de001bdb924df072a8f5d1dd10aec53e09fa366bad4db5",
+          "bytes": 6904756,
+          "sha256": "cafe798c598ca03d7e7bfb050ab5af48a88035a2f84727f6bc544f9684bd0509",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -288,8 +288,8 @@
         {
           "language": "malayalam",
           "status": "pass",
-          "bytes": 6902641,
-          "sha256": "dbcd5d37a2b20beb3ff71104b1d51cfd24fb6e231bd5fc32c89dc7f93f0c0970",
+          "bytes": 6903000,
+          "sha256": "d670c2bcc11690d514e39c06b0adc09db6f39d53150243edee9bbc26b26c3845",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -314,8 +314,8 @@
         {
           "language": "telugu",
           "status": "pass",
-          "bytes": 6898064,
-          "sha256": "b735928f89c910d4bea3eb88a5fd7c9f066ad3b988b4d7757d92329e539c967b",
+          "bytes": 6897875,
+          "sha256": "a5782798bbd5d5bcd208ba0fb615db14ccfa993a0171daffcb332ab7434f3c64",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -348,10 +348,13 @@
   },
   "scope": {
     "outputs": [
-      "addon"
+      "addon",
+      "epg",
+      "backdrops",
+      "reels"
     ],
-    "passed": 1,
-    "total": 1,
+    "passed": 4,
+    "total": 4,
     "status": "pass"
   }
 }
