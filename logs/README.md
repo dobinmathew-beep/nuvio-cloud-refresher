@@ -2,6 +2,7 @@
 
 [← Current status](../DAILY_UPDATES.md)
 
+- [2026-12-23](2026-12-23/README.md) · [Machine-readable records](2026-12-23/checks.jsonl)
 - [2026-12-22](2026-12-22/README.md) · [Machine-readable records](2026-12-22/checks.jsonl)
 - [2026-12-21](2026-12-21/README.md) · [Machine-readable records](2026-12-21/checks.jsonl)
 - [2026-12-20](2026-12-20/README.md) · [Machine-readable records](2026-12-20/checks.jsonl)
