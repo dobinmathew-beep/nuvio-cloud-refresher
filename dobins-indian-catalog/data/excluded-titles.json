@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T23:47:07.286342+04:00",
+  "generatedAt": "2026-12-23T00:48:00.175468+04:00",
   "policy": "Complete source-detected exclusion ledger; only explicitly conflicting original-language evidence is classified as a language conflict. Missing language remains recoverable/diagnostic.",
   "count": 100,
   "byLanguage": {
@@ -275,7 +275,8 @@
             "status": "ambiguous",
             "candidateIds": [
               "tt13917796",
-              "tt31409599"
+              "tt31409599",
+              "tt43621864"
             ]
           }
         ],
@@ -283,9 +284,11 @@
           "provider": "IMDb suggestion index",
           "candidateIds": [
             "tt13917796",
-            "tt31409599"
+            "tt31409599",
+            "tt43621864"
           ],
           "scores": [
+            100.0,
             100.0,
             100.0
           ]
@@ -338,8 +341,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -406,7 +408,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -829,7 +832,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -1477,7 +1481,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -1673,7 +1678,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -2097,8 +2103,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -2181,8 +2186,7 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -2334,8 +2338,7 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -2422,7 +2425,8 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -3674,9 +3678,9 @@
       "metadataMissingFields": [],
       "matchState": "ambiguous_candidate_match",
       "sources": [
-        "https://cinebuds.com/ott-release-dates/",
         "https://www.dailyott.in/",
-        "https://www.ottchecker.com/ott-releases/tamil"
+        "https://www.ottchecker.com/ott-releases/tamil",
+        "https://cinebuds.com/ott-release-dates/"
       ],
       "platforms": [
         "SunNXT",
@@ -3770,8 +3774,8 @@
         "https://www.ottchecker.com/ott-releases/tamil"
       ],
       "platforms": [
-        "Amazon Prime Video",
-        "Prime Video"
+        "Prime Video",
+        "Amazon Prime Video"
       ],
       "detail": "https://cinebuds.com/movies/niram/",
       "resolverDiagnostics": {
@@ -3802,8 +3806,7 @@
             "status": "ambiguous",
             "candidateIds": [
               "tt38677070",
-              "tt0255426",
-              "tt13667402"
+              "tt0255426"
             ]
           }
         ],
@@ -3811,11 +3814,9 @@
           "provider": "IMDb suggestion index",
           "candidateIds": [
             "tt38677070",
-            "tt0255426",
-            "tt13667402"
+            "tt0255426"
           ],
           "scores": [
-            100.0,
             100.0,
             100.0
           ]
@@ -4120,7 +4121,7 @@
       "metadataMissingFields": [
         "poster"
       ],
-      "matchState": "ambiguous_candidate_match",
+      "matchState": "no_source_id_title_search_unresolved",
       "sources": [
         "https://www.dailyott.in/"
       ],
@@ -4129,7 +4130,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "ambiguous_candidate_match",
+        "stage": "no_source_id_title_search_unresolved",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -4141,7 +4142,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -4152,20 +4154,8 @@
             "status": "no_verified_candidate"
           }
         ],
-        "ambiguousProviderCandidates": {
-          "provider": "TMDB title search",
-          "candidates": [
-            {
-              "id": "105264",
-              "score": 88.88888888888889
-            },
-            {
-              "id": "42198",
-              "score": 88.88888888888889
-            }
-          ]
-        },
-        "ambiguousCandidateMatch": true,
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -5042,7 +5032,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
