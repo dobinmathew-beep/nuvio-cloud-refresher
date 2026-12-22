@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-23T00:55:22.472268+04:00",
+  "checked_at": "2026-12-23T03:11:37.861861+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
     "addon": {
       "status": "pass",
-      "checked_at": "2026-12-23T00:55:22.472268+04:00",
+      "checked_at": "2026-12-23T03:11:37.861861+04:00",
       "public_url": "https://the-great-indian-addon.vercel.app",
       "checks": [
         {
@@ -101,7 +101,7 @@
     },
     "epg": {
       "status": "pass",
-      "checked_at": "2026-12-23T00:50:47.215798+04:00",
+      "checked_at": "2026-12-23T03:11:37.861861+04:00",
       "public_url": "https://dobin-india-epg-feed.quickfield138.chatgpt.site",
       "checks": [
         {
@@ -186,10 +186,10 @@
     },
     "backdrops": {
       "status": "pass",
-      "checked_at": "2026-12-22T22:34:30.542538+04:00",
+      "checked_at": "2026-12-23T03:11:37.861861+04:00",
       "public_url": "https://dobin-nuvio-live-backdrops.quickfield138.chatgpt.site",
       "details": {
-        "day": "2026-12-22",
+        "day": "2026-12-23",
         "statuses": 160,
         "images": 16,
         "states": {
@@ -200,8 +200,8 @@
         "catalogHeads": {
           "hindi": "tt38354266",
           "tamil": "tt41687980",
-          "telugu": "tt33044571",
-          "malayalam": "tt44090225"
+          "malayalam": "tt44090225",
+          "telugu": "tt33044571"
         }
       },
       "base_verification_returncode": 0,
@@ -229,15 +229,15 @@
       "method": "160 public layout/status checks, 16 JPEG checks, plus an unconditional independent raw-catalog first-movie comparison across all 120 movie and combined centre layouts"
     },
     "reels": {
-      "status": "pass",
-      "checked_at": "2026-12-22T22:34:30.542538+04:00",
+      "status": "fail",
+      "checked_at": "2026-12-23T03:11:37.861861+04:00",
       "public_url": "https://dobin-nuvio-star-cards.quickfield138.chatgpt.site",
       "reels": [
         {
           "language": "hindi",
           "status": "pass",
-          "bytes": 6903920,
-          "sha256": "146b44174bb4ab3f4819ef57e0ea5dafebbc6fe462b90af9d47e63d5971b93ba",
+          "bytes": 6903843,
+          "sha256": "2ba44660a2da7565ba75e5573d8c127e3ea215556f0a4d25a5774e99a2786c1b",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -261,35 +261,14 @@
         },
         {
           "language": "tamil",
-          "status": "pass",
-          "bytes": 6904692,
-          "sha256": "8a9718921d73b53eec3f98dd3fa4d7820b15054066d5e589460a387cc6e306af",
-          "duration_seconds": 50.0,
-          "streams": [
-            {
-              "codec_name": "h264",
-              "codec_type": "video",
-              "width": 1280,
-              "height": 720
-            },
-            {
-              "codec_name": "aac",
-              "codec_type": "audio",
-              "sample_rate": "44100",
-              "channels": 2
-            }
-          ],
-          "opening_movie_id": "tt41687980",
-          "opening_movie_name": "Appa Kutty",
-          "expected_catalog_head_id": "tt41687980",
-          "expected_catalog_head_name": "Appa Kutty",
-          "film_count": 20
+          "status": "fail",
+          "error": "HTTP Error 503: Service Unavailable"
         },
         {
           "language": "malayalam",
           "status": "pass",
-          "bytes": 6902712,
-          "sha256": "9be0beac98cb280f49b218642a425af183ff858d9e1d06eab62bf86d6fcbd61e",
+          "bytes": 6902850,
+          "sha256": "52f5c64b3c548d28c187fe1157e82ca96acfcaa5c3d81496dddcb60d396c05a2",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -314,8 +293,8 @@
         {
           "language": "telugu",
           "status": "pass",
-          "bytes": 6898011,
-          "sha256": "3ee90c136158a8bc290d4cd5320528ed2f8310b05cebaa3775fa0d78f941ca13",
+          "bytes": 6898345,
+          "sha256": "222d503941ae3f55274b23ba946a8ed4d09d3cdc9e95174f3fc29e96e24bf285",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -342,16 +321,19 @@
     }
   },
   "summary": {
-    "passed": 4,
+    "passed": 3,
     "total": 4,
-    "status": "pass"
+    "status": "fail"
   },
   "scope": {
     "outputs": [
-      "addon"
+      "addon",
+      "epg",
+      "backdrops",
+      "reels"
     ],
-    "passed": 1,
-    "total": 1,
-    "status": "pass"
+    "passed": 3,
+    "total": 4,
+    "status": "fail"
   }
 }
