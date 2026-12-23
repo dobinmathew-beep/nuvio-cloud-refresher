@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-24T00:35:40.057510+04:00",
+  "checked_at": "2026-12-24T00:45:56.527455+04:00",
   "results": [
     {
       "component": "media",
@@ -11,7 +11,7 @@
       "component": "addon",
       "due": "2026-12-24T00:00:00+04:00",
       "verification_error": "public catalog health degraded: dobins_ml_movie=failed, dobins_ml_series=failed, dobins_ta_movie=failed, dobins_ta_series=failed, dobins_te_movie=failed, dobins_te_series=failed, dobins_hi_movie=failed, dobins_hi_series=failed",
-      "state": "refresh-in-progress"
+      "state": "stale-retry-cooldown"
     },
     {
       "component": "epg",
@@ -24,6 +24,7 @@
     "addon: public catalog health degraded: dobins_ml_movie=failed, dobins_ml_series=failed, dobins_ta_movie=failed, dobins_ta_series=failed, dobins_te_movie=failed, dobins_te_series=failed, dobins_hi_movie=failed, dobins_hi_series=failed"
   ],
   "warnings": [
-    "media: overdue; recent attempt has not produced a valid current cycle"
+    "media: overdue; recent attempt has not produced a valid current cycle",
+    "addon: overdue; recent attempt has not produced a valid current cycle"
   ]
 }
