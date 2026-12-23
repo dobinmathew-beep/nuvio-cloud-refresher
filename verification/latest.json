@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-23T10:06:41.301893+04:00",
+  "checked_at": "2026-12-23T10:13:54.397830+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
@@ -37,30 +37,26 @@
       ]
     },
     "epg": {
-      "status": "pass",
-      "checked_at": "2026-12-23T10:06:41.301893+04:00",
+      "status": "fail",
+      "checked_at": "2026-12-23T10:13:54.397830+04:00",
       "public_url": "https://dobin-india-epg-feed.quickfield138.chatgpt.site",
       "checks": [
         {
           "name": "public status and freshness",
           "status": "pass",
           "details": {
-            "revision": "3313e9ed-280b-4289-9f95-bde56367b6bc",
-            "checked_utc": "2026-12-23T05:16:48.309096+00:00",
+            "revision": "5778efc0-c267-451e-952e-6775383858e6",
+            "checked_utc": "2026-12-23T06:12:13.280307+00:00",
             "matched_ids": 595,
             "playlist_channel_ids": 823,
             "unresolved_ids": 228,
-            "programmes": 64183
+            "programmes": 63508
           }
         },
         {
           "name": "published XMLTV",
-          "status": "pass",
-          "details": {
-            "bytes": 1716119,
-            "channels": 595,
-            "programmes": 64183
-          }
+          "status": "fail",
+          "error": "HTTP Error 502: Bad Gateway"
         },
         {
           "name": "Channel_Matching_Report.csv",
@@ -71,10 +67,8 @@
         },
         {
           "name": "Unresolved_Channels.csv",
-          "status": "pass",
-          "details": {
-            "rows": 228
-          }
+          "status": "fail",
+          "error": "HTTP Error 502: Bad Gateway"
         },
         {
           "name": "Source_Crosscheck_Report.csv",
@@ -279,19 +273,16 @@
     }
   },
   "summary": {
-    "passed": 3,
+    "passed": 2,
     "total": 4,
     "status": "fail"
   },
   "scope": {
     "outputs": [
-      "addon",
-      "epg",
-      "backdrops",
-      "reels"
+      "epg"
     ],
-    "passed": 3,
-    "total": 4,
+    "passed": 0,
+    "total": 1,
     "status": "fail"
   }
 }
