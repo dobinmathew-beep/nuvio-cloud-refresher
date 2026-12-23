@@ -1,17 +1,18 @@
 {
-  "generatedAt": "2026-12-23T17:09:29.809744+04:00",
+  "generatedAt": "2026-12-23T18:00:51.877287+04:00",
   "policy": "Complete source-detected exclusion ledger; only explicitly conflicting original-language evidence is classified as a language conflict. Missing language remains recoverable/diagnostic.",
   "count": 101,
   "byLanguage": {
-    "malayalam": 19,
-    "tamil": 19,
+    "malayalam": 21,
+    "tamil": 20,
     "telugu": 30,
-    "hindi": 33
+    "hindi": 30
   },
   "byReasonCategory": {
     "metadata_incomplete": 14,
-    "identity_unresolved": 63,
-    "explicit_language_conflict": 24
+    "identity_unresolved": 60,
+    "explicit_language_conflict": 24,
+    "source_not_rediscovered": 3
   },
   "items": [
     {
@@ -22,7 +23,7 @@
       "releaseDate": "2026-02-26",
       "id": "tt12871314",
       "reasonCategory": "metadata_incomplete",
-      "reason": "Provider identity found but metadata is incomplete: description, structured_metadata",
+      "reason": "Provider identity found but metadata is incomplete: structured_metadata",
       "expectedOriginalLanguage": "hi",
       "providerOriginalLanguage": null,
       "metadataSource": "Verified IMDb title/year match",
@@ -51,7 +52,20 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -101,7 +115,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -327,7 +342,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -394,7 +410,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -461,7 +478,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -666,7 +684,8 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -817,7 +836,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -942,74 +962,6 @@
           "TVmaze series title search"
         ],
         "sourceDetail": null,
-        "nextAction": "retry_provider_metadata"
-      }
-    },
-    {
-      "catalog": "dobins_hi_movie",
-      "language": "hindi",
-      "type": "movie",
-      "title": "Nayyi Navelli Becomes Prime Video India’s Most-Viewed Hindi Movie of 2026 in Its Opening Weekend",
-      "releaseDate": "2026-12-11",
-      "id": null,
-      "reasonCategory": "identity_unresolved",
-      "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-      "expectedOriginalLanguage": "hi",
-      "providerOriginalLanguage": null,
-      "metadataSource": null,
-      "languageVerificationSource": null,
-      "metadataMissingFields": [],
-      "matchState": "no_source_id_title_search_unresolved",
-      "sources": [
-        "https://www.keralatv.in/channel/ott/"
-      ],
-      "platforms": [
-        "Prime Video"
-      ],
-      "detail": "https://www.keralatv.in/nayyi-navelli-prime-video-viewership-record/",
-      "resolverDiagnostics": {
-        "stage": "no_source_id_title_search_unresolved",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": null,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "no_verified_candidate",
-            "queries": [
-              "Nayyi Navelli Becomes Prime Video India’s Most-Viewed Hindi Movie of 2026 in Its Opening Weekend",
-              "Nayyi Navelli Becomes Prime Video India’s Most"
-            ]
-          }
-        ],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": "https://www.keralatv.in/nayyi-navelli-prime-video-viewership-record/",
         "nextAction": "retry_provider_metadata"
       }
     },
@@ -1345,7 +1297,28 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "no_verified_candidate",
+            "queries": [
+              "Bridgerton Season 4 Part 2",
+              "Bridgerton Part"
+            ]
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1441,7 +1414,27 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "no_verified_candidate",
+            "queries": [
+              "World On My Plate With Shipra Khanna"
+            ]
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1620,7 +1613,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -1685,21 +1679,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "matched",
-            "id": "tt35051210"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1860,27 +1840,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB IMDb external-ID lookup",
-            "status": "provider_error",
-            "error": "RuntimeError"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "matched",
-            "id": "tt0445883"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "matched",
-            "id": "tt0445883"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1970,144 +1930,6 @@
           "TVmaze series title search"
         ],
         "sourceDetail": null,
-        "nextAction": "retry_provider_metadata"
-      }
-    },
-    {
-      "catalog": "dobins_hi_series",
-      "language": "hindi",
-      "type": "series",
-      "title": "5 Memorable Hindi Films and Series of 2026 on Zee 5 : From Delhi 2021 to Bharat Bhhagya Viddhaata",
-      "releaseDate": "2026-12-25",
-      "id": null,
-      "reasonCategory": "identity_unresolved",
-      "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-      "expectedOriginalLanguage": "hi",
-      "providerOriginalLanguage": null,
-      "metadataSource": null,
-      "languageVerificationSource": null,
-      "metadataMissingFields": [],
-      "matchState": "no_source_id_title_search_unresolved",
-      "sources": [
-        "https://www.keralatv.in/channel/ott/"
-      ],
-      "platforms": [
-        "ManoramaMAX",
-        "Netflix"
-      ],
-      "detail": "https://www.keralatv.in/zee-5-memorable-hindi-movies-series-2026/",
-      "resolverDiagnostics": {
-        "stage": "no_source_id_title_search_unresolved",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": null,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "no_verified_candidate",
-            "queries": [
-              "5 Memorable Hindi Films and Series of 2026 on Zee 5 : From Delhi 2021 to Bharat Bhhagya Viddhaata",
-              "5 Memorable Hindi Films and Series of 2026 on Zee 5"
-            ]
-          }
-        ],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": "https://www.keralatv.in/zee-5-memorable-hindi-movies-series-2026/",
-        "nextAction": "retry_provider_metadata"
-      }
-    },
-    {
-      "catalog": "dobins_hi_series",
-      "language": "hindi",
-      "type": "series",
-      "title": "From Brown to Bandar: 7 Hindi Crime Thrillers and Series That Defined Zee 5 in 2026",
-      "releaseDate": "2026-12-25",
-      "id": null,
-      "reasonCategory": "identity_unresolved",
-      "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-      "expectedOriginalLanguage": "hi",
-      "providerOriginalLanguage": null,
-      "metadataSource": null,
-      "languageVerificationSource": null,
-      "metadataMissingFields": [],
-      "matchState": "no_source_id_title_search_unresolved",
-      "sources": [
-        "https://www.keralatv.in/channel/ott/"
-      ],
-      "platforms": [
-        "Netflix"
-      ],
-      "detail": "https://www.keralatv.in/zee5-hindi-crime-thrillers-2026/",
-      "resolverDiagnostics": {
-        "stage": "no_source_id_title_search_unresolved",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": null,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "no_verified_candidate",
-            "queries": [
-              "From Brown to Bandar: 7 Hindi Crime Thrillers and Series That Defined Zee 5 in 2026",
-              "From Brown to Bandar",
-              "From Brown to Bandar: 7 Hindi Crime Thrillers and Series That Defined Zee 5 in"
-            ]
-          }
-        ],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": "https://www.keralatv.in/zee5-hindi-crime-thrillers-2026/",
         "nextAction": "retry_provider_metadata"
       }
     },
@@ -2443,7 +2265,7 @@
       "metadataSource": null,
       "languageVerificationSource": null,
       "metadataMissingFields": [],
-      "matchState": "ambiguous_candidate_match",
+      "matchState": "source_id_found_provider_verification_failed",
       "sources": [
         "https://www.dailyott.in/"
       ],
@@ -2452,7 +2274,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "ambiguous_candidate_match",
+        "stage": "source_id_found_provider_verification_failed",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -2468,7 +2290,8 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -2486,20 +2309,8 @@
             ]
           }
         ],
-        "ambiguousProviderCandidates": {
-          "provider": "TMDB title search",
-          "candidates": [
-            {
-              "id": "1288349",
-              "score": 100.0
-            },
-            {
-              "id": "612685",
-              "score": 100.0
-            }
-          ]
-        },
-        "ambiguousCandidateMatch": true,
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -2601,6 +2412,34 @@
         ],
         "sourceDetail": "https://mollywoodmovieclub.com/movie/1757/ruby",
         "nextAction": "retry_provider_metadata"
+      }
+    },
+    {
+      "catalog": "dobins_ml_movie",
+      "language": "malayalam",
+      "type": "movie",
+      "title": "Titans",
+      "releaseDate": "2026-12-25",
+      "id": "tt37547793",
+      "reasonCategory": "source_not_rediscovered",
+      "reason": "Previously published title was not detected by the current active source feeds; it was not carried forward automatically.",
+      "expectedOriginalLanguage": "ml",
+      "providerOriginalLanguage": null,
+      "metadataSource": null,
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "previously_published_not_retained",
+      "origin": "previous_catalog_snapshot",
+      "sources": [
+        "https://www.keralatv.in/channel/ott/"
+      ],
+      "platforms": [
+        "Netflix"
+      ],
+      "detail": null,
+      "resolverDiagnostics": {
+        "stage": "previously_published_not_retained",
+        "nextAction": "review_source_coverage_and_metadata"
       }
     },
     {
@@ -3476,6 +3315,34 @@
       }
     },
     {
+      "catalog": "dobins_ml_series",
+      "language": "malayalam",
+      "type": "series",
+      "title": "Anali",
+      "releaseDate": "2027-01-12",
+      "id": "tt35852251",
+      "reasonCategory": "source_not_rediscovered",
+      "reason": "Previously published title was not detected by the current active source feeds; it was not carried forward automatically.",
+      "expectedOriginalLanguage": "ml",
+      "providerOriginalLanguage": "ml",
+      "metadataSource": null,
+      "languageVerificationSource": "TMDB multi-query title search + verified detail page",
+      "metadataMissingFields": [],
+      "matchState": "previously_published_not_retained",
+      "origin": "previous_catalog_snapshot",
+      "sources": [
+        "https://www.keralatv.in/channel/ott/"
+      ],
+      "platforms": [
+        "JioHotstar"
+      ],
+      "detail": null,
+      "resolverDiagnostics": {
+        "stage": "previously_published_not_retained",
+        "nextAction": "review_source_coverage_and_metadata"
+      }
+    },
+    {
       "catalog": "dobins_ta_movie",
       "language": "tamil",
       "type": "movie",
@@ -3672,7 +3539,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -3720,13 +3588,13 @@
       "metadataMissingFields": [],
       "matchState": "ambiguous_candidate_match",
       "sources": [
+        "https://cinebuds.com/ott-release-dates/",
         "https://www.ottchecker.com/ott-releases/tamil",
-        "https://www.dailyott.in/",
-        "https://cinebuds.com/ott-release-dates/"
+        "https://www.dailyott.in/"
       ],
       "platforms": [
-        "Sun NXT",
-        "SunNXT"
+        "SunNXT",
+        "Sun NXT"
       ],
       "detail": "https://cinebuds.com/movies/black-gold/",
       "resolverDiagnostics": {
@@ -3812,12 +3680,12 @@
       "metadataMissingFields": [],
       "matchState": "ambiguous_candidate_match",
       "sources": [
-        "https://www.ottchecker.com/ott-releases/tamil",
-        "https://cinebuds.com/ott-release-dates/"
+        "https://cinebuds.com/ott-release-dates/",
+        "https://www.ottchecker.com/ott-releases/tamil"
       ],
       "platforms": [
-        "Amazon Prime Video",
-        "Prime Video"
+        "Prime Video",
+        "Amazon Prime Video"
       ],
       "detail": "https://cinebuds.com/movies/niram/",
       "resolverDiagnostics": {
@@ -3955,6 +3823,34 @@
         ],
         "sourceDetail": "https://cinebuds.com/movies/once-more/",
         "nextAction": "retry_provider_metadata"
+      }
+    },
+    {
+      "catalog": "dobins_ta_movie",
+      "language": "tamil",
+      "type": "movie",
+      "title": "Asareeri",
+      "releaseDate": "2026-12-25",
+      "id": "tmdb:1544033",
+      "reasonCategory": "source_not_rediscovered",
+      "reason": "Previously published title was not detected by the current active source feeds; it was not carried forward automatically.",
+      "expectedOriginalLanguage": "ta",
+      "providerOriginalLanguage": "ta",
+      "metadataSource": "TMDB multi-query title search + verified detail page",
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "previously_published_not_retained",
+      "origin": "previous_catalog_snapshot",
+      "sources": [
+        "https://www.keralatv.in/channel/ott/"
+      ],
+      "platforms": [
+        "Netflix"
+      ],
+      "detail": null,
+      "resolverDiagnostics": {
+        "stage": "previously_published_not_retained",
+        "nextAction": "review_source_coverage_and_metadata"
       }
     },
     {
@@ -4163,7 +4059,7 @@
       "metadataMissingFields": [
         "poster"
       ],
-      "matchState": "ambiguous_candidate_match",
+      "matchState": "no_source_id_title_search_unresolved",
       "sources": [
         "https://www.dailyott.in/"
       ],
@@ -4172,7 +4068,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "ambiguous_candidate_match",
+        "stage": "no_source_id_title_search_unresolved",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -4184,7 +4080,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -4195,20 +4092,8 @@
             "status": "no_verified_candidate"
           }
         ],
-        "ambiguousProviderCandidates": {
-          "provider": "TMDB title search",
-          "candidates": [
-            {
-              "id": "105264",
-              "score": 88.88888888888889
-            },
-            {
-              "id": "42198",
-              "score": 88.88888888888889
-            }
-          ]
-        },
-        "ambiguousCandidateMatch": true,
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -4256,7 +4141,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -4323,7 +4209,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -4803,7 +4690,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -5017,7 +4905,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -5084,7 +4973,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -5380,7 +5270,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -5451,7 +5342,8 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -5518,7 +5410,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -5655,25 +5548,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "matched",
-            "id": "tt28666886"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -5915,7 +5790,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -6193,7 +6069,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -6340,7 +6217,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -6464,21 +6342,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "matched",
-            "id": "tvmaze:95269"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
