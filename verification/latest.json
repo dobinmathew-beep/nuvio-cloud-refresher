@@ -1,101 +1,28 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-24T00:05:51.825716+04:00",
+  "checked_at": "2026-12-24T00:23:22.389974+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
     "addon": {
-      "status": "pass",
-      "checked_at": "2026-12-23T18:19:36.611449+04:00",
+      "status": "fail",
+      "checked_at": "2026-12-24T00:23:22.389974+04:00",
       "public_url": "https://the-great-indian-addon.vercel.app",
       "checks": [
         {
           "name": "public manifest",
-          "status": "pass",
-          "details": {
-            "name": "The Great Indian Addon",
-            "catalogs": 8
-          }
+          "status": "fail",
+          "error": "HTTP Error 402: Payment Required"
         },
         {
           "name": "all eight public catalog endpoints",
-          "status": "pass",
-          "details": {
-            "catalogs": 8,
-            "entries": {
-              "dobins_ml_movie": 139,
-              "dobins_ml_series": 66,
-              "dobins_ta_movie": 140,
-              "dobins_ta_series": 154,
-              "dobins_te_movie": 160,
-              "dobins_te_series": 137,
-              "dobins_hi_movie": 185,
-              "dobins_hi_series": 571
-            },
-            "source_commit": "9ce262cee16bacfb1479862cf988e7ec7de52825",
-            "order_checks": {
-              "dobins_ml_movie": {
-                "entries": 139,
-                "order": "canonical-newest-to-oldest-order-match",
-                "newest": "2027-01-29",
-                "oldest": "1959-11-09"
-              },
-              "dobins_ml_series": {
-                "entries": 66,
-                "order": "canonical-newest-to-oldest-order-match",
-                "newest": "2027-01-02",
-                "oldest": "2011-01-31"
-              },
-              "dobins_ta_movie": {
-                "entries": 140,
-                "order": "canonical-newest-to-oldest-order-match",
-                "newest": "2026-12-20",
-                "oldest": "1965-01-01"
-              },
-              "dobins_ta_series": {
-                "entries": 154,
-                "order": "canonical-newest-to-oldest-order-match",
-                "newest": "2026-12-22",
-                "oldest": "2000-04-01"
-              },
-              "dobins_te_movie": {
-                "entries": 160,
-                "order": "canonical-newest-to-oldest-order-match",
-                "newest": "2027-01-01",
-                "oldest": "2004-07-05"
-              },
-              "dobins_te_series": {
-                "entries": 137,
-                "order": "canonical-newest-to-oldest-order-match",
-                "newest": "2026-12-19",
-                "oldest": "2001-11-18"
-              },
-              "dobins_hi_movie": {
-                "entries": 185,
-                "order": "canonical-newest-to-oldest-order-match",
-                "newest": "2027-01-01",
-                "oldest": "1959-06-11"
-              },
-              "dobins_hi_series": {
-                "entries": 571,
-                "order": "canonical-newest-to-oldest-order-match",
-                "newest": "2027-01-06",
-                "oldest": "2021-03-08"
-              }
-            }
-          }
+          "status": "fail",
+          "error": "HTTP Error 402: Payment Required"
         },
         {
           "name": "public health endpoint",
-          "status": "pass",
-          "details": {
-            "checkout": {
-              "ready": false,
-              "configured": false,
-              "provider": "Bank Muscat",
-              "amountMode": "provider-entered"
-            }
-          }
+          "status": "fail",
+          "error": "HTTP Error 402: Payment Required"
         }
       ]
     },
@@ -735,16 +662,16 @@
     }
   },
   "summary": {
-    "passed": 3,
+    "passed": 2,
     "total": 4,
     "status": "fail"
   },
   "scope": {
     "outputs": [
-      "epg"
+      "addon"
     ],
-    "passed": 1,
+    "passed": 0,
     "total": 1,
-    "status": "pass"
+    "status": "fail"
   }
 }
