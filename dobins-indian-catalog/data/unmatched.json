@@ -378,12 +378,12 @@
     "ottDate": "2026-12-11",
     "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
     "sources": [
-      "https://www.ottchecker.com/ott-releases/tamil",
-      "https://cinebuds.com/ott-release-dates/"
+      "https://cinebuds.com/ott-release-dates/",
+      "https://www.ottchecker.com/ott-releases/tamil"
     ],
     "platforms": [
-      "Amazon Prime Video",
-      "Prime Video"
+      "Prime Video",
+      "Amazon Prime Video"
     ],
     "detail": "https://cinebuds.com/movies/niram/",
     "sourceRecord": {
@@ -545,12 +545,12 @@
     "reason": "Provider identity found but metadata is incomplete: structured_metadata",
     "sources": [
       "https://www.dailyott.in/",
-      "https://www.ottchecker.com/ott-releases/tamil",
-      "https://cinebuds.com/ott-release-dates/"
+      "https://cinebuds.com/ott-release-dates/",
+      "https://www.ottchecker.com/ott-releases/tamil"
     ],
     "platforms": [
-      "Sun NXT",
-      "SunNXT"
+      "SunNXT",
+      "Sun NXT"
     ],
     "detail": "https://cinebuds.com/movies/black-gold/",
     "sourceRecord": {
@@ -1903,7 +1903,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -1979,7 +1980,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -2277,7 +2279,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -2419,7 +2422,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -2720,7 +2724,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -2871,7 +2876,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -3211,7 +3217,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -3404,82 +3411,6 @@
     }
   },
   {
-    "name": "Chumbak Part 2",
-    "language": "hindi",
-    "type": "series",
-    "ottDate": "2026-10-02",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "Netflix"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6abf148aa856b7606726225e",
-      "platform": "Netflix",
-      "title": "Chumbak Part 2",
-      "createdAt": "2026-10-02T02:18:50.680Z",
-      "genre": "Comedy",
-      "imdbRating": null,
-      "languages": [
-        "Hindi"
-      ],
-      "original_language": "Hindi",
-      "releaseDate": "2026-10-02",
-      "source_verified": true,
-      "type": "Series",
-      "updatedAt": "2026-10-02T02:18:50.680Z",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Chumbak Part 2",
-            "Chumbak Part"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Chikoo Vs Bunty: Kushti Ki Jung",
     "language": "hindi",
     "type": "movie",
@@ -3538,6 +3469,83 @@
           "queries": [
             "Chikoo Vs Bunty: Kushti Ki Jung",
             "Chikoo Vs Bunty"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
+    "name": "Chumbak Part 2",
+    "language": "hindi",
+    "type": "series",
+    "ottDate": "2026-10-02",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "Netflix"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "6abf148aa856b7606726225e",
+      "platform": "Netflix",
+      "title": "Chumbak Part 2",
+      "createdAt": "2026-10-02T02:18:50.680Z",
+      "genre": "Comedy",
+      "imdbRating": null,
+      "languages": [
+        "Hindi"
+      ],
+      "original_language": "Hindi",
+      "releaseDate": "2026-10-02",
+      "source_verified": true,
+      "type": "Series",
+      "updatedAt": "2026-10-02T02:18:50.680Z",
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "provider_error",
+          "error": "RuntimeError"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Chumbak Part 2",
+            "Chumbak Part"
           ]
         }
       ],
@@ -4085,7 +4093,8 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4179,7 +4188,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4341,7 +4351,7 @@
       "verified": true
     },
     "resolverDiagnostics": {
-      "stage": "ambiguous_candidate_match",
+      "stage": "source_id_found_provider_verification_failed",
       "sourceDetection": "detected",
       "dateState": "confirmed_date",
       "sourceIds": {
@@ -4357,7 +4367,8 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4375,20 +4386,8 @@
           ]
         }
       ],
-      "ambiguousProviderCandidates": {
-        "provider": "TMDB title search",
-        "candidates": [
-          {
-            "id": "1288349",
-            "score": 100.0
-          },
-          {
-            "id": "612685",
-            "score": 100.0
-          }
-        ]
-      },
-      "ambiguousCandidateMatch": true,
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
       "providersAttempted": [
         "IMDb suggestion index",
         "TMDB source ID/detail lookup",
@@ -4726,7 +4725,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -5732,7 +5732,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -6220,7 +6221,27 @@
         "tvmaze": null
       },
       "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [],
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "World On My Plate With Shipra Khanna"
+          ]
+        }
+      ],
       "ambiguousProviderCandidates": null,
       "ambiguousCandidateMatch": false,
       "providersAttempted": [
@@ -6240,7 +6261,7 @@
     "language": "hindi",
     "type": "movie",
     "ottDate": "2026-02-26",
-    "reason": "Provider identity found but metadata is incomplete: structured_metadata",
+    "reason": "Provider identity found but metadata is incomplete: description, structured_metadata",
     "sources": [
       "https://www.dailyott.in/"
     ],
@@ -6275,7 +6296,20 @@
         "tvmaze": null
       },
       "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [],
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        }
+      ],
       "ambiguousProviderCandidates": null,
       "ambiguousCandidateMatch": false,
       "providersAttempted": [
@@ -6328,7 +6362,28 @@
         "tvmaze": null
       },
       "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [],
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Bridgerton Season 4 Part 2",
+            "Bridgerton Part"
+          ]
+        }
+      ],
       "ambiguousProviderCandidates": null,
       "ambiguousCandidateMatch": false,
       "providersAttempted": [
