@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-23T04:18:03.029386+04:00",
+  "checked_at": "2026-12-23T09:16:18.653649+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
@@ -186,7 +186,7 @@
     },
     "backdrops": {
       "status": "pass",
-      "checked_at": "2026-12-23T04:12:22.473290+04:00",
+      "checked_at": "2026-12-23T09:16:18.653649+04:00",
       "public_url": "https://dobin-nuvio-live-backdrops.quickfield138.chatgpt.site",
       "details": {
         "day": "2026-12-23",
@@ -198,10 +198,10 @@
         },
         "errors": [],
         "catalogHeads": {
-          "telugu": "tt33044571",
-          "tamil": "tt41687980",
           "hindi": "tt38354266",
-          "malayalam": "tt44090225"
+          "tamil": "tt41687980",
+          "malayalam": "tt44090225",
+          "telugu": "tt33044571"
         }
       },
       "base_verification_returncode": 0,
@@ -230,14 +230,14 @@
     },
     "reels": {
       "status": "pass",
-      "checked_at": "2026-12-23T04:12:22.473290+04:00",
+      "checked_at": "2026-12-23T09:16:18.653649+04:00",
       "public_url": "https://dobin-nuvio-star-cards.quickfield138.chatgpt.site",
       "reels": [
         {
           "language": "hindi",
           "status": "pass",
-          "bytes": 6903883,
-          "sha256": "59d4c5e802913721f9723f7ba88c19a2ac53429f0768419612ba064c27e38eb0",
+          "bytes": 6903615,
+          "sha256": "2f4a49c0f6b4f0800078e970d97b2a7d318d0d428a7456a81f85f59cdb8db98f",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -262,8 +262,8 @@
         {
           "language": "tamil",
           "status": "pass",
-          "bytes": 6904649,
-          "sha256": "6560165eed22e54eff398969230132ebe9555e093212a3bf3ddc8bac2f783d2c",
+          "bytes": 6904194,
+          "sha256": "388776f0a4767a8a144d1373490867c0640f88bd6a59ce2e690e93c8b125f13d",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -288,8 +288,8 @@
         {
           "language": "malayalam",
           "status": "pass",
-          "bytes": 6902819,
-          "sha256": "01628b5585586d55cf726ff516dc486bf97ce687ace7815f5aa142d4802bcba9",
+          "bytes": 6902632,
+          "sha256": "9a8b2713d01a66c7e8e13ea66885e5366546daf429139c5ad505c05d070a94c7",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -348,10 +348,11 @@
   },
   "scope": {
     "outputs": [
-      "addon"
+      "backdrops",
+      "reels"
     ],
-    "passed": 1,
-    "total": 1,
+    "passed": 2,
+    "total": 2,
     "status": "pass"
   }
 }
