@@ -1,13 +1,13 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-23T17:09:41.901197+04:00 (Oman time)
-**Overall stored outputs:** 3/4 passed
-**This run's scope:** backdrops, reels — 2/2 passed
+**Checked:** 2026-12-23T17:15:07.917518+04:00 (Oman time)
+**Overall stored outputs:** 4/4 passed
+**This run's scope:** epg — 1/1 passed
 
 | Output | Result |
 |---|---|
 | Addon | PASS |
-| Epg | FAIL |
+| Epg | PASS |
 | Backdrops | PASS |
 | Reels | PASS |
 
@@ -16,12 +16,12 @@
 - **PASS** all eight public catalog endpoints: {"catalogs": 8, "entries": {"dobins_ml_movie": 138, "dobins_ml_series": 67, "dobins_ta_movie": 141, "dobins_ta_series": 154, "dobins_te_movie": 160, "dobins_te_series": 137, "dobins_hi_movie": 185, "dobins_hi_series": 571}, "source_commit": "22d4c54814c690cbfb4e19d6b1f8332633e73163", "order_checks": {"dobins_ml_movie": {"entries": 138, "order": "canonical-newest-to-oldest-order-match", "newest": "2027-01-29", "oldest": "1959-11-09"}, "dobins_ml_series": {"entries": 67, "order": "canonical-newest-to-oldest-order-match", "newest": "2027-01-02", "oldest": "1970-01-01"}, "dobins_ta_movie": {"entries": 141, "order": "canonical-newest-to-oldest-order-match", "newest": "2026-12-25", "oldest": "1965
 - **PASS** public health endpoint: {"checkout": {"ready": false, "configured": false, "provider": "Bank Muscat", "amountMode": "provider-entered"}}
 
-## Epg — FAIL
-- **PASS** public status and freshness: {"revision": "5778efc0-c267-451e-952e-6775383858e6", "checked_utc": "2026-12-23T06:12:13.280307+00:00", "matched_ids": 595, "playlist_channel_ids": 823, "unresolved_ids": 228, "programmes": 63508}
-- **FAIL** published XMLTV: "HTTP Error 502: Bad Gateway"
-- **PASS** Channel_Matching_Report.csv: {"rows": 823}
-- **FAIL** Unresolved_Channels.csv: "HTTP Error 502: Bad Gateway"
-- **PASS** Source_Crosscheck_Report.csv: {"rows": 4298}
+## Epg — PASS
+- **PASS** public status and freshness: {"revision": "1156ffac-7887-405a-af7d-7003ace53777", "checked_utc": "2026-12-23T13:09:49.857539+00:00", "matched_ids": 600, "playlist_channel_ids": 825, "unresolved_ids": 225, "programmes": 66305}
+- **PASS** published XMLTV: {"bytes": 1823438, "channels": 600, "programmes": 66305}
+- **PASS** Channel_Matching_Report.csv: {"rows": 825}
+- **PASS** Unresolved_Channels.csv: {"rows": 225}
+- **PASS** Source_Crosscheck_Report.csv: {"rows": 4305}
 - **PASS** Validation_Summary.json: {"keys": ["checked_utc", "playlist_url", "playlist_sha256", "playlist_channel_ids", "matched_ids", "unresolved_ids", "programmes", "sources_with_parsed_guides", "selected_source_counts", "programme_source_counts"]}
 - **PASS** Source_Health_Report.json: {"keys": ["airtel.xml", "ca.xml", "dishtv.xml", "free-epg.xml", "guide.xml", "jiotv.xml", "m3u-dishtv.xml", "open-india.xml", "pw.xml", "samsung-in.xml"]}
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-23T17:09:41.901197+04:00",
+  "checked_at": "2026-12-23T17:15:07.917518+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
@@ -100,44 +100,50 @@
       ]
     },
     "epg": {
-      "status": "fail",
-      "checked_at": "2026-12-23T10:13:54.397830+04:00",
+      "status": "pass",
+      "checked_at": "2026-12-23T17:15:07.917518+04:00",
       "public_url": "https://dobin-india-epg-feed.quickfield138.chatgpt.site",
       "checks": [
         {
           "name": "public status and freshness",
           "status": "pass",
           "details": {
-            "revision": "5778efc0-c267-451e-952e-6775383858e6",
-            "checked_utc": "2026-12-23T06:12:13.280307+00:00",
-            "matched_ids": 595,
-            "playlist_channel_ids": 823,
-            "unresolved_ids": 228,
-            "programmes": 63508
+            "revision": "1156ffac-7887-405a-af7d-7003ace53777",
+            "checked_utc": "2026-12-23T13:09:49.857539+00:00",
+            "matched_ids": 600,
+            "playlist_channel_ids": 825,
+            "unresolved_ids": 225,
+            "programmes": 66305
           }
         },
         {
           "name": "published XMLTV",
-          "status": "fail",
-          "error": "HTTP Error 502: Bad Gateway"
+          "status": "pass",
+          "details": {
+            "bytes": 1823438,
+            "channels": 600,
+            "programmes": 66305
+          }
         },
         {
           "name": "Channel_Matching_Report.csv",
           "status": "pass",
           "details": {
-            "rows": 823
+            "rows": 825
           }
         },
         {
           "name": "Unresolved_Channels.csv",
-          "status": "fail",
-          "error": "HTTP Error 502: Bad Gateway"
+          "status": "pass",
+          "details": {
+            "rows": 225
+          }
         },
         {
           "name": "Source_Crosscheck_Report.csv",
           "status": "pass",
           "details": {
-            "rows": 4298
+            "rows": 4305
           }
         },
         {
@@ -336,17 +342,16 @@
     }
   },
   "summary": {
-    "passed": 3,
+    "passed": 4,
     "total": 4,
-    "status": "fail"
+    "status": "pass"
   },
   "scope": {
     "outputs": [
-      "backdrops",
-      "reels"
+      "epg"
     ],
-    "passed": 2,
-    "total": 2,
+    "passed": 1,
+    "total": 1,
     "status": "pass"
   }
 }
