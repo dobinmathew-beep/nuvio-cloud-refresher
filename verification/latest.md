@@ -1,8 +1,8 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-24T03:09:45.369549+04:00 (Oman time)
+**Checked:** 2026-12-24T03:34:07.611704+04:00 (Oman time)
 **Overall stored outputs:** 2/4 passed
-**This run's scope:** epg — 1/1 passed
+**This run's scope:** addon — 0/1 passed
 
 | Output | Result |
 |---|---|
