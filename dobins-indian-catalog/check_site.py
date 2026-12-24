@@ -59,6 +59,14 @@ checks = []
 data_health = {}
 try:
     expected_counts = {key: len(rows) for key, rows in local.items() if isinstance(rows, list)}
+    # Initialize diagnostics before retrying: if every public request fails (for
+    # example, a hosting 402/5xx), the final report must preserve that real error
+    # instead of raising an UnboundLocalError for raw_ok/sources/count flags.
+    raw_ok = False
+    sources = {}
+    status_ok = False
+    counts_ok = False
+    ids_ok = False
     last_error = None
     for attempt in range(36):
         try:
