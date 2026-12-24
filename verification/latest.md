@@ -1,15 +1,15 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-24T03:34:07.611704+04:00 (Oman time)
-**Overall stored outputs:** 2/4 passed
-**This run's scope:** addon — 0/1 passed
+**Checked:** 2026-12-24T04:01:34.873719+04:00 (Oman time)
+**Overall stored outputs:** 1/4 passed
+**This run's scope:** backdrops, reels — 0/2 passed
 
 | Output | Result |
 |---|---|
 | Addon | FAIL |
 | Epg | PASS |
 | Backdrops | FAIL |
-| Reels | PASS |
+| Reels | FAIL |
 
 ## Addon — FAIL
 - **FAIL** public manifest: "HTTP Error 402: Payment Required"
@@ -67,8 +67,8 @@
       "status": "tamil/movies/polaroid",
       "error": "inc
 
-## Reels — PASS
-- **PASS** hindi: 50.0
-- **PASS** tamil: 50.0
+## Reels — FAIL
+- **FAIL** hindi: "HTTP Error 503: Service Unavailable"
+- **FAIL** tamil: "HTTP Error 503: Service Unavailable"
 - **PASS** malayalam: 50.0
 - **PASS** telugu: 50.0
