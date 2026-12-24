@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T18:43:48.858309+04:00",
+  "generatedAt": "2026-12-24T18:56:37.284224+04:00",
   "policy": "Complete source-detected exclusion ledger; only explicitly conflicting original-language evidence is classified as a language conflict. Missing language remains recoverable/diagnostic.",
   "count": 102,
   "byLanguage": {
@@ -114,8 +114,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -260,8 +259,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -476,8 +474,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -611,8 +608,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -2179,8 +2175,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -2330,8 +2325,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -3026,7 +3020,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -3312,7 +3307,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -3498,7 +3494,13 @@
           "tvmaze": 92924
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:326794"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -3826,13 +3828,13 @@
       "metadataMissingFields": [],
       "matchState": "ambiguous_candidate_match",
       "sources": [
-        "https://www.dailyott.in/",
         "https://cinebuds.com/ott-release-dates/",
-        "https://www.ottchecker.com/ott-releases/tamil"
+        "https://www.ottchecker.com/ott-releases/tamil",
+        "https://www.dailyott.in/"
       ],
       "platforms": [
-        "Sun NXT",
-        "SunNXT"
+        "SunNXT",
+        "Sun NXT"
       ],
       "detail": "https://cinebuds.com/movies/black-gold/",
       "resolverDiagnostics": {
@@ -3918,8 +3920,8 @@
       "metadataMissingFields": [],
       "matchState": "ambiguous_candidate_match",
       "sources": [
-        "https://www.ottchecker.com/ott-releases/tamil",
-        "https://cinebuds.com/ott-release-dates/"
+        "https://cinebuds.com/ott-release-dates/",
+        "https://www.ottchecker.com/ott-releases/tamil"
       ],
       "platforms": [
         "Amazon Prime Video",
@@ -4429,8 +4431,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -4497,8 +4498,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -4844,8 +4844,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -5264,8 +5263,7 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -5490,8 +5488,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -5562,8 +5559,7 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -5630,8 +5626,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -6010,8 +6005,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -6229,8 +6223,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -6290,8 +6283,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
