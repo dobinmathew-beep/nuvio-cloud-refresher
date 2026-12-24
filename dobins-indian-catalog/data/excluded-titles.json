@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-24T08:06:43.931840+04:00",
+  "generatedAt": "2026-12-24T10:18:09.191549+04:00",
   "policy": "Complete source-detected exclusion ledger; only explicitly conflicting original-language evidence is classified as a language conflict. Missing language remains recoverable/diagnostic.",
-  "count": 100,
+  "count": 101,
   "byLanguage": {
     "malayalam": 19,
-    "tamil": 18,
+    "tamil": 19,
     "telugu": 30,
     "hindi": 33
   },
   "byReasonCategory": {
     "metadata_incomplete": 14,
-    "identity_unresolved": 62,
+    "identity_unresolved": 63,
     "explicit_language_conflict": 24
   },
   "items": [
@@ -22,7 +22,7 @@
       "releaseDate": "2026-02-26",
       "id": "tt12871314",
       "reasonCategory": "metadata_incomplete",
-      "reason": "Provider identity found but metadata is incomplete: structured_metadata",
+      "reason": "Provider identity found but metadata is incomplete: description, structured_metadata",
       "expectedOriginalLanguage": "hi",
       "providerOriginalLanguage": null,
       "metadataSource": "Verified IMDb title/year match",
@@ -51,7 +51,20 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -101,7 +114,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -179,7 +193,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -817,7 +832,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -1345,7 +1361,28 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "no_verified_candidate",
+            "queries": [
+              "Bridgerton Season 4 Part 2",
+              "Bridgerton Part"
+            ]
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1441,7 +1478,27 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "no_verified_candidate",
+            "queries": [
+              "World On My Plate With Shipra Khanna"
+            ]
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1491,7 +1548,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -1685,21 +1743,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "matched",
-            "id": "tt35051210"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1860,27 +1904,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB IMDb external-ID lookup",
-            "status": "provider_error",
-            "error": "RuntimeError"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "matched",
-            "id": "tt0445883"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "matched",
-            "id": "tt0445883"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -3519,7 +3543,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -3730,12 +3755,12 @@
       "matchState": "ambiguous_candidate_match",
       "sources": [
         "https://www.dailyott.in/",
-        "https://www.ottchecker.com/ott-releases/tamil",
-        "https://cinebuds.com/ott-release-dates/"
+        "https://cinebuds.com/ott-release-dates/",
+        "https://www.ottchecker.com/ott-releases/tamil"
       ],
       "platforms": [
-        "SunNXT",
-        "Sun NXT"
+        "Sun NXT",
+        "SunNXT"
       ],
       "detail": "https://cinebuds.com/movies/black-gold/",
       "resolverDiagnostics": {
@@ -3821,12 +3846,12 @@
       "metadataMissingFields": [],
       "matchState": "ambiguous_candidate_match",
       "sources": [
-        "https://www.ottchecker.com/ott-releases/tamil",
-        "https://cinebuds.com/ott-release-dates/"
+        "https://cinebuds.com/ott-release-dates/",
+        "https://www.ottchecker.com/ott-releases/tamil"
       ],
       "platforms": [
-        "Amazon Prime Video",
-        "Prime Video"
+        "Prime Video",
+        "Amazon Prime Video"
       ],
       "detail": "https://cinebuds.com/movies/niram/",
       "resolverDiagnostics": {
@@ -3882,6 +3907,87 @@
           "TVmaze series title search"
         ],
         "sourceDetail": "https://cinebuds.com/movies/niram/",
+        "nextAction": "retry_provider_metadata"
+      }
+    },
+    {
+      "catalog": "dobins_ta_movie",
+      "language": "tamil",
+      "type": "movie",
+      "title": "Once More",
+      "releaseDate": "2026-12-24",
+      "id": null,
+      "reasonCategory": "identity_unresolved",
+      "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+      "expectedOriginalLanguage": "ta",
+      "providerOriginalLanguage": null,
+      "metadataSource": null,
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "ambiguous_candidate_match",
+      "sources": [
+        "https://cinebuds.com/ott-releases-this-week/"
+      ],
+      "platforms": [
+        "SonyLIV"
+      ],
+      "detail": "https://cinebuds.com/movies/once-more/",
+      "resolverDiagnostics": {
+        "stage": "ambiguous_candidate_match",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "ambiguous",
+            "candidateIds": [
+              "tt32758159",
+              "tt0095097",
+              "tt0364571"
+            ]
+          }
+        ],
+        "ambiguousProviderCandidates": {
+          "provider": "IMDb suggestion index",
+          "candidateIds": [
+            "tt32758159",
+            "tt0095097",
+            "tt0364571"
+          ],
+          "scores": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "ambiguousCandidateMatch": true,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://cinebuds.com/movies/once-more/",
         "nextAction": "retry_provider_metadata"
       }
     },
@@ -4091,7 +4197,7 @@
       "metadataMissingFields": [
         "poster"
       ],
-      "matchState": "ambiguous_candidate_match",
+      "matchState": "no_source_id_title_search_unresolved",
       "sources": [
         "https://www.dailyott.in/"
       ],
@@ -4100,7 +4206,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "ambiguous_candidate_match",
+        "stage": "no_source_id_title_search_unresolved",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -4112,7 +4218,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -4123,20 +4230,8 @@
             "status": "no_verified_candidate"
           }
         ],
-        "ambiguousProviderCandidates": {
-          "provider": "TMDB title search",
-          "candidates": [
-            {
-              "id": "105264",
-              "score": 88.88888888888889
-            },
-            {
-              "id": "42198",
-              "score": 88.88888888888889
-            }
-          ]
-        },
-        "ambiguousCandidateMatch": true,
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -4184,7 +4279,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -4318,7 +4414,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -4781,7 +4878,7 @@
         "description",
         "structured_metadata"
       ],
-      "matchState": "ambiguous_candidate_match",
+      "matchState": "no_source_id_title_search_unresolved",
       "sources": [
         "https://www.dailyott.in/"
       ],
@@ -4790,7 +4887,7 @@
       ],
       "detail": null,
       "resolverDiagnostics": {
-        "stage": "ambiguous_candidate_match",
+        "stage": "no_source_id_title_search_unresolved",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
@@ -4802,7 +4899,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -4813,28 +4911,8 @@
             "status": "no_verified_candidate"
           }
         ],
-        "ambiguousProviderCandidates": {
-          "provider": "TMDB title search",
-          "candidates": [
-            {
-              "id": "874181",
-              "score": 87.5
-            },
-            {
-              "id": "787538",
-              "score": 87.5
-            },
-            {
-              "id": "1814045",
-              "score": 85.71428571428572
-            },
-            {
-              "id": "1153894",
-              "score": 85.71428571428572
-            }
-          ]
-        },
-        "ambiguousCandidateMatch": true,
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -4908,71 +4986,6 @@
         ],
         "sourceDetail": null,
         "nextAction": "retry_provider_metadata"
-      }
-    },
-    {
-      "catalog": "dobins_te_movie",
-      "language": "telugu",
-      "type": "movie",
-      "title": "Vrushakarma",
-      "releaseDate": "2026-04-12",
-      "id": "tmdb:1395627",
-      "reasonCategory": "explicit_language_conflict",
-      "reason": "Excluded from publication: provider metadata explicitly identifies a different original language",
-      "expectedOriginalLanguage": "te",
-      "providerOriginalLanguage": "hi",
-      "metadataSource": "https://www.themoviedb.org/movie/1395627",
-      "languageVerificationSource": null,
-      "metadataMissingFields": [],
-      "matchState": "unresolved",
-      "sources": [
-        "https://www.themoviedb.org/movie/1395627/releases"
-      ],
-      "platforms": [
-        "Theatrical · India"
-      ],
-      "detail": null,
-      "resolverDiagnostics": {
-        "stage": "metadata_complete",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": 1395627,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "matched",
-            "id": "tt28666886"
-          }
-        ],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": null,
-        "nextAction": "none"
       }
     },
     {
@@ -5444,7 +5457,8 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -5612,6 +5626,55 @@
         ],
         "sourceDetail": "https://ottasia.com/title/movie/1841308/hit-man-eve?country=IN",
         "nextAction": "retry_provider_metadata"
+      }
+    },
+    {
+      "catalog": "dobins_te_movie",
+      "language": "telugu",
+      "type": "movie",
+      "title": "Vrushakarma",
+      "releaseDate": "2026-12-25",
+      "id": "tmdb:1395627",
+      "reasonCategory": "explicit_language_conflict",
+      "reason": "Excluded from publication: provider metadata explicitly identifies a different original language",
+      "expectedOriginalLanguage": "te",
+      "providerOriginalLanguage": "hi",
+      "metadataSource": "https://www.themoviedb.org/movie/1395627",
+      "languageVerificationSource": null,
+      "metadataMissingFields": [],
+      "matchState": "unresolved",
+      "sources": [
+        "https://cinebuds.com/ott-releases-this-week/",
+        "https://www.themoviedb.org/movie/1395627/releases"
+      ],
+      "platforms": [
+        "ZEE5",
+        "Theatrical · India"
+      ],
+      "detail": "https://cinebuds.com/movies/vrushakarma/",
+      "resolverDiagnostics": {
+        "stage": "metadata_complete",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": 1395627,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://cinebuds.com/movies/vrushakarma/",
+        "nextAction": "none"
       }
     },
     {
@@ -6119,7 +6182,8 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "no_verified_candidate"
+            "status": "provider_error",
+            "error": "RuntimeError"
           },
           {
             "provider": "TVmaze title search",
@@ -6390,21 +6454,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "matched",
-            "id": "tvmaze:95269"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
