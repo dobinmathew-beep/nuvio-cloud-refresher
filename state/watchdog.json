@@ -1,17 +1,17 @@
 {
-  "checked_at": "2026-12-25T10:15:57.774036+04:00",
+  "checked_at": "2026-12-25T10:25:55.982947+04:00",
   "results": [
     {
       "component": "media",
       "due": "2026-12-25T10:00:00+04:00",
       "verification_error": "independent public verification failed: backdrops: independent public verification failed",
-      "state": "refresh-in-progress"
+      "state": "stale-retry-cooldown"
     },
     {
       "component": "addon",
       "due": "2026-12-25T10:00:00+04:00",
-      "verification_error": "public catalog health report is stale for the current cycle",
-      "state": "refresh-in-progress"
+      "verification_error": "public catalog health degraded: dobins_ml_movie=failed, dobins_ml_series=failed, dobins_ta_movie=failed, dobins_ta_series=failed, dobins_te_movie=failed, dobins_te_series=failed, dobins_hi_movie=failed, dobins_hi_series=failed",
+      "state": "stale-retry-cooldown"
     },
     {
       "component": "epg",
@@ -21,7 +21,10 @@
   ],
   "errors": [
     "media: independent public verification failed: backdrops: independent public verification failed",
-    "addon: public catalog health report is stale for the current cycle"
+    "addon: public catalog health degraded: dobins_ml_movie=failed, dobins_ml_series=failed, dobins_ta_movie=failed, dobins_ta_series=failed, dobins_te_movie=failed, dobins_te_series=failed, dobins_hi_movie=failed, dobins_hi_series=failed"
   ],
-  "warnings": []
+  "warnings": [
+    "media: overdue; recent attempt has not produced a valid current cycle",
+    "addon: overdue; recent attempt has not produced a valid current cycle"
+  ]
 }
