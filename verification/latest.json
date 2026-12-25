@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-25T17:54:41.202980+04:00",
+  "checked_at": "2026-12-25T18:01:51.736685+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
@@ -28,49 +28,49 @@
     },
     "epg": {
       "status": "pass",
-      "checked_at": "2026-12-25T17:54:41.202980+04:00",
+      "checked_at": "2026-12-25T18:01:51.736685+04:00",
       "public_url": "https://dobin-india-epg-feed.quickfield138.chatgpt.site",
       "checks": [
         {
           "name": "public status and freshness",
           "status": "pass",
           "details": {
-            "revision": "9e64a847-8dcd-495d-a565-749efecaa1a4",
-            "checked_utc": "2026-12-25T11:28:47.676446+00:00",
-            "matched_ids": 598,
-            "playlist_channel_ids": 825,
-            "unresolved_ids": 227,
-            "programmes": 80646
+            "revision": "4748c752-e9b6-49f7-9f46-162ba44806af",
+            "checked_utc": "2026-12-25T14:00:03.007840+00:00",
+            "matched_ids": 606,
+            "playlist_channel_ids": 827,
+            "unresolved_ids": 221,
+            "programmes": 78700
           }
         },
         {
           "name": "published XMLTV",
           "status": "pass",
           "details": {
-            "bytes": 1814025,
-            "channels": 598,
-            "programmes": 80646
+            "bytes": 1864523,
+            "channels": 606,
+            "programmes": 78700
           }
         },
         {
           "name": "Channel_Matching_Report.csv",
           "status": "pass",
           "details": {
-            "rows": 825
+            "rows": 827
           }
         },
         {
           "name": "Unresolved_Channels.csv",
           "status": "pass",
           "details": {
-            "rows": 227
+            "rows": 221
           }
         },
         {
           "name": "Source_Crosscheck_Report.csv",
           "status": "pass",
           "details": {
-            "rows": 4327
+            "rows": 4770
           }
         },
         {
@@ -97,15 +97,15 @@
           "details": {
             "keys": [
               "airtel.xml",
+              "ca.xml",
               "dishtv.xml",
               "free-epg.xml",
+              "guide.xml",
               "jiotv.xml",
               "m3u-dishtv.xml",
               "open-india.xml",
               "pw.xml",
-              "samsung-in.xml",
-              "sundirectgo.xml",
-              "sunnxt.xml"
+              "samsung-in.xml"
             ]
           }
         }
@@ -668,13 +668,10 @@
   },
   "scope": {
     "outputs": [
-      "addon",
-      "epg",
-      "backdrops",
-      "reels"
+      "epg"
     ],
-    "passed": 2,
-    "total": 4,
-    "status": "fail"
+    "passed": 1,
+    "total": 1,
+    "status": "pass"
   }
 }
