@@ -1,15 +1,15 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-26T02:47:42.644528+04:00 (Oman time)
-**Overall stored outputs:** 1/4 passed
-**This run's scope:** addon — 0/1 passed
+**Checked:** 2026-12-26T02:59:05.393380+04:00 (Oman time)
+**Overall stored outputs:** 2/4 passed
+**This run's scope:** addon, epg, backdrops, reels — 2/4 passed
 
 | Output | Result |
 |---|---|
 | Addon | FAIL |
 | Epg | PASS |
 | Backdrops | FAIL |
-| Reels | FAIL |
+| Reels | PASS |
 
 ## Addon — FAIL
 - **FAIL** public manifest: "HTTP Error 402: Payment Required"
@@ -44,11 +44,11 @@
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
-      "status": "tamil/movies/filmstrip",
+      "status": "tamil/movies/spotlight",
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
-      "status": "tamil/movies/spotlight",
+      "status": "tamil/movies/filmstrip",
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
@@ -67,8 +67,8 @@
       "status": "tamil/movies/neon",
       "error": "incorre
 
-## Reels — FAIL
-- **FAIL** hindi: "public bytes/hash differ from media manifest"
-- **FAIL** tamil: "stale reel opening: expected tmdb:1860672 (Kallum kadavulum), got tmdb:1802710"
+## Reels — PASS
+- **PASS** hindi: 50.0
+- **PASS** tamil: 50.0
 - **PASS** malayalam: 50.0
 - **PASS** telugu: 50.0
