@@ -1,39 +1,118 @@
 {
-  "generatedAt": "2026-12-25T05:13:33.838800+04:00",
+  "generatedAt": "2026-12-25T07:50:26.427614+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
-    "total": 19,
+    "total": 22,
     "byLanguage": {
-      "hindi": 9,
+      "hindi": 12,
       "malayalam": 3,
-      "tamil": 2,
-      "telugu": 5
+      "tamil": 4,
+      "telugu": 3
     },
     "byType": {
-      "movie": 9,
+      "movie": 12,
       "series": 10
     },
     "byMatchState": {
-      "published": 16,
-      "unmatched": 2,
-      "matched_not_published": 1
+      "unmatched": 4,
+      "published": 18
     },
     "bySource": {
-      "https://ottasia.com/ott-releases-this-week?country=IN": 8,
+      "https://www.dailyott.in/": 2,
+      "https://ottasia.com/ott-releases-this-week?country=IN": 10,
       "https://www.keralatv.in/channel/ott/": 5,
       "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json": 1,
-      "https://v3-cinemeta.strem.io/": 3,
-      "https://www.dailyott.in/": 1,
+      "https://v3-cinemeta.strem.io/": 2,
+      "https://www.ottchecker.com/ott-releases/tamil": 2,
       "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/ta_series.json": 1,
       "https://www.themoviedb.org/tv/331750": 1,
-      "https://cinebuds.com/ott-releases-this-week/": 3,
-      "https://www.themoviedb.org/movie/1395627/releases": 1,
-      "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/te_series.json": 1,
-      "https://www.themoviedb.org/tv/332943": 1,
+      "https://cinebuds.com/ott-releases-this-week/": 2,
       "https://www.themoviedb.org/movie/1713050/releases": 1
     }
   },
   "items": [
+    {
+      "title": "Haiwaan: The Exclusive Cut",
+      "language": "hindi",
+      "type": "movie",
+      "releaseDate": "2026-12-25",
+      "platforms": [
+        "SonyLIV"
+      ],
+      "sources": [
+        "https://www.dailyott.in/"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": null,
+      "detail": null,
+      "matchId": null,
+      "matchState": "unmatched",
+      "matchReason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+      "metadataComplete": false,
+      "metadataSource": null,
+      "resolverDiagnostics": {
+        "stage": "ambiguous_candidate_match",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "ambiguous",
+            "candidateIds": [
+              "tt32378175",
+              "tt19719628"
+            ]
+          }
+        ],
+        "ambiguousProviderCandidates": {
+          "provider": "IMDb suggestion index",
+          "candidateIds": [
+            "tt32378175",
+            "tt19719628"
+          ],
+          "scores": [
+            100.0,
+            100.0
+          ]
+        },
+        "ambiguousCandidateMatch": true,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": null,
+        "nextAction": "retry_provider_metadata"
+      },
+      "metadataFields": {
+        "poster": false,
+        "description": false,
+        "genres": false,
+        "releaseInfo": false
+      },
+      "catalog": null
+    },
     {
       "title": "Then He Came",
       "language": "hindi",
@@ -61,13 +140,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1887804"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -384,29 +457,9 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "matched",
-            "id": "tmdb:1544033"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
-        "ambiguousProviderCandidates": {
-          "provider": "IMDb title suggestion",
-          "candidateIds": [
-            "tt38226479",
-            "tt4000582"
-          ]
-        },
-        "ambiguousCandidateMatch": true,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -425,6 +478,167 @@
         "releaseInfo": true
       },
       "catalog": "dobins_ta_movie"
+    },
+    {
+      "title": "Carmeni Selvam",
+      "language": "tamil",
+      "type": "movie",
+      "releaseDate": "2026-12-25",
+      "platforms": [
+        "Amazon Prime Video"
+      ],
+      "sources": [
+        "https://www.ottchecker.com/ott-releases/tamil"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "OTTChecker explicit streaming-since date",
+      "detail": "https://www.ottchecker.com/movie/carmeni-selvam-2026",
+      "matchId": "tt38111710",
+      "matchState": "published",
+      "matchReason": "IMDb title suggestion + verified Cinemeta IMDb record",
+      "metadataComplete": true,
+      "metadataSource": "IMDb title suggestion + verified Cinemeta IMDb record",
+      "resolverDiagnostics": {
+        "stage": "published",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "matched",
+            "id": "tmdb:1536911"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "matched",
+            "id": "tt38111710"
+          }
+        ],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://www.ottchecker.com/movie/carmeni-selvam-2026",
+        "nextAction": "none"
+      },
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_ta_movie"
+    },
+    {
+      "title": "Titanic",
+      "language": "tamil",
+      "type": "movie",
+      "releaseDate": "2026-12-25",
+      "platforms": [
+        "Sun NXT"
+      ],
+      "sources": [
+        "https://www.ottchecker.com/ott-releases/tamil"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "OTTChecker explicit streaming-since date",
+      "detail": "https://www.ottchecker.com/movie/titanic-2026",
+      "matchId": null,
+      "matchState": "unmatched",
+      "matchReason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+      "metadataComplete": false,
+      "metadataSource": null,
+      "resolverDiagnostics": {
+        "stage": "ambiguous_candidate_match",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "no_verified_candidate",
+            "queries": [
+              "Titanic"
+            ]
+          }
+        ],
+        "ambiguousProviderCandidates": {
+          "provider": "TMDB title search",
+          "candidates": [
+            {
+              "id": "597",
+              "score": 100.0
+            },
+            {
+              "id": "16535",
+              "score": 100.0
+            },
+            {
+              "id": "499371",
+              "score": 100.0
+            },
+            {
+              "id": "11021",
+              "score": 100.0
+            },
+            {
+              "id": "760524",
+              "score": 100.0
+            }
+          ]
+        },
+        "ambiguousCandidateMatch": true,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://www.ottchecker.com/movie/titanic-2026",
+        "nextAction": "retry_provider_metadata"
+      },
+      "metadataFields": {
+        "poster": false,
+        "description": false,
+        "genres": false,
+        "releaseInfo": false
+      },
+      "catalog": null
     },
     {
       "title": "The Court",
@@ -498,7 +712,7 @@
       "matchState": "published",
       "matchReason": "TMDB multi-query title search + verified detail page",
       "metadataComplete": true,
-      "metadataSource": "TMDB multi-query title search + verified detail page",
+      "metadataSource": "https://www.themoviedb.org/movie/1322273",
       "resolverDiagnostics": {
         "stage": "published",
         "sourceDetection": "detected",
@@ -509,21 +723,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "matched",
-            "id": "tmdb:1322273"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -546,9 +746,9 @@
       "catalog": "dobins_te_movie"
     },
     {
-      "title": "Aakasamlo Oka Tara",
+      "title": "Vishakha",
       "language": "telugu",
-      "type": "movie",
+      "type": "series",
       "releaseDate": "2026-12-25",
       "platforms": [],
       "sources": [
@@ -556,76 +756,29 @@
       ],
       "confirmed": true,
       "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
-      "detail": "https://ottasia.com/title/movie/1322273/aakasamlo-oka-tara?country=IN",
-      "matchId": "tt33044571",
+      "detail": "https://ottasia.com/title/tv/346767/vishakha?country=IN",
+      "matchId": "tmdb:346767",
       "matchState": "published",
-      "matchReason": "IMDb title suggestion + verified Cinemeta IMDb record",
+      "matchReason": "https://www.themoviedb.org/tv/346767",
       "metadataComplete": true,
-      "metadataSource": "IMDb title suggestion + verified Cinemeta IMDb record",
+      "metadataSource": "https://www.themoviedb.org/tv/346767",
       "resolverDiagnostics": {
         "stage": "published",
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
-          "tmdb": 1322273,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": "https://ottasia.com/title/movie/1322273/aakasamlo-oka-tara?country=IN",
-        "nextAction": "none"
-      },
-      "metadataFields": {
-        "poster": true,
-        "description": true,
-        "genres": true,
-        "releaseInfo": true
-      },
-      "catalog": "dobins_te_movie"
-    },
-    {
-      "title": "Vrushakarma",
-      "language": "telugu",
-      "type": "movie",
-      "releaseDate": "2026-12-25",
-      "platforms": [
-        "ZEE5",
-        "Theatrical · India"
-      ],
-      "sources": [
-        "https://cinebuds.com/ott-releases-this-week/",
-        "https://www.themoviedb.org/movie/1395627/releases"
-      ],
-      "confirmed": true,
-      "releaseDateBasis": "confirmed announcement",
-      "detail": "https://cinebuds.com/movies/vrushakarma/",
-      "matchId": "tmdb:1395627",
-      "matchState": "matched_not_published",
-      "matchReason": "https://www.themoviedb.org/movie/1395627",
-      "metadataComplete": true,
-      "metadataSource": "https://www.themoviedb.org/movie/1395627",
-      "resolverDiagnostics": {
-        "stage": "metadata_complete",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": 1395627,
+          "tmdb": 346767,
           "imdb": null,
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:346767"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -636,58 +789,7 @@
           "TVmaze direct IMDb/TVmaze-ID lookup",
           "TVmaze series title search"
         ],
-        "sourceDetail": "https://cinebuds.com/movies/vrushakarma/",
-        "nextAction": "none"
-      },
-      "metadataFields": {
-        "poster": true,
-        "description": true,
-        "genres": true,
-        "releaseInfo": true
-      },
-      "catalog": null
-    },
-    {
-      "title": "Part-Timers",
-      "language": "telugu",
-      "type": "series",
-      "releaseDate": "2026-12-25",
-      "platforms": [],
-      "sources": [
-        "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/te_series.json",
-        "https://v3-cinemeta.strem.io/",
-        "https://www.themoviedb.org/tv/332943"
-      ],
-      "confirmed": true,
-      "releaseDateBasis": "episode",
-      "detail": null,
-      "matchId": "tt44841089",
-      "matchState": "published",
-      "matchReason": "https://v3-cinemeta.strem.io/",
-      "metadataComplete": true,
-      "metadataSource": "https://v3-cinemeta.strem.io/",
-      "resolverDiagnostics": {
-        "stage": "published",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": 332943,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": null,
+        "sourceDetail": "https://ottasia.com/title/tv/346767/vishakha?country=IN",
         "nextAction": "none"
       },
       "metadataFields": {
@@ -725,13 +827,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1789518"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -780,13 +876,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1837082"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -838,7 +928,24 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -875,11 +982,11 @@
       "confirmed": true,
       "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
       "detail": "https://ottasia.com/title/tv/345606/jahaan-tu-le-chale?country=IN",
-      "matchId": "tt53159239",
+      "matchId": "tmdb:345606",
       "matchState": "published",
-      "matchReason": "IMDb title suggestion + verified Cinemeta IMDb record",
+      "matchReason": "https://www.themoviedb.org/tv/345606",
       "metadataComplete": true,
-      "metadataSource": "IMDb title suggestion + verified Cinemeta IMDb record",
+      "metadataSource": "https://www.themoviedb.org/tv/345606",
       "resolverDiagnostics": {
         "stage": "published",
         "sourceDetection": "detected",
@@ -890,7 +997,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:345606"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -943,7 +1056,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1713050"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -994,13 +1113,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:343961"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1036,11 +1149,11 @@
       "confirmed": true,
       "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
       "detail": "https://ottasia.com/title/tv/342003/pushpak-vimaan?country=IN",
-      "matchId": "tt50942824",
+      "matchId": "tmdb:342003",
       "matchState": "published",
-      "matchReason": "IMDb title suggestion + verified Cinemeta IMDb record",
+      "matchReason": "https://www.themoviedb.org/tv/342003",
       "metadataComplete": true,
-      "metadataSource": "IMDb title suggestion + verified Cinemeta IMDb record",
+      "metadataSource": "https://www.themoviedb.org/tv/342003",
       "resolverDiagnostics": {
         "stage": "published",
         "sourceDetection": "detected",
@@ -1051,7 +1164,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:342003"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1072,6 +1191,116 @@
         "releaseInfo": true
       },
       "catalog": "dobins_hi_series"
+    },
+    {
+      "title": "Baawri",
+      "language": "hindi",
+      "type": "movie",
+      "releaseDate": "2027-01-08",
+      "platforms": [],
+      "sources": [
+        "https://ottasia.com/ott-releases-this-week?country=IN"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
+      "detail": "https://ottasia.com/title/movie/1888603/baawri?country=IN",
+      "matchId": "tmdb:1888603",
+      "matchState": "published",
+      "matchReason": "https://www.themoviedb.org/movie/1888603",
+      "metadataComplete": true,
+      "metadataSource": "https://www.themoviedb.org/movie/1888603",
+      "resolverDiagnostics": {
+        "stage": "published",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": 1888603,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1888603"
+          }
+        ],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://ottasia.com/title/movie/1888603/baawri?country=IN",
+        "nextAction": "none"
+      },
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_hi_movie"
+    },
+    {
+      "title": "Bayaan",
+      "language": "hindi",
+      "type": "movie",
+      "releaseDate": "2027-01-08",
+      "platforms": [],
+      "sources": [
+        "https://ottasia.com/ott-releases-this-week?country=IN"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
+      "detail": "https://ottasia.com/title/movie/1352526/bayaan?country=IN",
+      "matchId": "tmdb:1352526",
+      "matchState": "published",
+      "matchReason": "https://www.themoviedb.org/movie/1352526",
+      "metadataComplete": true,
+      "metadataSource": "https://www.themoviedb.org/movie/1352526",
+      "resolverDiagnostics": {
+        "stage": "published",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": 1352526,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1352526"
+          }
+        ],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://ottasia.com/title/movie/1352526/bayaan?country=IN",
+        "nextAction": "none"
+      },
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_hi_movie"
     },
     {
       "title": "Anali",
@@ -1596,6 +1825,59 @@
       "replacementReleaseDate": null
     },
     {
+      "title": "Part-Timers",
+      "language": "telugu",
+      "type": "series",
+      "releaseDate": "2026-12-25",
+      "platforms": [],
+      "sources": [
+        "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/te_series.json",
+        "https://v3-cinemeta.strem.io/",
+        "https://www.themoviedb.org/tv/332943"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "episode",
+      "detail": null,
+      "matchId": "tt44841089",
+      "matchState": "source_no_longer_listed",
+      "matchReason": "https://v3-cinemeta.strem.io/",
+      "metadataComplete": true,
+      "metadataSource": "https://v3-cinemeta.strem.io/",
+      "resolverDiagnostics": {
+        "stage": "source_no_longer_listed",
+        "sourceDetection": "previously_detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": 332943,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 1,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": null,
+        "nextAction": "retain_history_only"
+      },
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_te_series",
+      "previousReleaseDate": "2026-12-25",
+      "replacementReleaseDate": null
+    },
+    {
       "title": "Hit-Man Eve",
       "language": "telugu",
       "type": "movie",
@@ -1752,6 +2034,57 @@
           "TVmaze series title search"
         ],
         "sourceDetail": "https://ottasia.com/title/movie/1885337/after-you?country=IN",
+        "nextAction": "retain_history_only"
+      },
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_te_movie",
+      "previousReleaseDate": "2026-12-25",
+      "replacementReleaseDate": null
+    },
+    {
+      "title": "Aakasamlo Oka Tara",
+      "language": "telugu",
+      "type": "movie",
+      "releaseDate": "2026-12-25",
+      "platforms": [],
+      "sources": [
+        "https://ottasia.com/ott-releases-this-week?country=IN"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
+      "detail": "https://ottasia.com/title/movie/1322273/aakasamlo-oka-tara?country=IN",
+      "matchId": "tt33044571",
+      "matchState": "source_no_longer_listed",
+      "matchReason": "IMDb title suggestion + verified Cinemeta IMDb record",
+      "metadataComplete": true,
+      "metadataSource": "IMDb title suggestion + verified Cinemeta IMDb record",
+      "resolverDiagnostics": {
+        "stage": "source_no_longer_listed",
+        "sourceDetection": "previously_detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": 1322273,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 1,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://ottasia.com/title/movie/1322273/aakasamlo-oka-tara?country=IN",
         "nextAction": "retain_history_only"
       },
       "metadataFields": {
@@ -11530,7 +11863,7 @@
   ],
   "retiredCounts": {
     "source_date_changed": 8,
-    "source_no_longer_listed": 157,
+    "source_no_longer_listed": 159,
     "release_date_elapsed": 9
   },
   "malayalamReview": {
@@ -11710,12 +12043,15 @@
         "ottDate": "2026-12-24",
         "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
         "sources": [
-          "https://www.dailyott.in/"
+          "https://www.dailyott.in/",
+          "https://www.ottchecker.com/ott-releases/malayalam"
         ],
         "platforms": [
+          "Amazon Prime Video",
+          "Manorama Max",
           "ManoramaMAX"
         ],
-        "detail": null,
+        "detail": "https://www.ottchecker.com/movie/merikutty-joseph-case-2026",
         "sourceRecord": {
           "_id": "6b2c810ea1da035f9d463f34",
           "platform": "ManoramaMAX",
@@ -11727,7 +12063,7 @@
             "Malayalam"
           ],
           "original_language": "Malayalam",
-          "releaseDate": "2026-12-24",
+          "releaseDate": "2026-12-25",
           "source_verified": true,
           "type": "Movie",
           "updatedAt": "2026-12-24T02:18:53.967Z",
@@ -11751,7 +12087,13 @@
             "fetchedAt": "2026-12-24T04:15:02.053Z"
           },
           "tmdbId": 1882559,
-          "verified": true
+          "verified": true,
+          "language": "malayalam",
+          "platforms": [
+            "Amazon Prime Video",
+            "Manorama Max"
+          ],
+          "source": "https://www.ottchecker.com/ott-releases/malayalam"
         },
         "resolverDiagnostics": {
           "stage": "source_id_found_provider_verification_failed",
@@ -11798,7 +12140,7 @@
             "TVmaze direct IMDb/TVmaze-ID lookup",
             "TVmaze series title search"
           ],
-          "sourceDetail": null,
+          "sourceDetail": "https://www.ottchecker.com/movie/merikutty-joseph-case-2026",
           "nextAction": "retry_provider_metadata"
         }
       },
@@ -13165,7 +13507,7 @@
       "source": "DailyOTT",
       "url": "https://www.dailyott.in/",
       "state": "live",
-      "records": 1050
+      "records": 1056
     },
     {
       "source": "Cinebuds",
@@ -13183,7 +13525,7 @@
       "source": "OTTASIA confirmed calendar",
       "url": "https://ottasia.com/ott-releases-this-week?country=IN",
       "state": "live",
-      "records": 10
+      "records": 13
     },
     {
       "source": "Vi weekly OTT calendar",
@@ -13238,25 +13580,25 @@
       "source": "OTTChecker Malayalam recent releases",
       "url": "https://www.ottchecker.com/ott-releases/malayalam",
       "state": "live",
-      "records": 12
+      "records": 16
     },
     {
       "source": "OTTChecker Tamil recent releases",
       "url": "https://www.ottchecker.com/ott-releases/tamil",
       "state": "live",
-      "records": 15
+      "records": 17
     },
     {
       "source": "OTTChecker Telugu recent releases",
       "url": "https://www.ottchecker.com/ott-releases/telugu",
       "state": "live",
-      "records": 16
+      "records": 18
     },
     {
       "source": "OTTChecker Hindi recent releases",
       "url": "https://www.ottchecker.com/ott-releases/hindi",
       "state": "live",
-      "records": 10
+      "records": 13
     },
     {
       "source": "Kerala TV multi-language OTT releases",
@@ -13308,9 +13650,8 @@
     {
       "source": "DailyOTT upcoming dates",
       "url": "https://www.dailyott.in/api/movies?limit=200&page=1",
-      "state": "no_confirmed_upcoming",
-      "records": 0,
-      "note": "DailyOTT is live; no verified future dates were present in the returned API pages."
+      "state": "live",
+      "records": 5
     },
     {
       "source": "Cinebuds recent OTT dates",
@@ -13329,7 +13670,7 @@
       "source": "Per-language source coverage",
       "url": "internal://source-coverage",
       "state": "partial",
-      "records": 110,
+      "records": 130,
       "languageCoverage": {
         "malayalam": {
           "checkedFeeds": 17,
@@ -13376,7 +13717,7 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 53,
+          "detectedRecords": 60,
           "coverageStatus": "partial",
           "sources": [
             {
@@ -13465,8 +13806,8 @@
               "url": "https://www.ottchecker.com/ott-releases/malayalam",
               "state": "live",
               "languageState": "records_found",
-              "records": 12,
-              "movieRecords": 11,
+              "records": 18,
+              "movieRecords": 17,
               "seriesRecords": 1
             },
             {
@@ -13474,8 +13815,8 @@
               "url": "https://www.keralatv.in/channel/ott/",
               "state": "live",
               "languageState": "records_found",
-              "records": 3,
-              "movieRecords": 2,
+              "records": 4,
+              "movieRecords": 3,
               "seriesRecords": 1
             },
             {
@@ -13508,7 +13849,7 @@
             {
               "source": "DailyOTT upcoming dates",
               "url": "https://www.dailyott.in/api/movies?limit=200&page=1",
-              "state": "no_confirmed_upcoming",
+              "state": "live",
               "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
@@ -13568,7 +13909,7 @@
           "sourceDomainsWithSeriesRecords": [
             "ottchecker.com"
           ],
-          "detectedRecords": 16,
+          "detectedRecords": 18,
           "coverageStatus": "partial",
           "sources": [
             {
@@ -13639,8 +13980,8 @@
               "url": "https://www.ottchecker.com/ott-releases/tamil",
               "state": "live",
               "languageState": "records_found",
-              "records": 15,
-              "movieRecords": 12,
+              "records": 17,
+              "movieRecords": 14,
               "seriesRecords": 3
             },
             {
@@ -13673,7 +14014,7 @@
             {
               "source": "DailyOTT upcoming dates",
               "url": "https://www.dailyott.in/api/movies?limit=200&page=1",
-              "state": "no_confirmed_upcoming",
+              "state": "live",
               "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
@@ -13731,9 +14072,11 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "sourcesWithSeriesRecords": 0,
-          "sourceDomainsWithSeriesRecords": [],
-          "detectedRecords": 20,
+          "sourcesWithSeriesRecords": 1,
+          "sourceDomainsWithSeriesRecords": [
+            "ottasia.com"
+          ],
+          "detectedRecords": 25,
           "coverageStatus": "partial",
           "sources": [
             {
@@ -13750,9 +14093,9 @@
               "url": "https://ottasia.com/ott-releases-this-week?country=IN",
               "state": "live",
               "languageState": "records_found",
-              "records": 1,
+              "records": 2,
               "movieRecords": 1,
-              "seriesRecords": 0
+              "seriesRecords": 1
             },
             {
               "source": "Vi weekly OTT calendar",
@@ -13804,8 +14147,8 @@
               "url": "https://www.ottchecker.com/ott-releases/telugu",
               "state": "live",
               "languageState": "records_found",
-              "records": 16,
-              "movieRecords": 16,
+              "records": 20,
+              "movieRecords": 20,
               "seriesRecords": 0
             },
             {
@@ -13838,7 +14181,7 @@
             {
               "source": "DailyOTT upcoming dates",
               "url": "https://www.dailyott.in/api/movies?limit=200&page=1",
-              "state": "no_confirmed_upcoming",
+              "state": "live",
               "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
@@ -13905,7 +14248,7 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 21,
+          "detectedRecords": 27,
           "coverageStatus": "partial",
           "sources": [
             {
@@ -13922,8 +14265,8 @@
               "url": "https://ottasia.com/ott-releases-this-week?country=IN",
               "state": "live",
               "languageState": "records_found",
-              "records": 6,
-              "movieRecords": 3,
+              "records": 8,
+              "movieRecords": 5,
               "seriesRecords": 3
             },
             {
@@ -13976,8 +14319,8 @@
               "url": "https://www.ottchecker.com/ott-releases/hindi",
               "state": "live",
               "languageState": "records_found",
-              "records": 10,
-              "movieRecords": 9,
+              "records": 14,
+              "movieRecords": 13,
               "seriesRecords": 1
             },
             {
@@ -14010,7 +14353,7 @@
             {
               "source": "DailyOTT upcoming dates",
               "url": "https://www.dailyott.in/api/movies?limit=200&page=1",
-              "state": "no_confirmed_upcoming",
+              "state": "live",
               "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
@@ -14230,7 +14573,7 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 53,
+      "detectedRecords": 60,
       "coverageStatus": "partial",
       "sources": [
         {
@@ -14319,8 +14662,8 @@
           "url": "https://www.ottchecker.com/ott-releases/malayalam",
           "state": "live",
           "languageState": "records_found",
-          "records": 12,
-          "movieRecords": 11,
+          "records": 18,
+          "movieRecords": 17,
           "seriesRecords": 1
         },
         {
@@ -14328,8 +14671,8 @@
           "url": "https://www.keralatv.in/channel/ott/",
           "state": "live",
           "languageState": "records_found",
-          "records": 3,
-          "movieRecords": 2,
+          "records": 4,
+          "movieRecords": 3,
           "seriesRecords": 1
         },
         {
@@ -14362,7 +14705,7 @@
         {
           "source": "DailyOTT upcoming dates",
           "url": "https://www.dailyott.in/api/movies?limit=200&page=1",
-          "state": "no_confirmed_upcoming",
+          "state": "live",
           "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
@@ -14422,7 +14765,7 @@
       "sourceDomainsWithSeriesRecords": [
         "ottchecker.com"
       ],
-      "detectedRecords": 16,
+      "detectedRecords": 18,
       "coverageStatus": "partial",
       "sources": [
         {
@@ -14493,8 +14836,8 @@
           "url": "https://www.ottchecker.com/ott-releases/tamil",
           "state": "live",
           "languageState": "records_found",
-          "records": 15,
-          "movieRecords": 12,
+          "records": 17,
+          "movieRecords": 14,
           "seriesRecords": 3
         },
         {
@@ -14527,7 +14870,7 @@
         {
           "source": "DailyOTT upcoming dates",
           "url": "https://www.dailyott.in/api/movies?limit=200&page=1",
-          "state": "no_confirmed_upcoming",
+          "state": "live",
           "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
@@ -14585,9 +14928,11 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "sourcesWithSeriesRecords": 0,
-      "sourceDomainsWithSeriesRecords": [],
-      "detectedRecords": 20,
+      "sourcesWithSeriesRecords": 1,
+      "sourceDomainsWithSeriesRecords": [
+        "ottasia.com"
+      ],
+      "detectedRecords": 25,
       "coverageStatus": "partial",
       "sources": [
         {
@@ -14604,9 +14949,9 @@
           "url": "https://ottasia.com/ott-releases-this-week?country=IN",
           "state": "live",
           "languageState": "records_found",
-          "records": 1,
+          "records": 2,
           "movieRecords": 1,
-          "seriesRecords": 0
+          "seriesRecords": 1
         },
         {
           "source": "Vi weekly OTT calendar",
@@ -14658,8 +15003,8 @@
           "url": "https://www.ottchecker.com/ott-releases/telugu",
           "state": "live",
           "languageState": "records_found",
-          "records": 16,
-          "movieRecords": 16,
+          "records": 20,
+          "movieRecords": 20,
           "seriesRecords": 0
         },
         {
@@ -14692,7 +15037,7 @@
         {
           "source": "DailyOTT upcoming dates",
           "url": "https://www.dailyott.in/api/movies?limit=200&page=1",
-          "state": "no_confirmed_upcoming",
+          "state": "live",
           "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
@@ -14759,7 +15104,7 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 21,
+      "detectedRecords": 27,
       "coverageStatus": "partial",
       "sources": [
         {
@@ -14776,8 +15121,8 @@
           "url": "https://ottasia.com/ott-releases-this-week?country=IN",
           "state": "live",
           "languageState": "records_found",
-          "records": 6,
-          "movieRecords": 3,
+          "records": 8,
+          "movieRecords": 5,
           "seriesRecords": 3
         },
         {
@@ -14830,8 +15175,8 @@
           "url": "https://www.ottchecker.com/ott-releases/hindi",
           "state": "live",
           "languageState": "records_found",
-          "records": 10,
-          "movieRecords": 9,
+          "records": 14,
+          "movieRecords": 13,
           "seriesRecords": 1
         },
         {
@@ -14864,7 +15209,7 @@
         {
           "source": "DailyOTT upcoming dates",
           "url": "https://www.dailyott.in/api/movies?limit=200&page=1",
-          "state": "no_confirmed_upcoming",
+          "state": "live",
           "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
