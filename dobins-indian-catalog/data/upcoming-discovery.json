@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T02:35:47.554192+04:00",
+  "generatedAt": "2026-12-26T04:25:29.466328+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
     "total": 12,
@@ -13284,7 +13284,8 @@
             },
             {
               "provider": "TMDB title search",
-              "status": "no_verified_candidate"
+              "status": "provider_error",
+              "error": "RuntimeError"
             },
             {
               "provider": "TVmaze title search",
@@ -13375,8 +13376,7 @@
           "providerAttempts": [
             {
               "provider": "TMDB title search",
-              "status": "provider_error",
-              "error": "RuntimeError"
+              "status": "no_verified_candidate"
             },
             {
               "provider": "TVmaze title search",
@@ -13561,8 +13561,7 @@
           "providerAttempts": [
             {
               "provider": "TMDB title search",
-              "status": "provider_error",
-              "error": "RuntimeError"
+              "status": "no_verified_candidate"
             },
             {
               "provider": "TVmaze title search",
@@ -13703,7 +13702,7 @@
       "source": "OTTChecker Hindi recent releases",
       "url": "https://www.ottchecker.com/ott-releases/hindi",
       "state": "live",
-      "records": 13
+      "records": 12
     },
     {
       "source": "Kerala TV multi-language OTT releases",
@@ -13776,7 +13775,7 @@
       "source": "Per-language source coverage",
       "url": "internal://source-coverage",
       "state": "partial",
-      "records": 119,
+      "records": 118,
       "languageCoverage": {
         "malayalam": {
           "checkedFeeds": 17,
@@ -14342,13 +14341,12 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "sourcesWithSeriesRecords": 3,
+          "sourcesWithSeriesRecords": 2,
           "sourceDomainsWithSeriesRecords": [
             "keralatv.in",
-            "ottasia.com",
-            "ottchecker.com"
+            "ottasia.com"
           ],
-          "detectedRecords": 24,
+          "detectedRecords": 23,
           "coverageStatus": "partial",
           "sources": [
             {
@@ -14419,9 +14417,9 @@
               "url": "https://www.ottchecker.com/ott-releases/hindi",
               "state": "live",
               "languageState": "records_found",
-              "records": 13,
+              "records": 12,
               "movieRecords": 12,
-              "seriesRecords": 1
+              "seriesRecords": 0
             },
             {
               "source": "Kerala TV multi-language OTT releases",
@@ -15192,13 +15190,12 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "sourcesWithSeriesRecords": 3,
+      "sourcesWithSeriesRecords": 2,
       "sourceDomainsWithSeriesRecords": [
         "keralatv.in",
-        "ottasia.com",
-        "ottchecker.com"
+        "ottasia.com"
       ],
-      "detectedRecords": 24,
+      "detectedRecords": 23,
       "coverageStatus": "partial",
       "sources": [
         {
@@ -15269,9 +15266,9 @@
           "url": "https://www.ottchecker.com/ott-releases/hindi",
           "state": "live",
           "languageState": "records_found",
-          "records": 13,
+          "records": 12,
           "movieRecords": 12,
-          "seriesRecords": 1
+          "seriesRecords": 0
         },
         {
           "source": "Kerala TV multi-language OTT releases",
