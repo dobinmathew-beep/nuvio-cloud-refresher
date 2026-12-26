@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-26T07:46:26.311154+04:00",
+  "generatedAt": "2026-12-26T10:05:02.891523+04:00",
   "policy": "exclude only when provider metadata explicitly confirms a conflicting original language; retain missing-language titles for diagnostic review",
-  "count": 23,
+  "count": 24,
   "byCatalog": {
     "dobins_ml_movie": 0,
     "dobins_ml_series": 1,
     "dobins_ta_movie": 0,
     "dobins_ta_series": 7,
-    "dobins_te_movie": 1,
+    "dobins_te_movie": 2,
     "dobins_te_series": 5,
     "dobins_hi_movie": 0,
     "dobins_hi_series": 9
@@ -83,6 +83,14 @@
       "id": "tmdb:1395627",
       "expectedLanguage": "telugu",
       "providerOriginalLanguage": "hi",
+      "reason": "Excluded from publication: provider metadata explicitly identifies a different original language"
+    },
+    {
+      "catalog": "dobins_te_movie",
+      "name": "Carmeni Selvam",
+      "id": "tt38111710",
+      "expectedLanguage": "telugu",
+      "providerOriginalLanguage": "ta",
       "reason": "Excluded from publication: provider metadata explicitly identifies a different original language"
     },
     {
