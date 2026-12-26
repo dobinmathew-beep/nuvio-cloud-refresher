@@ -738,12 +738,12 @@
     "ottDate": "2026-12-11",
     "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
     "sources": [
-      "https://cinebuds.com/ott-release-dates/",
-      "https://www.ottchecker.com/ott-releases/tamil"
+      "https://www.ottchecker.com/ott-releases/tamil",
+      "https://cinebuds.com/ott-release-dates/"
     ],
     "platforms": [
-      "Prime Video",
-      "Amazon Prime Video"
+      "Amazon Prime Video",
+      "Prime Video"
     ],
     "detail": "https://cinebuds.com/movies/niram/",
     "sourceRecord": {
@@ -906,13 +906,13 @@
     "ottDate": "2026-12-04",
     "reason": "Provider identity found but metadata is incomplete: structured_metadata",
     "sources": [
-      "https://cinebuds.com/ott-release-dates/",
       "https://www.dailyott.in/",
-      "https://www.ottchecker.com/ott-releases/tamil"
+      "https://www.ottchecker.com/ott-releases/tamil",
+      "https://cinebuds.com/ott-release-dates/"
     ],
     "platforms": [
-      "Sun NXT",
-      "SunNXT"
+      "SunNXT",
+      "Sun NXT"
     ],
     "detail": "https://cinebuds.com/movies/black-gold/",
     "sourceRecord": {
@@ -3485,8 +3485,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -3622,8 +3621,7 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -4068,8 +4066,7 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -4206,8 +4203,7 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -5296,8 +5292,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -5446,8 +5441,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -5780,8 +5774,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -5865,8 +5858,7 @@
           "status": "ambiguous",
           "candidateIds": [
             "tt13917796",
-            "tt31409599",
-            "tt43621864"
+            "tt31409599"
           ]
         }
       ],
@@ -5874,11 +5866,9 @@
         "provider": "IMDb suggestion index",
         "candidateIds": [
           "tt13917796",
-          "tt31409599",
-          "tt43621864"
+          "tt31409599"
         ],
         "scores": [
-          100.0,
           100.0,
           100.0
         ]
@@ -6013,8 +6003,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -6505,8 +6494,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -6543,7 +6531,7 @@
     "language": "hindi",
     "type": "movie",
     "ottDate": "2026-02-26",
-    "reason": "Provider identity found but metadata is incomplete: description, structured_metadata",
+    "reason": "Provider identity found but metadata is incomplete: structured_metadata",
     "sources": [
       "https://www.dailyott.in/"
     ],
