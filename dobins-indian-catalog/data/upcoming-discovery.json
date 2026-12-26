@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T17:19:48.379570+04:00",
+  "generatedAt": "2026-12-26T17:34:46.945789+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
     "total": 19,
@@ -26,8 +26,8 @@
       "https://cinebuds.com/ott-releases-this-week/": 2,
       "https://www.themoviedb.org/movie/1654912/releases": 1,
       "https://www.themoviedb.org/movie/1713050/releases": 1,
-      "https://api.tvmaze.com/schedule/web": 1,
       "https://www.dailyott.in/": 1,
+      "https://api.tvmaze.com/schedule/web": 1,
       "https://www.keralatv.in/channel/ott/": 5
     }
   },
@@ -162,28 +162,9 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
-        "ambiguousProviderCandidates": {
-          "provider": "IMDb title suggestion",
-          "candidateIds": [
-            "tt27613895",
-            "tt27730178"
-          ]
-        },
-        "ambiguousCandidateMatch": true,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -522,8 +503,8 @@
         "Netflix"
       ],
       "sources": [
-        "https://api.tvmaze.com/schedule/web",
-        "https://www.dailyott.in/"
+        "https://www.dailyott.in/",
+        "https://api.tvmaze.com/schedule/web"
       ],
       "confirmed": true,
       "releaseDateBasis": null,
@@ -845,28 +826,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "no_verified_candidate",
-            "queries": [
-              "5 Memorable Hindi Films and Series of 2026 on Zee 5 : From Delhi 2021 to Bharat Bhhagya Viddhaata",
-              "5 Memorable Hindi Films and Series of 2026 on Zee 5"
-            ]
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -917,29 +877,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "no_verified_candidate",
-            "queries": [
-              "From Brown to Bandar: 7 Hindi Crime Thrillers and Series That Defined Zee 5 in 2026",
-              "From Brown to Bandar",
-              "From Brown to Bandar: 7 Hindi Crime Thrillers and Series That Defined Zee 5 in"
-            ]
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -12508,28 +12446,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "Kireedam: Vilkkappetta Swapnangal",
-                "Kireedam"
-              ]
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -12564,7 +12481,7 @@
           "source": "https://mollywoodmovieclub.com/theatre"
         },
         "resolverDiagnostics": {
-          "stage": "ambiguous_candidate_match",
+          "stage": "no_source_id_title_search_unresolved",
           "sourceDetection": "detected",
           "dateState": "confirmed_date",
           "sourceIds": {
@@ -12573,47 +12490,9 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "matched",
-              "id": "tt46101282"
-            }
-          ],
-          "ambiguousProviderCandidates": {
-            "provider": "TMDB title search",
-            "candidates": [
-              {
-                "id": "40886",
-                "score": 100.0
-              },
-              {
-                "id": "39940",
-                "score": 100.0
-              },
-              {
-                "id": "318602",
-                "score": 100.0
-              },
-              {
-                "id": "666700",
-                "score": 100.0
-              },
-              {
-                "id": "556958",
-                "score": 100.0
-              }
-            ]
-          },
-          "ambiguousCandidateMatch": true,
+          "providerAttempts": [],
+          "ambiguousProviderCandidates": null,
+          "ambiguousCandidateMatch": false,
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
@@ -12688,31 +12567,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "Merikutty Joseph Case"
-              ]
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -12747,7 +12602,7 @@
           "source": "https://mollywoodmovieclub.com/theatre"
         },
         "resolverDiagnostics": {
-          "stage": "ambiguous_candidate_match",
+          "stage": "no_source_id_title_search_unresolved",
           "sourceDetection": "detected",
           "dateState": "confirmed_date",
           "sourceIds": {
@@ -12756,53 +12611,9 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "Ruby"
-              ]
-            }
-          ],
-          "ambiguousProviderCandidates": {
-            "provider": "TMDB title search",
-            "candidates": [
-              {
-                "id": "70709",
-                "score": 100.0
-              },
-              {
-                "id": "1816829",
-                "score": 100.0
-              },
-              {
-                "id": "85695",
-                "score": 100.0
-              },
-              {
-                "id": "959045",
-                "score": 100.0
-              },
-              {
-                "id": "687273",
-                "score": 100.0
-              }
-            ]
-          },
-          "ambiguousCandidateMatch": true,
+          "providerAttempts": [],
+          "ambiguousProviderCandidates": null,
+          "ambiguousCandidateMatch": false,
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
@@ -12855,27 +12666,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "Cyber"
-              ]
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -12929,27 +12720,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "KrishnaGadha"
-              ]
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -13004,27 +12775,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "Durga"
-              ]
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -13078,20 +12829,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -13146,20 +12884,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -13213,20 +12938,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -13280,20 +12992,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -13439,28 +13138,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "Khushi - The Princess of the Jungle",
-                "Khushi"
-              ]
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -13515,27 +13193,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "Shadow Play"
-              ]
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -13603,7 +13261,7 @@
           "verified": true
         },
         "resolverDiagnostics": {
-          "stage": "ambiguous_candidate_match",
+          "stage": "source_id_found_provider_verification_failed",
           "sourceDetection": "detected",
           "dateState": "confirmed_date",
           "sourceIds": {
@@ -13612,46 +13270,9 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TMDB title search",
-              "status": "provider_error",
-              "error": "RuntimeError"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "Gu"
-              ]
-            }
-          ],
-          "ambiguousProviderCandidates": {
-            "provider": "TMDB title search",
-            "candidates": [
-              {
-                "id": "1288349",
-                "score": 100.0
-              },
-              {
-                "id": "612685",
-                "score": 100.0
-              }
-            ]
-          },
-          "ambiguousCandidateMatch": true,
+          "providerAttempts": [],
+          "ambiguousProviderCandidates": null,
+          "ambiguousCandidateMatch": false,
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
@@ -13749,7 +13370,7 @@
           "verified": true
         },
         "resolverDiagnostics": {
-          "stage": "ambiguous_candidate_match",
+          "stage": "source_id_found_provider_verification_failed",
           "sourceDetection": "detected",
           "dateState": "confirmed_date",
           "sourceIds": {
@@ -13758,49 +13379,9 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "Spa"
-              ]
-            }
-          ],
-          "ambiguousProviderCandidates": {
-            "provider": "TMDB title search",
-            "candidates": [
-              {
-                "id": "1586776",
-                "score": 100.0
-              },
-              {
-                "id": "1277970",
-                "score": 100.0
-              },
-              {
-                "id": "570479",
-                "score": 100.0
-              }
-            ]
-          },
-          "ambiguousCandidateMatch": true,
+          "providerAttempts": [],
+          "ambiguousProviderCandidates": null,
+          "ambiguousCandidateMatch": false,
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
@@ -13844,7 +13425,7 @@
           "verified": true
         },
         "resolverDiagnostics": {
-          "stage": "ambiguous_candidate_match",
+          "stage": "no_source_id_title_search_unresolved",
           "sourceDetection": "detected",
           "dateState": "confirmed_date",
           "sourceIds": {
@@ -13853,43 +13434,9 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "ambiguous",
-              "candidateIds": [
-                "tt40430802",
-                "tt0112846",
-                "tt0169756"
-              ]
-            }
-          ],
-          "ambiguousProviderCandidates": {
-            "provider": "IMDb suggestion index",
-            "candidateIds": [
-              "tt40430802",
-              "tt0112846",
-              "tt0169756"
-            ],
-            "scores": [
-              100.0,
-              100.0,
-              100.0
-            ]
-          },
-          "ambiguousCandidateMatch": true,
+          "providerAttempts": [],
+          "ambiguousProviderCandidates": null,
+          "ambiguousCandidateMatch": false,
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
@@ -13958,33 +13505,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched_missing_poster",
-              "id": "tmdb:1686468"
-            },
-            {
-              "provider": "TMDB title search",
-              "status": "provider_error",
-              "error": "RuntimeError"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "no_verified_candidate",
-              "queries": [
-                "Iruniram"
-              ]
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -14030,7 +13551,7 @@
           "verified": true
         },
         "resolverDiagnostics": {
-          "stage": "ambiguous_candidate_match",
+          "stage": "no_source_id_title_search_unresolved",
           "sourceDetection": "detected",
           "dateState": "confirmed_date",
           "sourceIds": {
@@ -14039,40 +13560,9 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "ambiguous",
-              "candidateIds": [
-                "tt34733903",
-                "tt0953605"
-              ]
-            }
-          ],
-          "ambiguousProviderCandidates": {
-            "provider": "IMDb suggestion index",
-            "candidateIds": [
-              "tt34733903",
-              "tt0953605"
-            ],
-            "scores": [
-              100.0,
-              100.0
-            ]
-          },
-          "ambiguousCandidateMatch": true,
+          "providerAttempts": [],
+          "ambiguousProviderCandidates": null,
+          "ambiguousCandidateMatch": false,
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
