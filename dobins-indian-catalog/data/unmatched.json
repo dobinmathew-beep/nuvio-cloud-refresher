@@ -738,8 +738,8 @@
     "ottDate": "2026-12-11",
     "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
     "sources": [
-      "https://www.ottchecker.com/ott-releases/tamil",
-      "https://cinebuds.com/ott-release-dates/"
+      "https://cinebuds.com/ott-release-dates/",
+      "https://www.ottchecker.com/ott-releases/tamil"
     ],
     "platforms": [
       "Amazon Prime Video",
@@ -906,13 +906,13 @@
     "ottDate": "2026-12-04",
     "reason": "Provider identity found but metadata is incomplete: structured_metadata",
     "sources": [
-      "https://www.dailyott.in/",
+      "https://cinebuds.com/ott-release-dates/",
       "https://www.ottchecker.com/ott-releases/tamil",
-      "https://cinebuds.com/ott-release-dates/"
+      "https://www.dailyott.in/"
     ],
     "platforms": [
-      "SunNXT",
-      "Sun NXT"
+      "Sun NXT",
+      "SunNXT"
     ],
     "detail": "https://cinebuds.com/movies/black-gold/",
     "sourceRecord": {
@@ -2995,7 +2995,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -3145,7 +3146,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -3485,7 +3487,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -3621,7 +3624,8 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4187,7 +4191,7 @@
       "verified": true
     },
     "resolverDiagnostics": {
-      "stage": "ambiguous_candidate_match",
+      "stage": "source_id_found_provider_verification_failed",
       "sourceDetection": "detected",
       "dateState": "confirmed_date",
       "sourceIds": {
@@ -4203,7 +4207,8 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4214,32 +4219,8 @@
           "status": "no_verified_candidate"
         }
       ],
-      "ambiguousProviderCandidates": {
-        "provider": "TMDB title search",
-        "candidates": [
-          {
-            "id": "205724",
-            "score": 100.0
-          },
-          {
-            "id": "40458",
-            "score": 100.0
-          },
-          {
-            "id": "1169516",
-            "score": 100.0
-          },
-          {
-            "id": "888858",
-            "score": 100.0
-          },
-          {
-            "id": "337671",
-            "score": 92.3076923076923
-          }
-        ]
-      },
-      "ambiguousCandidateMatch": true,
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
       "providersAttempted": [
         "IMDb suggestion index",
         "TMDB source ID/detail lookup",
@@ -4297,7 +4278,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4530,7 +4512,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4930,7 +4913,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -5292,7 +5276,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -5515,7 +5500,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -5700,7 +5686,8 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -5774,7 +5761,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -6003,7 +5991,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
