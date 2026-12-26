@@ -544,6 +544,93 @@
     }
   },
   {
+    "name": "Rangbaaz: Khauf Ka Khel",
+    "language": "hindi",
+    "type": "series",
+    "ottDate": "2026-12-18",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "ZEE5"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "6b249809a1da035f9d452b5c",
+      "platform": "ZEE5",
+      "title": "Rangbaaz: Khauf Ka Khel",
+      "createdAt": "2026-12-18T02:18:49.053Z",
+      "genre": "Crime Drama",
+      "imdbRating": null,
+      "languages": [
+        "Hindi"
+      ],
+      "original_language": "Hindi",
+      "releaseDate": "2026-12-18",
+      "source_verified": true,
+      "type": "Series",
+      "updatedAt": "2026-12-18T02:18:49.053Z",
+      "votes": 0,
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "ambiguous_candidate_match",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "ambiguous",
+          "candidateIds": [
+            "tt9420618",
+            "tt31512543"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": {
+        "provider": "IMDb suggestion index",
+        "candidateIds": [
+          "tt9420618",
+          "tt31512543"
+        ],
+        "scores": [
+          100.0,
+          100.0
+        ]
+      },
+      "ambiguousCandidateMatch": true,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
     "name": "Merikutty Joseph Case",
     "language": "malayalam",
     "type": "movie",
@@ -645,101 +732,14 @@
     }
   },
   {
-    "name": "Rangbaaz: Khauf Ka Khel",
-    "language": "hindi",
-    "type": "series",
-    "ottDate": "2026-12-18",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "ZEE5"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6b249809a1da035f9d452b5c",
-      "platform": "ZEE5",
-      "title": "Rangbaaz: Khauf Ka Khel",
-      "createdAt": "2026-12-18T02:18:49.053Z",
-      "genre": "Crime Drama",
-      "imdbRating": null,
-      "languages": [
-        "Hindi"
-      ],
-      "original_language": "Hindi",
-      "releaseDate": "2026-12-18",
-      "source_verified": true,
-      "type": "Series",
-      "updatedAt": "2026-12-18T02:18:49.053Z",
-      "votes": 0,
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "ambiguous_candidate_match",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "ambiguous",
-          "candidateIds": [
-            "tt9420618",
-            "tt31512543"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": {
-        "provider": "IMDb suggestion index",
-        "candidateIds": [
-          "tt9420618",
-          "tt31512543"
-        ],
-        "scores": [
-          100.0,
-          100.0
-        ]
-      },
-      "ambiguousCandidateMatch": true,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Niram",
     "language": "tamil",
     "type": "movie",
     "ottDate": "2026-12-11",
     "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
     "sources": [
-      "https://www.ottchecker.com/ott-releases/tamil",
-      "https://cinebuds.com/ott-release-dates/"
+      "https://cinebuds.com/ott-release-dates/",
+      "https://www.ottchecker.com/ott-releases/tamil"
     ],
     "platforms": [
       "Amazon Prime Video",
@@ -906,8 +906,8 @@
     "ottDate": "2026-12-04",
     "reason": "Provider identity found but metadata is incomplete: structured_metadata",
     "sources": [
-      "https://www.ottchecker.com/ott-releases/tamil",
       "https://cinebuds.com/ott-release-dates/",
+      "https://www.ottchecker.com/ott-releases/tamil",
       "https://www.dailyott.in/"
     ],
     "platforms": [
@@ -2253,7 +2253,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -2327,7 +2328,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -2401,7 +2403,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -2626,7 +2629,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -2778,7 +2782,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -2878,6 +2883,81 @@
     }
   },
   {
+    "name": "Aa Gang Repu 3",
+    "language": "telugu",
+    "type": "series",
+    "ottDate": "2026-04-16",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "Aha"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "69e05b1feb1fc7a84c30a5ca",
+      "title": "Aa Gang Repu 3",
+      "platform": "Aha",
+      "createdAt": "2026-04-16T03:44:31.038Z",
+      "genre": "Crime, Drama, Thriller",
+      "imdbRating": null,
+      "languages": [
+        "Telugu"
+      ],
+      "releaseDate": "2026-04-16",
+      "source_verified": true,
+      "type": "Series",
+      "updatedAt": "2026-04-16T03:44:31.038Z",
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Aa Gang Repu 3",
+            "Aa Gang Repu"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
     "name": "Marpu - Not For You, But For The Future",
     "language": "telugu",
     "type": "movie",
@@ -2936,81 +3016,6 @@
           "queries": [
             "Marpu - Not For You, But For The Future",
             "Marpu"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
-    "name": "Aa Gang Repu 3",
-    "language": "telugu",
-    "type": "series",
-    "ottDate": "2026-04-16",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "Aha"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "69e05b1feb1fc7a84c30a5ca",
-      "title": "Aa Gang Repu 3",
-      "platform": "Aha",
-      "createdAt": "2026-04-16T03:44:31.038Z",
-      "genre": "Crime, Drama, Thriller",
-      "imdbRating": null,
-      "languages": [
-        "Telugu"
-      ],
-      "releaseDate": "2026-04-16",
-      "source_verified": true,
-      "type": "Series",
-      "updatedAt": "2026-04-16T03:44:31.038Z",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Aa Gang Repu 3",
-            "Aa Gang Repu"
           ]
         }
       ],
@@ -3145,7 +3150,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -3179,102 +3185,6 @@
         ]
       },
       "ambiguousCandidateMatch": true,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
-    "name": "Least Eligible Bachelor",
-    "language": "telugu",
-    "type": "movie",
-    "ottDate": "2026-10-09",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "ETV Win"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6ac84f1f3249ff69efd95c5b",
-      "title": "Least Eligible Bachelor",
-      "platform": "ETV Win",
-      "createdAt": "2026-10-09T02:19:11.302Z",
-      "genre": "Drama",
-      "imdbRating": null,
-      "languages": [
-        "Telugu"
-      ],
-      "original_language": "Telugu",
-      "releaseDate": "2026-10-09",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-10-10T02:19:36.277Z",
-      "posterUrl": "https://image.tmdb.org/t/p/w300/92JTzrsDpqPlXCv6O1u3DIxDAso.jpg",
-      "instagramPostedAt": "2026-10-10T02:20:00Z",
-      "tmdbDetails": {
-        "tmdbId": 1799143,
-        "director": null,
-        "cast": [],
-        "overview": "Least Eligible Bachelor is a series 2026\r Starring viva harsha and hyper aadi",
-        "runtime": null,
-        "genres": [],
-        "originalLanguage": "en",
-        "spokenLanguages": [],
-        "releaseDate": null,
-        "voteAverage": null,
-        "trailerKey": null,
-        "fetchedAt": "2026-12-22T08:36:39.305Z"
-      },
-      "tmdbId": 1799143,
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "source_id_found_provider_verification_failed",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": 1799143,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB direct source ID",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Least Eligible Bachelor"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
       "providersAttempted": [
         "IMDb suggestion index",
         "TMDB source ID/detail lookup",
@@ -3367,6 +3277,103 @@
     }
   },
   {
+    "name": "Least Eligible Bachelor",
+    "language": "telugu",
+    "type": "movie",
+    "ottDate": "2026-10-09",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "ETV Win"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "6ac84f1f3249ff69efd95c5b",
+      "title": "Least Eligible Bachelor",
+      "platform": "ETV Win",
+      "createdAt": "2026-10-09T02:19:11.302Z",
+      "genre": "Drama",
+      "imdbRating": null,
+      "languages": [
+        "Telugu"
+      ],
+      "original_language": "Telugu",
+      "releaseDate": "2026-10-09",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-10-10T02:19:36.277Z",
+      "posterUrl": "https://image.tmdb.org/t/p/w300/92JTzrsDpqPlXCv6O1u3DIxDAso.jpg",
+      "instagramPostedAt": "2026-10-10T02:20:00Z",
+      "tmdbDetails": {
+        "tmdbId": 1799143,
+        "director": null,
+        "cast": [],
+        "overview": "Least Eligible Bachelor is a series 2026\r Starring viva harsha and hyper aadi",
+        "runtime": null,
+        "genres": [],
+        "originalLanguage": "en",
+        "spokenLanguages": [],
+        "releaseDate": null,
+        "voteAverage": null,
+        "trailerKey": null,
+        "fetchedAt": "2026-12-22T08:36:39.305Z"
+      },
+      "tmdbId": 1799143,
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "source_id_found_provider_verification_failed",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": 1799143,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB direct source ID",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TMDB title search",
+          "status": "provider_error",
+          "error": "RuntimeError"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Least Eligible Bachelor"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
     "name": "Avalaga Irunthal",
     "language": "tamil",
     "type": "movie",
@@ -3410,7 +3417,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -3621,7 +3629,8 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -3720,7 +3729,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4530,7 +4540,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4854,7 +4865,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -4869,6 +4881,82 @@
           "status": "no_verified_candidate",
           "queries": [
             "The Legend of Karna"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
+    "name": "Musafir Café",
+    "language": "hindi",
+    "type": "movie",
+    "ottDate": "2026-07-24",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "Netflix"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "6a63002ca701b5c71023fb3d",
+      "platform": "Netflix",
+      "title": "Musafir Café",
+      "createdAt": "2026-07-24T06:03:23.967Z",
+      "genre": "Romance, Drama",
+      "imdbRating": null,
+      "languages": [
+        "Hindi"
+      ],
+      "original_language": "Hindi",
+      "releaseDate": "2026-07-24",
+      "source_verified": true,
+      "type": "Movie",
+      "updatedAt": "2026-07-24T06:03:23.967Z",
+      "votes": 3,
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Musafir Café"
           ]
         }
       ],
@@ -4987,7 +5075,8 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -5175,34 +5264,32 @@
     }
   },
   {
-    "name": "Musafir Café",
-    "language": "hindi",
+    "name": "Varumaiyil Thaal",
+    "language": "tamil",
     "type": "movie",
-    "ottDate": "2026-07-24",
+    "ottDate": "2026-05-03",
     "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
     "sources": [
       "https://www.dailyott.in/"
     ],
     "platforms": [
-      "Netflix"
+      "Shortfundly"
     ],
     "detail": null,
     "sourceRecord": {
-      "_id": "6a63002ca701b5c71023fb3d",
-      "platform": "Netflix",
-      "title": "Musafir Café",
-      "createdAt": "2026-07-24T06:03:23.967Z",
-      "genre": "Romance, Drama",
+      "_id": "69f6c52b36465ddb3f139822",
+      "title": "Varumaiyil Thaal",
+      "platform": "Shortfundly",
+      "createdAt": "2026-05-03T03:46:51.209Z",
+      "genre": "Drama",
       "imdbRating": null,
       "languages": [
-        "Hindi"
+        "Tamil"
       ],
-      "original_language": "Hindi",
-      "releaseDate": "2026-07-24",
+      "releaseDate": "2026-05-03",
       "source_verified": true,
       "type": "Movie",
-      "updatedAt": "2026-07-24T06:03:23.967Z",
-      "votes": 3,
+      "updatedAt": "2026-05-03T03:46:51.209Z",
       "verified": true
     },
     "resolverDiagnostics": {
@@ -5232,7 +5319,7 @@
           "provider": "IMDb suggestion index",
           "status": "no_verified_candidate",
           "queries": [
-            "Musafir Café"
+            "Varumaiyil Thaal"
           ]
         }
       ],
@@ -5307,80 +5394,6 @@
           "status": "no_verified_candidate",
           "queries": [
             "Uthutha Herolu"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
-    "name": "Varumaiyil Thaal",
-    "language": "tamil",
-    "type": "movie",
-    "ottDate": "2026-05-03",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "Shortfundly"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "69f6c52b36465ddb3f139822",
-      "title": "Varumaiyil Thaal",
-      "platform": "Shortfundly",
-      "createdAt": "2026-05-03T03:46:51.209Z",
-      "genre": "Drama",
-      "imdbRating": null,
-      "languages": [
-        "Tamil"
-      ],
-      "releaseDate": "2026-05-03",
-      "source_verified": true,
-      "type": "Movie",
-      "updatedAt": "2026-05-03T03:46:51.209Z",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Varumaiyil Thaal"
           ]
         }
       ],
@@ -5843,7 +5856,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -5931,7 +5945,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -6006,7 +6021,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -6338,7 +6354,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
@@ -6412,7 +6429,8 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "no_verified_candidate"
+          "status": "provider_error",
+          "error": "RuntimeError"
         },
         {
           "provider": "TVmaze title search",
