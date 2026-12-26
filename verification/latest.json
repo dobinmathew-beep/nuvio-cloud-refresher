@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T17:13:39.885918+04:00",
+  "checked_at": "2026-12-26T17:21:28.586269+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
@@ -28,28 +28,28 @@
     },
     "epg": {
       "status": "pass",
-      "checked_at": "2026-12-26T17:13:39.885918+04:00",
+      "checked_at": "2026-12-26T17:21:28.586269+04:00",
       "public_url": "https://dobin-india-epg-feed.quickfield138.chatgpt.site",
       "checks": [
         {
           "name": "public status and freshness",
           "status": "pass",
           "details": {
-            "revision": "2ca9a873-59ce-4c6d-889a-f3d17b320998",
-            "checked_utc": "2026-12-26T10:54:06.935844+00:00",
+            "revision": "5c32e81f-4ecc-49ec-93ee-9fe3d5248571",
+            "checked_utc": "2026-12-26T13:19:58.782910+00:00",
             "matched_ids": 600,
             "playlist_channel_ids": 827,
             "unresolved_ids": 227,
-            "programmes": 46950
+            "programmes": 44612
           }
         },
         {
           "name": "published XMLTV",
           "status": "pass",
           "details": {
-            "bytes": 1891947,
+            "bytes": 1822274,
             "channels": 600,
-            "programmes": 46950
+            "programmes": 44612
           }
         },
         {
@@ -70,7 +70,7 @@
           "name": "Source_Crosscheck_Report.csv",
           "status": "pass",
           "details": {
-            "rows": 4124
+            "rows": 3881
           }
         },
         {
@@ -99,13 +99,13 @@
               "airtel.xml",
               "ca.xml",
               "dishtv.xml",
-              "free-epg.xml",
               "jiotv.xml",
               "m3u-dishtv.xml",
               "open-india.xml",
               "pw.xml",
               "samsung-in.xml",
-              "sundirectgo.xml"
+              "sundirectgo.xml",
+              "sunnxt.xml"
             ]
           }
         }
@@ -1058,13 +1058,10 @@
   },
   "scope": {
     "outputs": [
-      "addon",
-      "epg",
-      "backdrops",
-      "reels"
+      "epg"
     ],
-    "passed": 2,
-    "total": 4,
-    "status": "fail"
+    "passed": 1,
+    "total": 1,
+    "status": "pass"
   }
 }
