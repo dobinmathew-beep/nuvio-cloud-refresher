@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Nuvio Live Backdrops — dynamically refreshed IndianRegional movie and series artwork.">
+<meta name="theme-color" content="#090c12">
+<title>Nuvio · Live Backdrops</title>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="/">NUVIO <span>LIVE BACKDROPS</span></a><span class="live"><i></i> CATALOGUE CONNECTED</span></header>
+<main>
+<section class="intro">
+<p class="eyebrow">INDIANREGIONAL · FOUR LANGUAGES</p>
+<h1>Every story gets<br><em>its own backdrop.</em></h1>
+<p class="lead">A live visual gallery for Hindi, Tamil, Malayalam and Telugu movies and series. Artwork follows the current IndianRegional catalogue order.</p>
+</section>
+<nav class="languages" aria-label="Language">
+<button class="active" data-lang="hindi">Hindi</button><button data-lang="tamil">Tamil</button><button data-lang="malayalam">Malayalam</button><button data-lang="telugu">Telugu</button>
+</nav>
+<nav class="kinds" aria-label="Collection">
+<button class="active" data-kind="movies">Movies</button><button data-kind="series">Series</button><button data-kind="combined">Movies + Series</button>
+</nav>
+<section class="feature">
+<div class="feature-copy"><p class="eyebrow">CURRENT CATALOGUE HEAD</p><h2 id="feature-title">Loading the latest title…</h2><p id="feature-detail">Checking the live catalogue and preparing your backdrop.</p><p id="feature-status" class="status">Connecting…</p></div>
+<img id="feature-image" alt="Current featured backdrop" src="/backdrops/hindi/movies/spotlight.jpg">
+</section>
+<section class="layout-head"><div><p class="eyebrow">THE GALLERY</p><h2>Choose a visual style</h2></div><span id="count">5 layouts</span></section>
+<div id="gallery" class="gallery">
+<article class="tile"><img src="/backdrops/hindi/movies/wall.jpg" alt="Poster Wall"><div><h3>Poster Wall</h3><a href="/backdrops/hindi/movies/wall.jpg">Open image ↗</a></div></article>
+<article class="tile"><img src="/backdrops/hindi/movies/cascade.jpg" alt="Diagonal Cascade"><div><h3>Diagonal Cascade</h3><a href="/backdrops/hindi/movies/cascade.jpg">Open image ↗</a></div></article>
+<article class="tile"><img src="/backdrops/hindi/movies/spotlight.jpg" alt="Spotlight"><div><h3>Spotlight</h3><a href="/backdrops/hindi/movies/spotlight.jpg">Open image ↗</a></div></article>
+<article class="tile"><img src="/backdrops/hindi/movies/filmstrip.jpg" alt="Filmstrip"><div><h3>Filmstrip</h3><a href="/backdrops/hindi/movies/filmstrip.jpg">Open image ↗</a></div></article>
+<article class="tile"><img src="/backdrops/hindi/movies/gallery.jpg" alt="Floating Gallery"><div><h3>Floating Gallery</h3><a href="/backdrops/hindi/movies/gallery.jpg">Open image ↗</a></div></article>
+</div>
+<section class="endpoints"><h2>Direct Nuvio links</h2><p>Each backdrop has a JPEG endpoint and a matching JSON status endpoint. These paths preserve the existing route pattern.</p><code id="endpoint">/backdrops/hindi/movies/spotlight.jpg</code><code id="status-endpoint">/status/hindi/movies/spotlight.json</code></section>
+</main>
+<footer>Independent preview build · Original ChatGPT-hosted website remains unchanged.</footer>
+<script src="/app.js"></script>
+</body>
+</html>
