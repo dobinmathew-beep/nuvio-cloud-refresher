@@ -1,8 +1,8 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-27T16:14:43.489452+04:00 (Oman time)
+**Checked:** 2026-12-27T17:26:09.841304+04:00 (Oman time)
 **Overall stored outputs:** 2/4 passed
-**This run's scope:** addon — 0/1 passed
+**This run's scope:** addon, epg, backdrops, reels — 2/4 passed
 
 | Output | Result |
 |---|---|
@@ -31,14 +31,10 @@
   "statuses": 160,
   "images": 16,
   "states": {
-    "live": 100,
+    "live": 70,
     "cached": 0
   },
   "errors": [
-    {
-      "status": "tamil/movies/wall",
-      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-    },
     {
       "status": "tamil/movies/cascade",
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
@@ -48,15 +44,19 @@
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
+      "status": "tamil/movies/wall",
+      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+    },
+    {
       "status": "tamil/movies/spotlight",
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
-      "status": "tamil/movies/ribbon",
+      "status": "tamil/movies/gallery",
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
-      "status": "tamil/movies/gallery",
+      "status": "tamil/movies/ribbon",
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
@@ -65,7 +65,7 @@
     },
     {
       "status": "tamil/movies/polaroid",
-      "error": "inc
+      "error": "inco
 
 ## Reels — PASS
 - **PASS** hindi: 50.0
