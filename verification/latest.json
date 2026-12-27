@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-28T02:08:42.177811+04:00",
+  "checked_at": "2026-12-28T02:20:48.950641+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
     "addon": {
       "status": "fail",
-      "checked_at": "2026-12-28T01:04:03.224898+04:00",
+      "checked_at": "2026-12-28T02:20:48.950641+04:00",
       "public_url": "https://the-great-indian-addon.vercel.app",
       "checks": [
         {
@@ -28,7 +28,7 @@
     },
     "epg": {
       "status": "pass",
-      "checked_at": "2026-12-28T02:08:42.177811+04:00",
+      "checked_at": "2026-12-28T02:20:48.950641+04:00",
       "public_url": "https://dobin-india-epg-feed.quickfield138.chatgpt.site",
       "checks": [
         {
@@ -113,21 +113,17 @@
     },
     "backdrops": {
       "status": "fail",
-      "checked_at": "2026-12-28T00:27:28.083970+04:00",
+      "checked_at": "2026-12-28T02:20:48.950641+04:00",
       "public_url": "https://dobin-nuvio-live-backdrops.quickfield138.chatgpt.site",
       "details": {
         "day": "2026-12-28",
         "statuses": 160,
         "images": 16,
         "states": {
-          "live": 100,
+          "live": 70,
           "cached": 0
         },
         "errors": [
-          {
-            "status": "tamil/movies/cascade",
-            "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-          },
           {
             "status": "tamil/movies/wall",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
@@ -137,11 +133,15 @@
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
+            "status": "tamil/movies/cascade",
+            "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+          },
+          {
             "status": "tamil/movies/spotlight",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "tamil/movies/ribbon",
+            "status": "tamil/movies/gallery",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
@@ -149,7 +149,7 @@
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "tamil/movies/gallery",
+            "status": "tamil/movies/ribbon",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
@@ -165,11 +165,11 @@
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "tamil/combined/wall",
+            "status": "tamil/combined/cascade",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "tamil/combined/cascade",
+            "status": "tamil/combined/wall",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
@@ -181,11 +181,11 @@
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "tamil/combined/gallery",
+            "status": "tamil/combined/ribbon",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "tamil/combined/ribbon",
+            "status": "tamil/combined/gallery",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
@@ -193,7 +193,7 @@
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "tamil/combined/polaroid",
+            "status": "tamil/combined/towers",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
@@ -201,11 +201,7 @@
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "tamil/combined/towers",
-            "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-          },
-          {
-            "status": "tamil/combined/fan",
+            "status": "tamil/combined/polaroid",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
@@ -221,6 +217,10 @@
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
+            "status": "tamil/combined/fan",
+            "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+          },
+          {
             "status": "tamil/combined/cinema",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
@@ -229,20 +229,140 @@
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
+            "status": "tamil/combined/cross",
+            "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+          },
+          {
+            "status": "malayalam/movies/wall",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
             "status": "tamil/combined/shelf",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+          },
+          {
+            "status": "malayalam/movies/cascade",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/movies/spotlight",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
           },
           {
             "status": "tamil/combined/widescreen",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "tamil/combined/cross",
+            "status": "tamil/combined/diamond",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "tamil/combined/diamond",
-            "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+            "status": "malayalam/movies/filmstrip",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/movies/gallery",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/movies/ribbon",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/movies/duo",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/movies/towers",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/movies/neon",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/movies/polaroid",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/combined/wall",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/combined/cascade",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/combined/spotlight",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/combined/filmstrip",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/combined/gallery",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/combined/ribbon",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/combined/duo",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/combined/polaroid",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/combined/neon",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/combined/towers",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/combined/mosaic",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/combined/fan",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/combined/orbit",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/combined/cinema",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/combined/steps",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/combined/triptych",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/combined/cross",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/combined/diamond",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/combined/shelf",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+          },
+          {
+            "status": "malayalam/combined/widescreen",
+            "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
           },
           {
             "status": "telugu/movies/wall",
@@ -261,15 +381,15 @@
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
+            "status": "telugu/movies/gallery",
+            "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+          },
+          {
             "status": "telugu/movies/ribbon",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
             "status": "telugu/movies/duo",
-            "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-          },
-          {
-            "status": "telugu/movies/gallery",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
@@ -285,15 +405,11 @@
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "telugu/combined/wall",
-            "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-          },
-          {
-            "status": "telugu/combined/spotlight",
-            "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-          },
-          {
             "status": "telugu/combined/cascade",
+            "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+          },
+          {
+            "status": "telugu/combined/wall",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
@@ -301,11 +417,7 @@
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "telugu/combined/ribbon",
-            "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-          },
-          {
-            "status": "telugu/combined/gallery",
+            "status": "telugu/combined/spotlight",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
@@ -313,15 +425,27 @@
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
+            "status": "telugu/combined/gallery",
+            "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+          },
+          {
+            "status": "telugu/combined/ribbon",
+            "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+          },
+          {
             "status": "telugu/combined/polaroid",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "telugu/combined/towers",
+            "status": "telugu/combined/neon",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "telugu/combined/neon",
+            "status": "telugu/combined/mosaic",
+            "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+          },
+          {
+            "status": "telugu/combined/towers",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
@@ -330,10 +454,6 @@
           },
           {
             "status": "telugu/combined/orbit",
-            "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-          },
-          {
-            "status": "telugu/combined/mosaic",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
@@ -353,11 +473,11 @@
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "telugu/combined/shelf",
+            "status": "telugu/combined/widescreen",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
-            "status": "telugu/combined/widescreen",
+            "status": "telugu/combined/shelf",
             "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
           },
           {
@@ -366,18 +486,14 @@
           }
         ],
         "catalogHeads": {
-          "tamil": "tmdb:1860672",
-          "hindi": "tt38354266",
           "malayalam": "tt39139918",
-          "telugu": "tmdb:1787235"
+          "tamil": "tmdb:1860672",
+          "telugu": "tmdb:1787235",
+          "hindi": "tt38354266"
         }
       },
       "base_verification_returncode": 0,
       "base_errors": [
-        {
-          "status": "tamil/movies/cascade",
-          "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-        },
         {
           "status": "tamil/movies/wall",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
@@ -387,11 +503,15 @@
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
+          "status": "tamil/movies/cascade",
+          "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+        },
+        {
           "status": "tamil/movies/spotlight",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "tamil/movies/ribbon",
+          "status": "tamil/movies/gallery",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
@@ -399,7 +519,7 @@
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "tamil/movies/gallery",
+          "status": "tamil/movies/ribbon",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
@@ -415,11 +535,11 @@
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "tamil/combined/wall",
+          "status": "tamil/combined/cascade",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "tamil/combined/cascade",
+          "status": "tamil/combined/wall",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
@@ -431,11 +551,11 @@
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "tamil/combined/gallery",
+          "status": "tamil/combined/ribbon",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "tamil/combined/ribbon",
+          "status": "tamil/combined/gallery",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
@@ -443,7 +563,7 @@
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "tamil/combined/polaroid",
+          "status": "tamil/combined/towers",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
@@ -451,11 +571,7 @@
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "tamil/combined/towers",
-          "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "status": "tamil/combined/fan",
+          "status": "tamil/combined/polaroid",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
@@ -471,6 +587,10 @@
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
+          "status": "tamil/combined/fan",
+          "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+        },
+        {
           "status": "tamil/combined/cinema",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
@@ -479,20 +599,140 @@
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
+          "status": "tamil/combined/cross",
+          "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+        },
+        {
+          "status": "malayalam/movies/wall",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
           "status": "tamil/combined/shelf",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+        },
+        {
+          "status": "malayalam/movies/cascade",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/movies/spotlight",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
         },
         {
           "status": "tamil/combined/widescreen",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "tamil/combined/cross",
+          "status": "tamil/combined/diamond",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "tamil/combined/diamond",
-          "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1860672\", \"actual_center\": {\"id\": \"tt41687980\", \"name\": \"Appa Kutty\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+          "status": "malayalam/movies/filmstrip",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/movies/gallery",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/movies/ribbon",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/movies/duo",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/movies/towers",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/movies/neon",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/movies/polaroid",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/combined/wall",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/combined/cascade",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/combined/spotlight",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/combined/filmstrip",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/combined/gallery",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/combined/ribbon",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/combined/duo",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/combined/polaroid",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/combined/neon",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/combined/towers",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/combined/mosaic",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/combined/fan",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/combined/orbit",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/combined/cinema",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/combined/steps",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/combined/triptych",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/combined/cross",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/combined/diamond",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/combined/shelf",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
+        },
+        {
+          "status": "malayalam/combined/widescreen",
+          "error": "day: '2026-12-27', expected Oman date at request start/end (2026-12-28 / 2026-12-28)"
         },
         {
           "status": "telugu/movies/wall",
@@ -511,15 +751,15 @@
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
+          "status": "telugu/movies/gallery",
+          "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+        },
+        {
           "status": "telugu/movies/ribbon",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
           "status": "telugu/movies/duo",
-          "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "status": "telugu/movies/gallery",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
@@ -535,15 +775,11 @@
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "telugu/combined/wall",
-          "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "status": "telugu/combined/spotlight",
-          "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
           "status": "telugu/combined/cascade",
+          "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+        },
+        {
+          "status": "telugu/combined/wall",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
@@ -551,11 +787,7 @@
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "telugu/combined/ribbon",
-          "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "status": "telugu/combined/gallery",
+          "status": "telugu/combined/spotlight",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
@@ -563,15 +795,27 @@
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
+          "status": "telugu/combined/gallery",
+          "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+        },
+        {
+          "status": "telugu/combined/ribbon",
+          "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+        },
+        {
           "status": "telugu/combined/polaroid",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "telugu/combined/towers",
+          "status": "telugu/combined/neon",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "telugu/combined/neon",
+          "status": "telugu/combined/mosaic",
+          "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+        },
+        {
+          "status": "telugu/combined/towers",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
@@ -580,10 +824,6 @@
         },
         {
           "status": "telugu/combined/orbit",
-          "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-        },
-        {
-          "status": "telugu/combined/mosaic",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
@@ -603,11 +843,11 @@
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "telugu/combined/shelf",
+          "status": "telugu/combined/widescreen",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
-          "status": "telugu/combined/widescreen",
+          "status": "telugu/combined/shelf",
           "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt28666886\", \"name\": \"Vrushakarma\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
         },
         {
@@ -940,14 +1180,14 @@
     },
     "reels": {
       "status": "pass",
-      "checked_at": "2026-12-28T00:27:28.083970+04:00",
+      "checked_at": "2026-12-28T02:20:48.950641+04:00",
       "public_url": "https://dobin-nuvio-star-cards.quickfield138.chatgpt.site",
       "reels": [
         {
           "language": "hindi",
           "status": "pass",
-          "bytes": 6903590,
-          "sha256": "d7e8085c88e4e285a8db24fb7aca856901554abdfbfd1e8ff2f16e2a86a2e3c9",
+          "bytes": 6903794,
+          "sha256": "a2a4caa44c915f55fba2f51e76f37e963ac5add443fbc9cbc90ad07a4c1b544d",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -972,8 +1212,8 @@
         {
           "language": "tamil",
           "status": "pass",
-          "bytes": 6904772,
-          "sha256": "1081a6800849dc323b90fb0280cd257bee1ab48ddfb1c7a9c58601fc5c818100",
+          "bytes": 6904605,
+          "sha256": "a9973b65f1fb1dc95b1228e69400351af3bfc345e8fe02d2e5701a059c332237",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -998,8 +1238,8 @@
         {
           "language": "malayalam",
           "status": "pass",
-          "bytes": 6903614,
-          "sha256": "6d8287cfa0f035babc2f356391c79046fa83be3d6e4c504fb759dc38f51a9296",
+          "bytes": 6903609,
+          "sha256": "dc726aafc2a2737779c6f8f3c4a8024b081b421fb130d68833b7ddfc30a670f5",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -1024,8 +1264,8 @@
         {
           "language": "telugu",
           "status": "pass",
-          "bytes": 6897903,
-          "sha256": "4611ca443b632f588eeae3349248b6ca1b74135266a8737233f8eef305e031eb",
+          "bytes": 6898217,
+          "sha256": "f4a770a8e764be6a5d24444efd63d08fd3efe79421c93026323716a30a46e145",
           "duration_seconds": 50.0,
           "streams": [
             {
@@ -1058,10 +1298,13 @@
   },
   "scope": {
     "outputs": [
-      "epg"
+      "addon",
+      "epg",
+      "backdrops",
+      "reels"
     ],
-    "passed": 1,
-    "total": 1,
-    "status": "pass"
+    "passed": 2,
+    "total": 4,
+    "status": "fail"
   }
 }
