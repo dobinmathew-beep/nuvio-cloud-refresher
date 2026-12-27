@@ -4,9 +4,9 @@
   "releasePolicy": "india-priority-theatrical-multipage-v4",
   "metadataPolicy": "tmdb-tvmaze-v4-identity-bound-language-evidence",
   "seriesPolicy": "multi-source-series-v2-complete-metadata",
-  "updatedAt": "2026-12-27T22:30:51.931573+04:00",
-  "lastMatchRetryAt": "2026-12-27T22:30:51.931573+04:00",
-  "lastSuccessCycle": "2026-12-27T22:00:00+04:00",
+  "updatedAt": "2026-12-28T00:27:42.670352+04:00",
+  "lastMatchRetryAt": "2026-12-28T00:27:42.670352+04:00",
+  "lastSuccessCycle": "2026-12-28T00:00:00+04:00",
   "timezone": "Asia/Muscat",
   "schedule": "Every two hours daily, including 00:00 (Asia/Muscat); checked every 30 minutes with retries",
   "sources": [
@@ -18,15 +18,15 @@
     },
     {
       "source": "Cinebuds",
-      "state": "cached",
-      "error": "Source unavailable: https://cinebuds.com/ott-release-dates/"
+      "url": "https://cinebuds.com/ott-release-dates/",
+      "state": "live",
+      "records": 41
     },
     {
       "source": "Cinebuds upcoming calendar",
       "url": "https://cinebuds.com/ott-releases-this-week/",
-      "state": "failed",
-      "records": 0,
-      "error": "Source unavailable: https://cinebuds.com/ott-releases-this-week/"
+      "state": "live",
+      "records": 2
     },
     {
       "source": "OTTASIA confirmed calendar",
@@ -70,9 +70,9 @@
     {
       "source": "Indian Movie Reviews OTT calendar",
       "url": "https://indianmoviereviews.com/ott-releases/",
-      "state": "failed",
+      "state": "no_confirmed_upcoming",
       "records": 0,
-      "error": "Source unavailable: https://indianmoviereviews.com/ott-releases/"
+      "note": "Calendar section is present; no eligible future releases for the four tracked languages were found."
     },
     {
       "source": "OTTClock confirmed upcoming calendar",
@@ -142,15 +142,15 @@
     {
       "source": "Malayalam Movie Hub theatrical calendar",
       "url": "https://malayalammoviehub.com/upcoming",
-      "state": "failed",
+      "state": "no_confirmed_upcoming",
       "records": 0,
-      "error": "Source unavailable: https://malayalammoviehub.com/upcoming"
+      "note": "Calendar section is present; no eligible future releases for the four tracked languages were found."
     },
     {
       "source": "Mollywood Movie Club theatrical calendar",
       "url": "https://mollywoodmovieclub.com/theatre",
       "state": "live",
-      "records": 25
+      "records": 24
     },
     {
       "source": "DailyOTT upcoming dates",
@@ -176,19 +176,21 @@
       "source": "Per-language source coverage",
       "url": "internal://source-coverage",
       "state": "partial",
-      "records": 118,
+      "records": 119,
       "languageCoverage": {
         "malayalam": {
           "checkedFeeds": 17,
           "checkedSources": 14,
-          "healthySources": 11,
-          "failedSources": 3,
+          "healthySources": 13,
+          "failedSources": 1,
           "healthySourceDomains": [
             "api.tvmaze.com",
             "cinebuds.com",
             "dailyott.in",
             "filmibeat.com",
+            "indianmoviereviews.com",
             "keralatv.in",
+            "malayalammoviehub.com",
             "mollywoodmovieclub.com",
             "myvi.in",
             "newindianmovies.com",
@@ -197,20 +199,20 @@
             "ottclock.com"
           ],
           "failedSourceDomains": [
-            "indianmoviereviews.com",
-            "malayalammoviehub.com",
             "simplymollywood.com"
           ],
-          "sourcesWithRecords": 5,
+          "sourcesWithRecords": 6,
           "sourceDomainsWithRecords": [
+            "cinebuds.com",
             "keralatv.in",
             "mollywoodmovieclub.com",
             "myvi.in",
             "ottasia.com",
             "ottchecker.com"
           ],
-          "sourcesWithMovieRecords": 5,
+          "sourcesWithMovieRecords": 6,
           "sourceDomainsWithMovieRecords": [
+            "cinebuds.com",
             "keralatv.in",
             "mollywoodmovieclub.com",
             "myvi.in",
@@ -229,10 +231,10 @@
             {
               "source": "Cinebuds upcoming calendar",
               "url": "https://cinebuds.com/ott-releases-this-week/",
-              "state": "failed",
-              "languageState": "failed",
-              "records": 0,
-              "movieRecords": 0,
+              "state": "live",
+              "languageState": "records_found",
+              "records": 1,
+              "movieRecords": 1,
               "seriesRecords": 0
             },
             {
@@ -240,8 +242,8 @@
               "url": "https://ottasia.com/ott-releases-this-week?country=IN",
               "state": "live",
               "languageState": "records_found",
-              "records": 3,
-              "movieRecords": 2,
+              "records": 4,
+              "movieRecords": 3,
               "seriesRecords": 1
             },
             {
@@ -292,8 +294,8 @@
             {
               "source": "Indian Movie Reviews OTT calendar",
               "url": "https://indianmoviereviews.com/ott-releases/",
-              "state": "failed",
-              "languageState": "failed",
+              "state": "no_confirmed_upcoming",
+              "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
               "seriesRecords": 0
@@ -337,8 +339,8 @@
             {
               "source": "Malayalam Movie Hub theatrical calendar",
               "url": "https://malayalammoviehub.com/upcoming",
-              "state": "failed",
-              "languageState": "failed",
+              "state": "no_confirmed_upcoming",
+              "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
               "seriesRecords": 0
@@ -348,8 +350,8 @@
               "url": "https://mollywoodmovieclub.com/theatre",
               "state": "live",
               "languageState": "records_found",
-              "records": 32,
-              "movieRecords": 32,
+              "records": 30,
+              "movieRecords": 30,
               "seriesRecords": 0
             },
             {
@@ -384,13 +386,14 @@
         "tamil": {
           "checkedFeeds": 14,
           "checkedSources": 12,
-          "healthySources": 11,
-          "failedSources": 1,
+          "healthySources": 12,
+          "failedSources": 0,
           "healthySourceDomains": [
             "api.tvmaze.com",
             "cinebuds.com",
             "dailyott.in",
             "filmibeat.com",
+            "indianmoviereviews.com",
             "keralatv.in",
             "mollywoodmovieclub.com",
             "myvi.in",
@@ -399,9 +402,7 @@
             "ottchecker.com",
             "ottclock.com"
           ],
-          "failedSourceDomains": [
-            "indianmoviereviews.com"
-          ],
+          "failedSourceDomains": [],
           "sourcesWithRecords": 2,
           "sourceDomainsWithRecords": [
             "keralatv.in",
@@ -422,8 +423,8 @@
             {
               "source": "Cinebuds upcoming calendar",
               "url": "https://cinebuds.com/ott-releases-this-week/",
-              "state": "failed",
-              "languageState": "failed",
+              "state": "live",
+              "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
               "seriesRecords": 0
@@ -467,8 +468,8 @@
             {
               "source": "Indian Movie Reviews OTT calendar",
               "url": "https://indianmoviereviews.com/ott-releases/",
-              "state": "failed",
-              "languageState": "failed",
+              "state": "no_confirmed_upcoming",
+              "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
               "seriesRecords": 0
@@ -550,13 +551,14 @@
         "telugu": {
           "checkedFeeds": 14,
           "checkedSources": 12,
-          "healthySources": 11,
-          "failedSources": 1,
+          "healthySources": 12,
+          "failedSources": 0,
           "healthySourceDomains": [
             "api.tvmaze.com",
             "cinebuds.com",
             "dailyott.in",
             "filmibeat.com",
+            "indianmoviereviews.com",
             "keralatv.in",
             "mollywoodmovieclub.com",
             "myvi.in",
@@ -565,16 +567,16 @@
             "ottchecker.com",
             "ottclock.com"
           ],
-          "failedSourceDomains": [
-            "indianmoviereviews.com"
-          ],
-          "sourcesWithRecords": 2,
+          "failedSourceDomains": [],
+          "sourcesWithRecords": 3,
           "sourceDomainsWithRecords": [
             "api.tvmaze.com",
+            "cinebuds.com",
             "ottchecker.com"
           ],
-          "sourcesWithMovieRecords": 1,
+          "sourcesWithMovieRecords": 2,
           "sourceDomainsWithMovieRecords": [
+            "cinebuds.com",
             "ottchecker.com"
           ],
           "sourcesWithSeriesRecords": 2,
@@ -582,16 +584,16 @@
             "api.tvmaze.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 18,
-          "coverageStatus": "partial",
+          "detectedRecords": 19,
+          "coverageStatus": "ok",
           "sources": [
             {
               "source": "Cinebuds upcoming calendar",
               "url": "https://cinebuds.com/ott-releases-this-week/",
-              "state": "failed",
-              "languageState": "failed",
-              "records": 0,
-              "movieRecords": 0,
+              "state": "live",
+              "languageState": "records_found",
+              "records": 1,
+              "movieRecords": 1,
               "seriesRecords": 0
             },
             {
@@ -633,8 +635,8 @@
             {
               "source": "Indian Movie Reviews OTT calendar",
               "url": "https://indianmoviereviews.com/ott-releases/",
-              "state": "failed",
-              "languageState": "failed",
+              "state": "no_confirmed_upcoming",
+              "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
               "seriesRecords": 0
@@ -716,12 +718,13 @@
         "hindi": {
           "checkedFeeds": 14,
           "checkedSources": 12,
-          "healthySources": 10,
-          "failedSources": 2,
+          "healthySources": 11,
+          "failedSources": 1,
           "healthySourceDomains": [
             "api.tvmaze.com",
             "cinebuds.com",
             "dailyott.in",
+            "indianmoviereviews.com",
             "keralatv.in",
             "mollywoodmovieclub.com",
             "myvi.in",
@@ -731,8 +734,7 @@
             "ottclock.com"
           ],
           "failedSourceDomains": [
-            "filmibeat.com",
-            "indianmoviereviews.com"
+            "filmibeat.com"
           ],
           "sourcesWithRecords": 4,
           "sourceDomainsWithRecords": [
@@ -759,8 +761,8 @@
             {
               "source": "Cinebuds upcoming calendar",
               "url": "https://cinebuds.com/ott-releases-this-week/",
-              "state": "failed",
-              "languageState": "failed",
+              "state": "live",
+              "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
               "seriesRecords": 0
@@ -804,8 +806,8 @@
             {
               "source": "Indian Movie Reviews OTT calendar",
               "url": "https://indianmoviereviews.com/ott-releases/",
-              "state": "failed",
-              "languageState": "failed",
+              "state": "no_confirmed_upcoming",
+              "languageState": "checked_no_records",
               "records": 0,
               "movieRecords": 0,
               "seriesRecords": 0
@@ -1012,8 +1014,8 @@
       "source": "TMDB theatrical and physical releases",
       "language": "telugu",
       "state": "live",
-      "records": 183,
-      "theatricalCandidates": 183,
+      "records": 184,
+      "theatricalCandidates": 184,
       "physicalCandidates": 0
     },
     {
@@ -1029,7 +1031,7 @@
       "url": "internal://source-coverage-gate",
       "state": "partial",
       "records": 0,
-      "error": "Fewer than two healthy independent publisher domains with actual title detections for: tamil, telugu"
+      "error": "Fewer than two healthy independent publisher domains with actual title detections for: tamil"
     }
   ],
   "counts": {
@@ -1045,7 +1047,7 @@
   "catalogFreshness": {
     "dobins_ml_movie": {
       "count": 142,
-      "generatedAt": "2026-12-27T22:30:51.931573+04:00",
+      "generatedAt": "2026-12-28T00:27:42.670352+04:00",
       "latestEntry": {
         "id": "tt37421587",
         "name": "Hello Dear",
@@ -1055,7 +1057,7 @@
     },
     "dobins_ml_series": {
       "count": 68,
-      "generatedAt": "2026-12-27T22:30:51.931573+04:00",
+      "generatedAt": "2026-12-28T00:27:42.670352+04:00",
       "latestEntry": {
         "id": "tt35852251",
         "name": "Anali",
@@ -1065,7 +1067,7 @@
     },
     "dobins_ta_movie": {
       "count": 147,
-      "generatedAt": "2026-12-27T22:30:51.931573+04:00",
+      "generatedAt": "2026-12-28T00:27:42.670352+04:00",
       "latestEntry": {
         "id": "tt26439541",
         "name": "Irandu Vaanam",
@@ -1075,7 +1077,7 @@
     },
     "dobins_ta_series": {
       "count": 155,
-      "generatedAt": "2026-12-27T22:30:51.931573+04:00",
+      "generatedAt": "2026-12-28T00:27:42.670352+04:00",
       "latestEntry": {
         "id": "tt44914967",
         "name": "The Court",
@@ -1085,17 +1087,17 @@
     },
     "dobins_te_movie": {
       "count": 160,
-      "generatedAt": "2026-12-27T22:30:51.931573+04:00",
+      "generatedAt": "2026-12-28T00:27:42.670352+04:00",
       "latestEntry": {
-        "id": "tt1647985",
-        "name": "After You",
-        "releaseDate": "2026-12-25",
+        "id": "tmdb:1713050",
+        "name": "Alias Rukmini",
+        "releaseDate": "2027-01-01",
         "hasNewEpisodes": false
       }
     },
     "dobins_te_series": {
       "count": 138,
-      "generatedAt": "2026-12-27T22:30:51.931573+04:00",
+      "generatedAt": "2026-12-28T00:27:42.670352+04:00",
       "latestEntry": {
         "id": "tt44841089",
         "name": "Part-Timers",
@@ -1105,7 +1107,7 @@
     },
     "dobins_hi_movie": {
       "count": 192,
-      "generatedAt": "2026-12-27T22:30:51.931573+04:00",
+      "generatedAt": "2026-12-28T00:27:42.670352+04:00",
       "latestEntry": {
         "id": "tmdb:1352526",
         "name": "Bayaan",
@@ -1115,7 +1117,7 @@
     },
     "dobins_hi_series": {
       "count": 571,
-      "generatedAt": "2026-12-27T22:30:51.931573+04:00",
+      "generatedAt": "2026-12-28T00:27:42.670352+04:00",
       "latestEntry": {
         "id": "tmdb:342003",
         "name": "Pushpak Vimaan",
@@ -1156,9 +1158,9 @@
       "oldestDate": "1959-11-09",
       "missingReleaseDates": 0,
       "releaseKinds": {
-        "digital": 83,
+        "digital": 84,
         "physical": 1,
-        "theatrical": 58
+        "theatrical": 57
       }
     },
     "dobins_ml_series": {
@@ -1207,12 +1209,12 @@
       "displayDatesMatchSortDates": true,
       "displayDateMismatchCount": 0,
       "displayDateMismatchSample": [],
-      "newestDate": "2026-12-25",
+      "newestDate": "2027-01-01",
       "oldestDate": "2004-07-05",
       "missingReleaseDates": 0,
       "releaseKinds": {
-        "digital": 100,
-        "theatrical": 60
+        "digital": 101,
+        "theatrical": 59
       }
     },
     "dobins_te_series": {
@@ -1271,16 +1273,8 @@
     "policy": "explicit original-language conflicts are quarantined before publication; missing language remains diagnostic"
   },
   "upcoming": {
-    "matchedTitles": 8,
+    "matchedTitles": 7,
     "bySource": {
-      "https://www.dailyott.in/": {
-        "matchedTitles": 3,
-        "imdbIds": [
-          "tt38195069",
-          "tt50276390",
-          "tt17736900"
-        ]
-      },
       "https://ottasia.com/ott-releases-this-week?country=IN": {
         "matchedTitles": 4,
         "imdbIds": [
@@ -1294,6 +1288,13 @@
         "matchedTitles": 1,
         "imdbIds": [
           "tt50276390"
+        ]
+      },
+      "https://www.dailyott.in/": {
+        "matchedTitles": 2,
+        "imdbIds": [
+          "tt50276390",
+          "tt17736900"
         ]
       },
       "https://www.keralatv.in/channel/ott/": {
@@ -1318,26 +1319,28 @@
     "policy": "Only confirmed future dates with validated IMDb, TMDB or TVmaze catalog IDs are published; IMDb aliases are included when verified."
   },
   "upcomingDiscovery": {
-    "total": 16,
+    "total": 17,
     "byLanguage": {
       "hindi": 9,
       "malayalam": 5,
-      "telugu": 1,
+      "telugu": 2,
       "tamil": 1
     },
     "byType": {
-      "movie": 10,
+      "movie": 11,
       "series": 6
     },
     "byMatchState": {
-      "published": 13,
+      "published": 14,
       "unmatched": 3
     },
     "bySource": {
-      "https://ottasia.com/ott-releases-this-week?country=IN": 10,
+      "https://ottasia.com/ott-releases-this-week?country=IN": 9,
       "https://www.myvi.in/blog/ott-releases-this-week": 2,
       "https://www.myvi.in/blog/malayalam-ott-releases-this-week": 1,
+      "https://cinebuds.com/ott-releases-this-week/": 2,
       "https://www.themoviedb.org/movie/1654912/releases": 1,
+      "https://www.themoviedb.org/movie/1713050/releases": 1,
       "https://api.tvmaze.com/schedule/web": 1,
       "https://www.dailyott.in/": 1,
       "https://www.keralatv.in/channel/ott/": 2
@@ -1345,15 +1348,15 @@
     "malayalamReviewCount": 21
   },
   "recentReleaseAudit": {
-    "generatedAt": "2026-12-27T22:30:51.931573+04:00",
+    "generatedAt": "2026-12-28T00:27:42.670352+04:00",
     "badgePolicy": "first-verified-digital-arrival-v1",
     "windowDays": 35,
     "source": "all active discovery sources (rolling 35-day window)",
-    "detected": 103,
+    "detected": 105,
     "byMatchState": {
       "unmatched": 14,
       "language_conflict_quarantined": 1,
-      "published": 88
+      "published": 90
     },
     "items": [
       {
@@ -1442,9 +1445,9 @@
           "Theatrical · India"
         ],
         "sources": [
+          "https://www.ottchecker.com/ott-releases/telugu",
           "https://cinebuds.com/ott-release-dates/",
           "https://www.dailyott.in/",
-          "https://www.ottchecker.com/ott-releases/telugu",
           "https://www.themoviedb.org/movie/1395627/releases"
         ],
         "detail": "https://cinebuds.com/movies/vrushakarma/",
@@ -1676,8 +1679,8 @@
         "matchState": "published",
         "matchReason": "https://v3-cinemeta.strem.io/",
         "platforms": [
-          "JioHotstar",
-          "JioHotStar"
+          "JioHotStar",
+          "JioHotstar"
         ],
         "sources": [
           "https://www.ottchecker.com/ott-releases/tamil",
@@ -2233,9 +2236,9 @@
         "matchState": "published",
         "matchReason": "IMDb/TMDB/TVmaze verified metadata",
         "platforms": [
+          "SimplySouth",
           "Manorama Max",
-          "ManoramaMAX",
-          "SimplySouth"
+          "ManoramaMAX"
         ],
         "sources": [
           "https://www.ottchecker.com/ott-releases/malayalam",
@@ -2264,6 +2267,49 @@
             "TVmaze series title search"
           ],
           "sourceDetail": "https://www.ottchecker.com/movie/l-o-law-and-order-2026",
+          "nextAction": "none"
+        }
+      },
+      {
+        "title": "Bouma",
+        "language": "malayalam",
+        "type": "movie",
+        "releaseDate": "2026-12-10",
+        "releaseDateBasis": "first-verified-digital-arrival",
+        "id": "tt44878818",
+        "matchState": "published",
+        "matchReason": "IMDb title suggestion + verified Cinemeta IMDb record",
+        "platforms": [
+          "Netflix"
+        ],
+        "sources": [
+          "https://www.ottchecker.com/ott-releases/malayalam",
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.dailyott.in/"
+        ],
+        "detail": "https://cinebuds.com/movies/bouma/",
+        "resolverDiagnostics": {
+          "stage": "published",
+          "sourceDetection": "detected",
+          "dateState": "confirmed_date",
+          "sourceIds": {
+            "tmdb": 1733518,
+            "imdb": null,
+            "tvmaze": null
+          },
+          "candidateMatchesAtOrAbove85": 0,
+          "providerAttempts": [],
+          "ambiguousProviderCandidates": null,
+          "ambiguousCandidateMatch": false,
+          "providersAttempted": [
+            "IMDb suggestion index",
+            "TMDB source ID/detail lookup",
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
+          ],
+          "sourceDetail": "https://cinebuds.com/movies/bouma/",
           "nextAction": "none"
         }
       },
@@ -2490,14 +2536,14 @@
         "matchState": "published",
         "matchReason": "https://www.themoviedb.org/movie/1440539",
         "platforms": [
-          "JioHotStar",
           "Prime Video",
+          "JioHotStar",
           "JioHotstar"
         ],
         "sources": [
+          "https://www.ottchecker.com/ott-releases/telugu",
           "https://cinebuds.com/ott-release-dates/",
-          "https://www.dailyott.in/",
-          "https://www.ottchecker.com/ott-releases/telugu"
+          "https://www.dailyott.in/"
         ],
         "detail": "https://cinebuds.com/movies/itllu-arjuna/",
         "resolverDiagnostics": {
@@ -2535,13 +2581,13 @@
         "matchState": "published",
         "matchReason": "https://www.themoviedb.org/movie/1450342",
         "platforms": [
-          "Amazon Prime Video",
-          "Prime Video"
+          "Prime Video",
+          "Amazon Prime Video"
         ],
         "sources": [
+          "https://www.ottchecker.com/ott-releases/telugu",
           "https://cinebuds.com/ott-release-dates/",
-          "https://www.dailyott.in/",
-          "https://www.ottchecker.com/ott-releases/telugu"
+          "https://www.dailyott.in/"
         ],
         "detail": "https://cinebuds.com/movies/bhogi/",
         "resolverDiagnostics": {
@@ -3059,8 +3105,8 @@
         "matchState": "published",
         "matchReason": "https://www.themoviedb.org/movie/1555847",
         "platforms": [
-          "Amazon Prime Video",
-          "Prime Video"
+          "Prime Video",
+          "Amazon Prime Video"
         ],
         "sources": [
           "https://www.ottchecker.com/ott-releases/telugu",
@@ -3818,12 +3864,12 @@
         "matchState": "published",
         "matchReason": "IMDb/TMDB/TVmaze verified metadata",
         "platforms": [
-          "Amazon Prime Video",
-          "Prime Video"
+          "Prime Video",
+          "Amazon Prime Video"
         ],
         "sources": [
-          "https://cinebuds.com/ott-release-dates/",
-          "https://www.ottchecker.com/ott-releases/tamil"
+          "https://www.ottchecker.com/ott-releases/tamil",
+          "https://cinebuds.com/ott-release-dates/"
         ],
         "detail": "https://cinebuds.com/movies/appa-kutty/",
         "resolverDiagnostics": {
@@ -3861,9 +3907,9 @@
         "matchState": "published",
         "matchReason": "IMDb/TMDB/TVmaze verified metadata",
         "platforms": [
-          "Amazon Prime Video",
+          "Prime Video",
           "SimplySouth",
-          "Prime Video"
+          "Amazon Prime Video"
         ],
         "sources": [
           "https://www.ottchecker.com/ott-releases/malayalam",
@@ -3908,8 +3954,8 @@
           "ZEE5"
         ],
         "sources": [
-          "https://cinebuds.com/ott-release-dates/",
-          "https://www.ottchecker.com/ott-releases/tamil"
+          "https://www.ottchecker.com/ott-releases/tamil",
+          "https://cinebuds.com/ott-release-dates/"
         ],
         "detail": "https://cinebuds.com/movies/sathyavan-savithiri/",
         "resolverDiagnostics": {
@@ -4029,8 +4075,8 @@
         "matchState": "published",
         "matchReason": "IMDb/TMDB/TVmaze verified metadata",
         "platforms": [
-          "Amazon Prime Video",
-          "Prime Video"
+          "Prime Video",
+          "Amazon Prime Video"
         ],
         "sources": [
           "https://www.ottchecker.com/ott-releases/hindi",
@@ -4072,12 +4118,12 @@
         "matchState": "unmatched",
         "matchReason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
         "platforms": [
-          "Amazon Prime Video",
-          "Prime Video"
+          "Prime Video",
+          "Amazon Prime Video"
         ],
         "sources": [
-          "https://cinebuds.com/ott-release-dates/",
-          "https://www.ottchecker.com/ott-releases/tamil"
+          "https://www.ottchecker.com/ott-releases/tamil",
+          "https://cinebuds.com/ott-release-dates/"
         ],
         "detail": "https://cinebuds.com/movies/niram/",
         "resolverDiagnostics": {
@@ -4208,10 +4254,10 @@
         "matchState": "published",
         "matchReason": "IMDb/TMDB/TVmaze verified metadata",
         "platforms": [
-          "Amazon Prime Video",
+          "Prime Video",
           "Manorama Max",
           "SimplySouth",
-          "Prime Video"
+          "Amazon Prime Video"
         ],
         "sources": [
           "https://www.ottchecker.com/ott-releases/malayalam",
@@ -4297,8 +4343,8 @@
           "Netflix"
         ],
         "sources": [
-          "https://cinebuds.com/ott-release-dates/",
-          "https://www.ottchecker.com/ott-releases/telugu"
+          "https://www.ottchecker.com/ott-releases/telugu",
+          "https://cinebuds.com/ott-release-dates/"
         ],
         "detail": "https://cinebuds.com/movies/aadarsha-kutumbam-house-no-47-ak47/",
         "resolverDiagnostics": {
@@ -4339,8 +4385,8 @@
           "Sun NXT"
         ],
         "sources": [
-          "https://cinebuds.com/ott-release-dates/",
-          "https://www.ottchecker.com/ott-releases/tamil"
+          "https://www.ottchecker.com/ott-releases/tamil",
+          "https://cinebuds.com/ott-release-dates/"
         ],
         "detail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
         "resolverDiagnostics": {
@@ -4378,8 +4424,8 @@
         "matchState": "published",
         "matchReason": "https://www.themoviedb.org/movie/1640396",
         "platforms": [
-          "Amazon Prime Video",
           "Prime Video",
+          "Amazon Prime Video",
           "Theatrical · India"
         ],
         "sources": [
@@ -4426,8 +4472,8 @@
           "Aha"
         ],
         "sources": [
-          "https://cinebuds.com/ott-release-dates/",
-          "https://www.ottchecker.com/ott-releases/tamil"
+          "https://www.ottchecker.com/ott-releases/tamil",
+          "https://cinebuds.com/ott-release-dates/"
         ],
         "detail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
         "resolverDiagnostics": {
@@ -4452,6 +4498,45 @@
             "TVmaze series title search"
           ],
           "sourceDetail": "https://cinebuds.com/tamil-movies-digital-release-dates/",
+          "nextAction": "none"
+        }
+      },
+      {
+        "title": "The Conjunction",
+        "language": "hindi",
+        "type": "movie",
+        "releaseDate": "2026-12-28",
+        "releaseDateBasis": "first-verified-digital-arrival",
+        "id": "tmdb:1789518",
+        "matchState": "published",
+        "matchReason": "https://www.themoviedb.org/movie/1789518",
+        "platforms": [],
+        "sources": [
+          "https://ottasia.com/ott-releases-this-week?country=IN"
+        ],
+        "detail": "https://ottasia.com/title/movie/1789518/the-conjunction?country=IN",
+        "resolverDiagnostics": {
+          "stage": "published",
+          "sourceDetection": "detected",
+          "dateState": "confirmed_date",
+          "sourceIds": {
+            "tmdb": 1789518,
+            "imdb": null,
+            "tvmaze": null
+          },
+          "candidateMatchesAtOrAbove85": 0,
+          "providerAttempts": [],
+          "ambiguousProviderCandidates": null,
+          "ambiguousCandidateMatch": false,
+          "providersAttempted": [
+            "IMDb suggestion index",
+            "TMDB source ID/detail lookup",
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
+          ],
+          "sourceDetail": "https://ottasia.com/title/movie/1789518/the-conjunction?country=IN",
           "nextAction": "none"
         }
       },
@@ -5609,8 +5694,7 @@
           "providerAttempts": [
             {
               "provider": "TMDB title search",
-              "status": "provider_error",
-              "error": "RuntimeError"
+              "status": "no_verified_candidate"
             },
             {
               "provider": "TVmaze title search",
@@ -6090,14 +6174,16 @@
     "malayalam": {
       "checkedFeeds": 17,
       "checkedSources": 14,
-      "healthySources": 11,
-      "failedSources": 3,
+      "healthySources": 13,
+      "failedSources": 1,
       "healthySourceDomains": [
         "api.tvmaze.com",
         "cinebuds.com",
         "dailyott.in",
         "filmibeat.com",
+        "indianmoviereviews.com",
         "keralatv.in",
+        "malayalammoviehub.com",
         "mollywoodmovieclub.com",
         "myvi.in",
         "newindianmovies.com",
@@ -6106,20 +6192,20 @@
         "ottclock.com"
       ],
       "failedSourceDomains": [
-        "indianmoviereviews.com",
-        "malayalammoviehub.com",
         "simplymollywood.com"
       ],
-      "sourcesWithRecords": 5,
+      "sourcesWithRecords": 6,
       "sourceDomainsWithRecords": [
+        "cinebuds.com",
         "keralatv.in",
         "mollywoodmovieclub.com",
         "myvi.in",
         "ottasia.com",
         "ottchecker.com"
       ],
-      "sourcesWithMovieRecords": 5,
+      "sourcesWithMovieRecords": 6,
       "sourceDomainsWithMovieRecords": [
+        "cinebuds.com",
         "keralatv.in",
         "mollywoodmovieclub.com",
         "myvi.in",
@@ -6138,10 +6224,10 @@
         {
           "source": "Cinebuds upcoming calendar",
           "url": "https://cinebuds.com/ott-releases-this-week/",
-          "state": "failed",
-          "languageState": "failed",
-          "records": 0,
-          "movieRecords": 0,
+          "state": "live",
+          "languageState": "records_found",
+          "records": 1,
+          "movieRecords": 1,
           "seriesRecords": 0
         },
         {
@@ -6149,8 +6235,8 @@
           "url": "https://ottasia.com/ott-releases-this-week?country=IN",
           "state": "live",
           "languageState": "records_found",
-          "records": 3,
-          "movieRecords": 2,
+          "records": 4,
+          "movieRecords": 3,
           "seriesRecords": 1
         },
         {
@@ -6201,8 +6287,8 @@
         {
           "source": "Indian Movie Reviews OTT calendar",
           "url": "https://indianmoviereviews.com/ott-releases/",
-          "state": "failed",
-          "languageState": "failed",
+          "state": "no_confirmed_upcoming",
+          "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
           "seriesRecords": 0
@@ -6246,8 +6332,8 @@
         {
           "source": "Malayalam Movie Hub theatrical calendar",
           "url": "https://malayalammoviehub.com/upcoming",
-          "state": "failed",
-          "languageState": "failed",
+          "state": "no_confirmed_upcoming",
+          "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
           "seriesRecords": 0
@@ -6257,8 +6343,8 @@
           "url": "https://mollywoodmovieclub.com/theatre",
           "state": "live",
           "languageState": "records_found",
-          "records": 32,
-          "movieRecords": 32,
+          "records": 30,
+          "movieRecords": 30,
           "seriesRecords": 0
         },
         {
@@ -6293,13 +6379,14 @@
     "tamil": {
       "checkedFeeds": 14,
       "checkedSources": 12,
-      "healthySources": 11,
-      "failedSources": 1,
+      "healthySources": 12,
+      "failedSources": 0,
       "healthySourceDomains": [
         "api.tvmaze.com",
         "cinebuds.com",
         "dailyott.in",
         "filmibeat.com",
+        "indianmoviereviews.com",
         "keralatv.in",
         "mollywoodmovieclub.com",
         "myvi.in",
@@ -6308,9 +6395,7 @@
         "ottchecker.com",
         "ottclock.com"
       ],
-      "failedSourceDomains": [
-        "indianmoviereviews.com"
-      ],
+      "failedSourceDomains": [],
       "sourcesWithRecords": 2,
       "sourceDomainsWithRecords": [
         "keralatv.in",
@@ -6331,8 +6416,8 @@
         {
           "source": "Cinebuds upcoming calendar",
           "url": "https://cinebuds.com/ott-releases-this-week/",
-          "state": "failed",
-          "languageState": "failed",
+          "state": "live",
+          "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
           "seriesRecords": 0
@@ -6376,8 +6461,8 @@
         {
           "source": "Indian Movie Reviews OTT calendar",
           "url": "https://indianmoviereviews.com/ott-releases/",
-          "state": "failed",
-          "languageState": "failed",
+          "state": "no_confirmed_upcoming",
+          "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
           "seriesRecords": 0
@@ -6459,13 +6544,14 @@
     "telugu": {
       "checkedFeeds": 14,
       "checkedSources": 12,
-      "healthySources": 11,
-      "failedSources": 1,
+      "healthySources": 12,
+      "failedSources": 0,
       "healthySourceDomains": [
         "api.tvmaze.com",
         "cinebuds.com",
         "dailyott.in",
         "filmibeat.com",
+        "indianmoviereviews.com",
         "keralatv.in",
         "mollywoodmovieclub.com",
         "myvi.in",
@@ -6474,16 +6560,16 @@
         "ottchecker.com",
         "ottclock.com"
       ],
-      "failedSourceDomains": [
-        "indianmoviereviews.com"
-      ],
-      "sourcesWithRecords": 2,
+      "failedSourceDomains": [],
+      "sourcesWithRecords": 3,
       "sourceDomainsWithRecords": [
         "api.tvmaze.com",
+        "cinebuds.com",
         "ottchecker.com"
       ],
-      "sourcesWithMovieRecords": 1,
+      "sourcesWithMovieRecords": 2,
       "sourceDomainsWithMovieRecords": [
+        "cinebuds.com",
         "ottchecker.com"
       ],
       "sourcesWithSeriesRecords": 2,
@@ -6491,16 +6577,16 @@
         "api.tvmaze.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 18,
-      "coverageStatus": "partial",
+      "detectedRecords": 19,
+      "coverageStatus": "ok",
       "sources": [
         {
           "source": "Cinebuds upcoming calendar",
           "url": "https://cinebuds.com/ott-releases-this-week/",
-          "state": "failed",
-          "languageState": "failed",
-          "records": 0,
-          "movieRecords": 0,
+          "state": "live",
+          "languageState": "records_found",
+          "records": 1,
+          "movieRecords": 1,
           "seriesRecords": 0
         },
         {
@@ -6542,8 +6628,8 @@
         {
           "source": "Indian Movie Reviews OTT calendar",
           "url": "https://indianmoviereviews.com/ott-releases/",
-          "state": "failed",
-          "languageState": "failed",
+          "state": "no_confirmed_upcoming",
+          "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
           "seriesRecords": 0
@@ -6625,12 +6711,13 @@
     "hindi": {
       "checkedFeeds": 14,
       "checkedSources": 12,
-      "healthySources": 10,
-      "failedSources": 2,
+      "healthySources": 11,
+      "failedSources": 1,
       "healthySourceDomains": [
         "api.tvmaze.com",
         "cinebuds.com",
         "dailyott.in",
+        "indianmoviereviews.com",
         "keralatv.in",
         "mollywoodmovieclub.com",
         "myvi.in",
@@ -6640,8 +6727,7 @@
         "ottclock.com"
       ],
       "failedSourceDomains": [
-        "filmibeat.com",
-        "indianmoviereviews.com"
+        "filmibeat.com"
       ],
       "sourcesWithRecords": 4,
       "sourceDomainsWithRecords": [
@@ -6668,8 +6754,8 @@
         {
           "source": "Cinebuds upcoming calendar",
           "url": "https://cinebuds.com/ott-releases-this-week/",
-          "state": "failed",
-          "languageState": "failed",
+          "state": "live",
+          "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
           "seriesRecords": 0
@@ -6713,8 +6799,8 @@
         {
           "source": "Indian Movie Reviews OTT calendar",
           "url": "https://indianmoviereviews.com/ott-releases/",
-          "state": "failed",
-          "languageState": "failed",
+          "state": "no_confirmed_upcoming",
+          "languageState": "checked_no_records",
           "records": 0,
           "movieRecords": 0,
           "seriesRecords": 0
