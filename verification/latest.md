@@ -1,8 +1,8 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-28T04:45:48.174823+04:00 (Oman time)
+**Checked:** 2026-12-28T04:48:38.556322+04:00 (Oman time)
 **Overall stored outputs:** 2/4 passed
-**This run's scope:** addon — 0/1 passed
+**This run's scope:** epg — 1/1 passed
 
 | Output | Result |
 |---|---|
@@ -17,13 +17,13 @@
 - **FAIL** public health endpoint: "HTTP Error 402: Payment Required"
 
 ## Epg — PASS
-- **PASS** public status and freshness: {"revision": "cba88d11-959d-487a-8da7-3623fc97d0ea", "checked_utc": "2026-12-27T22:07:07.863086+00:00", "matched_ids": 604, "playlist_channel_ids": 832, "unresolved_ids": 228, "programmes": 41079}
-- **PASS** published XMLTV: {"bytes": 1623883, "channels": 604, "programmes": 41079}
-- **PASS** Channel_Matching_Report.csv: {"rows": 832}
-- **PASS** Unresolved_Channels.csv: {"rows": 228}
-- **PASS** Source_Crosscheck_Report.csv: {"rows": 3922}
+- **PASS** public status and freshness: {"revision": "3fe703eb-bc10-4fff-8346-62205d59ff00", "checked_utc": "2026-12-28T00:47:10.548411+00:00", "matched_ids": 589, "playlist_channel_ids": 827, "unresolved_ids": 238, "programmes": 37986}
+- **PASS** published XMLTV: {"bytes": 1461602, "channels": 589, "programmes": 37986}
+- **PASS** Channel_Matching_Report.csv: {"rows": 827}
+- **PASS** Unresolved_Channels.csv: {"rows": 238}
+- **PASS** Source_Crosscheck_Report.csv: {"rows": 3190}
 - **PASS** Validation_Summary.json: {"keys": ["checked_utc", "playlist_url", "playlist_sha256", "playlist_channel_ids", "matched_ids", "unresolved_ids", "programmes", "sources_with_parsed_guides", "selected_source_counts", "programme_source_counts"]}
-- **PASS** Source_Health_Report.json: {"keys": ["airtel.xml", "ca.xml", "dishtv.xml", "jiotv.xml", "m3u-dishtv.xml", "open-india.xml", "pw.xml", "samsung-in.xml", "sundirectgo.xml", "sunnxt.xml"]}
+- **PASS** Source_Health_Report.json: {"keys": ["airtel.xml", "dishtv.xml", "jiotv.xml", "m3u-dishtv.xml", "open-india.xml", "pw.xml", "samsung-in.xml", "tvepg-all.xml", "tvepg-tata.xml", "yupptv.xml"]}
 
 ## Backdrops — FAIL
 {
