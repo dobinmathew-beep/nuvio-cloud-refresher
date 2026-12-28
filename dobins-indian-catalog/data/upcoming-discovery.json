@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-28T14:16:44.214277+04:00",
+  "generatedAt": "2026-12-28T18:53:26.873681+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
-    "total": 17,
+    "total": 18,
     "byLanguage": {
-      "hindi": 9,
+      "hindi": 10,
       "malayalam": 5,
       "telugu": 2,
       "tamil": 1
     },
     "byType": {
-      "movie": 11,
+      "movie": 12,
       "series": 6
     },
     "byMatchState": {
       "published": 14,
-      "unmatched": 3
+      "unmatched": 4
     },
     "bySource": {
-      "https://ottasia.com/ott-releases-this-week?country=IN": 9,
+      "https://ottasia.com/ott-releases-this-week?country=IN": 10,
       "https://www.myvi.in/blog/ott-releases-this-week": 2,
       "https://www.myvi.in/blog/malayalam-ott-releases-this-week": 1,
       "https://cinebuds.com/ott-releases-this-week/": 2,
       "https://www.themoviedb.org/movie/1654912/releases": 1,
       "https://www.themoviedb.org/movie/1713050/releases": 1,
-      "https://www.dailyott.in/": 1,
       "https://api.tvmaze.com/schedule/web": 1,
+      "https://www.dailyott.in/": 1,
       "https://www.keralatv.in/channel/ott/": 2
     }
   },
@@ -359,6 +359,82 @@
       "catalog": "dobins_hi_movie"
     },
     {
+      "title": "Srotas",
+      "language": "hindi",
+      "type": "movie",
+      "releaseDate": "2027-01-01",
+      "platforms": [
+        "Aha",
+        "aha"
+      ],
+      "sources": [
+        "https://ottasia.com/ott-releases-this-week?country=IN"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
+      "detail": "https://ottasia.com/title/movie/1891884/srotas?country=IN",
+      "matchId": null,
+      "matchState": "unmatched",
+      "matchReason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+      "metadataComplete": false,
+      "metadataSource": null,
+      "resolverDiagnostics": {
+        "stage": "source_id_found_provider_verification_failed",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": 1891884,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "no_verified_candidate",
+            "queries": [
+              "Srotas"
+            ]
+          }
+        ],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://ottasia.com/title/movie/1891884/srotas?country=IN",
+        "nextAction": "retry_provider_metadata"
+      },
+      "metadataFields": {
+        "poster": false,
+        "description": false,
+        "genres": false,
+        "releaseInfo": false
+      },
+      "catalog": null
+    },
+    {
       "title": "Depth",
       "language": "hindi",
       "type": "series",
@@ -669,8 +745,8 @@
         "Netflix"
       ],
       "sources": [
-        "https://www.dailyott.in/",
-        "https://api.tvmaze.com/schedule/web"
+        "https://api.tvmaze.com/schedule/web",
+        "https://www.dailyott.in/"
       ],
       "confirmed": true,
       "releaseDateBasis": null,
@@ -14610,7 +14686,7 @@
       "source": "OTTASIA confirmed calendar",
       "url": "https://ottasia.com/ott-releases-this-week?country=IN",
       "state": "live",
-      "records": 10
+      "records": 11
     },
     {
       "source": "Vi weekly OTT calendar",
@@ -14675,7 +14751,7 @@
       "source": "OTTChecker Telugu recent releases",
       "url": "https://www.ottchecker.com/ott-releases/telugu",
       "state": "live",
-      "records": 15
+      "records": 16
     },
     {
       "source": "OTTChecker Hindi recent releases",
@@ -14687,7 +14763,7 @@
       "source": "Kerala TV multi-language OTT releases",
       "url": "https://www.keralatv.in/channel/ott/",
       "state": "live",
-      "records": 9
+      "records": 8
     },
     {
       "source": "Filmibeat Malayalam theatrical calendar",
@@ -14754,7 +14830,7 @@
       "source": "Per-language source coverage",
       "url": "internal://source-coverage",
       "state": "partial",
-      "records": 119,
+      "records": 120,
       "languageCoverage": {
         "malayalam": {
           "checkedFeeds": 17,
@@ -15162,7 +15238,7 @@
             "api.tvmaze.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 18,
+          "detectedRecords": 19,
           "coverageStatus": "ok",
           "sources": [
             {
@@ -15233,8 +15309,8 @@
               "url": "https://www.ottchecker.com/ott-releases/telugu",
               "state": "live",
               "languageState": "records_found",
-              "records": 15,
-              "movieRecords": 14,
+              "records": 16,
+              "movieRecords": 15,
               "seriesRecords": 1
             },
             {
@@ -15321,9 +15397,8 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "sourcesWithMovieRecords": 4,
+          "sourcesWithMovieRecords": 3,
           "sourceDomainsWithMovieRecords": [
-            "keralatv.in",
             "myvi.in",
             "ottasia.com",
             "ottchecker.com"
@@ -15350,8 +15425,8 @@
               "url": "https://ottasia.com/ott-releases-this-week?country=IN",
               "state": "live",
               "languageState": "records_found",
-              "records": 7,
-              "movieRecords": 4,
+              "records": 8,
+              "movieRecords": 5,
               "seriesRecords": 3
             },
             {
@@ -15413,8 +15488,8 @@
               "url": "https://www.keralatv.in/channel/ott/",
               "state": "live",
               "languageState": "records_found",
-              "records": 3,
-              "movieRecords": 1,
+              "records": 2,
+              "movieRecords": 0,
               "seriesRecords": 2
             },
             {
@@ -15563,12 +15638,12 @@
     {
       "source": "Verified multi-source series backfill",
       "policy": "multi-source-series-v2-complete-metadata",
-      "records": 1005,
+      "records": 1006,
       "counts": {
         "malayalam": 61,
         "tamil": 179,
         "telugu": 164,
-        "hindi": 601
+        "hindi": 602
       },
       "state": "live"
     },
@@ -16019,7 +16094,7 @@
         "api.tvmaze.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 18,
+      "detectedRecords": 19,
       "coverageStatus": "ok",
       "sources": [
         {
@@ -16090,8 +16165,8 @@
           "url": "https://www.ottchecker.com/ott-releases/telugu",
           "state": "live",
           "languageState": "records_found",
-          "records": 15,
-          "movieRecords": 14,
+          "records": 16,
+          "movieRecords": 15,
           "seriesRecords": 1
         },
         {
@@ -16178,9 +16253,8 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "sourcesWithMovieRecords": 4,
+      "sourcesWithMovieRecords": 3,
       "sourceDomainsWithMovieRecords": [
-        "keralatv.in",
         "myvi.in",
         "ottasia.com",
         "ottchecker.com"
@@ -16207,8 +16281,8 @@
           "url": "https://ottasia.com/ott-releases-this-week?country=IN",
           "state": "live",
           "languageState": "records_found",
-          "records": 7,
-          "movieRecords": 4,
+          "records": 8,
+          "movieRecords": 5,
           "seriesRecords": 3
         },
         {
@@ -16270,8 +16344,8 @@
           "url": "https://www.keralatv.in/channel/ott/",
           "state": "live",
           "languageState": "records_found",
-          "records": 3,
-          "movieRecords": 1,
+          "records": 2,
+          "movieRecords": 0,
           "seriesRecords": 2
         },
         {
