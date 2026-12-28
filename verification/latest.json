@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-28T06:19:45.737971+04:00",
+  "checked_at": "2026-12-28T06:22:38.299712+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
@@ -28,28 +28,28 @@
     },
     "epg": {
       "status": "pass",
-      "checked_at": "2026-12-28T04:48:38.556322+04:00",
+      "checked_at": "2026-12-28T06:22:38.299712+04:00",
       "public_url": "https://dobin-india-epg-feed.quickfield138.chatgpt.site",
       "checks": [
         {
           "name": "public status and freshness",
           "status": "pass",
           "details": {
-            "revision": "3fe703eb-bc10-4fff-8346-62205d59ff00",
-            "checked_utc": "2026-12-28T00:47:10.548411+00:00",
-            "matched_ids": 589,
+            "revision": "9bc4a7a6-680c-49fe-8c79-7ad932b0338a",
+            "checked_utc": "2026-12-28T02:21:26.340279+00:00",
+            "matched_ids": 592,
             "playlist_channel_ids": 827,
-            "unresolved_ids": 238,
-            "programmes": 37986
+            "unresolved_ids": 235,
+            "programmes": 36582
           }
         },
         {
           "name": "published XMLTV",
           "status": "pass",
           "details": {
-            "bytes": 1461602,
-            "channels": 589,
-            "programmes": 37986
+            "bytes": 1434978,
+            "channels": 592,
+            "programmes": 36582
           }
         },
         {
@@ -63,14 +63,14 @@
           "name": "Unresolved_Channels.csv",
           "status": "pass",
           "details": {
-            "rows": 238
+            "rows": 235
           }
         },
         {
           "name": "Source_Crosscheck_Report.csv",
           "status": "pass",
           "details": {
-            "rows": 3190
+            "rows": 3862
           }
         },
         {
@@ -103,9 +103,9 @@
               "open-india.xml",
               "pw.xml",
               "samsung-in.xml",
-              "tvepg-all.xml",
-              "tvepg-tata.xml",
-              "yupptv.xml"
+              "sundirectgo.xml",
+              "sunnxt.xml",
+              "tvepg-all.xml"
             ]
           }
         }
@@ -1298,10 +1298,10 @@
   },
   "scope": {
     "outputs": [
-      "addon"
+      "epg"
     ],
-    "passed": 0,
+    "passed": 1,
     "total": 1,
-    "status": "fail"
+    "status": "pass"
   }
 }
