@@ -1,28 +1,23 @@
 {
-  "generatedAt": "2026-12-29T07:58:01.280656+04:00",
+  "generatedAt": "2026-12-29T11:21:27.489970+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
-    "total": 23,
+    "total": 22,
     "byLanguage": {
-      "tamil": 3,
       "hindi": 9,
       "malayalam": 6,
+      "tamil": 2,
       "telugu": 5
     },
     "byType": {
-      "series": 7,
-      "movie": 16
+      "movie": 16,
+      "series": 6
     },
     "byMatchState": {
-      "published": 19,
-      "unmatched": 4
+      "unmatched": 4,
+      "published": 18
     },
     "bySource": {
-      "https://www.ottchecker.com/ott-releases/tamil": 1,
-      "https://www.dailyott.in/": 2,
-      "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/ta_series.json": 1,
-      "https://v3-cinemeta.strem.io/": 1,
-      "https://www.themoviedb.org/tv/301070": 1,
       "https://www.myvi.in/blog/ott-releases-this-week": 2,
       "https://www.myvi.in/blog/malayalam-ott-releases-this-week": 1,
       "https://cinebuds.com/ott-releases-this-week/": 7,
@@ -32,68 +27,13 @@
       "https://ottasia.com/ott-releases-this-week?country=IN": 10,
       "https://www.themoviedb.org/movie/1654912/releases": 1,
       "https://www.themoviedb.org/movie/1713050/releases": 1,
+      "https://www.dailyott.in/": 1,
       "https://api.tvmaze.com/schedule/web": 1,
       "https://www.themoviedb.org/movie/1619638/releases": 1,
       "https://www.keralatv.in/channel/ott/": 1
     }
   },
   "items": [
-    {
-      "title": "Police Police",
-      "language": "tamil",
-      "type": "series",
-      "releaseDate": "2026-12-29",
-      "platforms": [
-        "JioHotstar",
-        "JioHotStar"
-      ],
-      "sources": [
-        "https://www.ottchecker.com/ott-releases/tamil",
-        "https://www.dailyott.in/",
-        "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/ta_series.json",
-        "https://v3-cinemeta.strem.io/",
-        "https://www.themoviedb.org/tv/301070"
-      ],
-      "confirmed": true,
-      "releaseDateBasis": "episode",
-      "detail": null,
-      "matchId": "tt37803840",
-      "matchState": "published",
-      "matchReason": "https://v3-cinemeta.strem.io/",
-      "metadataComplete": true,
-      "metadataSource": "https://v3-cinemeta.strem.io/",
-      "resolverDiagnostics": {
-        "stage": "published",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": 301070,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": null,
-        "nextAction": "none"
-      },
-      "metadataFields": {
-        "poster": true,
-        "description": true,
-        "genres": true,
-        "releaseInfo": true
-      },
-      "catalog": "dobins_ta_series"
-    },
     {
       "title": "Chikoo Ya Bunty: Famous Karega Kaun",
       "language": "hindi",
@@ -344,7 +284,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1822049"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -397,7 +343,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1596658"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -503,7 +455,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1516092"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -552,7 +510,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1837082"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -680,7 +644,24 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -732,7 +713,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:345606"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -787,7 +774,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1654912"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -836,7 +829,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1831050"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -889,7 +888,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1713050"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -941,7 +946,13 @@
           "tvmaze": 96556
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TVmaze direct source ID",
+            "status": "matched",
+            "id": "tt50276390"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -992,7 +1003,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:343961"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1043,7 +1060,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:342003"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1092,7 +1115,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1888603"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1141,7 +1170,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1352526"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1194,7 +1229,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1619638"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1231,11 +1272,11 @@
       "confirmed": true,
       "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
       "detail": "https://ottasia.com/title/tv/248419/anali?country=IN",
-      "matchId": "tt35852251",
+      "matchId": "tmdb:248419",
       "matchState": "published",
-      "matchReason": "IMDb/TMDB/TVmaze verified metadata",
+      "matchReason": "https://www.themoviedb.org/tv/248419",
       "metadataComplete": true,
-      "metadataSource": "IMDb/TMDB/TVmaze verified metadata",
+      "metadataSource": "https://www.themoviedb.org/tv/248419",
       "resolverDiagnostics": {
         "stage": "published",
         "sourceDetection": "detected",
@@ -1246,7 +1287,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:248419"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1882,6 +1929,64 @@
       },
       "catalog": "dobins_ml_movie",
       "previousReleaseDate": "2027-01-01",
+      "replacementReleaseDate": null
+    },
+    {
+      "title": "Police Police",
+      "language": "tamil",
+      "type": "series",
+      "releaseDate": "2026-12-29",
+      "platforms": [
+        "JioHotstar",
+        "JioHotStar"
+      ],
+      "sources": [
+        "https://www.ottchecker.com/ott-releases/tamil",
+        "https://www.dailyott.in/",
+        "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/ta_series.json",
+        "https://v3-cinemeta.strem.io/",
+        "https://www.themoviedb.org/tv/301070"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "episode",
+      "detail": null,
+      "matchId": "tt37803840",
+      "matchState": "source_no_longer_listed",
+      "matchReason": "https://v3-cinemeta.strem.io/",
+      "metadataComplete": true,
+      "metadataSource": "https://v3-cinemeta.strem.io/",
+      "resolverDiagnostics": {
+        "stage": "source_no_longer_listed",
+        "sourceDetection": "previously_detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": 301070,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 1,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": null,
+        "nextAction": "retain_history_only"
+      },
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_ta_series",
+      "previousReleaseDate": "2026-12-29",
       "replacementReleaseDate": null
     },
     {
@@ -13085,7 +13190,7 @@
     }
   ],
   "retiredCounts": {
-    "source_no_longer_listed": 180,
+    "source_no_longer_listed": 181,
     "source_date_changed": 8,
     "release_date_elapsed": 9
   },
@@ -14276,8 +14381,7 @@
           "providerAttempts": [
             {
               "provider": "TMDB title search",
-              "status": "provider_error",
-              "error": "RuntimeError"
+              "status": "no_verified_candidate"
             },
             {
               "provider": "TVmaze title search",
@@ -14583,7 +14687,7 @@
           "verified": true
         },
         "resolverDiagnostics": {
-          "stage": "source_id_found_provider_verification_failed",
+          "stage": "ambiguous_candidate_match",
           "sourceDetection": "detected",
           "dateState": "confirmed_date",
           "sourceIds": {
@@ -14599,8 +14703,7 @@
             },
             {
               "provider": "TMDB title search",
-              "status": "provider_error",
-              "error": "RuntimeError"
+              "status": "no_verified_candidate"
             },
             {
               "provider": "TVmaze title search",
@@ -14618,8 +14721,24 @@
               ]
             }
           ],
-          "ambiguousProviderCandidates": null,
-          "ambiguousCandidateMatch": false,
+          "ambiguousProviderCandidates": {
+            "provider": "TMDB title search",
+            "candidates": [
+              {
+                "id": "1586776",
+                "score": 100.0
+              },
+              {
+                "id": "1277970",
+                "score": 100.0
+              },
+              {
+                "id": "570479",
+                "score": 100.0
+              }
+            ]
+          },
+          "ambiguousCandidateMatch": true,
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
