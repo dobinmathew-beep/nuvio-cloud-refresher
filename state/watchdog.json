@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-29T08:12:14.775960+04:00",
+  "checked_at": "2026-12-29T08:15:00.334816+04:00",
   "results": [
     {
       "component": "media",
       "due": "2026-12-29T08:00:00+04:00",
       "verification_error": "independent public verification failed: backdrops: independent public verification failed",
-      "state": "refresh-in-progress"
+      "state": "stale-retry-cooldown"
     },
     {
       "component": "addon",
@@ -24,6 +24,7 @@
     "addon: public catalog health degraded: dobins_ml_movie=failed, dobins_ml_series=failed, dobins_ta_movie=failed, dobins_ta_series=failed, dobins_te_movie=failed, dobins_te_series=failed, dobins_hi_movie=failed, dobins_hi_series=failed"
   ],
   "warnings": [
+    "media: overdue; recent attempt has not produced a valid current cycle",
     "addon: overdue; recent attempt has not produced a valid current cycle"
   ]
 }
