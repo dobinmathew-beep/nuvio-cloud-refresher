@@ -1,8 +1,8 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-30T02:10:18.381250+04:00 (Oman time)
+**Checked:** 2026-12-30T02:16:23.795588+04:00 (Oman time)
 **Overall stored outputs:** 2/4 passed
-**This run's scope:** backdrops, reels — 1/2 passed
+**This run's scope:** epg — 1/1 passed
 
 | Output | Result |
 |---|---|
@@ -17,10 +17,10 @@
 - **FAIL** public health endpoint: "HTTP Error 402: Payment Required"
 
 ## Epg — PASS
-- **PASS** public status and freshness: {"revision": "0a57b44f-73f6-4bf8-9928-990bd392b3c9", "checked_utc": "2026-12-29T20:18:12.281563+00:00", "matched_ids": 605, "playlist_channel_ids": 834, "unresolved_ids": 229, "programmes": 67005}
-- **PASS** published XMLTV: {"bytes": 2591399, "channels": 605, "programmes": 67005}
+- **PASS** public status and freshness: {"revision": "17e4c166-7271-4a83-87e1-d5748a41249d", "checked_utc": "2026-12-29T22:10:43.224444+00:00", "matched_ids": 606, "playlist_channel_ids": 834, "unresolved_ids": 228, "programmes": 66704}
+- **PASS** published XMLTV: {"bytes": 2579168, "channels": 606, "programmes": 66704}
 - **PASS** Channel_Matching_Report.csv: {"rows": 834}
-- **PASS** Unresolved_Channels.csv: {"rows": 229}
+- **PASS** Unresolved_Channels.csv: {"rows": 228}
 - **PASS** Source_Crosscheck_Report.csv: {"rows": 4104}
 - **PASS** Validation_Summary.json: {"keys": ["checked_utc", "playlist_url", "playlist_sha256", "playlist_channel_ids", "matched_ids", "unresolved_ids", "programmes", "sources_with_parsed_guides", "selected_source_counts", "programme_source_counts"]}
 - **PASS** Source_Health_Report.json: {"keys": ["airtel.xml", "ca.xml", "dishtv.xml", "guide.xml", "jiotv.xml", "m3u-dishtv.xml", "open-india.xml", "pw.xml", "samsung-in.xml", "sundirectgo.xml"]}
