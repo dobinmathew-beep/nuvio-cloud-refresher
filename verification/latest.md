@@ -1,8 +1,8 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-29T22:09:09.053604+04:00 (Oman time)
+**Checked:** 2026-12-30T00:10:07.514602+04:00 (Oman time)
 **Overall stored outputs:** 2/4 passed
-**This run's scope:** epg — 1/1 passed
+**This run's scope:** addon, epg, backdrops, reels — 2/4 passed
 
 | Output | Result |
 |---|---|
@@ -27,7 +27,7 @@
 
 ## Backdrops — FAIL
 {
-  "day": "2026-12-29",
+  "day": "2026-12-30",
   "statuses": 160,
   "images": 16,
   "states": {
