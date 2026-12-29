@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T06:55:23.941957+04:00",
+  "generatedAt": "2026-12-29T07:58:01.280656+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
     "total": 23,
@@ -29,12 +29,12 @@
       "https://www.themoviedb.org/movie/1822049/releases": 1,
       "https://www.themoviedb.org/movie/1596658/releases": 1,
       "https://www.themoviedb.org/movie/1516092/releases": 1,
-      "https://ottasia.com/ott-releases-this-week?country=IN": 9,
+      "https://ottasia.com/ott-releases-this-week?country=IN": 10,
       "https://www.themoviedb.org/movie/1654912/releases": 1,
       "https://www.themoviedb.org/movie/1713050/releases": 1,
       "https://api.tvmaze.com/schedule/web": 1,
       "https://www.themoviedb.org/movie/1619638/releases": 1,
-      "https://www.keralatv.in/channel/ott/": 2
+      "https://www.keralatv.in/channel/ott/": 1
     }
   },
   "items": [
@@ -1222,14 +1222,15 @@
       "type": "series",
       "releaseDate": "2027-01-12",
       "platforms": [
-        "JioHotstar"
+        "JioHotstar",
+        "Hotstar"
       ],
       "sources": [
-        "https://www.keralatv.in/channel/ott/"
+        "https://ottasia.com/ott-releases-this-week?country=IN"
       ],
       "confirmed": true,
-      "releaseDateBasis": "Kerala TV dated OTT announcement",
-      "detail": "https://www.keralatv.in/anali-ott-release-date-jiohotstar/",
+      "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
+      "detail": "https://ottasia.com/title/tv/248419/anali?country=IN",
       "matchId": "tt35852251",
       "matchState": "published",
       "matchReason": "IMDb/TMDB/TVmaze verified metadata",
@@ -1240,7 +1241,7 @@
         "sourceDetection": "detected",
         "dateState": "confirmed_date",
         "sourceIds": {
-          "tmdb": null,
+          "tmdb": 248419,
           "imdb": null,
           "tvmaze": null
         },
@@ -1256,7 +1257,7 @@
           "TVmaze direct IMDb/TVmaze-ID lookup",
           "TVmaze series title search"
         ],
-        "sourceDetail": "https://www.keralatv.in/anali-ott-release-date-jiohotstar/",
+        "sourceDetail": "https://ottasia.com/title/tv/248419/anali?country=IN",
         "nextAction": "none"
       },
       "metadataFields": {
@@ -13691,8 +13692,7 @@
           "providerAttempts": [
             {
               "provider": "TMDB title search",
-              "status": "provider_error",
-              "error": "RuntimeError"
+              "status": "no_verified_candidate"
             },
             {
               "provider": "TVmaze title search",
@@ -14583,7 +14583,7 @@
           "verified": true
         },
         "resolverDiagnostics": {
-          "stage": "ambiguous_candidate_match",
+          "stage": "source_id_found_provider_verification_failed",
           "sourceDetection": "detected",
           "dateState": "confirmed_date",
           "sourceIds": {
@@ -14599,7 +14599,8 @@
             },
             {
               "provider": "TMDB title search",
-              "status": "no_verified_candidate"
+              "status": "provider_error",
+              "error": "RuntimeError"
             },
             {
               "provider": "TVmaze title search",
@@ -14617,24 +14618,8 @@
               ]
             }
           ],
-          "ambiguousProviderCandidates": {
-            "provider": "TMDB title search",
-            "candidates": [
-              {
-                "id": "1586776",
-                "score": 100.0
-              },
-              {
-                "id": "1277970",
-                "score": 100.0
-              },
-              {
-                "id": "570479",
-                "score": 100.0
-              }
-            ]
-          },
-          "ambiguousCandidateMatch": true,
+          "ambiguousProviderCandidates": null,
+          "ambiguousCandidateMatch": false,
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
@@ -14690,8 +14675,7 @@
           "providerAttempts": [
             {
               "provider": "TMDB title search",
-              "status": "provider_error",
-              "error": "RuntimeError"
+              "status": "no_verified_candidate"
             },
             {
               "provider": "TVmaze title search",
@@ -14941,7 +14925,7 @@
       "source": "OTTASIA confirmed calendar",
       "url": "https://ottasia.com/ott-releases-this-week?country=IN",
       "state": "live",
-      "records": 10
+      "records": 11
     },
     {
       "source": "Vi weekly OTT calendar",
@@ -15085,7 +15069,7 @@
       "source": "Per-language source coverage",
       "url": "internal://source-coverage",
       "state": "partial",
-      "records": 113,
+      "records": 115,
       "languageCoverage": {
         "malayalam": {
           "checkedFeeds": 17,
@@ -15134,7 +15118,7 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 56,
+          "detectedRecords": 58,
           "coverageStatus": "partial",
           "sources": [
             {
@@ -15151,9 +15135,9 @@
               "url": "https://ottasia.com/ott-releases-this-week?country=IN",
               "state": "live",
               "languageState": "records_found",
-              "records": 4,
+              "records": 5,
               "movieRecords": 3,
-              "seriesRecords": 1
+              "seriesRecords": 2
             },
             {
               "source": "Vi weekly OTT calendar",
@@ -15232,9 +15216,9 @@
               "url": "https://www.keralatv.in/channel/ott/",
               "state": "live",
               "languageState": "records_found",
-              "records": 6,
+              "records": 7,
               "movieRecords": 3,
-              "seriesRecords": 3
+              "seriesRecords": 4
             },
             {
               "source": "Filmibeat Malayalam theatrical calendar",
@@ -15992,7 +15976,7 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 56,
+      "detectedRecords": 58,
       "coverageStatus": "partial",
       "sources": [
         {
@@ -16009,9 +15993,9 @@
           "url": "https://ottasia.com/ott-releases-this-week?country=IN",
           "state": "live",
           "languageState": "records_found",
-          "records": 4,
+          "records": 5,
           "movieRecords": 3,
-          "seriesRecords": 1
+          "seriesRecords": 2
         },
         {
           "source": "Vi weekly OTT calendar",
@@ -16090,9 +16074,9 @@
           "url": "https://www.keralatv.in/channel/ott/",
           "state": "live",
           "languageState": "records_found",
-          "records": 6,
+          "records": 7,
           "movieRecords": 3,
-          "seriesRecords": 3
+          "seriesRecords": 4
         },
         {
           "source": "Filmibeat Malayalam theatrical calendar",
