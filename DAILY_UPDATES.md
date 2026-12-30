@@ -2,7 +2,7 @@
 
 **Backdrops · Reels · Addon · India EPG**
 
-Last checked: **30 Dec 2026, 21:10 Oman time**. [This check’s logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52799343870)
+Last checked: **30 Dec 2026, 22:59 Oman time**. [This check’s logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52818545722)
 
 **Refresh checks:** every 30 minutes. Outputs refresh when their two-hour cycle is due. **Dashboard:** refreshed immediately when a media, addon, or EPG workflow completes, plus the 30-minute watchdog check.
 
@@ -10,10 +10,10 @@ Last checked: **30 Dec 2026, 21:10 Oman time**. [This check’s logs](https://gi
 
 | Output | Status at last check | Last successful refresh run (Oman) | Last verified cycle / check (Oman) | Details | Latest attempt |
 |---|---|---|---|---|---|
-| Backdrops | ❌ Public verification failed | Not recorded | 30 Dec 2026, 15:37 | ? layouts; ? image checks | failure · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52796807868) |
-| Reels | ⚠️ Public verification is stale | Not recorded | 30 Dec 2026, 15:37 | 4 languages; 20 films per reel; this part verified, combined media cycle still pending | failure · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52796807868) |
-| Addon | ⚠️ Waiting for retry | Not recorded | 30 Dec 2026, 20:00 | 1574 catalog entries; 86 pending matches | failure · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52796819848) |
-| EPG | ✅ Updated | 30 Dec 2026, 20:58 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52796835922) | 30 Dec 2026, 20:57 | 606 / 833 channel IDs with listings; 227 unresolved; 64848 programmes. | success · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52796835922) |
+| Backdrops | ❌ Public verification failed | Not recorded | 30 Dec 2026, 15:37 | ? layouts; ? image checks | failure · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52816760264) |
+| Reels | ⚠️ Public verification is stale | Not recorded | 30 Dec 2026, 15:37 | 4 languages; 20 films per reel; this part verified, combined media cycle still pending | failure · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52816760264) |
+| Addon | 🔄 Refresh running / queued | Not recorded | 30 Dec 2026, 22:00 | 1574 catalog entries; 86 pending matches | in_progress · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52814907403) |
+| EPG | 🔄 Retry requested | 30 Dec 2026, 20:58 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52796835922) | 30 Dec 2026, 20:57 | 606 / 833 channel IDs with listings; 227 unresolved; 64848 programmes. | queued · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52818601255) |
 
 ✅ Updated = verified for the current two-hour cycle. 🔄 Running / retry requested = work is pending. ⚠️ / ❌ = attention or retry needed. The two media outputs share one workflow and both must pass before the combined cycle is complete.
 
@@ -28,7 +28,7 @@ A successful check can keep the same movies or listings when the source has not 
 ## Issues at this check
 
 - media: independent public verification failed: backdrops: independent public verification failed
-- addon: public catalog health degraded: dobins_ml_movie=failed, dobins_ml_series=failed, dobins_ta_movie=failed, dobins_ta_series=failed, dobins_te_movie=failed, dobins_te_series=failed, dobins_hi_movie=failed, dobins_hi_series=failed
+- addon: public catalog health report is stale for the current cycle
 
 ## Useful links
 
