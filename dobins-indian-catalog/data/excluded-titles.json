@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-30T23:43:09.933211+04:00",
+  "generatedAt": "2026-12-31T02:44:46.694712+04:00",
   "policy": "Complete source-detected exclusion ledger; only explicitly conflicting original-language evidence is classified as a language conflict. Missing language remains recoverable/diagnostic.",
-  "count": 112,
+  "count": 109,
   "byLanguage": {
-    "malayalam": 23,
+    "malayalam": 22,
     "tamil": 21,
     "telugu": 31,
-    "hindi": 37
+    "hindi": 35
   },
   "byReasonCategory": {
-    "identity_unresolved": 73,
+    "identity_unresolved": 70,
     "metadata_incomplete": 13,
     "explicit_language_conflict": 26
   },
@@ -46,28 +46,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "no_verified_candidate",
-            "queries": [
-              "BAKI-DOU: The Invincible Samurai",
-              "BAKI"
-            ]
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -340,8 +319,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -475,8 +453,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -543,8 +520,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -682,8 +658,7 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -834,8 +809,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -1184,143 +1158,6 @@
           "TVmaze series title search"
         ],
         "sourceDetail": null,
-        "nextAction": "retry_provider_metadata"
-      }
-    },
-    {
-      "catalog": "dobins_hi_movie",
-      "language": "hindi",
-      "type": "movie",
-      "title": "Chikoo Ya Bunty: Famous Karega Kaun",
-      "releaseDate": "2026-12-31",
-      "id": null,
-      "reasonCategory": "identity_unresolved",
-      "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-      "expectedOriginalLanguage": "hi",
-      "providerOriginalLanguage": null,
-      "metadataSource": null,
-      "languageVerificationSource": null,
-      "metadataMissingFields": [],
-      "matchState": "no_source_id_title_search_unresolved",
-      "sources": [
-        "https://www.myvi.in/blog/ott-releases-this-week"
-      ],
-      "platforms": [
-        "JioHotstar",
-        "Hotstar"
-      ],
-      "detail": "https://www.myvi.in/blog/ott-releases-this-week",
-      "resolverDiagnostics": {
-        "stage": "no_source_id_title_search_unresolved",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": null,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "no_verified_candidate",
-            "queries": [
-              "Chikoo Ya Bunty: Famous Karega Kaun",
-              "Chikoo Ya Bunty"
-            ]
-          }
-        ],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": "https://www.myvi.in/blog/ott-releases-this-week",
-        "nextAction": "retry_provider_metadata"
-      }
-    },
-    {
-      "catalog": "dobins_hi_movie",
-      "language": "hindi",
-      "type": "movie",
-      "title": "Year End Party with Mowgli",
-      "releaseDate": "2026-12-31",
-      "id": null,
-      "reasonCategory": "identity_unresolved",
-      "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-      "expectedOriginalLanguage": "hi",
-      "providerOriginalLanguage": null,
-      "metadataSource": null,
-      "languageVerificationSource": null,
-      "metadataMissingFields": [],
-      "matchState": "no_source_id_title_search_unresolved",
-      "sources": [
-        "https://www.myvi.in/blog/ott-releases-this-week"
-      ],
-      "platforms": [
-        "JioHotstar",
-        "Hotstar"
-      ],
-      "detail": "https://www.myvi.in/blog/ott-releases-this-week",
-      "resolverDiagnostics": {
-        "stage": "no_source_id_title_search_unresolved",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": null,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "no_verified_candidate",
-            "queries": [
-              "Year End Party with Mowgli"
-            ]
-          }
-        ],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": "https://www.myvi.in/blog/ott-releases-this-week",
         "nextAction": "retry_provider_metadata"
       }
     },
@@ -1710,28 +1547,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "no_verified_candidate",
-            "queries": [
-              "Bridgerton Season 4 Part 2",
-              "Bridgerton Part"
-            ]
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1827,27 +1643,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "no_verified_candidate",
-            "queries": [
-              "World On My Plate With Shipra Khanna"
-            ]
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -2091,7 +1887,21 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "matched",
+            "id": "tt35051210"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -2252,7 +2062,27 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB IMDb external-ID lookup",
+            "status": "provider_error",
+            "error": "RuntimeError"
+          },
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "matched",
+            "id": "tt0445883"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "matched",
+            "id": "tt0445883"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -2599,8 +2429,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -2682,8 +2511,7 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -2770,8 +2598,7 @@
           },
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -2981,75 +2808,6 @@
       "catalog": "dobins_ml_movie",
       "language": "malayalam",
       "type": "movie",
-      "title": "Chikoo Ya Bunty: Famous Karega Kaun",
-      "releaseDate": "2026-12-31",
-      "id": null,
-      "reasonCategory": "identity_unresolved",
-      "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-      "expectedOriginalLanguage": "ml",
-      "providerOriginalLanguage": null,
-      "metadataSource": null,
-      "languageVerificationSource": null,
-      "metadataMissingFields": [],
-      "matchState": "no_source_id_title_search_unresolved",
-      "sources": [
-        "https://www.myvi.in/blog/malayalam-ott-releases-this-week"
-      ],
-      "platforms": [
-        "JioHotstar",
-        "Hotstar"
-      ],
-      "detail": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
-      "resolverDiagnostics": {
-        "stage": "no_source_id_title_search_unresolved",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": null,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb suggestion index",
-            "status": "no_verified_candidate",
-            "queries": [
-              "Chikoo Ya Bunty: Famous Karega Kaun",
-              "Chikoo Ya Bunty"
-            ]
-          }
-        ],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": "https://www.myvi.in/blog/malayalam-ott-releases-this-week",
-        "nextAction": "retry_provider_metadata"
-      }
-    },
-    {
-      "catalog": "dobins_ml_movie",
-      "language": "malayalam",
-      "type": "movie",
       "title": "Picnic",
       "releaseDate": "2027-01-14",
       "id": "tt46101282",
@@ -3166,8 +2924,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -3234,8 +2991,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -3432,8 +3188,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -3503,8 +3258,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -4304,13 +4058,13 @@
       "metadataMissingFields": [],
       "matchState": "ambiguous_candidate_match",
       "sources": [
+        "https://www.ottchecker.com/ott-releases/tamil",
         "https://www.dailyott.in/",
-        "https://cinebuds.com/ott-release-dates/",
-        "https://www.ottchecker.com/ott-releases/tamil"
+        "https://cinebuds.com/ott-release-dates/"
       ],
       "platforms": [
-        "SunNXT",
-        "Sun NXT"
+        "Sun NXT",
+        "SunNXT"
       ],
       "detail": "https://cinebuds.com/movies/black-gold/",
       "resolverDiagnostics": {
@@ -4396,8 +4150,8 @@
       "metadataMissingFields": [],
       "matchState": "ambiguous_candidate_match",
       "sources": [
-        "https://cinebuds.com/ott-release-dates/",
-        "https://www.ottchecker.com/ott-releases/tamil"
+        "https://www.ottchecker.com/ott-releases/tamil",
+        "https://cinebuds.com/ott-release-dates/"
       ],
       "platforms": [
         "Amazon Prime Video",
@@ -5013,8 +4767,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -5148,8 +4901,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -5994,7 +5746,25 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "matched",
+            "id": "tt38111710"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -6186,8 +5956,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -6325,8 +6094,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -6462,7 +6230,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1395627"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -6704,8 +6478,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -6853,8 +6626,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -6984,8 +6756,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -7192,8 +6963,7 @@
         "providerAttempts": [
           {
             "provider": "TMDB title search",
-            "status": "provider_error",
-            "error": "RuntimeError"
+            "status": "no_verified_candidate"
           },
           {
             "provider": "TVmaze title search",
@@ -7257,7 +7027,21 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "matched",
+            "id": "tvmaze:95269"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
