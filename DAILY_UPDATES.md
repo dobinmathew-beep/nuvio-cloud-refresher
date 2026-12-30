@@ -2,7 +2,7 @@
 
 **Backdrops · Reels · Addon · India EPG**
 
-Last checked: **30 Dec 2026, 22:59 Oman time**. [This check’s logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52818545722)
+Last checked: **30 Dec 2026, 23:01 Oman time**. [This check’s logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52818867836)
 
 **Refresh checks:** every 30 minutes. Outputs refresh when their two-hour cycle is due. **Dashboard:** refreshed immediately when a media, addon, or EPG workflow completes, plus the 30-minute watchdog check.
 
@@ -13,7 +13,7 @@ Last checked: **30 Dec 2026, 22:59 Oman time**. [This check’s logs](https://gi
 | Backdrops | ❌ Public verification failed | Not recorded | 30 Dec 2026, 15:37 | ? layouts; ? image checks | failure · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52816760264) |
 | Reels | ⚠️ Public verification is stale | Not recorded | 30 Dec 2026, 15:37 | 4 languages; 20 films per reel; this part verified, combined media cycle still pending | failure · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52816760264) |
 | Addon | 🔄 Refresh running / queued | Not recorded | 30 Dec 2026, 22:00 | 1574 catalog entries; 86 pending matches | in_progress · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52814907403) |
-| EPG | 🔄 Retry requested | 30 Dec 2026, 20:58 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52796835922) | 30 Dec 2026, 20:57 | 606 / 833 channel IDs with listings; 227 unresolved; 64848 programmes. | queued · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52818601255) |
+| EPG | ✅ Updated | 30 Dec 2026, 23:01 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52818601255) | 30 Dec 2026, 23:00 | 604 / 833 channel IDs with listings; 229 unresolved; 66361 programmes. | success · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52818601255) |
 
 ✅ Updated = verified for the current two-hour cycle. 🔄 Running / retry requested = work is pending. ⚠️ / ❌ = attention or retry needed. The two media outputs share one workflow and both must pass before the combined cycle is complete.
 
