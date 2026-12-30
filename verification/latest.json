@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T11:09:19.849241+04:00",
+  "checked_at": "2026-12-30T12:37:32.419985+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
@@ -28,28 +28,28 @@
     },
     "epg": {
       "status": "pass",
-      "checked_at": "2026-12-30T10:44:33.824839+04:00",
+      "checked_at": "2026-12-30T12:37:32.419985+04:00",
       "public_url": "https://dobin-india-epg-feed.quickfield138.chatgpt.site",
       "checks": [
         {
           "name": "public status and freshness",
           "status": "pass",
           "details": {
-            "revision": "e9da993f-74c3-450d-b96d-158d5507cbd5",
-            "checked_utc": "2026-12-30T06:43:01.290622+00:00",
+            "revision": "5d161efa-061e-4a1b-b7d2-73e934b73b17",
+            "checked_utc": "2026-12-30T08:35:56.374269+00:00",
             "matched_ids": 605,
             "playlist_channel_ids": 833,
             "unresolved_ids": 228,
-            "programmes": 65758
+            "programmes": 70912
           }
         },
         {
           "name": "published XMLTV",
           "status": "pass",
           "details": {
-            "bytes": 2594116,
+            "bytes": 2863607,
             "channels": 605,
-            "programmes": 65758
+            "programmes": 70912
           }
         },
         {
@@ -70,7 +70,7 @@
           "name": "Source_Crosscheck_Report.csv",
           "status": "pass",
           "details": {
-            "rows": 3914
+            "rows": 4095
           }
         },
         {
@@ -101,11 +101,11 @@
               "dishtv.xml",
               "guide.xml",
               "jiotv.xml",
+              "m3u-dishtv.xml",
               "open-india.xml",
               "pw.xml",
               "samsung-in.xml",
-              "sundirectgo.xml",
-              "sunnxt.xml"
+              "sundirectgo.xml"
             ]
           }
         }
@@ -668,10 +668,10 @@
   },
   "scope": {
     "outputs": [
-      "addon"
+      "epg"
     ],
-    "passed": 0,
+    "passed": 1,
     "total": 1,
-    "status": "fail"
+    "status": "pass"
   }
 }
