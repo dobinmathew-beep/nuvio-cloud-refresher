@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T10:36:42.882641+04:00",
+  "checked_at": "2026-12-30T10:44:33.824839+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
@@ -28,28 +28,28 @@
     },
     "epg": {
       "status": "pass",
-      "checked_at": "2026-12-30T10:36:42.882641+04:00",
+      "checked_at": "2026-12-30T10:44:33.824839+04:00",
       "public_url": "https://dobin-india-epg-feed.quickfield138.chatgpt.site",
       "checks": [
         {
           "name": "public status and freshness",
           "status": "pass",
           "details": {
-            "revision": "d9ff3ba9-6f44-4963-8312-4f65ca7cc577",
-            "checked_utc": "2026-12-30T04:20:27.832906+00:00",
+            "revision": "e9da993f-74c3-450d-b96d-158d5507cbd5",
+            "checked_utc": "2026-12-30T06:43:01.290622+00:00",
             "matched_ids": 605,
             "playlist_channel_ids": 833,
             "unresolved_ids": 228,
-            "programmes": 67742
+            "programmes": 65758
           }
         },
         {
           "name": "published XMLTV",
           "status": "pass",
           "details": {
-            "bytes": 2590031,
+            "bytes": 2594116,
             "channels": 605,
-            "programmes": 67742
+            "programmes": 65758
           }
         },
         {
@@ -70,7 +70,7 @@
           "name": "Source_Crosscheck_Report.csv",
           "status": "pass",
           "details": {
-            "rows": 4092
+            "rows": 3914
           }
         },
         {
@@ -101,11 +101,11 @@
               "dishtv.xml",
               "guide.xml",
               "jiotv.xml",
-              "m3u-dishtv.xml",
               "open-india.xml",
               "pw.xml",
               "samsung-in.xml",
-              "sundirectgo.xml"
+              "sundirectgo.xml",
+              "sunnxt.xml"
             ]
           }
         }
@@ -668,13 +668,10 @@
   },
   "scope": {
     "outputs": [
-      "addon",
-      "epg",
-      "backdrops",
-      "reels"
+      "epg"
     ],
-    "passed": 2,
-    "total": 4,
-    "status": "fail"
+    "passed": 1,
+    "total": 1,
+    "status": "pass"
   }
 }
