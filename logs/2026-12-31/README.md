@@ -6,10 +6,31 @@ All times are Asia/Muscat (Oman). Records begin when this dashboard was installe
 
 | Check time | Backdrops + reels | Addon | EPG | Check run |
 |---|---|---|---|---|
+| 31 Dec 2026, 02:46 | 🔄 Refresh running / queued | 🔄 Refresh running / queued | ✅ Updated | [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52855846336) |
 | 31 Dec 2026, 02:44 | 🔄 Retry requested | 🔄 Retry requested | 🔄 Retry requested | [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52855528928) |
 
 ## Details for each check
 
+### 31 Dec 2026, 02:46
+
+Trigger: repository_dispatch. Due cycle: 31 Dec 2026, 02:00.
+
+| Output | Result | Last successful refresh run (Oman) | Last verified cycle / check | Details | Logs |
+|---|---|---|---|---|---|
+| Backdrops | ❌ Public verification failed | Not recorded | 30 Dec 2026, 23:37 | ? layouts; ? image checks | in_progress · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52855567096) |
+| Reels | ⚠️ Public verification is stale | Not recorded | 30 Dec 2026, 23:37 | 4 languages; 20 films per reel; this part verified, combined media cycle still pending | in_progress · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52855567096) |
+| Addon | 🔄 Refresh running / queued | Not recorded | 30 Dec 2026, 22:00 | 1574 catalog entries; 86 pending matches | in_progress · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52855578373) |
+| EPG | ✅ Updated | 31 Dec 2026, 02:46 · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52855591451) | 31 Dec 2026, 02:45 | 604 / 833 channel IDs with listings; 229 unresolved; 65085 programmes. | success · [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52855591451) |
+
+**Issue:** media: independent public verification failed: backdrops: independent public verification failed
+
+**Issue:** addon: public catalog health report is stale for the current cycle
+
+Media attempt: **in_progress**; started 31 Dec 2026, 02:44. [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52855567096).
+
+Addon attempt: **in_progress**; started 31 Dec 2026, 02:44. [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52855578373).
+
+Epg attempt: **success**; started 31 Dec 2026, 02:44. [Open run and full logs](https://github.com/dobinmathew-beep/nuvio-cloud-refresher/actions/runs/52855591451).
 ### 31 Dec 2026, 02:44
 
 Trigger: schedule. Due cycle: 31 Dec 2026, 02:00.
