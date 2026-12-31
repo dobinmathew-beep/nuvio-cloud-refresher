@@ -414,7 +414,7 @@
     "language": "malayalam",
     "type": "movie",
     "ottDate": "2027-01-14",
-    "reason": "Provider identity found but metadata is incomplete: description, structured_metadata",
+    "reason": "Provider identity found but metadata is incomplete: description",
     "sources": [
       "https://mollywoodmovieclub.com/theatre"
     ],
@@ -888,93 +888,6 @@
     }
   },
   {
-    "name": "Rangbaaz: Khauf Ka Khel",
-    "language": "hindi",
-    "type": "series",
-    "ottDate": "2026-12-18",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "ZEE5"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6b249809a1da035f9d452b5c",
-      "platform": "ZEE5",
-      "title": "Rangbaaz: Khauf Ka Khel",
-      "createdAt": "2026-12-18T02:18:49.053Z",
-      "genre": "Crime Drama",
-      "imdbRating": null,
-      "languages": [
-        "Hindi"
-      ],
-      "original_language": "Hindi",
-      "releaseDate": "2026-12-18",
-      "source_verified": true,
-      "type": "Series",
-      "updatedAt": "2026-12-18T02:18:49.053Z",
-      "votes": 0,
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "ambiguous_candidate_match",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "ambiguous",
-          "candidateIds": [
-            "tt9420618",
-            "tt31512543"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": {
-        "provider": "IMDb suggestion index",
-        "candidateIds": [
-          "tt9420618",
-          "tt31512543"
-        ],
-        "scores": [
-          100.0,
-          100.0
-        ]
-      },
-      "ambiguousCandidateMatch": true,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
     "name": "Merikutty Joseph Case",
     "language": "malayalam",
     "type": "movie",
@@ -1024,9 +937,6 @@
       "tmdbId": 1882559,
       "posterUrl": "https://image.tmdb.org/t/p/w300/671yCKBW6BDSt0zpTTIHIX0uOSO.jpg",
       "instagramPostedAt": "2026-12-26T02:20:17Z",
-      "trendingRank": 8,
-      "trendingRankedAt": "2026-12-30T02:19:31.207Z",
-      "trendingRankedDateIST": "2026-12-30",
       "verified": true
     },
     "resolverDiagnostics": {
@@ -1232,14 +1142,101 @@
     }
   },
   {
+    "name": "Rangbaaz: Khauf Ka Khel",
+    "language": "hindi",
+    "type": "series",
+    "ottDate": "2026-12-18",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "ZEE5"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "6b249809a1da035f9d452b5c",
+      "platform": "ZEE5",
+      "title": "Rangbaaz: Khauf Ka Khel",
+      "createdAt": "2026-12-18T02:18:49.053Z",
+      "genre": "Crime Drama",
+      "imdbRating": null,
+      "languages": [
+        "Hindi"
+      ],
+      "original_language": "Hindi",
+      "releaseDate": "2026-12-18",
+      "source_verified": true,
+      "type": "Series",
+      "updatedAt": "2026-12-18T02:18:49.053Z",
+      "votes": 0,
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "ambiguous_candidate_match",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "ambiguous",
+          "candidateIds": [
+            "tt9420618",
+            "tt31512543"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": {
+        "provider": "IMDb suggestion index",
+        "candidateIds": [
+          "tt9420618",
+          "tt31512543"
+        ],
+        "scores": [
+          100.0,
+          100.0
+        ]
+      },
+      "ambiguousCandidateMatch": true,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
     "name": "Niram",
     "language": "tamil",
     "type": "movie",
     "ottDate": "2026-12-11",
     "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
     "sources": [
-      "https://cinebuds.com/ott-release-dates/",
-      "https://www.ottchecker.com/ott-releases/tamil"
+      "https://www.ottchecker.com/ott-releases/tamil",
+      "https://cinebuds.com/ott-release-dates/"
     ],
     "platforms": [
       "Amazon Prime Video",
@@ -1409,9 +1406,9 @@
     "ottDate": "2026-12-04",
     "reason": "Provider identity found but metadata is incomplete: structured_metadata",
     "sources": [
-      "https://www.dailyott.in/",
+      "https://www.ottchecker.com/ott-releases/tamil",
       "https://cinebuds.com/ott-release-dates/",
-      "https://www.ottchecker.com/ott-releases/tamil"
+      "https://www.dailyott.in/"
     ],
     "platforms": [
       "SunNXT",
@@ -1889,8 +1886,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -1964,8 +1960,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -2101,8 +2096,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -2476,8 +2470,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -2619,8 +2612,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -2770,8 +2762,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -3137,8 +3128,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -3223,8 +3213,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -3365,8 +3354,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -3516,8 +3504,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -3858,8 +3845,7 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -3874,81 +3860,6 @@
           "status": "no_verified_candidate",
           "queries": [
             "Least Eligible Bachelor"
-          ]
-        }
-      ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
-      "providersAttempted": [
-        "IMDb suggestion index",
-        "TMDB source ID/detail lookup",
-        "TMDB IMDb external-ID lookup",
-        "TMDB multi-query title search",
-        "TVmaze direct IMDb/TVmaze-ID lookup",
-        "TVmaze series title search"
-      ],
-      "sourceDetail": null,
-      "nextAction": "retry_provider_metadata"
-    }
-  },
-  {
-    "name": "Roadies Rebirth",
-    "language": "hindi",
-    "type": "series",
-    "ottDate": "2026-10-16",
-    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
-    "sources": [
-      "https://www.dailyott.in/"
-    ],
-    "platforms": [
-      "JioHotStar"
-    ],
-    "detail": null,
-    "sourceRecord": {
-      "_id": "6ad1898c3249ff69efda9cee",
-      "platform": "JioHotStar",
-      "title": "Roadies Rebirth",
-      "createdAt": "2026-10-16T02:18:52.613Z",
-      "genre": "Reality, Adventure",
-      "imdbRating": null,
-      "languages": [
-        "Hindi"
-      ],
-      "original_language": "Hindi",
-      "releaseDate": "2026-10-16",
-      "source_verified": true,
-      "type": "Series",
-      "updatedAt": "2026-10-16T02:18:52.613Z",
-      "verified": true
-    },
-    "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
-      "sourceDetection": "detected",
-      "dateState": "confirmed_date",
-      "sourceIds": {
-        "tmdb": null,
-        "imdb": null,
-        "tvmaze": null
-      },
-      "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Roadies Rebirth"
           ]
         }
       ],
@@ -4127,6 +4038,81 @@
     }
   },
   {
+    "name": "Roadies Rebirth",
+    "language": "hindi",
+    "type": "series",
+    "ottDate": "2026-10-16",
+    "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+    "sources": [
+      "https://www.dailyott.in/"
+    ],
+    "platforms": [
+      "JioHotStar"
+    ],
+    "detail": null,
+    "sourceRecord": {
+      "_id": "6ad1898c3249ff69efda9cee",
+      "platform": "JioHotStar",
+      "title": "Roadies Rebirth",
+      "createdAt": "2026-10-16T02:18:52.613Z",
+      "genre": "Reality, Adventure",
+      "imdbRating": null,
+      "languages": [
+        "Hindi"
+      ],
+      "original_language": "Hindi",
+      "releaseDate": "2026-10-16",
+      "source_verified": true,
+      "type": "Series",
+      "updatedAt": "2026-10-16T02:18:52.613Z",
+      "verified": true
+    },
+    "resolverDiagnostics": {
+      "stage": "no_source_id_title_search_unresolved",
+      "sourceDetection": "detected",
+      "dateState": "confirmed_date",
+      "sourceIds": {
+        "tmdb": null,
+        "imdb": null,
+        "tvmaze": null
+      },
+      "candidateMatchesAtOrAbove85": 0,
+      "providerAttempts": [
+        {
+          "provider": "TMDB title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "TVmaze title search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb title suggestion search",
+          "status": "no_verified_candidate"
+        },
+        {
+          "provider": "IMDb suggestion index",
+          "status": "no_verified_candidate",
+          "queries": [
+            "Roadies Rebirth"
+          ]
+        }
+      ],
+      "ambiguousProviderCandidates": null,
+      "ambiguousCandidateMatch": false,
+      "providersAttempted": [
+        "IMDb suggestion index",
+        "TMDB source ID/detail lookup",
+        "TMDB IMDb external-ID lookup",
+        "TMDB multi-query title search",
+        "TVmaze direct IMDb/TVmaze-ID lookup",
+        "TVmaze series title search"
+      ],
+      "sourceDetail": null,
+      "nextAction": "retry_provider_metadata"
+    }
+  },
+  {
     "name": "Chikoo Vs Bunty: Kushti Ki Jung",
     "language": "hindi",
     "type": "movie",
@@ -4169,8 +4155,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -4246,8 +4231,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -4398,8 +4382,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -5229,8 +5212,7 @@
         },
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -5307,8 +5289,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -5821,8 +5802,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -5896,8 +5876,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -6229,8 +6208,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -6278,7 +6256,7 @@
     "language": "telugu",
     "type": "movie",
     "ottDate": "2026-04-12",
-    "reason": "Provider identity found but metadata is incomplete: poster, description",
+    "reason": "Provider identity found but metadata is incomplete: poster, description, structured_metadata",
     "sources": [
       "https://www.dailyott.in/"
     ],
@@ -6945,27 +6923,7 @@
         "tvmaze": null
       },
       "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "World On My Plate With Shipra Khanna"
-          ]
-        }
-      ],
+      "providerAttempts": [],
       "ambiguousProviderCandidates": null,
       "ambiguousCandidateMatch": false,
       "providersAttempted": [
@@ -7020,28 +6978,7 @@
         "tvmaze": null
       },
       "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "BAKI-DOU: The Invincible Samurai",
-            "BAKI"
-          ]
-        }
-      ],
+      "providerAttempts": [],
       "ambiguousProviderCandidates": null,
       "ambiguousCandidateMatch": false,
       "providersAttempted": [
@@ -7094,28 +7031,7 @@
         "tvmaze": null
       },
       "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Bridgerton Season 4 Part 2",
-            "Bridgerton Part"
-          ]
-        }
-      ],
+      "providerAttempts": [],
       "ambiguousProviderCandidates": null,
       "ambiguousCandidateMatch": false,
       "providersAttempted": [
