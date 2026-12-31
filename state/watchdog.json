@@ -1,17 +1,17 @@
 {
-  "checked_at": "2026-12-31T20:02:17.921158+04:00",
+  "checked_at": "2026-12-31T21:38:58.108096+04:00",
   "results": [
     {
       "component": "media",
       "due": "2026-12-31T20:00:00+04:00",
       "verification_error": "independent public verification failed: backdrops: independent public verification failed",
-      "state": "refresh-in-progress"
+      "state": "stale-retry-cooldown"
     },
     {
       "component": "addon",
       "due": "2026-12-31T20:00:00+04:00",
       "verification_error": "public catalog health report is stale for the current cycle",
-      "state": "stale-retry-cooldown"
+      "state": "catch-up-dispatched"
     },
     {
       "component": "epg",
@@ -24,6 +24,6 @@
     "addon: public catalog health report is stale for the current cycle"
   ],
   "warnings": [
-    "addon: overdue; recent attempt has not produced a valid current cycle"
+    "media: overdue; recent attempt has not produced a valid current cycle"
   ]
 }
