@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-31T04:17:10.313587+04:00",
+  "generatedAt": "2026-12-31T04:47:47.453990+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
-    "total": 25,
+    "total": 26,
     "byLanguage": {
       "tamil": 4,
-      "telugu": 7,
+      "telugu": 8,
       "hindi": 8,
       "malayalam": 6
     },
     "byType": {
-      "movie": 14,
+      "movie": 15,
       "series": 11
     },
     "byMatchState": {
       "published": 19,
-      "unmatched": 6
+      "unmatched": 7
     },
     "bySource": {
       "https://cinebuds.com/ott-releases-this-week/": 6,
@@ -25,6 +25,7 @@
       "https://v3-cinemeta.strem.io/": 1,
       "https://www.themoviedb.org/tv/248064": 1,
       "https://www.tvmaze.com/shows/81804/heart-beat": 1,
+      "https://www.ottchecker.com/ott-releases/telugu": 1,
       "https://ottasia.com/ott-releases-this-week?country=IN": 12,
       "https://www.themoviedb.org/movie/1516092/releases": 1,
       "https://www.keralatv.in/channel/ott/": 5,
@@ -145,6 +146,77 @@
       "catalog": "dobins_ta_series"
     },
     {
+      "title": "Bala 369",
+      "language": "telugu",
+      "type": "movie",
+      "releaseDate": "2026-12-31",
+      "platforms": [
+        "Sun NXT"
+      ],
+      "sources": [
+        "https://www.ottchecker.com/ott-releases/telugu"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "OTTChecker explicit streaming-since date",
+      "detail": "https://www.ottchecker.com/movie/bala-369-2026",
+      "matchId": null,
+      "matchState": "unmatched",
+      "matchReason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+      "metadataComplete": false,
+      "metadataSource": null,
+      "resolverDiagnostics": {
+        "stage": "no_source_id_title_search_unresolved",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "no_verified_candidate",
+            "queries": [
+              "Bala 369"
+            ]
+          }
+        ],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://www.ottchecker.com/movie/bala-369-2026",
+        "nextAction": "retry_provider_metadata"
+      },
+      "metadataFields": {
+        "poster": false,
+        "description": false,
+        "genres": false,
+        "releaseInfo": false
+      },
+      "catalog": null
+    },
+    {
       "title": "Bala 369 (Atajani Kaanche)",
       "language": "telugu",
       "type": "movie",
@@ -222,13 +294,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1719646"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -1074,8 +1140,8 @@
         "Netflix"
       ],
       "sources": [
-        "https://api.tvmaze.com/schedule/web",
-        "https://www.dailyott.in/"
+        "https://www.dailyott.in/",
+        "https://api.tvmaze.com/schedule/web"
       ],
       "confirmed": true,
       "releaseDateBasis": null,
@@ -14586,7 +14652,8 @@
           "providerAttempts": [
             {
               "provider": "TMDB title search",
-              "status": "no_verified_candidate"
+              "status": "provider_error",
+              "error": "RuntimeError"
             },
             {
               "provider": "TVmaze title search",
@@ -14660,7 +14727,8 @@
           "providerAttempts": [
             {
               "provider": "TMDB title search",
-              "status": "no_verified_candidate"
+              "status": "provider_error",
+              "error": "RuntimeError"
             },
             {
               "provider": "TVmaze title search",
@@ -15021,7 +15089,8 @@
           "providerAttempts": [
             {
               "provider": "TMDB title search",
-              "status": "no_verified_candidate"
+              "status": "provider_error",
+              "error": "RuntimeError"
             },
             {
               "provider": "TVmaze title search",
@@ -15198,8 +15267,7 @@
             },
             {
               "provider": "TMDB title search",
-              "status": "provider_error",
-              "error": "RuntimeError"
+              "status": "no_verified_candidate"
             },
             {
               "provider": "TVmaze title search",
@@ -15740,19 +15808,19 @@
       "source": "OTTChecker Malayalam recent releases",
       "url": "https://www.ottchecker.com/ott-releases/malayalam",
       "state": "live",
-      "records": 14
+      "records": 15
     },
     {
       "source": "OTTChecker Tamil recent releases",
       "url": "https://www.ottchecker.com/ott-releases/tamil",
       "state": "live",
-      "records": 16
+      "records": 17
     },
     {
       "source": "OTTChecker Telugu recent releases",
       "url": "https://www.ottchecker.com/ott-releases/telugu",
       "state": "live",
-      "records": 14
+      "records": 17
     },
     {
       "source": "OTTChecker Hindi recent releases",
@@ -15831,7 +15899,7 @@
       "source": "Per-language source coverage",
       "url": "internal://source-coverage",
       "state": "partial",
-      "records": 115,
+      "records": 124,
       "languageCoverage": {
         "malayalam": {
           "checkedFeeds": 17,
@@ -15878,7 +15946,7 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 54,
+          "detectedRecords": 56,
           "coverageStatus": "partial",
           "sources": [
             {
@@ -15967,8 +16035,8 @@
               "url": "https://www.ottchecker.com/ott-releases/malayalam",
               "state": "live",
               "languageState": "records_found",
-              "records": 14,
-              "movieRecords": 13,
+              "records": 16,
+              "movieRecords": 15,
               "seriesRecords": 1
             },
             {
@@ -16072,7 +16140,7 @@
           "sourceDomainsWithSeriesRecords": [
             "ottchecker.com"
           ],
-          "detectedRecords": 19,
+          "detectedRecords": 21,
           "coverageStatus": "partial",
           "sources": [
             {
@@ -16143,8 +16211,8 @@
               "url": "https://www.ottchecker.com/ott-releases/tamil",
               "state": "live",
               "languageState": "records_found",
-              "records": 16,
-              "movieRecords": 13,
+              "records": 18,
+              "movieRecords": 15,
               "seriesRecords": 3
             },
             {
@@ -16242,7 +16310,7 @@
             "ottasia.com",
             "ottchecker.com"
           ],
-          "detectedRecords": 26,
+          "detectedRecords": 31,
           "coverageStatus": "ok",
           "sources": [
             {
@@ -16313,8 +16381,8 @@
               "url": "https://www.ottchecker.com/ott-releases/telugu",
               "state": "live",
               "languageState": "records_found",
-              "records": 14,
-              "movieRecords": 13,
+              "records": 19,
+              "movieRecords": 18,
               "seriesRecords": 1
             },
             {
@@ -16735,7 +16803,7 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 54,
+      "detectedRecords": 56,
       "coverageStatus": "partial",
       "sources": [
         {
@@ -16824,8 +16892,8 @@
           "url": "https://www.ottchecker.com/ott-releases/malayalam",
           "state": "live",
           "languageState": "records_found",
-          "records": 14,
-          "movieRecords": 13,
+          "records": 16,
+          "movieRecords": 15,
           "seriesRecords": 1
         },
         {
@@ -16929,7 +16997,7 @@
       "sourceDomainsWithSeriesRecords": [
         "ottchecker.com"
       ],
-      "detectedRecords": 19,
+      "detectedRecords": 21,
       "coverageStatus": "partial",
       "sources": [
         {
@@ -17000,8 +17068,8 @@
           "url": "https://www.ottchecker.com/ott-releases/tamil",
           "state": "live",
           "languageState": "records_found",
-          "records": 16,
-          "movieRecords": 13,
+          "records": 18,
+          "movieRecords": 15,
           "seriesRecords": 3
         },
         {
@@ -17099,7 +17167,7 @@
         "ottasia.com",
         "ottchecker.com"
       ],
-      "detectedRecords": 26,
+      "detectedRecords": 31,
       "coverageStatus": "ok",
       "sources": [
         {
@@ -17170,8 +17238,8 @@
           "url": "https://www.ottchecker.com/ott-releases/telugu",
           "state": "live",
           "languageState": "records_found",
-          "records": 14,
-          "movieRecords": 13,
+          "records": 19,
+          "movieRecords": 18,
           "seriesRecords": 1
         },
         {
