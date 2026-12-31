@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T12:51:10.557917+04:00",
+  "checked_at": "2026-12-31T12:55:14.689422+04:00",
   "timezone": "Asia/Muscat",
   "verification_mode": "independent-public-output",
   "outputs": {
@@ -28,28 +28,28 @@
     },
     "epg": {
       "status": "pass",
-      "checked_at": "2026-12-31T10:38:39.994311+04:00",
+      "checked_at": "2026-12-31T12:55:14.689422+04:00",
       "public_url": "https://dobin-india-epg-feed.quickfield138.chatgpt.site",
       "checks": [
         {
           "name": "public status and freshness",
           "status": "pass",
           "details": {
-            "revision": "9ea72e57-496e-43a3-8a7b-3741aa84a82d",
-            "checked_utc": "2026-12-31T06:36:52.467757+00:00",
-            "matched_ids": 603,
+            "revision": "6950944c-ac30-4cc6-846e-479c7b3de012",
+            "checked_utc": "2026-12-31T08:51:44.351196+00:00",
+            "matched_ids": 602,
             "playlist_channel_ids": 833,
-            "unresolved_ids": 230,
-            "programmes": 64926
+            "unresolved_ids": 231,
+            "programmes": 70162
           }
         },
         {
           "name": "published XMLTV",
           "status": "pass",
           "details": {
-            "bytes": 2685406,
-            "channels": 603,
-            "programmes": 64926
+            "bytes": 2835658,
+            "channels": 602,
+            "programmes": 70162
           }
         },
         {
@@ -63,14 +63,14 @@
           "name": "Unresolved_Channels.csv",
           "status": "pass",
           "details": {
-            "rows": 230
+            "rows": 231
           }
         },
         {
           "name": "Source_Crosscheck_Report.csv",
           "status": "pass",
           "details": {
-            "rows": 4098
+            "rows": 4094
           }
         },
         {
@@ -668,11 +668,10 @@
   },
   "scope": {
     "outputs": [
-      "backdrops",
-      "reels"
+      "epg"
     ],
     "passed": 1,
-    "total": 2,
-    "status": "fail"
+    "total": 1,
+    "status": "pass"
   }
 }
