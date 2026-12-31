@@ -1,15 +1,15 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-31T20:02:47.467408+04:00 (Oman time)
-**Overall stored outputs:** 2/4 passed
-**This run's scope:** epg — 1/1 passed
+**Checked:** 2026-12-31T21:39:17.638179+04:00 (Oman time)
+**Overall stored outputs:** 1/4 passed
+**This run's scope:** backdrops, reels — 0/2 passed
 
 | Output | Result |
 |---|---|
 | Addon | FAIL |
 | Epg | PASS |
 | Backdrops | FAIL |
-| Reels | PASS |
+| Reels | FAIL |
 
 ## Addon — FAIL
 - **FAIL** public manifest: "HTTP Error 402: Payment Required"
@@ -31,43 +31,74 @@
   "statuses": 160,
   "images": 16,
   "states": {
-    "live": 130,
+    "live": 100,
     "cached": 0
   },
   "errors": [
     {
-      "status": "telugu/movies/wall",
-      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt43731538\", \"name\": \"Alias Rukmini\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+      "status": "tamil/movies/spotlight",
+      "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
     },
     {
-      "status": "telugu/movies/cascade",
-      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt43731538\", \"name\": \"Alias Rukmini\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+      "status": "tamil/movies/cascade",
+      "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
     },
     {
-      "status": "telugu/movies/filmstrip",
-      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt43731538\", \"name\": \"Alias Rukmini\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+      "status": "tamil/movies/wall",
+      "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
     },
     {
-      "status": "telugu/movies/spotlight",
-      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt43731538\", \"name\": \"Alias Rukmini\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+      "status": "tamil/movies/gallery",
+      "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
     },
     {
-      "status": "telugu/movies/gallery",
-      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt43731538\", \"name\": \"Alias Rukmini\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+      "status": "tamil/movies/filmstrip",
+      "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
     },
     {
-      "status": "telugu/movies/ribbon",
-      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt43731538\", \"name\": \"Alias Rukmini\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+      "status": "tamil/movies/ribbon",
+      "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
     },
     {
-      "status": "telugu/movies/polaroid",
-      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt43731538\", \"name\": \"Alias Rukmini\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+      "status": "tamil/movies/duo",
+      "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
     },
     {
-      "status": "telugu/mov
+      "status": "tamil/movies/neon",
+      "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
+    },
+    {
+      "status": "tamil/movies/towers",
+      "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
+    },
+    {
+      "status": "tamil/movies/polaroid",
+      "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
+    },
+    {
+      "status": "tamil/combined/wall",
+      "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
+    },
+    {
+      "status": "tamil/combined/cascade",
+      "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
+    },
+    {
+      "status": "tamil/combined/filmstrip",
+      "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
+    },
+    {
+      "status": "tamil/combined/spotlight",
+      "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
+    },
+    {
+      "status": "tamil/combined/gallery",
+      "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
+    },
+    {
 
-## Reels — PASS
+## Reels — FAIL
 - **PASS** hindi: 50.0
-- **PASS** tamil: 50.0
+- **FAIL** tamil: "stale reel opening: expected tt39164868 (Hello Kadhal), got tt41687980"
 - **PASS** malayalam: 50.0
 - **PASS** telugu: 50.0
