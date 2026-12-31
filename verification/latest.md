@@ -1,8 +1,8 @@
 # Independent Nuvio output verification
 
-**Checked:** 2026-12-31T21:53:10.423290+04:00 (Oman time)
+**Checked:** 2026-12-31T23:54:11.061696+04:00 (Oman time)
 **Overall stored outputs:** 1/4 passed
-**This run's scope:** addon — 0/1 passed
+**This run's scope:** addon, epg, backdrops, reels — 1/4 passed
 
 | Output | Result |
 |---|---|
@@ -36,7 +36,7 @@
   },
   "errors": [
     {
-      "status": "tamil/movies/spotlight",
+      "status": "tamil/movies/wall",
       "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
     },
     {
@@ -44,11 +44,7 @@
       "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
     },
     {
-      "status": "tamil/movies/wall",
-      "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
-    },
-    {
-      "status": "tamil/movies/gallery",
+      "status": "tamil/movies/spotlight",
       "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
     },
     {
@@ -64,15 +60,19 @@
       "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
     },
     {
+      "status": "tamil/movies/gallery",
+      "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
+    },
+    {
+      "status": "tamil/movies/polaroid",
+      "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
+    },
+    {
       "status": "tamil/movies/neon",
       "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
     },
     {
       "status": "tamil/movies/towers",
-      "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
-    },
-    {
-      "status": "tamil/movies/polaroid",
       "error": "saved featured selection is stale: tt41687980 != current catalog head tt39164868"
     },
     {
