@@ -1,15 +1,15 @@
 # Independent Nuvio output verification
 
-**Checked:** 2027-01-01T08:40:25.307804+04:00 (Oman time)
-**Overall stored outputs:** 2/4 passed
-**This run's scope:** addon — 0/1 passed
+**Checked:** 2027-01-01T11:00:16.573743+04:00 (Oman time)
+**Overall stored outputs:** 1/4 passed
+**This run's scope:** addon, epg, backdrops, reels — 1/4 passed
 
 | Output | Result |
 |---|---|
 | Addon | FAIL |
 | Epg | PASS |
 | Backdrops | FAIL |
-| Reels | PASS |
+| Reels | FAIL |
 
 ## Addon — FAIL
 - **FAIL** public manifest: "HTTP Error 402: Payment Required"
@@ -40,6 +40,10 @@
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt43731538\", \"name\": \"Alias Rukmini\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
+      "status": "telugu/movies/cascade",
+      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt43731538\", \"name\": \"Alias Rukmini\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+    },
+    {
       "status": "telugu/movies/spotlight",
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt43731538\", \"name\": \"Alias Rukmini\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
@@ -48,7 +52,7 @@
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt43731538\", \"name\": \"Alias Rukmini\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
-      "status": "telugu/movies/cascade",
+      "status": "telugu/movies/ribbon",
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt43731538\", \"name\": \"Alias Rukmini\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
@@ -56,18 +60,14 @@
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt43731538\", \"name\": \"Alias Rukmini\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
-      "status": "telugu/movies/ribbon",
+      "status": "telugu/movies/duo",
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt43731538\", \"name\": \"Alias Rukmini\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
-      "status": "telugu/movies/polaroid",
-      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt43731538\", \"name\": \"Alias Rukmini\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-    },
-    {
-      "status": "telugu/mov
+      "status": "telugu/movies/p
 
-## Reels — PASS
+## Reels — FAIL
 - **PASS** hindi: 50.0
 - **PASS** tamil: 50.0
-- **PASS** malayalam: 50.0
+- **FAIL** malayalam: "stale reel opening: expected tt39390509 (Many Many Happy Returns), got tt40919730"
 - **PASS** telugu: 50.0
