@@ -1,8 +1,8 @@
 # Independent Nuvio output verification
 
-**Checked:** 2027-01-02T00:14:33.352355+04:00 (Oman time)
+**Checked:** 2027-01-02T01:55:50.003459+04:00 (Oman time)
 **Overall stored outputs:** 2/4 passed
-**This run's scope:** addon — 0/1 passed
+**This run's scope:** backdrops, reels — 1/2 passed
 
 | Output | Result |
 |---|---|
@@ -27,7 +27,7 @@
 
 ## Backdrops — FAIL
 {
-  "day": "2027-01-01",
+  "day": "2027-01-02",
   "statuses": 160,
   "images": 16,
   "states": {
@@ -36,19 +36,19 @@
   },
   "errors": [
     {
-      "status": "telugu/movies/wall",
-      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt43731538\", \"name\": \"Alias Rukmini\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
-    },
-    {
       "status": "telugu/movies/cascade",
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt43731538\", \"name\": \"Alias Rukmini\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
-      "status": "telugu/movies/filmstrip",
+      "status": "telugu/movies/wall",
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt43731538\", \"name\": \"Alias Rukmini\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
       "status": "telugu/movies/spotlight",
+      "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt43731538\", \"name\": \"Alias Rukmini\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
+    },
+    {
+      "status": "telugu/movies/filmstrip",
       "error": "incorrect current catalog-head centre movie: {\"expected_id\": \"tmdb:1787235\", \"actual_center\": {\"id\": \"tt43731538\", \"name\": \"Alias Rukmini\", \"selection\": \"catalog-order\", \"catalogRank\": 0}, \"renderVersion\": \"catalog-head-v2\"}"
     },
     {
