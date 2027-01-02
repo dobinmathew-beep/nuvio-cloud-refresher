@@ -1,32 +1,32 @@
 {
-  "generatedAt": "2027-01-02T15:55:29.764804+04:00",
+  "generatedAt": "2027-01-02T17:29:24.301049+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
-    "total": 21,
+    "total": 20,
     "byLanguage": {
-      "hindi": 8,
+      "hindi": 7,
       "malayalam": 6,
       "telugu": 5,
       "tamil": 2
     },
     "byType": {
-      "series": 8,
+      "series": 7,
       "movie": 13
     },
     "byMatchState": {
-      "published": 19,
+      "published": 18,
       "unmatched": 2
     },
     "bySource": {
       "https://www.themoviedb.org/tv/338656": 1,
-      "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json": 2,
-      "https://v3-cinemeta.strem.io/": 2,
+      "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json": 1,
+      "https://v3-cinemeta.strem.io/": 1,
       "https://ottasia.com/ott-releases-this-week?country=IN": 10,
       "https://cinebuds.com/ott-releases-this-week/": 2,
       "https://www.themoviedb.org/movie/1244711/releases": 1,
       "https://www.themoviedb.org/movie/1619638/releases": 1,
-      "https://api.tvmaze.com/schedule/web": 1,
       "https://www.dailyott.in/": 5,
+      "https://api.tvmaze.com/schedule/web": 1,
       "https://newindianmovies.com/": 6,
       "https://cinebuds.com/ott-release-dates/": 3,
       "https://www.themoviedb.org/movie/1624274/releases": 1
@@ -58,56 +58,6 @@
         "dateState": "confirmed_date",
         "sourceIds": {
           "tmdb": 338656,
-          "imdb": null,
-          "tvmaze": null
-        },
-        "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [],
-        "ambiguousProviderCandidates": null,
-        "ambiguousCandidateMatch": false,
-        "providersAttempted": [
-          "IMDb suggestion index",
-          "TMDB source ID/detail lookup",
-          "TMDB IMDb external-ID lookup",
-          "TMDB multi-query title search",
-          "TVmaze direct IMDb/TVmaze-ID lookup",
-          "TVmaze series title search"
-        ],
-        "sourceDetail": null,
-        "nextAction": "none"
-      },
-      "metadataFields": {
-        "poster": true,
-        "description": true,
-        "genres": true,
-        "releaseInfo": true
-      },
-      "catalog": "dobins_hi_series"
-    },
-    {
-      "title": "Pushpa Impossible",
-      "language": "hindi",
-      "type": "series",
-      "releaseDate": "2027-01-02",
-      "platforms": [],
-      "sources": [
-        "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json",
-        "https://v3-cinemeta.strem.io/"
-      ],
-      "confirmed": true,
-      "releaseDateBasis": "episode",
-      "detail": null,
-      "matchId": "tt20872936",
-      "matchState": "published",
-      "matchReason": "https://v3-cinemeta.strem.io/",
-      "metadataComplete": true,
-      "metadataSource": "https://v3-cinemeta.strem.io/",
-      "resolverDiagnostics": {
-        "stage": "published",
-        "sourceDetection": "detected",
-        "dateState": "confirmed_date",
-        "sourceIds": {
-          "tmdb": null,
           "imdb": null,
           "tvmaze": null
         },
@@ -641,8 +591,8 @@
         "Netflix"
       ],
       "sources": [
-        "https://api.tvmaze.com/schedule/web",
-        "https://www.dailyott.in/"
+        "https://www.dailyott.in/",
+        "https://api.tvmaze.com/schedule/web"
       ],
       "confirmed": true,
       "releaseDateBasis": null,
@@ -842,13 +792,13 @@
       "type": "series",
       "releaseDate": "2027-12-11",
       "platforms": [
-        "JioHotStar",
+        "Hotstar",
         "JioHotstar",
-        "Hotstar"
+        "JioHotStar"
       ],
       "sources": [
-        "https://www.dailyott.in/",
-        "https://newindianmovies.com/"
+        "https://newindianmovies.com/",
+        "https://www.dailyott.in/"
       ],
       "confirmed": true,
       "releaseDateBasis": null,
@@ -900,8 +850,8 @@
         "Theatrical · United States"
       ],
       "sources": [
-        "https://www.dailyott.in/",
         "https://newindianmovies.com/",
+        "https://www.dailyott.in/",
         "https://cinebuds.com/ott-release-dates/",
         "https://www.themoviedb.org/movie/1624274/releases"
       ],
@@ -954,8 +904,8 @@
         "Netflix"
       ],
       "sources": [
-        "https://www.dailyott.in/",
         "https://newindianmovies.com/",
+        "https://www.dailyott.in/",
         "https://cinebuds.com/ott-release-dates/"
       ],
       "confirmed": true,
@@ -1007,8 +957,8 @@
         "Prime Video"
       ],
       "sources": [
-        "https://www.dailyott.in/",
         "https://newindianmovies.com/",
+        "https://www.dailyott.in/",
         "https://cinebuds.com/ott-release-dates/"
       ],
       "confirmed": true,
@@ -1740,6 +1690,58 @@
       "catalog": null,
       "previousReleaseDate": "2027-01-06",
       "replacementReleaseDate": "2026-12-25"
+    },
+    {
+      "title": "Pushpa Impossible",
+      "language": "hindi",
+      "type": "series",
+      "releaseDate": "2027-01-02",
+      "platforms": [],
+      "sources": [
+        "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json",
+        "https://v3-cinemeta.strem.io/"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "episode",
+      "detail": null,
+      "matchId": "tt20872936",
+      "matchState": "source_no_longer_listed",
+      "matchReason": "https://v3-cinemeta.strem.io/",
+      "metadataComplete": true,
+      "metadataSource": "https://v3-cinemeta.strem.io/",
+      "resolverDiagnostics": {
+        "stage": "source_no_longer_listed",
+        "sourceDetection": "previously_detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": null,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 1,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": null,
+        "nextAction": "retain_history_only"
+      },
+      "metadataFields": {
+        "poster": true,
+        "description": true,
+        "genres": true,
+        "releaseInfo": true
+      },
+      "catalog": "dobins_hi_series",
+      "previousReleaseDate": "2027-01-02",
+      "replacementReleaseDate": null
     },
     {
       "title": "Part-Timers",
@@ -15062,7 +15064,7 @@
     }
   ],
   "retiredCounts": {
-    "source_no_longer_listed": 212,
+    "source_no_longer_listed": 213,
     "source_date_changed": 10,
     "release_date_elapsed": 9
   },
@@ -15159,7 +15161,7 @@
         "language": "malayalam",
         "type": "movie",
         "ottDate": "2027-01-14",
-        "reason": "Provider identity found but metadata is incomplete: description",
+        "reason": "Provider identity found but metadata is incomplete: description, structured_metadata",
         "sources": [
           "https://mollywoodmovieclub.com/theatre"
         ],
@@ -16214,7 +16216,8 @@
           "providerAttempts": [
             {
               "provider": "TMDB title search",
-              "status": "no_verified_candidate"
+              "status": "provider_error",
+              "error": "RuntimeError"
             },
             {
               "provider": "TVmaze title search",
@@ -16315,8 +16318,7 @@
             },
             {
               "provider": "TMDB title search",
-              "status": "provider_error",
-              "error": "RuntimeError"
+              "status": "no_verified_candidate"
             },
             {
               "provider": "TVmaze title search",
@@ -16461,7 +16463,8 @@
             },
             {
               "provider": "TMDB title search",
-              "status": "no_verified_candidate"
+              "status": "provider_error",
+              "error": "RuntimeError"
             },
             {
               "provider": "TVmaze title search",
