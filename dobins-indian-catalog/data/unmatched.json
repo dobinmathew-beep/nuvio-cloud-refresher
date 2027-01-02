@@ -115,6 +115,9 @@
         "fetchedAt": "2027-01-01T06:21:01.013Z"
       },
       "tmdbId": 1567014,
+      "trendingRank": 2,
+      "trendingRankedAt": "2027-01-02T02:19:24.014Z",
+      "trendingRankedDateIST": "2027-01-02",
       "verified": true,
       "language": "tamil",
       "platforms": [
@@ -1082,8 +1085,8 @@
       "https://cinebuds.com/ott-release-dates/"
     ],
     "platforms": [
-      "Sun NXT",
-      "SunNXT"
+      "SunNXT",
+      "Sun NXT"
     ],
     "detail": "https://cinebuds.com/movies/black-gold/",
     "sourceRecord": {
@@ -2974,8 +2977,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -3372,7 +3374,7 @@
       "verified": true
     },
     "resolverDiagnostics": {
-      "stage": "no_source_id_title_search_unresolved",
+      "stage": "ambiguous_candidate_match",
       "sourceDetection": "detected",
       "dateState": "confirmed_date",
       "sourceIds": {
@@ -3384,8 +3386,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -3396,8 +3397,20 @@
           "status": "no_verified_candidate"
         }
       ],
-      "ambiguousProviderCandidates": null,
-      "ambiguousCandidateMatch": false,
+      "ambiguousProviderCandidates": {
+        "provider": "TMDB title search",
+        "candidates": [
+          {
+            "id": "105264",
+            "score": 88.88888888888889
+          },
+          {
+            "id": "42198",
+            "score": 88.88888888888889
+          }
+        ]
+      },
+      "ambiguousCandidateMatch": true,
       "providersAttempted": [
         "IMDb suggestion index",
         "TMDB source ID/detail lookup",
@@ -3529,8 +3542,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -3765,8 +3777,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -3917,8 +3928,7 @@
       "providerAttempts": [
         {
           "provider": "TMDB title search",
-          "status": "provider_error",
-          "error": "RuntimeError"
+          "status": "no_verified_candidate"
         },
         {
           "provider": "TVmaze title search",
@@ -5781,7 +5791,7 @@
     "language": "telugu",
     "type": "movie",
     "ottDate": "2026-04-12",
-    "reason": "Provider identity found but metadata is incomplete: poster, description",
+    "reason": "Provider identity found but metadata is incomplete: poster, description, structured_metadata",
     "sources": [
       "https://www.dailyott.in/"
     ],
@@ -6676,28 +6686,7 @@
         "tvmaze": null
       },
       "candidateMatchesAtOrAbove85": 0,
-      "providerAttempts": [
-        {
-          "provider": "TMDB title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "TVmaze title search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb title suggestion search",
-          "status": "no_verified_candidate"
-        },
-        {
-          "provider": "IMDb suggestion index",
-          "status": "no_verified_candidate",
-          "queries": [
-            "Bridgerton Season 4 Part 2",
-            "Bridgerton Part"
-          ]
-        }
-      ],
+      "providerAttempts": [],
       "ambiguousProviderCandidates": null,
       "ambiguousCandidateMatch": false,
       "providersAttempted": [
