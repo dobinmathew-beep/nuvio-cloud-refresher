@@ -1,8 +1,8 @@
 # Independent Nuvio output verification
 
-**Checked:** 2027-01-02T16:09:18.128849+04:00 (Oman time)
+**Checked:** 2027-01-02T16:10:38.979624+04:00 (Oman time)
 **Overall stored outputs:** 2/4 passed
-**This run's scope:** addon — 0/1 passed
+**This run's scope:** epg — 1/1 passed
 
 | Output | Result |
 |---|---|
@@ -17,8 +17,8 @@
 - **FAIL** public health endpoint: "HTTP Error 402: Payment Required"
 
 ## Epg — PASS
-- **PASS** public status and freshness: {"revision": "b9e52cf3-ad0d-4f7f-9e98-6e64daa14aad", "checked_utc": "2027-01-02T11:04:14.617388+00:00", "matched_ids": 604, "playlist_channel_ids": 833, "unresolved_ids": 229, "programmes": 61555}
-- **PASS** published XMLTV: {"bytes": 2518712, "channels": 604, "programmes": 61555}
+- **PASS** public status and freshness: {"revision": "7c48b03d-a86e-4ef4-a6a6-a0799edd5a5a", "checked_utc": "2027-01-02T12:09:03.017810+00:00", "matched_ids": 604, "playlist_channel_ids": 833, "unresolved_ids": 229, "programmes": 60606}
+- **PASS** published XMLTV: {"bytes": 2490943, "channels": 604, "programmes": 60606}
 - **PASS** Channel_Matching_Report.csv: {"rows": 833}
 - **PASS** Unresolved_Channels.csv: {"rows": 229}
 - **PASS** Source_Crosscheck_Report.csv: {"rows": 4088}
