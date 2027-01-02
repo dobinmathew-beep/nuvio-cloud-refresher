@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2027-01-02T06:29:05.492759+04:00",
+  "generatedAt": "2027-01-02T08:51:10.079109+04:00",
   "policy": "source-ledger-v1; unverified candidates are diagnostic only and are never published to upcoming.json",
   "counts": {
-    "total": 20,
+    "total": 21,
     "byLanguage": {
       "hindi": 8,
-      "malayalam": 5,
+      "malayalam": 6,
       "telugu": 5,
       "tamil": 2
     },
     "byType": {
       "series": 8,
-      "movie": 12
+      "movie": 13
     },
     "byMatchState": {
       "published": 19,
-      "unmatched": 1
+      "unmatched": 2
     },
     "bySource": {
       "https://www.themoviedb.org/tv/338656": 1,
       "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json": 2,
       "https://v3-cinemeta.strem.io/": 2,
-      "https://ottasia.com/ott-releases-this-week?country=IN": 9,
+      "https://ottasia.com/ott-releases-this-week?country=IN": 10,
       "https://cinebuds.com/ott-releases-this-week/": 2,
       "https://www.themoviedb.org/movie/1244711/releases": 1,
       "https://www.themoviedb.org/movie/1619638/releases": 1,
@@ -161,7 +161,13 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [],
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "matched",
+            "id": "tmdb:1895012"
+          }
+        ],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -182,6 +188,98 @@
         "releaseInfo": true
       },
       "catalog": "dobins_ml_movie"
+    },
+    {
+      "title": "Sundown",
+      "language": "malayalam",
+      "type": "movie",
+      "releaseDate": "2027-01-02",
+      "platforms": [
+        "Sun NXT"
+      ],
+      "sources": [
+        "https://ottasia.com/ott-releases-this-week?country=IN"
+      ],
+      "confirmed": true,
+      "releaseDateBasis": "OTTASIA confirmed upcoming calendar",
+      "detail": "https://ottasia.com/title/movie/1894383/sundown?country=IN",
+      "matchId": null,
+      "matchState": "unmatched",
+      "matchReason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+      "metadataComplete": false,
+      "metadataSource": null,
+      "resolverDiagnostics": {
+        "stage": "ambiguous_candidate_match",
+        "sourceDetection": "detected",
+        "dateState": "confirmed_date",
+        "sourceIds": {
+          "tmdb": 1894383,
+          "imdb": null,
+          "tvmaze": null
+        },
+        "candidateMatchesAtOrAbove85": 0,
+        "providerAttempts": [
+          {
+            "provider": "TMDB direct source ID",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TMDB title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "TVmaze title search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb title suggestion search",
+            "status": "no_verified_candidate"
+          },
+          {
+            "provider": "IMDb suggestion index",
+            "status": "ambiguous",
+            "candidateIds": [
+              "tt40984677",
+              "tt15115280",
+              "tt2381213",
+              "tt0034242"
+            ]
+          }
+        ],
+        "ambiguousProviderCandidates": {
+          "provider": "IMDb suggestion index",
+          "candidateIds": [
+            "tt40984677",
+            "tt15115280",
+            "tt2381213",
+            "tt0034242"
+          ],
+          "scores": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "ambiguousCandidateMatch": true,
+        "providersAttempted": [
+          "IMDb suggestion index",
+          "TMDB source ID/detail lookup",
+          "TMDB IMDb external-ID lookup",
+          "TMDB multi-query title search",
+          "TVmaze direct IMDb/TVmaze-ID lookup",
+          "TVmaze series title search"
+        ],
+        "sourceDetail": "https://ottasia.com/title/movie/1894383/sundown?country=IN",
+        "nextAction": "retry_provider_metadata"
+      },
+      "metadataFields": {
+        "poster": false,
+        "description": false,
+        "genres": false,
+        "releaseInfo": false
+      },
+      "catalog": null
     },
     {
       "title": "Manichitrathazhu",
@@ -212,13 +310,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:343961"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -269,13 +361,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:342003"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -324,13 +410,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1888603"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -379,13 +459,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1352526"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -434,25 +508,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "matched",
-            "id": "tt39297670"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -507,13 +563,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1244711"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -566,13 +616,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1619638"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -624,13 +668,7 @@
           "tvmaze": 96556
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TVmaze direct source ID",
-            "status": "matched",
-            "id": "tt50276390"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -682,13 +720,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:248419"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -737,13 +769,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1711510"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -794,13 +820,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:254580"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -829,12 +849,12 @@
       "releaseDate": "2027-12-11",
       "platforms": [
         "Hotstar",
-        "JioHotstar",
-        "JioHotStar"
+        "JioHotStar",
+        "JioHotstar"
       ],
       "sources": [
-        "https://www.dailyott.in/",
-        "https://newindianmovies.com/"
+        "https://newindianmovies.com/",
+        "https://www.dailyott.in/"
       ],
       "confirmed": true,
       "releaseDateBasis": null,
@@ -854,26 +874,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB IMDb external-ID lookup",
-            "status": "provider_error",
-            "error": "RuntimeError"
-          },
-          {
-            "provider": "TMDB title search",
-            "status": "matched",
-            "id": "tt51408055"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -905,9 +906,9 @@
         "Theatrical · United States"
       ],
       "sources": [
-        "https://www.dailyott.in/",
-        "https://newindianmovies.com/",
         "https://cinebuds.com/ott-release-dates/",
+        "https://newindianmovies.com/",
+        "https://www.dailyott.in/",
         "https://www.themoviedb.org/movie/1624274/releases"
       ],
       "confirmed": true,
@@ -928,13 +929,7 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 1,
-        "providerAttempts": [
-          {
-            "provider": "TMDB direct source ID",
-            "status": "matched",
-            "id": "tmdb:1624274"
-          }
-        ],
+        "providerAttempts": [],
         "ambiguousProviderCandidates": null,
         "ambiguousCandidateMatch": false,
         "providersAttempted": [
@@ -965,9 +960,9 @@
         "Netflix"
       ],
       "sources": [
-        "https://www.dailyott.in/",
+        "https://cinebuds.com/ott-release-dates/",
         "https://newindianmovies.com/",
-        "https://cinebuds.com/ott-release-dates/"
+        "https://www.dailyott.in/"
       ],
       "confirmed": true,
       "releaseDateBasis": "confirmed or reported OTT calendar date",
@@ -1018,9 +1013,9 @@
         "Prime Video"
       ],
       "sources": [
-        "https://www.dailyott.in/",
+        "https://cinebuds.com/ott-release-dates/",
         "https://newindianmovies.com/",
-        "https://cinebuds.com/ott-release-dates/"
+        "https://www.dailyott.in/"
       ],
       "confirmed": true,
       "releaseDateBasis": "confirmed or reported OTT calendar date",
@@ -1040,29 +1035,9 @@
           "tvmaze": null
         },
         "candidateMatchesAtOrAbove85": 0,
-        "providerAttempts": [
-          {
-            "provider": "TMDB title search",
-            "status": "matched",
-            "id": "tmdb:1450342"
-          },
-          {
-            "provider": "TVmaze title search",
-            "status": "no_verified_candidate"
-          },
-          {
-            "provider": "IMDb title suggestion search",
-            "status": "no_verified_candidate"
-          }
-        ],
-        "ambiguousProviderCandidates": {
-          "provider": "IMDb title suggestion",
-          "candidateIds": [
-            "tt33056753",
-            "tt7053112"
-          ]
-        },
-        "ambiguousCandidateMatch": true,
+        "providerAttempts": [],
+        "ambiguousProviderCandidates": null,
+        "ambiguousCandidateMatch": false,
         "providersAttempted": [
           "IMDb suggestion index",
           "TMDB source ID/detail lookup",
@@ -15100,10 +15075,10 @@
   "malayalamReview": {
     "policy": "Unmatched Malayalam source detections are held out until an unambiguous IMDb or TMDB identity and complete metadata are verified.",
     "counts": {
-      "total": 19,
+      "total": 20,
       "byType": {
         "series": 11,
-        "movie": 8
+        "movie": 9
       }
     },
     "items": [
@@ -15264,6 +15239,92 @@
             "TVmaze series title search"
           ],
           "sourceDetail": "https://mollywoodmovieclub.com/movie/1604/picnic",
+          "nextAction": "retry_provider_metadata"
+        }
+      },
+      {
+        "name": "Sundown",
+        "language": "malayalam",
+        "type": "movie",
+        "ottDate": "2027-01-02",
+        "reason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+        "sources": [
+          "https://ottasia.com/ott-releases-this-week?country=IN"
+        ],
+        "platforms": [
+          "Sun NXT"
+        ],
+        "detail": "https://ottasia.com/title/movie/1894383/sundown?country=IN",
+        "sourceRecord": {
+          "title": "Sundown",
+          "releaseDate": "2027-01-02",
+          "source": "https://ottasia.com/ott-releases-this-week?country=IN",
+          "tmdbId": 1894383,
+          "posterUrl": "https://image.tmdb.org/t/p/w200/1STxPjKrV5Hr4D2PK5wgBRq9KiD.jpg"
+        },
+        "resolverDiagnostics": {
+          "stage": "ambiguous_candidate_match",
+          "sourceDetection": "detected",
+          "dateState": "confirmed_date",
+          "sourceIds": {
+            "tmdb": 1894383,
+            "imdb": null,
+            "tvmaze": null
+          },
+          "candidateMatchesAtOrAbove85": 0,
+          "providerAttempts": [
+            {
+              "provider": "TMDB direct source ID",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "TMDB title search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "TVmaze title search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "IMDb title suggestion search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "IMDb suggestion index",
+              "status": "ambiguous",
+              "candidateIds": [
+                "tt40984677",
+                "tt15115280",
+                "tt2381213",
+                "tt0034242"
+              ]
+            }
+          ],
+          "ambiguousProviderCandidates": {
+            "provider": "IMDb suggestion index",
+            "candidateIds": [
+              "tt40984677",
+              "tt15115280",
+              "tt2381213",
+              "tt0034242"
+            ],
+            "scores": [
+              100.0,
+              100.0,
+              100.0,
+              100.0
+            ]
+          },
+          "ambiguousCandidateMatch": true,
+          "providersAttempted": [
+            "IMDb suggestion index",
+            "TMDB source ID/detail lookup",
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
+          ],
+          "sourceDetail": "https://ottasia.com/title/movie/1894383/sundown?country=IN",
           "nextAction": "retry_provider_metadata"
         }
       },
@@ -16083,7 +16144,8 @@
           "providerAttempts": [
             {
               "provider": "TMDB title search",
-              "status": "no_verified_candidate"
+              "status": "provider_error",
+              "error": "RuntimeError"
             },
             {
               "provider": "TVmaze title search",
@@ -16746,7 +16808,7 @@
       "source": "OTTASIA confirmed calendar",
       "url": "https://ottasia.com/ott-releases-this-week?country=IN",
       "state": "live",
-      "records": 10
+      "records": 11
     },
     {
       "source": "Vi weekly OTT calendar",
@@ -16893,7 +16955,7 @@
       "source": "Per-language source coverage",
       "url": "internal://source-coverage",
       "state": "partial",
-      "records": 55,
+      "records": 56,
       "languageCoverage": {
         "malayalam": {
           "checkedFeeds": 17,
@@ -16940,7 +17002,7 @@
           "sourceDomainsWithSeriesRecords": [
             "ottasia.com"
           ],
-          "detectedRecords": 35,
+          "detectedRecords": 36,
           "coverageStatus": "partial",
           "sources": [
             {
@@ -16957,8 +17019,8 @@
               "url": "https://ottasia.com/ott-releases-this-week?country=IN",
               "state": "live",
               "languageState": "records_found",
-              "records": 5,
-              "movieRecords": 3,
+              "records": 6,
+              "movieRecords": 4,
               "seriesRecords": 2
             },
             {
@@ -17794,7 +17856,7 @@
       "sourceDomainsWithSeriesRecords": [
         "ottasia.com"
       ],
-      "detectedRecords": 35,
+      "detectedRecords": 36,
       "coverageStatus": "partial",
       "sources": [
         {
@@ -17811,8 +17873,8 @@
           "url": "https://ottasia.com/ott-releases-this-week?country=IN",
           "state": "live",
           "languageState": "records_found",
-          "records": 5,
-          "movieRecords": 3,
+          "records": 6,
+          "movieRecords": 4,
           "seriesRecords": 2
         },
         {

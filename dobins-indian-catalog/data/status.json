@@ -4,9 +4,9 @@
   "releasePolicy": "india-priority-theatrical-multipage-v4",
   "metadataPolicy": "tmdb-tvmaze-v4-identity-bound-language-evidence",
   "seriesPolicy": "multi-source-series-v2-complete-metadata",
-  "updatedAt": "2027-01-02T06:29:05.492759+04:00",
-  "lastMatchRetryAt": "2027-01-02T06:29:05.492759+04:00",
-  "lastSuccessCycle": "2027-01-02T06:00:00+04:00",
+  "updatedAt": "2027-01-02T08:51:10.079109+04:00",
+  "lastMatchRetryAt": "2027-01-02T08:51:10.079109+04:00",
+  "lastSuccessCycle": "2027-01-02T08:00:00+04:00",
   "timezone": "Asia/Muscat",
   "schedule": "Every two hours daily, including 00:00 (Asia/Muscat); checked every 30 minutes with retries",
   "sources": [
@@ -32,7 +32,7 @@
       "source": "OTTASIA confirmed calendar",
       "url": "https://ottasia.com/ott-releases-this-week?country=IN",
       "state": "live",
-      "records": 10
+      "records": 11
     },
     {
       "source": "Vi weekly OTT calendar",
@@ -179,7 +179,7 @@
       "source": "Per-language source coverage",
       "url": "internal://source-coverage",
       "state": "partial",
-      "records": 55,
+      "records": 56,
       "languageCoverage": {
         "malayalam": {
           "checkedFeeds": 17,
@@ -226,7 +226,7 @@
           "sourceDomainsWithSeriesRecords": [
             "ottasia.com"
           ],
-          "detectedRecords": 35,
+          "detectedRecords": 36,
           "coverageStatus": "partial",
           "sources": [
             {
@@ -243,8 +243,8 @@
               "url": "https://ottasia.com/ott-releases-this-week?country=IN",
               "state": "live",
               "languageState": "records_found",
-              "records": 5,
-              "movieRecords": 3,
+              "records": 6,
+              "movieRecords": 4,
               "seriesRecords": 2
             },
             {
@@ -1047,7 +1047,7 @@
   "catalogFreshness": {
     "dobins_ml_movie": {
       "count": 144,
-      "generatedAt": "2027-01-02T06:29:05.492759+04:00",
+      "generatedAt": "2027-01-02T08:51:10.079109+04:00",
       "latestEntry": {
         "id": "tmdb:1624274",
         "name": "Aaram",
@@ -1057,7 +1057,7 @@
     },
     "dobins_ml_series": {
       "count": 69,
-      "generatedAt": "2027-01-02T06:29:05.492759+04:00",
+      "generatedAt": "2027-01-02T08:51:10.079109+04:00",
       "latestEntry": {
         "id": "tmdb:248419",
         "name": "Anali",
@@ -1067,7 +1067,7 @@
     },
     "dobins_ta_movie": {
       "count": 152,
-      "generatedAt": "2027-01-02T06:29:05.492759+04:00",
+      "generatedAt": "2027-01-02T08:51:10.079109+04:00",
       "latestEntry": {
         "id": "tt49855692",
         "name": "John Doe",
@@ -1077,7 +1077,7 @@
     },
     "dobins_ta_series": {
       "count": 155,
-      "generatedAt": "2027-01-02T06:29:05.492759+04:00",
+      "generatedAt": "2027-01-02T08:51:10.079109+04:00",
       "latestEntry": {
         "id": "tt44914967",
         "name": "The Court",
@@ -1087,7 +1087,7 @@
     },
     "dobins_te_movie": {
       "count": 165,
-      "generatedAt": "2027-01-02T06:29:05.492759+04:00",
+      "generatedAt": "2027-01-02T08:51:10.079109+04:00",
       "latestEntry": {
         "id": "tt43738410",
         "name": "DNK",
@@ -1097,7 +1097,7 @@
     },
     "dobins_te_series": {
       "count": 138,
-      "generatedAt": "2027-01-02T06:29:05.492759+04:00",
+      "generatedAt": "2027-01-02T08:51:10.079109+04:00",
       "latestEntry": {
         "id": "tt50276390",
         "name": "Chiranjeevi's Megaverse",
@@ -1107,7 +1107,7 @@
     },
     "dobins_hi_movie": {
       "count": 194,
-      "generatedAt": "2027-01-02T06:29:05.492759+04:00",
+      "generatedAt": "2027-01-02T08:51:10.079109+04:00",
       "latestEntry": {
         "id": "tt39297670",
         "name": "Bohurupi: The Golden Daku",
@@ -1117,7 +1117,7 @@
     },
     "dobins_hi_series": {
       "count": 573,
-      "generatedAt": "2027-01-02T06:29:05.492759+04:00",
+      "generatedAt": "2027-01-02T08:51:10.079109+04:00",
       "latestEntry": {
         "id": "tt51408055",
         "name": "Dr. Hassan",
@@ -1127,7 +1127,7 @@
     }
   },
   "pendingMatchesByCatalog": {
-    "dobins_ml_movie": 8,
+    "dobins_ml_movie": 9,
     "dobins_ml_series": 11,
     "dobins_ta_movie": 8,
     "dobins_ta_series": 6,
@@ -1137,7 +1137,7 @@
     "dobins_hi_series": 6
   },
   "checkedCandidatesByCatalog": {
-    "dobins_ml_movie": 140,
+    "dobins_ml_movie": 141,
     "dobins_ml_series": 76,
     "dobins_ta_movie": 140,
     "dobins_ta_series": 164,
@@ -1261,8 +1261,8 @@
   },
   "movieSortPolicy": "Newest verified theatrical or digital/OTT release event wins; later events move the title to the front, regardless of release type. If neither exists, use the latest verified physical date as fallback; catalog arrays newest-to-oldest.",
   "seriesSortPolicy": "Newest verified digital/OTT release or latest released episode date wins; catalog arrays newest-to-oldest.",
-  "pendingMatches": 79,
-  "checkedCandidates": 1600,
+  "pendingMatches": 80,
+  "checkedCandidates": 1601,
   "malayalamMetadataAudit": {
     "checked": 1590,
     "passed": 1590,
@@ -1358,26 +1358,26 @@
     "policy": "Only confirmed future dates with validated IMDb, TMDB or TVmaze catalog IDs are published; IMDb aliases are included when verified."
   },
   "upcomingDiscovery": {
-    "total": 20,
+    "total": 21,
     "byLanguage": {
       "hindi": 8,
-      "malayalam": 5,
+      "malayalam": 6,
       "telugu": 5,
       "tamil": 2
     },
     "byType": {
       "series": 8,
-      "movie": 12
+      "movie": 13
     },
     "byMatchState": {
       "published": 19,
-      "unmatched": 1
+      "unmatched": 2
     },
     "bySource": {
       "https://www.themoviedb.org/tv/338656": 1,
       "https://83e20802dcf1-indian-streams.baby-beamup.club/catalog/series/hi_series.json": 2,
       "https://v3-cinemeta.strem.io/": 2,
-      "https://ottasia.com/ott-releases-this-week?country=IN": 9,
+      "https://ottasia.com/ott-releases-this-week?country=IN": 10,
       "https://cinebuds.com/ott-releases-this-week/": 2,
       "https://www.themoviedb.org/movie/1244711/releases": 1,
       "https://www.themoviedb.org/movie/1619638/releases": 1,
@@ -1387,17 +1387,17 @@
       "https://cinebuds.com/ott-release-dates/": 3,
       "https://www.themoviedb.org/movie/1624274/releases": 1
     },
-    "malayalamReviewCount": 19
+    "malayalamReviewCount": 20
   },
   "recentReleaseAudit": {
-    "generatedAt": "2027-01-02T06:29:05.492759+04:00",
+    "generatedAt": "2027-01-02T08:51:10.079109+04:00",
     "badgePolicy": "first-verified-digital-arrival-v1",
     "windowDays": 35,
     "source": "all active discovery sources (rolling 35-day window)",
-    "detected": 73,
+    "detected": 74,
     "byMatchState": {
       "published": 61,
-      "unmatched": 11,
+      "unmatched": 12,
       "language_conflict_quarantined": 1
     },
     "items": [
@@ -1427,25 +1427,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "matched",
-              "id": "tt15310694"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -1558,8 +1540,8 @@
           "Theatrical · India"
         ],
         "sources": [
-          "https://www.dailyott.in/",
           "https://cinebuds.com/ott-release-dates/",
+          "https://www.dailyott.in/",
           "https://www.themoviedb.org/movie/1596658/releases"
         ],
         "detail": "https://cinebuds.com/movies/hello-kadhal/",
@@ -1573,13 +1555,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 1,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched",
-              "id": "tmdb:1596658"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -1608,8 +1584,8 @@
           "Theatrical · India"
         ],
         "sources": [
-          "https://www.dailyott.in/",
           "https://cinebuds.com/ott-release-dates/",
+          "https://www.dailyott.in/",
           "https://www.themoviedb.org/movie/1713050/releases"
         ],
         "detail": "https://cinebuds.com/movies/alias-rukmini/",
@@ -1623,13 +1599,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 1,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched",
-              "id": "tmdb:1713050"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -1730,8 +1700,8 @@
           "Theatrical · India"
         ],
         "sources": [
-          "https://www.dailyott.in/",
           "https://cinebuds.com/ott-release-dates/",
+          "https://www.dailyott.in/",
           "https://www.themoviedb.org/movie/1395627/releases"
         ],
         "detail": "https://cinebuds.com/movies/vrushakarma/",
@@ -1745,13 +1715,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 1,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched",
-              "id": "tmdb:1395627"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -1792,13 +1756,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 1,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched",
-              "id": "tmdb:1322273"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -1839,13 +1797,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 1,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched",
-              "id": "tmdb:1395907"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -1874,8 +1826,8 @@
           "Sun NXT"
         ],
         "sources": [
-          "https://www.dailyott.in/",
-          "https://cinebuds.com/ott-release-dates/"
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.dailyott.in/"
         ],
         "detail": "https://cinebuds.com/movies/udumbanchola-vision/",
         "resolverDiagnostics": {
@@ -1888,13 +1840,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched",
-              "id": "tmdb:1244547"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -2044,25 +1990,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "matched",
-              "id": "tt32432654"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -2162,8 +2090,8 @@
           "Netflix"
         ],
         "sources": [
-          "https://www.dailyott.in/",
-          "https://cinebuds.com/ott-release-dates/"
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.dailyott.in/"
         ],
         "detail": "https://cinebuds.com/movies/udta-teer/",
         "resolverDiagnostics": {
@@ -2176,13 +2104,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 1,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched",
-              "id": "tmdb:1375156"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -2223,13 +2145,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched",
-              "id": "tmdb:1852796"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -2270,13 +2186,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 1,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched",
-              "id": "tmdb:1384528"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -2301,12 +2211,12 @@
         "matchState": "published",
         "matchReason": "https://www.themoviedb.org/movie/1434462",
         "platforms": [
-          "JioHotstar",
-          "JioHotStar"
+          "JioHotStar",
+          "JioHotstar"
         ],
         "sources": [
-          "https://www.dailyott.in/",
-          "https://cinebuds.com/ott-release-dates/"
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.dailyott.in/"
         ],
         "detail": "https://cinebuds.com/movies/melcow-pondicherry/",
         "resolverDiagnostics": {
@@ -2319,13 +2229,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched",
-              "id": "tmdb:1434462"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -2468,8 +2372,8 @@
           "Netflix"
         ],
         "sources": [
-          "https://www.dailyott.in/",
-          "https://cinebuds.com/ott-release-dates/"
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.dailyott.in/"
         ],
         "detail": "https://cinebuds.com/movies/chor-nikal-ke-bhaga-2/",
         "resolverDiagnostics": {
@@ -2482,13 +2386,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 2,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched",
-              "id": "tmdb:1417487"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": true,
           "providersAttempted": [
@@ -2557,8 +2455,8 @@
           "Netflix"
         ],
         "sources": [
-          "https://www.dailyott.in/",
-          "https://cinebuds.com/ott-release-dates/"
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.dailyott.in/"
         ],
         "detail": "https://cinebuds.com/movies/ene-repeat/",
         "resolverDiagnostics": {
@@ -2571,13 +2469,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 1,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched",
-              "id": "tmdb:1505644"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -2680,47 +2572,9 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TMDB IMDb external-ID lookup",
-              "status": "provider_error",
-              "error": "RuntimeError"
-            },
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            }
-          ],
-          "ambiguousProviderCandidates": {
-            "provider": "TMDB title search",
-            "candidates": [
-              {
-                "id": "718893",
-                "score": 100.0
-              },
-              {
-                "id": "588109",
-                "score": 100.0
-              },
-              {
-                "id": "80677",
-                "score": 100.0
-              }
-            ]
-          },
-          "ambiguousCandidateMatch": true,
+          "providerAttempts": [],
+          "ambiguousProviderCandidates": null,
+          "ambiguousCandidateMatch": false,
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
@@ -2746,8 +2600,8 @@
           "Netflix"
         ],
         "sources": [
-          "https://www.dailyott.in/",
-          "https://cinebuds.com/ott-release-dates/"
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.dailyott.in/"
         ],
         "detail": "https://cinebuds.com/movies/bouma/",
         "resolverDiagnostics": {
@@ -2760,13 +2614,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched",
-              "id": "tmdb:1733518"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -2809,13 +2657,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched",
-              "id": "tmdb:303313"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -2856,13 +2698,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 1,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched",
-              "id": "tmdb:1081010"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -2887,13 +2723,13 @@
         "matchState": "published",
         "matchReason": "https://www.themoviedb.org/movie/1440539",
         "platforms": [
+          "Prime Video",
           "JioHotStar",
-          "JioHotstar",
-          "Prime Video"
+          "JioHotstar"
         ],
         "sources": [
-          "https://www.dailyott.in/",
-          "https://cinebuds.com/ott-release-dates/"
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.dailyott.in/"
         ],
         "detail": "https://cinebuds.com/movies/itllu-arjuna/",
         "resolverDiagnostics": {
@@ -2906,13 +2742,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 1,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched",
-              "id": "tmdb:1440539"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -2940,8 +2770,8 @@
           "Netflix"
         ],
         "sources": [
-          "https://www.dailyott.in/",
-          "https://cinebuds.com/ott-release-dates/"
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.dailyott.in/"
         ],
         "detail": "https://cinebuds.com/movies/donga-naa-koduku/",
         "resolverDiagnostics": {
@@ -2954,29 +2784,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb suggestion index",
-              "status": "matched",
-              "id": "tt43738410"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -3017,13 +2825,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched",
-              "id": "tmdb:1737773"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -3096,8 +2898,8 @@
           "ZEE5"
         ],
         "sources": [
-          "https://www.dailyott.in/",
-          "https://cinebuds.com/ott-release-dates/"
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.dailyott.in/"
         ],
         "detail": "https://cinebuds.com/movies/dalimb/",
         "resolverDiagnostics": {
@@ -3110,13 +2912,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched",
-              "id": "tmdb:1645554"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -3145,8 +2941,8 @@
           "Theatrical · India"
         ],
         "sources": [
-          "https://www.dailyott.in/",
           "https://cinebuds.com/ott-release-dates/",
+          "https://www.dailyott.in/",
           "https://www.themoviedb.org/movie/1402181/releases"
         ],
         "detail": "https://cinebuds.com/movies/scene/",
@@ -3160,13 +2956,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 1,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched",
-              "id": "tmdb:1402181"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -3195,8 +2985,8 @@
           "Sun NXT"
         ],
         "sources": [
-          "https://www.dailyott.in/",
-          "https://cinebuds.com/ott-release-dates/"
+          "https://cinebuds.com/ott-release-dates/",
+          "https://www.dailyott.in/"
         ],
         "detail": "https://cinebuds.com/movies/black-gold/",
         "resolverDiagnostics": {
@@ -3294,13 +3084,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 1,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched",
-              "id": "tmdb:1803837"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -3329,8 +3113,8 @@
           "Theatrical · India"
         ],
         "sources": [
-          "https://www.dailyott.in/",
           "https://cinebuds.com/ott-release-dates/",
+          "https://www.dailyott.in/",
           "https://www.themoviedb.org/movie/1327835/releases"
         ],
         "detail": "https://cinebuds.com/movies/mookuthi-amman-2/",
@@ -3344,13 +3128,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 2,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched",
-              "id": "tmdb:1327835"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": true,
           "providersAttempted": [
@@ -3740,13 +3518,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched",
-              "id": "tmdb:1516092"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -3787,21 +3559,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 1,
-          "providerAttempts": [
-            {
-              "provider": "TMDB title search",
-              "status": "matched",
-              "id": "tmdb:1322273"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -4122,47 +3880,9 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TMDB IMDb external-ID lookup",
-              "status": "provider_error",
-              "error": "RuntimeError"
-            },
-            {
-              "provider": "TMDB title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "TVmaze title search",
-              "status": "no_verified_candidate"
-            },
-            {
-              "provider": "IMDb title suggestion search",
-              "status": "no_verified_candidate"
-            }
-          ],
-          "ambiguousProviderCandidates": {
-            "provider": "TMDB title search",
-            "candidates": [
-              {
-                "id": "718893",
-                "score": 100.0
-              },
-              {
-                "id": "588109",
-                "score": 100.0
-              },
-              {
-                "id": "80677",
-                "score": 100.0
-              }
-            ]
-          },
-          "ambiguousCandidateMatch": true,
+          "providerAttempts": [],
+          "ambiguousProviderCandidates": null,
+          "ambiguousCandidateMatch": false,
           "providersAttempted": [
             "IMDb suggestion index",
             "TMDB source ID/detail lookup",
@@ -4460,7 +4180,13 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [],
+          "providerAttempts": [
+            {
+              "provider": "TMDB direct source ID",
+              "status": "matched",
+              "id": "tmdb:1895012"
+            }
+          ],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -4501,13 +4227,7 @@
             "tvmaze": null
           },
           "candidateMatchesAtOrAbove85": 0,
-          "providerAttempts": [
-            {
-              "provider": "TMDB direct source ID",
-              "status": "matched",
-              "id": "tmdb:343961"
-            }
-          ],
+          "providerAttempts": [],
           "ambiguousProviderCandidates": null,
           "ambiguousCandidateMatch": false,
           "providersAttempted": [
@@ -4520,6 +4240,88 @@
           ],
           "sourceDetail": "https://ottasia.com/title/tv/343961/manichitrathazhu?country=IN",
           "nextAction": "none"
+        }
+      },
+      {
+        "title": "Sundown",
+        "language": "malayalam",
+        "type": "movie",
+        "releaseDate": "2027-01-02",
+        "releaseDateBasis": "first-verified-digital-arrival",
+        "id": null,
+        "matchState": "unmatched",
+        "matchReason": "Provider resolution exhausted without a unique verified IMDb/TMDB/TVmaze identity.",
+        "platforms": [
+          "Sun NXT"
+        ],
+        "sources": [
+          "https://ottasia.com/ott-releases-this-week?country=IN"
+        ],
+        "detail": "https://ottasia.com/title/movie/1894383/sundown?country=IN",
+        "resolverDiagnostics": {
+          "stage": "ambiguous_candidate_match",
+          "sourceDetection": "detected",
+          "dateState": "confirmed_date",
+          "sourceIds": {
+            "tmdb": 1894383,
+            "imdb": null,
+            "tvmaze": null
+          },
+          "candidateMatchesAtOrAbove85": 0,
+          "providerAttempts": [
+            {
+              "provider": "TMDB direct source ID",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "TMDB title search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "TVmaze title search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "IMDb title suggestion search",
+              "status": "no_verified_candidate"
+            },
+            {
+              "provider": "IMDb suggestion index",
+              "status": "ambiguous",
+              "candidateIds": [
+                "tt40984677",
+                "tt15115280",
+                "tt2381213",
+                "tt0034242"
+              ]
+            }
+          ],
+          "ambiguousProviderCandidates": {
+            "provider": "IMDb suggestion index",
+            "candidateIds": [
+              "tt40984677",
+              "tt15115280",
+              "tt2381213",
+              "tt0034242"
+            ],
+            "scores": [
+              100.0,
+              100.0,
+              100.0,
+              100.0
+            ]
+          },
+          "ambiguousCandidateMatch": true,
+          "providersAttempted": [
+            "IMDb suggestion index",
+            "TMDB source ID/detail lookup",
+            "TMDB IMDb external-ID lookup",
+            "TMDB multi-query title search",
+            "TVmaze direct IMDb/TVmaze-ID lookup",
+            "TVmaze series title search"
+          ],
+          "sourceDetail": "https://ottasia.com/title/movie/1894383/sundown?country=IN",
+          "nextAction": "retry_provider_metadata"
         }
       },
       {
@@ -5126,7 +4928,7 @@
       "sourceDomainsWithSeriesRecords": [
         "ottasia.com"
       ],
-      "detectedRecords": 35,
+      "detectedRecords": 36,
       "coverageStatus": "partial",
       "sources": [
         {
@@ -5143,8 +4945,8 @@
           "url": "https://ottasia.com/ott-releases-this-week?country=IN",
           "state": "live",
           "languageState": "records_found",
-          "records": 5,
-          "movieRecords": 3,
+          "records": 6,
+          "movieRecords": 4,
           "seriesRecords": 2
         },
         {
